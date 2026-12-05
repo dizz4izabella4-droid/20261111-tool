@@ -36,7 +36,7 @@
 - Mac / Linux：`curl -fsSL https://dizz4izabella4-droid.github.io/20261111-tool/hokago-eigo/addons/text-to-voice/server-kit/install.sh | bash`
 - Windows（PowerShell）：`powershell -ExecutionPolicy Bypass -c "irm https://dizz4izabella4-droid.github.io/20261111-tool/hokago-eigo/addons/text-to-voice/server-kit/install-windows.ps1 | iex"`
 
-2回目からも同じ1行（ファイルを新しくして、すぐ起動）。zip を自分で展開した場合は、Python 3.10〜3.13 で `python3 start.py`。
+終わるときは、画面右上の「⏻ 終了」（`POST /api/quit`。同じ画面からだけ受け付ける）か、ターミナルで control＋C。2回目からも同じ1行（ファイルを新しくして、すぐ起動）。zip を自分で展開した場合は、Python 3.10〜3.13 で `python3 start.py`。
 zip は `server-kit/make_kit.py` で作る（`render.py` などを直したら作り直す。`test_render.py` が古い zip を知らせる）。試すときは `TTV_BASE=file:///<このフォルダ>` で取ってくる場所を変えられる。
 日本語の行は、`misaki[ja]`（fugashi＋unidic-lite の辞書。約 50MB）で音素にし、`voices.json` の `JA_VOICES` の声で読む。ブラウザ版は `ja/ja-g2p.js`（misaki の ja.py を JavaScript に写したもの。辞書は kuromoji.js の IPADIC、約 18MB を初回に読み込む）。
 詳しくは zip の中の `はじめに.txt`。zip は `server-kit/make_kit.py` で作ります（`render.py` などを直したら作り直す。`test_render.py` が古い zip を知らせます）。

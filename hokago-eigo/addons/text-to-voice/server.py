@@ -12,6 +12,7 @@ import base64
 import json
 import os
 import sys
+import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sys.dont_write_bytecode = True
@@ -52,7 +53,7 @@ def api_render(engine, body):
             'audio': base64.b64encode(data).decode('ascii')}
 
 
-def make_handler(engine, loopback_only):
+def make_handler(engine, loopback_only, quit_server=None):
     class H(BaseHTTPRequestHandler):
         def log_message(self, fmt, *a):
             if os.environ.get('TEXT_TO_VOICE_LOG'):
@@ -90,6 +91,16 @@ def make_handler(engine, loopback_only):
             if not self.host_ok():
                 return self.send(403, {'error': 'forbidden'})
             p = self.path.split('?')[0]
+            if p == '/api/quit':
+                # 画面の「終了」ボタン。ほかのサイトのページから止められないよう、この画面（同じ出どころ）からだけ受け付ける
+                origin = self.headers.get('Origin') or ''
+                host = self.headers.get('Host') or ''
+                if origin and origin.split('://', 1)[-1] != host:
+                    return self.send(403, {'error': 'forbidden'})
+                self.send(200, {'ok': True})
+                if quit_server:
+                    threading.Thread(target=quit_server, daemon=True).start()
+                return
             try:
                 n = int(self.headers.get('Content-Length') or 0)
                 if n > 4 * render.MAX_CHARS:
@@ -119,12 +130,20 @@ def main():
         engine = render.Engine(a.models, stub=a.stub)
     except FileNotFoundError as e:
         sys.exit(str(e))
-    srv = ThreadingHTTPServer((a.host, a.port), make_handler(engine, a.host in ('127.0.0.1', 'localhost', '::1')))
+    srv = None
+
+    def quit_server():
+        print('\n画面の「終了」が押されたので、止めます。', flush=True)
+        srv.shutdown()
+    srv = ThreadingHTTPServer((a.host, a.port), make_handler(engine, a.host in ('127.0.0.1', 'localhost', '::1'), quit_server))
     print(f'http://localhost:{a.port}/ を開いてください' + ('（--stub：本物の声ではありません）' if a.stub else ''), flush=True)
+    print('終わるときは、画面の「⏻ 終了」を押すか、この窓で control キーを押しながら C。', flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
         pass
+    srv.server_close()
+    print('止めました。この窓は閉じて大丈夫です。', flush=True)
 
 
 if __name__ == '__main__':

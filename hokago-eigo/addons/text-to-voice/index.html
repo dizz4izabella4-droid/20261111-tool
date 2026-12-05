@@ -52,6 +52,7 @@
   <h1>読み上げ録音</h1>
   <span id="stubNote" hidden>試験モード：本物の声ではありません（正弦波）</span>
   <span id="modeNote"></span>
+  <button id="quit" hidden style="float:right" title="パソコンで動いているサーバーを止める">⏻ 終了</button>
 </header>
 <main>
   <div id="webPanel" hidden>
@@ -72,7 +73,7 @@
       <pre>curl -fsSL https://dizz4izabella4-droid.github.io/20261111-tool/hokago-eigo/addons/text-to-voice/server-kit/install.sh | bash</pre>
       <p><b>Windows</b>：スタートメニューで「PowerShell」を開いて貼る</p>
       <pre>powershell -ExecutionPolicy Bypass -c "irm https://dizz4izabella4-droid.github.io/20261111-tool/hokago-eigo/addons/text-to-voice/server-kit/install-windows.ps1 | iex"</pre>
-      <p>終わるときはターミナル（PowerShell）の窓を閉じます。ファイルはホームフォルダの <code>text-to-voice-server</code> に入ります（消せば元どおり）。中身だけほしいときは <a href="text-to-voice-server.zip" download>zip（約 30KB）</a>。</p>
+      <p>終わるときは、画面の右上の「⏻ 終了」を押して、ターミナル（PowerShell）の窓を閉じます（ターミナルで control キーを押しながら C でも止まります）。ファイルはホームフォルダの <code>text-to-voice-server</code> に入ります（消せば元どおり）。中身だけほしいときは <a href="text-to-voice-server.zip" download>zip（約 30KB）</a>。</p>
     </details>
   </div>
   <textarea id="text" spellcheck="false" placeholder="読ませたい英文（日本語も可）を入れてください。&#10;行ごとに別の台詞として読み、間に無音を入れます。&#10;&#10;例：&#10;Hello! Nice to meet you.&#10;mio: Hi! I'm Mio.&#10;mio: 日本語の行は日本語の声で読みます。"></textarea>
@@ -166,6 +167,7 @@ async function init() {
     cfg = await res.json();
     $('stubNote').hidden = !cfg.stub;
     $('modeNote').textContent = 'パソコンのサーバー（server.py）で声を作っています';
+    $('quit').hidden = false;
     fillOptions();
     return;
   } catch (e) { /* サーバーが無い（公開サイトなど）→ ブラウザで作る */ }
@@ -459,6 +461,14 @@ async function go() {
 
 $('go').onclick = go;
 $('beepBtn').onclick = beep;
+$('quit').onclick = async () => {
+  $('quit').disabled = true;
+  try { await fetch('/api/quit', { method: 'POST' }); } catch (e) { /* 止まった */ }
+  document.querySelector('main').textContent = '';
+  const m = document.createElement('p'); m.style.cssText = 'font-size:18px;padding:40px 16px;text-align:center';
+  m.textContent = '終了しました。このタブと、ターミナル（PowerShell）の窓を閉じてください。また使うときは、同じ1行をもう一度貼ります。';
+  document.querySelector('main').appendChild(m);
+};
 $('stop').onclick = () => { liveStop(); $('player').pause(); };
 $('player').addEventListener('play', liveStop);
 $('load').onclick = loadModel;

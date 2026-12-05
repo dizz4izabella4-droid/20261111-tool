@@ -83,15 +83,17 @@ def main():
         download_models()
     except (subprocess.CalledProcessError, OSError, RuntimeError) as e:
         sys.exit(f'\n準備に失敗しました：{e}\nインターネットにつながっているか確かめて、もう一度起動してください。')
-    say(f'\n起動します。ブラウザで http://localhost:{PORT}/ を開きます（終わるときはこの窓を閉じる）')
+    say(f'\n起動します。ブラウザで http://localhost:{PORT}/ を開きます')
     proc = subprocess.Popen([py, os.path.join(HERE, 'server.py'), '--models', MODELS, '--port', str(PORT)])
     time.sleep(4)
     if proc.poll() is None and not os.environ.get('TEXT_TO_VOICE_NO_BROWSER'):
         webbrowser.open(f'http://localhost:{PORT}/')
     try:
-        sys.exit(proc.wait())
+        proc.wait()
     except KeyboardInterrupt:
         proc.terminate()
+        proc.wait()
+    sys.exit(0)
 
 
 if __name__ == '__main__':

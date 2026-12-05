@@ -21,10 +21,11 @@ with sync_playwright() as p:
         if warn.is_visible():
             warn.click()
         assert page.locator('a[href="newcomer.html"]').is_visible()
+        page.get_by_role('link', name='給与支払報告書（令和9年度）').click()
         images = []
         page.on('request', lambda req: images.append(req.url.rsplit('/', 1)[-1])
                 if 'tax-b-counter-' in req.url else None)
-        page.get_by_role('link', name='給与支払報告書（令和9年度）').click()
+        page.get_by_role("link", name="従来の18問と資料").click()
         portrait = page.get_by_role('img', name='市区町村の窓口で職員が小売店の担当者に説明している')
         variant = 'pc' if width == 1280 else 'sp'
         dimensions = [1280, 720] if variant == 'pc' else [720, 540]

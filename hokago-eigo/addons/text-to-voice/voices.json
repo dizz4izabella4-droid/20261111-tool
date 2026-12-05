@@ -1,0 +1,38 @@
+{
+  "_note": "tools/build_voices.py の VOICES・SPEED の写し（ブラウザ版が読む）。配役を変えたら test_render.py が知らせる",
+  "VOICES": {
+    "you": [
+      [
+        "am_adam",
+        1.0
+      ]
+    ],
+    "mio": [
+      [
+        "af_bella",
+        0.7
+      ],
+      [
+        "jf_alpha",
+        0.3
+      ]
+    ],
+    "sora": [
+      [
+        "am_adam",
+        0.7
+      ],
+      [
+        "af_heart",
+        0.3
+      ]
+    ],
+    "brown": [
+      [
+        "af_jessica",
+        1.0
+      ]
+    ]
+  },
+  "SPEED": 0.95
+}

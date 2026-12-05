@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>読み上げ録音（放課後えいご）</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --line:#d9dde3; --sub:#666; --bad:#c62828; --sel:#eef4ff; --fg:#222; --bg:#f7f8fa; --card:#fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --line:#3a4049; --sub:#a0a7b2; --bad:#ff8a80; --sel:#1f2d46; --fg:#e8eaed; --bg:#16181c; --card:#20242a; }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; font-family:"Hiragino Sans","Yu Gothic","Meiryo","Noto Sans JP",sans-serif; font-size:15px; color:var(--fg); background:var(--bg); }
+  header { background:var(--card); border-bottom:1px solid var(--line); padding:10px 16px; }
+  h1 { font-size:18px; margin:0; display:inline-block; }
+  #stubNote { color:var(--bad); font-weight:bold; font-size:13px; margin-left:12px; }
+  main { max-width:860px; margin:0 auto; padding:14px 16px 80px; }
+  textarea { width:100%; min-height:200px; font:inherit; font-size:17px; line-height:1.6; padding:10px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--fg); resize:vertical; }
+  .count { font-size:12px; color:var(--sub); text-align:right; }
+  .count.bad { color:var(--bad); font-weight:bold; }
+  .opts { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; margin:10px 0; }
+  .opts label { font-size:13px; color:var(--sub); display:flex; align-items:center; gap:6px; }
+  select, input[type=number] { font:inherit; padding:4px 6px; border:1px solid #aaa; border-radius:4px; background:var(--card); color:var(--fg); }
+  input[type=number] { width:5em; }
+  button { font:inherit; font-size:14px; padding:6px 14px; border:1px solid #aaa; background:var(--card); color:var(--fg); border-radius:4px; cursor:pointer; }
+  button:hover:not(:disabled) { filter:brightness(.96); }
+  button:disabled { opacity:.45; cursor:default; }
+  button.main { background:#2f6fe0; color:#fff; border-color:#2f6fe0; }
+  .acts { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  #status { font-size:13px; color:var(--sub); }
+  #status.bad { color:var(--bad); font-weight:bold; }
+  audio { width:100%; margin-top:12px; }
+  #segs { margin-top:10px; }
+  .seg { display:flex; gap:10px; align-items:baseline; background:var(--card); border:1px solid var(--line); border-radius:6px; margin:4px 0; padding:6px 10px; cursor:pointer; }
+  .seg.now { border-color:#5b8def; background:var(--sel); }
+  .seg .t { font-size:12px; color:var(--sub); min-width:6.5em; font-variant-numeric:tabular-nums; }
+  .seg .sp { font-size:12px; border-radius:10px; padding:1px 8px; background:#e6e9ef; color:#222; min-width:3.5em; text-align:center; }
+  .seg .sp.you{background:#e3f0ff}.seg .sp.mio{background:#ffe9dc}.seg .sp.sora{background:#e2f6e9}.seg .sp.brown{background:#f1e6fb}
+  details { margin:14px 0; font-size:13px; color:var(--sub); }
+  summary { cursor:pointer; }
+  #webPanel { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:10px 12px; margin-bottom:12px; font-size:13px; }
+  #webPanel p { margin:4px 0 8px; color:var(--sub); }
+  progress { width:220px; vertical-align:middle; }
+  #modeNote { color:var(--sub); font-size:12px; margin-left:12px; }
+  pre { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:8px 10px; font-size:13px; color:var(--fg); overflow:auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>読み上げ録音</h1>
+  <span id="stubNote" hidden>試験モード：本物の声ではありません（正弦波）</span>
+  <span id="modeNote"></span>
+</header>
+<main>
+  <div id="webPanel" hidden>
+    <b>声のモデル</b>
+    <p>声はこの端末の中で作ります（入れた文はどこにも送りません）。最初の一回だけモデルをダウンロードし、次からはブラウザに保存したものを使います。</p>
+    <div class="acts">
+      <select id="model">
+        <option value="q8">軽量（約 90MB・おすすめ）</option>
+        <option value="fp32">高品質（約 310MB・アプリの音声と同じモデル）</option>
+      </select>
+      <button id="load" class="main">声を読み込む</button>
+      <progress id="loadBar" max="1" value="0" hidden></progress>
+      <span id="loadMsg"></span>
+    </div>
+  </div>
+  <textarea id="text" spellcheck="false" placeholder="読ませたい英文を入れてください。&#10;行ごとに別の台詞として読み、間に無音を入れます。&#10;&#10;例：&#10;Hello! Nice to meet you.&#10;mio: Hi! I'm Mio."></textarea>
+  <div id="count" class="count">0 文字</div>
+
+  <div class="opts">
+    <label>話者 <select id="speaker"></select></label>
+    <label>速さ <input id="speed" type="range" min="0.6" max="1.4" step="0.05" value="1"> <span id="speedVal">1.00 倍</span></label>
+    <label>台詞の間 <input id="gap" type="number" min="0" max="5" step="0.05" value="0.55"> 秒</label>
+    <label>形式 <select id="format"><option value="mp3">MP3</option><option value="wav">WAV</option></select></label>
+    <label id="bitrateLab">音質 <select id="bitrate"></select></label>
+    <label><input id="useFixes" type="checkbox" checked> 放課後えいごの読みの手直しを使う</label>
+  </div>
+
+  <div class="acts">
+    <button id="go" class="main">▶ 読ませて録音（Ctrl+Enter）</button>
+    <button id="save" disabled>音声を保存</button>
+    <button id="saveSeg" disabled>区間（JSON）を保存</button>
+    <span id="status"></span>
+  </div>
+
+  <audio id="player" controls hidden></audio>
+  <div id="segs"></div>
+
+  <details>
+    <summary>台本の書き方</summary>
+    <pre>Hello!                      ← 話者の欄で選んだ声で読む
+mio: Nice to meet you.      ← 「話者名: 」を付けた行だけ、その声で読む
+[sora] See you tomorrow.    ← 「[話者名] 」でもよい
+[brown]                     ← 話者名だけの行は、以降の行の話者を替える
+（空行）                    ← 段落の切れ目（無音が少し長くなる）</pre>
+    話者名は you / mio / sora / brown。「Note: …」のようにほかの語で始まる行は、そのまま英文として読みます。<br>
+    声はアプリと同じ（Kokoro-82M・同じ配合）。速さは、アプリの読みの速さに掛ける倍率です。MP3 の既定（48kbps）はアプリの音声と同じ。<br>
+    ブラウザで声を作るときは、パソコン（Chrome・Edge・Safari の新しい版）を使ってください。1分の音声に数十秒〜数分かかります（端末の速さしだい）。スマホではメモリが足りずに止まることがあります。
+  </details>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let cfg = null, last = null;   // last = {blob, url, name, segments, duration}
+let mode = 'server';           // server（server.py が声を作る）/ web（このブラウザで作る）
+const web = { worker: null, ready: false, voices: null, baseSpeed: 1, fixes: {}, seq: 0, wait: new Map() };
+const MODEL_KEY = 'hokagoEigo.textToVoice.model';   // 一度読み込んだモデルの種類（次回は自動で読み込む）
+const LAME_URL = 'https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js';
+
+// render.py と同じ値（ブラウザ版で使う）
+const WEB_CFG = {
+  gap: 0.55, gapSpeaker: 0.2, gapParagraph: 0.5, gapSentence: 0.25, longLine: 300,
+  maxChars: 20000, speedRange: [0.6, 1.4], bitrates: ['48k', '64k', '96k', '128k', '160k'],
+};
+
+function fmtTime(s) {
+  const m = Math.floor(s / 60), r = (s - m * 60).toFixed(1).padStart(4, '0');
+  return m + ':' + r;
+}
+function stamp() {
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  return `voice-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
+}
+function setStatus(msg, bad) { const s = $('status'); s.textContent = msg; s.className = bad ? 'bad' : ''; }
+function updateCount() {
+  const n = $('text').value.length, c = $('count');
+  c.textContent = `${n} 文字` + (cfg ? `（上限 ${cfg.maxChars}）` : '');
+  c.className = 'count' + (cfg && n > cfg.maxChars ? ' bad' : '');
+}
+function download(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+function fillOptions() {
+  $('speaker').textContent = ''; $('bitrate').textContent = '';
+  for (const sp of cfg.speakers) $('speaker').add(new Option(sp, sp));
+  for (const b of cfg.bitrates) $('bitrate').add(new Option(b.replace('k', ' kbps') + (b === '48k' ? '（アプリと同じ）' : ''), b));
+  $('speed').min = cfg.speedRange[0]; $('speed').max = cfg.speedRange[1];
+  $('gap').value = cfg.gap;
+  updateCount();
+}
+
+async function init() {
+  try {
+    const res = await fetch('/api/config', { cache: 'no-store' });
+    if (!res.ok || !(res.headers.get('Content-Type') || '').includes('json')) throw new Error('no server');
+    cfg = await res.json();
+    $('stubNote').hidden = !cfg.stub;
+    $('modeNote').textContent = 'パソコンのサーバー（server.py）で声を作っています';
+    fillOptions();
+    return;
+  } catch (e) { /* サーバーが無い（公開サイトなど）→ ブラウザで作る */ }
+  await initWeb();
+}
+
+// ---------------- ブラウザで声を作る ----------------
+async function initWeb() {
+  mode = 'web';
+  $('modeNote').textContent = 'このブラウザの中で声を作ります';
+  $('webPanel').hidden = false;
+  $('go').disabled = true;
+  try {
+    const v = await (await fetch('voices.json')).json();
+    web.voices = v.VOICES; web.baseSpeed = v.SPEED;
+  } catch (e) { setStatus('声の設定（voices.json）を読めません', true); return; }
+  try {   // 読みの手直し（無くてよい）
+    const r = await fetch('../../content/voice-fixes.json', { cache: 'no-store' });
+    if (r.ok) web.fixes = (await r.json()).fixes || {};
+  } catch (e) { web.fixes = {}; }
+  cfg = { ...WEB_CFG, speakers: Object.keys(web.voices) };
+  fillOptions();
+  if (typeof Worker === 'undefined' || typeof WebAssembly === 'undefined') {
+    setStatus('このブラウザでは声を作れません（新しい Chrome・Edge・Safari で開いてください）', true); $('load').disabled = true; return;
+  }
+  const saved = localStorage.getItem(MODEL_KEY);
+  if (saved) { $('model').value = saved; loadModel(); }
+  else setStatus('「声を読み込む」を押してください');
+}
+
+async function pickDevice(dtype) {
+  if (dtype !== 'fp32' || !navigator.gpu) return 'wasm';
+  try { return (await navigator.gpu.requestAdapter()) ? 'webgpu' : 'wasm'; } catch (e) { return 'wasm'; }
+}
+
+async function loadModel() {
+  const dtype = $('model').value;
+  $('load').disabled = $('model').disabled = true; $('go').disabled = true;
+  $('loadBar').hidden = false; $('loadBar').removeAttribute('value');
+  $('loadMsg').textContent = '準備中…';
+  if (web.worker) web.worker.terminate();
+  web.ready = false;
+  const device = await pickDevice(dtype);
+  const files = {};
+  const w = web.worker = new Worker('tts-worker.js', { type: 'module' });
+  w.onerror = e => failLoad(e.message || 'ワーカーを起動できません');
+  w.onmessage = ({ data: m }) => {
+    if (m.type === 'progress') {
+      files[m.file] = m;
+      const tot = Object.values(files).reduce((a, f) => a + (f.total || 0), 0), got = Object.values(files).reduce((a, f) => a + (f.loaded || 0), 0);
+      if (tot) { $('loadBar').max = tot; $('loadBar').value = got; }
+      $('loadMsg').textContent = `モデルを読み込み中… ${Math.round(got / 1048576)} / ${Math.round(tot / 1048576)} MB`;
+    } else if (m.type === 'voices') {
+      $('loadMsg').textContent = `声を混ぜています…（${m.done + 1}/${m.total}）`;
+    } else if (m.type === 'ready') {
+      web.ready = true;
+      localStorage.setItem(MODEL_KEY, dtype);
+      $('loadBar').hidden = true; $('model').disabled = false; $('load').disabled = false;
+      $('load').textContent = '読み込み直す'; $('load').classList.remove('main');
+      $('loadMsg').textContent = `読み込みました（${dtype === 'fp32' ? '高品質' : '軽量'}・${m.device === 'webgpu' ? 'GPU' : 'CPU'}）`;
+      $('go').disabled = false; setStatus('');
+    } else if (m.type === 'audio' || m.type === 'error') {
+      const p = web.wait.get(m.id);
+      if (m.id == null || !p) { if (m.type === 'error' && !web.ready) failLoad(m.error); return; }
+      web.wait.delete(m.id);
+      m.type === 'audio' ? p.resolve(m.audio) : p.reject(new Error(m.error));
+    }
+  };
+  w.postMessage({ type: 'load', dtype, device, voices: web.voices });
+}
+
+function failLoad(msg) {
+  $('loadBar').hidden = true; $('model').disabled = $('load').disabled = false;
+  $('loadMsg').textContent = '';
+  localStorage.removeItem(MODEL_KEY);
+  setStatus('声を読み込めませんでした：' + msg + '（ネットにつながっているか、空き容量があるかを確かめて、もう一度押してください）', true);
+}
+
+function synthWeb(speaker, text, fix, speed) {
+  const id = ++web.seq;
+  return new Promise((resolve, reject) => {
+    web.wait.set(id, { resolve, reject });
+    const f = fix || {};
+    web.worker.postMessage({
+      type: 'synth', id, speaker, text: f.sayAs || text, phonemes: f.phonemes || '',
+      speed: web.baseSpeed * (f.speedScale || 1) * speed,
+    });
+  });
+}
+
+// 台本の読み取り（render.py の parse_script と同じ）
+const TAG = /^\s*(?:\[\s*([A-Za-z0-9_]+)\s*\]|([A-Za-z0-9_]+)\s*[:：])\s*(.*)$/;
+function parseScript(text, def) {
+  let cur = def, para = false; const items = [];
+  for (const raw of text.replace(/\r\n?/g, '\n').split('\n')) {
+    let line = raw.trim();
+    if (!line) { para = items.length > 0; continue; }
+    let sp = cur;
+    const m = TAG.exec(line), name = m && (m[1] || m[2]);
+    if (m && web.voices[name]) {
+      sp = name; line = m[3].trim();
+      if (!line) { cur = sp; continue; }
+    }
+    line = line.replace(/\s+/g, ' ');
+    if (!/[A-Za-z0-9]/.test(line)) continue;
+    items.push({ speaker: sp, text: line, brk: para }); para = false;
+  }
+  return items;
+}
+function splitSentences(s) {   // render.py の split_sentences と同じ
+  const parts = s.split(/(?<=[.!?])\s+/).map(p => p.trim()).filter(Boolean), out = [];
+  let buf = '';
+  for (const p of parts) { if (buf.length < 40) buf = (buf + ' ' + p).trim(); else { out.push(buf); buf = p; } }
+  if (buf) out.push(buf);
+  return out;
+}
+
+async function renderWeb(req) {
+  if (!web.ready) throw new Error('先に「声を読み込む」を押してください');
+  if (req.text.length > cfg.maxChars) throw new Error(`長すぎます（${req.text.length} 文字。上限 ${cfg.maxChars} 文字）`);
+  if (!(req.speed >= cfg.speedRange[0] && req.speed <= cfg.speedRange[1])) throw new Error(`速さは ${cfg.speedRange[0]}〜${cfg.speedRange[1]} 倍にしてください`);
+  if (!(req.gap >= 0 && req.gap <= 5)) throw new Error('台詞の間は 0〜5 秒にしてください');
+  const items = parseScript(req.text, req.speaker);
+  if (!items.length) throw new Error('読む文がありません（英数字を含む行を入れてください）');
+  const SR = 24000, chunks = [], segs = [];
+  let n = 0, prev = null;
+  const silence = sec => { const k = Math.floor(SR * sec); if (k > 0) { chunks.push(new Float32Array(k)); n += k; } };
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i];
+    if (prev !== null) silence(req.gap + (it.speaker !== prev ? cfg.gapSpeaker : 0) + (it.brk ? cfg.gapParagraph : 0));
+    const fix = req.useFixes ? web.fixes[`${it.speaker}|${it.text.trim()}`] : null;
+    const pieces = (it.text.length <= cfg.longLine || fix) ? [it.text] : splitSentences(it.text);
+    const start = n / SR;
+    for (let j = 0; j < pieces.length; j++) {
+      if (j) silence(cfg.gapSentence);
+      setStatus(`録音中…（${i + 1}/${items.length} 行目）`);
+      const a = await synthWeb(it.speaker, pieces[j], pieces.length === 1 ? fix : null, req.speed);
+      chunks.push(a); n += a.length;
+    }
+    segs.push({ index: i + 1, speaker: it.speaker, text: it.text, start: +start.toFixed(3), end: +(n / SR).toFixed(3) });
+    prev = it.speaker;
+  }
+  const pcm = new Float32Array(n); let o = 0;
+  for (const c of chunks) { pcm.set(c, o); o += c.length; }
+  setStatus('書き出し中…');
+  const blob = req.format === 'wav' ? encodeWav(pcm, SR) : await encodeMp3(pcm, SR, parseInt(req.bitrate, 10));
+  return { blob, format: req.format, segments: segs, duration: +(n / SR).toFixed(3), size: blob.size };
+}
+
+function toInt16(pcm) {
+  const out = new Int16Array(pcm.length);
+  for (let i = 0; i < pcm.length; i++) { const v = Math.max(-1, Math.min(1, pcm[i])); out[i] = v < 0 ? v * 0x8000 : v * 0x7fff; }
+  return out;
+}
+function encodeWav(pcm, sr) {
+  const d = toInt16(pcm), buf = new ArrayBuffer(44 + d.length * 2), v = new DataView(buf);
+  const str = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  str(0, 'RIFF'); v.setUint32(4, 36 + d.length * 2, true); str(8, 'WAVE'); str(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true);
+  v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, d.length * 2, true);
+  new Int16Array(buf, 44).set(d);
+  return new Blob([buf], { type: 'audio/wav' });
+}
+function loadLame() {
+  if (window.lamejs) return Promise.resolve();
+  return new Promise((ok, ng) => {
+    const s = document.createElement('script'); s.src = LAME_URL;
+    s.onload = ok; s.onerror = () => ng(new Error('MP3 の書き出し部品を読めません（WAV なら保存できます）'));
+    document.head.appendChild(s);
+  });
+}
+async function encodeMp3(pcm, sr, kbps) {
+  await loadLame();
+  const enc = new lamejs.Mp3Encoder(1, sr, kbps), d = toInt16(pcm), parts = [];
+  for (let i = 0; i < d.length; i += 1152 * 20) {
+    const b = enc.encodeBuffer(d.subarray(i, i + 1152 * 20)); if (b.length) parts.push(new Uint8Array(b));
+  }
+  const e = enc.flush(); if (e.length) parts.push(new Uint8Array(e));
+  return new Blob(parts, { type: 'audio/mpeg' });
+}
+
+// ---------------- サーバーで声を作る ----------------
+async function renderServer(req) {
+  const res = await fetch('/api/render', { method: 'POST', body: JSON.stringify(req) });
+  const j = await res.json();
+  if (!res.ok) throw new Error(j.error || res.statusText);
+  const bytes = Uint8Array.from(atob(j.audio), c => c.charCodeAt(0));
+  return { blob: new Blob([bytes], { type: j.mime }), format: j.format, segments: j.segments, duration: j.duration, size: j.size };
+}
+
+function showSegments(segs) {
+  const box = $('segs'); box.textContent = '';
+  segs.forEach(s => {
+    const row = document.createElement('div'); row.className = 'seg'; row.dataset.start = s.start; row.dataset.end = s.end;
+    const t = document.createElement('span'); t.className = 't'; t.textContent = fmtTime(s.start) + '–' + fmtTime(s.end);
+    const sp = document.createElement('span'); sp.className = 'sp ' + s.speaker; sp.textContent = s.speaker;
+    const tx = document.createElement('span'); tx.textContent = s.text;
+    row.append(t, sp, tx);
+    row.onclick = () => { const p = $('player'); p.currentTime = s.start; p.play(); };
+    box.appendChild(row);
+  });
+}
+
+async function go() {
+  const text = $('text').value;
+  if ($('go').disabled) return;
+  if (!text.trim()) { setStatus('読ませるテキストを入れてください', true); return; }
+  $('go').disabled = true; setStatus('録音中…（長いと少し待ちます）');
+  const t0 = performance.now();
+  try {
+    const req = {
+      text, speaker: $('speaker').value, speed: parseFloat($('speed').value), gap: parseFloat($('gap').value),
+      format: $('format').value, bitrate: $('bitrate').value, useFixes: $('useFixes').checked,
+    };
+    const r = mode === 'web' ? await renderWeb(req) : await renderServer(req);
+    if (last) URL.revokeObjectURL(last.url);
+    last = { blob: r.blob, url: URL.createObjectURL(r.blob), name: stamp() + '.' + r.format, segments: r.segments, duration: r.duration };
+    const p = $('player'); p.src = last.url; p.hidden = false; p.play().catch(() => {});
+    showSegments(r.segments);
+    $('save').disabled = $('saveSeg').disabled = false;
+    setStatus(`できました：${r.segments.length} 行、${r.duration.toFixed(1)} 秒、${Math.round(r.size / 1024)} KB（${((performance.now() - t0) / 1000).toFixed(1)} 秒かかった）`);
+  } catch (e) {
+    setStatus(e.message, true);
+  } finally { $('go').disabled = mode === 'web' && !web.ready; }
+}
+
+$('go').onclick = go;
+$('load').onclick = loadModel;
+$('save').onclick = () => last && download(last.blob, last.name);
+$('saveSeg').onclick = () => last && download(
+  new Blob([JSON.stringify({ src: last.name, duration: last.duration, segments: last.segments }, null, 2) + '\n'], { type: 'application/json' }),
+  last.name.replace(/\.\w+$/, '') + '.json');
+$('text').addEventListener('input', updateCount);
+$('text').addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); go(); } });
+$('speed').addEventListener('input', () => { $('speedVal').textContent = parseFloat($('speed').value).toFixed(2) + ' 倍'; });
+$('format').addEventListener('change', () => { $('bitrateLab').hidden = $('format').value !== 'mp3'; });
+$('player').addEventListener('timeupdate', () => {
+  const t = $('player').currentTime;
+  document.querySelectorAll('.seg').forEach(r => r.classList.toggle('now', t >= +r.dataset.start && t < +r.dataset.end));
+});
+window.addEventListener('beforeunload', () => { if (last) URL.revokeObjectURL(last.url); });
+init();
+</script>
+</body>
+</html>

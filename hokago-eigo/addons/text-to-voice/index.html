@@ -81,8 +81,9 @@
   </div>
 
   <div class="acts">
-    <button id="go" class="main">▶ 読ませて録音（Ctrl+Enter）</button>
-    <button id="save" disabled>音声を保存</button>
+    <button id="go" class="main">▶ 読ませる（Ctrl+Enter）</button>
+    <button id="stop" hidden>■ 止める</button>
+    <button id="save" disabled>音声ファイルを保存</button>
     <button id="saveSeg" disabled>区間（JSON）を保存</button>
     <span id="status"></span>
   </div>
@@ -279,7 +280,8 @@ async function renderWeb(req) {
   const items = parseScript(req.text, req.speaker);
   if (!items.length) throw new Error('読む文がありません（英数字を含む行を入れてください）');
   const SR = 24000, chunks = [], segs = [];
-  let n = 0, prev = null;
+  let n = 0, prev = null, livePlayed = 0;
+  liveStart();
   const silence = sec => { const k = Math.floor(SR * sec); if (k > 0) { chunks.push(new Float32Array(k)); n += k; } };
   for (let i = 0; i < items.length; i++) {
     const it = items[i];
@@ -289,9 +291,11 @@ async function renderWeb(req) {
     const start = n / SR;
     for (let j = 0; j < pieces.length; j++) {
       if (j) silence(cfg.gapSentence);
-      setStatus(`録音中…（${i + 1}/${items.length} 行目）`);
+      setStatus(`声を作っています…（${i + 1}/${items.length} 行目。できた所から流れます）`);
       const a = await synthWeb(it.speaker, pieces[j], pieces.length === 1 ? fix : null, req.speed);
+      livePlay(chunks.slice(livePlayed), SR); livePlayed = chunks.length;   // 間の無音を先に
       chunks.push(a); n += a.length;
+      livePlay([a], SR); livePlayed = chunks.length;
     }
     segs.push({ index: i + 1, speaker: it.speaker, text: it.text, start: +start.toFixed(3), end: +(n / SR).toFixed(3) });
     prev = it.speaker;
@@ -301,6 +305,33 @@ async function renderWeb(req) {
   setStatus('書き出し中…');
   const blob = req.format === 'wav' ? encodeWav(pcm, SR) : await encodeMp3(pcm, SR, parseInt(req.bitrate, 10));
   return { blob, format: req.format, segments: segs, duration: +(n / SR).toFixed(3), size: blob.size };
+}
+
+// できた行から順に、その場で流す（ブラウザ版は作るのに時間がかかるため）
+let live = null;   // {ctx, t}
+function liveStart() {
+  liveStop();
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  const ctx = new AC();
+  ctx.resume().catch(() => {});
+  live = { ctx, t: ctx.currentTime + 0.1 };
+  $('stop').hidden = false;
+}
+function livePlay(arrs, sr) {
+  if (!live) return;
+  for (const a of arrs) {
+    if (!a.length) continue;
+    const buf = live.ctx.createBuffer(1, a.length, sr); buf.copyToChannel(a, 0);
+    const src = live.ctx.createBufferSource(); src.buffer = buf; src.connect(live.ctx.destination);
+    const at = Math.max(live.t, live.ctx.currentTime + 0.02);
+    src.start(at); live.t = at + buf.duration;
+  }
+}
+function liveBusy() { return live && live.t > live.ctx.currentTime + 0.05; }
+function liveStop() {
+  if (live) { live.ctx.close().catch(() => {}); live = null; }
+  $('stop').hidden = true;
 }
 
 function toInt16(pcm) {
@@ -361,26 +392,38 @@ async function go() {
   const text = $('text').value;
   if ($('go').disabled) return;
   if (!text.trim()) { setStatus('読ませるテキストを入れてください', true); return; }
-  $('go').disabled = true; setStatus('録音中…（長いと少し待ちます）');
+  $('go').disabled = true; setStatus('声を作っています…（長いと少し待ちます）');
   const t0 = performance.now();
   try {
     const req = {
       text, speaker: $('speaker').value, speed: parseFloat($('speed').value), gap: parseFloat($('gap').value),
       format: $('format').value, bitrate: $('bitrate').value, useFixes: $('useFixes').checked,
     };
+    const reqKey = JSON.stringify(req);
+    if (last && last.key === reqKey) {   // 同じ文・同じ設定なら作り直さず、頭から流す
+      liveStop();
+      const p = $('player'); p.currentTime = 0; p.play().catch(() => {});
+      setStatus('前に作った声をもう一度流しています（文や設定を変えると作り直します）');
+      return;
+    }
     const r = mode === 'web' ? await renderWeb(req) : await renderServer(req);
     if (last) URL.revokeObjectURL(last.url);
-    last = { blob: r.blob, url: URL.createObjectURL(r.blob), name: stamp() + '.' + r.format, segments: r.segments, duration: r.duration };
-    const p = $('player'); p.src = last.url; p.hidden = false; p.play().catch(() => {});
+    last = { key: reqKey, blob: r.blob, url: URL.createObjectURL(r.blob), name: stamp() + '.' + r.format, segments: r.segments, duration: r.duration };
+    const p = $('player'); p.src = last.url; p.hidden = false;
+    if (!liveBusy()) { liveStop(); p.play().catch(() => {}); }   // まだ流している途中なら、そのまま最後まで流す
+    else { const l = live; setTimeout(() => { if (live === l) liveStop(); }, (l.t - l.ctx.currentTime) * 1000 + 300); }
     showSegments(r.segments);
     $('save').disabled = $('saveSeg').disabled = false;
-    setStatus(`できました：${r.segments.length} 行、${r.duration.toFixed(1)} 秒、${Math.round(r.size / 1024)} KB（${((performance.now() - t0) / 1000).toFixed(1)} 秒かかった）`);
+    setStatus(`できました（保存しなくても、下の再生ボタンで何度でも聞けます）：${r.segments.length} 行、${r.duration.toFixed(1)} 秒、${Math.round(r.size / 1024)} KB（${((performance.now() - t0) / 1000).toFixed(1)} 秒かかった）`);
   } catch (e) {
+    liveStop();
     setStatus(e.message, true);
   } finally { $('go').disabled = mode === 'web' && !web.ready; }
 }
 
 $('go').onclick = go;
+$('stop').onclick = () => { liveStop(); $('player').pause(); };
+$('player').addEventListener('play', liveStop);
 $('load').onclick = loadModel;
 $('save').onclick = () => last && download(last.blob, last.name);
 $('saveSeg').onclick = () => last && download(

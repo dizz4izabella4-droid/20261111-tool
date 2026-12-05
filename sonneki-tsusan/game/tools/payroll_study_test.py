@@ -21,7 +21,17 @@ with sync_playwright() as p:
         if warn.is_visible():
             warn.click()
         assert page.locator('a[href="newcomer.html"]').is_visible()
+        images = []
+        page.on('request', lambda req: images.append(req.url.rsplit('/', 1)[-1])
+                if 'tax-b-counter-' in req.url else None)
         page.get_by_role('link', name='給与支払報告書（令和9年度）').click()
+        portrait = page.get_by_role('img', name='市区町村の窓口で職員が小売店の担当者に説明している')
+        variant = 'pc' if width == 1280 else 'sp'
+        dimensions = [1280, 720] if variant == 'pc' else [720, 540]
+        page.wait_for_function('(width) => document.querySelector(".payroll-counter img")?.naturalWidth === width', arg=dimensions[0])
+        assert portrait.evaluate('(img) => [img.naturalWidth,img.naturalHeight]') == dimensions
+        assert images == [f'tax-b-counter-{variant}.webp'], images
+        assert (ROOT / 'assets' / images[0]).stat().st_size <= (150000 if variant == 'pc' else 80000)
         page.evaluate("""()=>{localStorage.setItem('newcomer_progress_v1','{"version":1,"s":"year","i":0}');localStorage.setItem('sonneki_office_v1','{"done":{},"fee":15000}')}""")
         before = page.evaluate("""()=>['newcomer_progress_v1','sonneki_office_v1'].map(k=>localStorage.getItem(k))""")
         def button(name):
@@ -36,7 +46,9 @@ with sync_playwright() as p:
             bounds()
             assert '正解。' in page.locator('#feedback').inner_text()
             button('次へ').click()
+        bounds()
         button('はじめる').click()
+        assert portrait.count() == 0
         for index, answer in enumerate([1,2,1,2,0,1,2,3,4,0,1,0,1,0,1,0,1,2]):
             bounds()
             if index == 2:
@@ -98,5 +110,10 @@ with sync_playwright() as p:
         button('最初から（給与支払報告書のみ）').click()
         assert page.evaluate("localStorage.getItem('payroll_study_progress_v1')") is None
         assert page.evaluate("""()=>['newcomer_progress_v1','sonneki_office_v1'].map(k=>localStorage.getItem(k))""") == before
+        page.route('**/tax-b-counter-*.webp', lambda route: route.abort())
+        page.reload()
+        portrait.wait_for(state='detached')
+        button('はじめる').click()
+        assert button('令和9年度').is_visible()
         assert not errors, errors
         print(width, 'px: 18 questions, review, resume and isolated reset passed')

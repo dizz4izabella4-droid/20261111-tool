@@ -28,6 +28,12 @@
 声の設定は `tools/build_voices.py` の `VOICES`・`SPEED` です。ブラウザ版は同じ内容を `voices.json` に写して読みます。**配役を変えたら `voices.json` も直してください**（`test_render.py` が食い違いを知らせます）。
 アプリ本体のファイルは変えません。
 
+## サーバー版をダウンロードして使う（リポジトリ不要）
+
+公開ページの「サーバー版」リンク（`text-to-voice-server.zip`）を展開し、Mac は `start-mac.command`、Windows は `start-windows.bat` をダブルクリック。
+初回だけ `start.py` が作業環境（`.venv`）を作って部品（kokoro-onnx・soundfile・lameenc）を入れ、モデル（約 340MB）を `models/` にダウンロードします。必要なのは Python 3.10〜3.13 だけ（ffmpeg が無ければ MP3 は lameenc で作る。上限 160kbps）。
+詳しくは zip の中の `はじめに.txt`。zip は `server-kit/make_kit.py` で作ります（`render.py` などを直したら作り直す。`test_render.py` が古い zip を知らせます）。
+
 ## 用意するもの（server.py で使うとき。最初の一回）
 
 `addons/voice-fix/README.md` と同じです。すでに voice-fix が動くなら、追加の準備はありません。
@@ -113,5 +119,7 @@ python3 hokago-eigo/addons/text-to-voice/test_render.py
 | `server.py` | 画面用のサーバー（`POST /api/render`、`GET /api/config`） |
 | `index.html` | 画面（server.py が無ければブラウザ版で動く） |
 | `tts-worker.js` | ブラウザ版の声づくり（Web Worker。Kokoro をブラウザで動かす） |
-| `voices.json` | ブラウザ版が読む配役（`build_voices.py` の写し） |
+| `voices.json` | ブラウザ版・配布版が読む配役（`build_voices.py` の写し） |
+| `server-kit/` | 配布用 zip の起動ファイル（`start.py`・`start-mac.command`・`start-windows.bat`・`はじめに.txt`）と、zip を作る `make_kit.py` |
+| `text-to-voice-server.zip` | 配布用（サーバー版）。モデルは入っていない |
 | `test_render.py` | 点検 |

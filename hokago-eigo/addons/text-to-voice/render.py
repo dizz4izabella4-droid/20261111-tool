@@ -24,6 +24,7 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -34,7 +35,15 @@ sys.dont_write_bytecode = True                         # リポジトリに __py
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(os.path.dirname(HERE))           # hokago-eigo/
 sys.path.insert(0, os.path.join(APP, 'tools'))
-import build_voices  # noqa: E402  VOICES・SPEED・key()・FIXES をそのまま使う
+try:
+    import build_voices  # noqa: E402  VOICES・SPEED・key()・FIXES をそのまま使う
+except ImportError:      # 配布用（text-to-voice-server.zip）：リポジトリの外なので、同じフォルダの voices.json を読む
+    import types
+    with open(os.path.join(HERE, 'voices.json'), encoding='utf-8') as _f:
+        _v = json.load(_f)
+    build_voices = types.SimpleNamespace(
+        VOICES=_v['VOICES'], SPEED=_v['SPEED'], FIXES=os.path.join(HERE, 'voice-fixes.json'),
+        key=lambda speaker, text: f'{speaker}|{text.strip()}')
 
 SR = 24000                                             # 本番の音声と同じサンプリング周波数
 GAP = 0.55                                             # 台詞の間（アプリ・build_audio.py と同じ）
@@ -181,6 +190,8 @@ def encode(audio, sr, fmt='mp3', bitrate='48k'):
         raise BadInput(f'形式は mp3 か wav です：{fmt!r}')
     if bitrate not in MP3_BITRATES:
         raise BadInput(f'ビットレートは {" / ".join(MP3_BITRATES)} のどれかです：{bitrate!r}')
+    if not shutil.which('ffmpeg'):                     # ffmpeg が無いパソコン（配布用の Windows など）は lameenc で
+        return encode_mp3_lameenc(audio, sr, bitrate)
     with tempfile.TemporaryDirectory() as tmp:
         wav, mp3 = os.path.join(tmp, 'x.wav'), os.path.join(tmp, 'x.mp3')
         sf.write(wav, audio, sr)
@@ -191,6 +202,21 @@ def encode(audio, sr, fmt='mp3', bitrate='48k'):
         with open(mp3, 'rb') as f:
             return f.read()
 
+
+def encode_mp3_lameenc(audio, sr, bitrate):
+    """ffmpeg を使わない MP3（pip の lameenc）。24kHz の MP3 は 160kbps が上限なので、それより上は 160kbps にする。"""
+    try:
+        import lameenc
+    except ImportError:
+        raise BadInput('MP3 にするには ffmpeg か lameenc（pip install lameenc）が要ります。WAV なら保存できます')
+    import numpy as np
+    pcm = (np.clip(np.asarray(audio, dtype='float32'), -1, 1) * 32767).astype('<i2').tobytes()
+    enc = lameenc.Encoder()
+    enc.set_bit_rate(min(160, int(bitrate.rstrip('k'))))
+    enc.set_in_sample_rate(sr)
+    enc.set_channels(1)
+    enc.set_quality(2)
+    return bytes(enc.encode(pcm) + enc.flush())
 
 def render(engine, text, speaker='you', speed=1.0, gap=GAP, fmt='mp3', bitrate='48k', use_fixes=True):
     """テキスト → (録音データ, 区間のリスト, 長さ秒)。画面とコマンドの共通の入口。"""

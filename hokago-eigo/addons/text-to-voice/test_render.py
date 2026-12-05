@@ -97,5 +97,19 @@ class WebCopy(unittest.TestCase):
         self.assertEqual(v['SPEED'], render.build_voices.SPEED)
 
 
+class ServerKit(unittest.TestCase):
+    """配布用 zip（text-to-voice-server.zip）が、いまのファイルから作り直したものと同じか。"""
+    def test_zip_is_up_to_date(self):
+        import tempfile
+        here = os.path.dirname(os.path.abspath(__file__))
+        sys.path.insert(0, os.path.join(here, 'server-kit'))
+        import make_kit
+        with tempfile.TemporaryDirectory() as tmp:
+            fresh = make_kit.build(os.path.join(tmp, 'k.zip'))
+            with open(fresh, 'rb') as a, open(make_kit.OUT, 'rb') as b:
+                self.assertEqual(a.read(), b.read(),
+                                 'server-kit/make_kit.py を走らせて text-to-voice-server.zip を作り直してください')
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

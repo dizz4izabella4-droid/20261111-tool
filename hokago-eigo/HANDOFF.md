@@ -58,5 +58,5 @@
 
 - `tools/build_voices.py`：アプリが読み上げる英文（約400）を一文ずつ MP3 にし、`audio/clips.json` に対応表を書く。配役は中の `VOICES`。手順は冒頭の説明。
 - `addons/voice-fix/`：一文ずつ試聴して読みを直すツール（自分のパソコンで動かす）。直した内容は `content/voice-fixes.json` に保存し、`build_voices.py` が読む。
-- `addons/text-to-voice/`：好きな英文を同じ声で読ませて MP3／WAV にする道具。公開サイトではブラウザの中で声を作る（`tts-worker.js`、配役は `voices.json` に写してある）。自分のパソコンでは `server.py`（画面）・`render.py`（コマンド）でも使える。`build_voices.py` の `VOICES`・`SPEED` を読むだけで、アプリ本体・`voice-fixes.json` は書き換えない。
+- `addons/text-to-voice/`：好きな英文を同じ声で読ませて MP3／WAV にする道具。公開サイトではブラウザの中で声を作る（`tts-worker.js`、配役は `voices.json` に写してある）。自分のパソコンでは `server.py`（画面）・`render.py`（コマンド）でも使える。ダウンロード用のサーバー版 `text-to-voice-server.zip` は `server-kit/make_kit.py` で作る（`render.py`・`server.py`・`index.html` を直したら作り直す）。`build_voices.py` の `VOICES`・`SPEED` を読むだけで、アプリ本体・`voice-fixes.json` は書き換えない。
 - アプリ側（`js/player.js` が clips.json を引く）はまだ組み込んでいない。

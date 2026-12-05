@@ -20,7 +20,13 @@ IGNORE = ('tax-warning.js', 'bg_office')   # 単体で開くと無い物（共�
 def main():
     errs, fails = [], []
     with sync_playwright() as p:
-        b = p.chromium.launch(); pg = b.new_page(viewport={'width': 390, 'height': 800})
+        try:
+            b = p.chromium.launch()
+        except Exception:
+            chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+            if not os.path.exists(chrome): raise
+            b = p.chromium.launch(executable_path=chrome)
+        pg = b.new_page(viewport={'width': 390, 'height': 800})
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.on('requestfailed', lambda r: fails.append(r.url) if not any(x in r.url for x in IGNORE) else None)
         pg.goto(URL); pg.wait_for_timeout(400)

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <script src="../common/tax-warning.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
-<title>損益通算・繰越控除 研修（令和8年分）</title>
+<title>損益通算・繰越控除 研修（年分別）</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;}
@@ -208,7 +208,7 @@ button:focus-visible,.fh:focus-visible,.ih:focus-visible{outline:3px solid #93c5
 </div>
 <div class="foot">
 研修用の簡易モデルです。実際の申告判断は原典および担当税理士の指示によりご確認ください。<br>
-判定は令和8年分の取扱いに基づきます。<br>
+判定は登録済みの対象年分ルールで行います。未登録年分では結果を表示しません。<br>
 <b>出典</b>
 <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2250.htm" target="_blank">No.2250 損益通算</a>
 <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1480.htm" target="_blank">No.1480 山林所得</a>
@@ -227,6 +227,7 @@ button:focus-visible,.fh:focus-visible,.ih:focus-visible{outline:3px solid #93c5
 </div>
 <div class="nav" id="nav"></div>
 
+<script src="tax-rules.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const v=id=>{const e=$(id);return e?(parseFloat(e.value)||0):0;};
@@ -246,7 +247,7 @@ const INGRP=[
 {t:"繰越損失・申告要件",f:["c_stock","c_fut","c_pure","c_blue","c_cont","d_ded"]}];
 const SELF=["s_divmode","s_account","s_file","s_major","r_home","c_blue","c_cont"];
 
-/* 改正情報レジストリ（令和9年分）。資料の裏付けを得た項目のみ追記する。現時点では空。
+/* 年分別の変更情報。資料の裏付けを得た項目のみ追記する。現時点では空。
    書式 キー:{title,conf,before,after,reason,src,logic:null} */
 const AMENDMENTS={};
 const AKEY={major:"大口株主",file:"申告要件",account:"口座種別",divmode:"配当の課税方式",realty_loss:"不動産損失の制限",biz_loss:"事業の損失",cgen_loss:"総合譲渡の損失",golf:"生活に通常必要でない資産",misc_loss:"雑所得の損失",onetime_loss:"一時所得の損失",stock_div_offset:"株式損と配当の通算",stock_total_offset:"株式損と総合課税",stock_internal:"上場株式等の内部通算",unlisted_group:"上場・一般の区分",unldiv:"非上場株式の配当",realestate_group:"土地建物の譲渡損",home_special:"居住用財産の特例",futures:"先物取引",order1:"第1次通算",order2:"第2次通算",order3:"第3次通算",half:"2分の1算入",forest_tax:"山林所得の課税",carry_stock:"株式の繰越控除",carry_fut:"先物の繰越控除",carry_pure:"純損失の繰越",carry_period:"繰越期間",deduction:"所得控除の順序",dividend_credit:"配当控除"};
@@ -571,9 +572,9 @@ function openTerm(w){$("shw").textContent=w;$("shx").textContent=TERMS[w]||"";$(
 function closeTerm(){$("sheet").style.display="none";$("shbg").style.display="none";}
 function showv(id){const raw=sv(id);return DISP[id]?DISP[id][raw]:yen(parseFloat(raw)||0);}
 function useref(list){list.forEach(r=>USED.add(r[0]));return dl("使った入力項目",list.map(r=>[FIELDS[r[0]]+'<br><span class="small">'+r[1]+'</span>',showv(r[0])]));}
-function amd(k){if(YEAR!==9||!k)return "";const a=AMENDMENTS[k];if(!a)return `<div class="amd">令和9年分の改正情報は<b>未登録</b>です。上記は令和8年分の取扱いです。改正の有無は税制改正大綱・法令または税理士の指示によりご確認ください。</div>`;return `<div class="amd"><div class="at">令和9年分の改正見込み：${a.title||AKEY[k]||k}（${a.conf||"確度未設定"}）</div>${dl("",[["令和8年分",a.before||"—"],["令和9年分（見込み）",a.after||"—"]],1)}${a.reason?`<div><b>趣旨</b>　${a.reason}</div>`:""}${a.src?`<div><a href="${a.src}" target="_blank">出典</a></div>`:""}<div class="small">${a.logic?"この改正は判定に反映済みです。":"上の判定は令和8年分のロジックによるものです。"}</div></div>`;}
+function amd(k){if(!k)return "";const a=AMENDMENTS[k];if(!a)return "";return `<div class="amd"><div class="at">令和${YEAR}年分の変更情報：${a.title||AKEY[k]||k}（${a.conf||"確度未設定"}）</div>${dl("",[["適用前",a.before||"—"],["適用年分",a.after||"—"]],1)}${a.reason?`<div><b>趣旨</b>　${a.reason}</div>`:""}${a.src?`<div><a href="${a.src}" target="_blank">出典</a></div>`:""}<div class="small">${a.logic?"このルールは判定に反映済みです。":"この情報は判定ロジックに未反映です。"}</div></div>`;}
 function jd(t,ans,why,data,k){
-  let b=`<div class="jt">${t}</div><div class="jy">令和${YEAR}年分${YEAR===9?"・見込み":""}</div><div class="ja">${ans}</div>`;
+  let b=`<div class="jt">${t}</div><div class="jy">令和${YEAR}年分</div><div class="ja">${ans}</div>`;
   if(why)b+=fold("なぜそうなるのか",why+(k&&MIS[k]?`<div class="mis"><div class="mt">よくある誤解</div>「${MIS[k].q}」<br><br>${MIS[k].a}</div>`:""));
   if(data)b+=fold("使った数値と計算",data);
   b+=amd(k);
@@ -584,8 +585,9 @@ function skip(t){return `<div class="skip">${t}</div>`;}
 
 /* ---------- 画面制御 ---------- */
 function hideAll(){["scr0","scrStep","scr7","scrLecIdx","scrLec"].forEach(x=>$(x).style.display="none");}
-function setMode(m){MODE=m;$("mdCase").className=(m==="case"?"on":"");$("mdLec").className=(m==="lec"?"on":"");if(m==="lec")goLecIdx();else goStep(0);}
+function setMode(m){if(m==="lec"&&!window.TaxRuleRegistry.has(2018+YEAR)){MODE="case";$("mdCase").className="on";$("mdLec").className="";goStep(7);return;}MODE=m;$("mdCase").className=(m==="case"?"on":"");$("mdLec").className=(m==="lec"?"on":"");if(m==="lec")goLecIdx();else goStep(0);}
 function renderProg(){
+  if(!window.TaxRuleRegistry.has(2018+YEAR)){$("prog").innerHTML=`<div class="pnow">令和${YEAR}年分の計算未対応</div><div class="paim">計算ルールを登録していないため、案件処理・講義へは進めません。</div>`;return;}
   if(MODE==="lec"){
     if(SCR===-1){$("prog").innerHTML=`<div class="pnow">レクチャー目次</div><div class="paim">全10講。順に進めることをおすすめします。</div>`;return;}
     const L=LEC_;let d="";for(let i=0;i<10;i++)d+=(i===LECN?"●":"○");
@@ -599,6 +601,7 @@ function renderProg(){
 let LECN=0,LEC_=null;
 function renderNav(){
   const n=$("nav");
+  if(!window.TaxRuleRegistry.has(2018+YEAR)){n.innerHTML=`<button class="nb2 ctr" onclick="setFirstSupportedYear()">登録済み年分へ戻る</button>`;return;}
   if(MODE==="lec"){
     if(SCR===-1){n.innerHTML=`<button class="nb2 ctr" onclick="setMode('case')">案件で学ぶへ</button>`;return;}
     n.innerHTML=`<button class="nb1" onclick="lecPrev()">前へ</button><button class="nb2" onclick="lecNext()">${LECN===LEC.length-1?"目次へ":"次の講へ"}</button><button class="nb3" onclick="goLecIdx()">目次</button>`;return;
@@ -614,14 +617,15 @@ function goStep(n){MODE="case";SCR=n;hideAll();
   renderProg();renderNav();window.scrollTo(0,0);}
 function navNext(){if(SCR<6)goStep(SCR+1);else goStep(7);}
 function navPrev(){if(SCR>1)goStep(SCR-1);else goStep(0);}
-function goLecIdx(){MODE="lec";SCR=-1;hideAll();$("scrLecIdx").style.display="block";renderLecIdx();renderProg();renderNav();window.scrollTo(0,0);}
-function goLec(n){MODE="lec";LECN=n;SCR=-2;hideAll();$("scrLec").style.display="block";renderLec();renderProg();renderNav();window.scrollTo(0,0);}
+function goLecIdx(){if(!window.TaxRuleRegistry.has(2018+YEAR)){setMode("case");return;}MODE="lec";SCR=-1;hideAll();$("scrLecIdx").style.display="block";renderLecIdx();renderProg();renderNav();window.scrollTo(0,0);}
+function goLec(n){if(!window.TaxRuleRegistry.has(2018+YEAR)){setMode("case");return;}MODE="lec";LECN=n;SCR=-2;hideAll();$("scrLec").style.display="block";renderLec();renderProg();renderNav();window.scrollTo(0,0);}
 function lecNext(){if(LECN<LEC.length-1)goLec(LECN+1);else goLecIdx();}
 function lecPrev(){if(LECN>0)goLec(LECN-1);else goLecIdx();}
 
 /* ---------- 案件選択画面 ---------- */
 function toggleGrp(g){GRPOPEN[g]=!GRPOPEN[g];renderCase0();}
 function renderCase0(){
+  if(!window.TaxRuleRegistry.has(2018+YEAR)){$("scr0").innerHTML=`<div class="sec"><div class="st">令和${YEAR}年分の計算</div><div class="note">この年分は計算未対応です。案件の開始・比較・次の処理には進めません。</div><button class="btn ctr" onclick="setFirstSupportedYear()">登録済み年分へ戻る</button></div>`;return;}
   let h=`<div class="sec"><div class="st">案件を選ぶ</div><p class="small" style="margin-top:0">依頼票を読み、6つの段階を順に進めます。まず「基本」から始めるのがおすすめです。</p>`;
   ["基本","応用","追加論点"].forEach(g=>{
     const ks=Object.keys(CASES).filter(k=>CASES[k].grp===g);
@@ -629,6 +633,7 @@ function renderCase0(){
     if(GRPOPEN[g])ks.forEach(k=>{h+=`<button class="btn${CURCASE===k?" on":""}" style="padding-left:22px;" onclick="selCase('${k}')">案件${k}${CASES[k].cmp?`<br><span class="small">比較グループ${CASES[k].cmp}</span>`:""}</button>`;});
   });
   h+=`</div>`;
+  h+=`<p><a href="home-loss.html">居住用譲渡損失の特例（算定対象額の練習）</a></p>`;
   h+=`<div class="sec"><div class="st">比較表示</div><button class="btn${CMP?" on":""}" onclick="toggleCmp()">同一数値で結論が変わる案件を比べる</button><div id="cmpbox">${CMP?cmpHtml():""}</div></div>`;
   h+=`<div class="sec">${fold("この研修で追う6つの段階と、2つの考え方",`${flow(STEPDEF.map((s,i)=>["STEP"+(i+1),s.nm,s.aim]))}
    <div class="note">大事な考え方は2つです。<br>(1) 所得には<b>グループの壁</b>があり、越えられないものがあります。<br>(2) 通算は<b>第1次・第2次・第3次</b>の段階を踏みます。順序は選べません。</div>
@@ -638,6 +643,7 @@ function renderCase0(){
 function selCase(k){CURCASE=k;QA={};Object.entries(DEF).forEach(([id,val])=>{const e=$(id);if(e)e.value=val;});Object.entries(CASES[k].d).forEach(([id,val])=>{const e=$(id);if(e)e.value=val;});renderCase0();renderNav();run();}
 function toggleCmp(){CMP=!CMP;renderCase0();}
 function cmpHtml(){
+  if(!window.TaxRuleRegistry.has(2018+YEAR))return `<div class="note">選択中の年分は未対応のため、比較結果を表示しません。</div>`;
   let h="";
   Object.keys(CMPGRP).forEach(key=>{
     const G=CMPGRP[key];
@@ -664,6 +670,7 @@ function renderIn(){
       if(SELF.includes(id)){h+=`<select id="${id}">${Object.entries(DISP[id]).map(([k2,v2])=>`<option value="${k2}">${v2}</option>`).join("")}</select>`;}
       else{h+=`<input type="number" id="${id}" value="${DEF[id]}"><span class="fu">万円</span>`;}
       h+=`</div></div>`;
+      if(id==="r_home")h+=`<p class="small">教材上の該当前提。このチェックでは特例の資格・限度・失効を判定しません。実際の充当順は <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/3382.htm">国税庁No.3382</a> を参照。</p>`;
     });
   });
   h+=`<button class="btn ctr" onclick="recalc()">この条件で再判定する</button>`;
@@ -691,94 +698,16 @@ function calc(){
     rlong:v("r_long"),rshort:v("r_short"),rhome:sv("r_home")==="yes",fut:v("f_fut"),
     cstock:Math.abs(v("c_stock")),cfut:Math.abs(v("c_fut")),cpure:Math.abs(v("c_pure")),
     blue:sv("c_blue")==="y",cont:sv("c_cont")==="y",ded:Math.abs(v("d_ded"))};
-  let dm=g.dm,majorFix=false;
-  if(g.major&&dm==="separate"){dm="total";majorFix=true;}
-  const nisa=g.account==="nisa",listed=nisa?0:g.listed,canOff=(dm==="separate"&&g.file&&!nisa);
-  let realty=g.realty,rExcl=0;
-  if(realty<0){const L=Math.abs(realty);rExcl=Math.min(L,g.landint+g.villa);realty=-(L-rExcl);}
-  let cshort=g.cshort,clong=g.clong,cExcl=0;
-  if(g.golf>0){let rem=g.golf;
-    if(clong<0){const u=Math.min(Math.abs(clong),rem);clong+=u;rem-=u;cExcl+=u;}
-    if(rem>0&&cshort<0){const u=Math.min(Math.abs(cshort),rem);cshort+=u;rem-=u;cExcl+=u;}}
-  const misc=g.misc<0?0:g.misc,miscCut=g.misc<0?Math.abs(g.misc):0;
-  const onetime=g.onetime<0?0:g.onetime,salary=g.salary<0?0:g.salary;
-  let stockLoss=0,stockNet=0,divSep=canOff?Math.max(0,g.div):0,divUse=0;
-  if(listed<0){stockLoss=Math.abs(listed);if(divSep>0){divUse=Math.min(stockLoss,divSep);stockLoss-=divUse;divSep-=divUse;}}
-  else if(listed>0)stockNet=listed;
-  const realNet=g.rlong+g.rshort,realToTotal=(realNet<0&&g.rhome)?Math.abs(realNet):0;
-  const futNet=g.fut,futLoss=futNet<0?Math.abs(futNet):0;
-  let cshortNet=cshort,clongNet=clong,inAb=null;
-  if(cshortNet<0&&clongNet>0){const u=Math.min(Math.abs(cshortNet),clongNet);cshortNet+=u;clongNet-=u;inAb={f:"短期の赤字",t:"長期の黒字",a:u};}
-  else if(clongNet<0&&cshortNet>0){const u=Math.min(Math.abs(clongNet),cshortNet);clongNet+=u;cshortNet-=u;inAb={f:"長期の赤字",t:"短期の黒字",a:u};}
-  const K={int:Math.max(0,g.int),div:(dm==="total"?Math.max(0,g.div):0)+Math.max(0,g.unldiv),realty:Math.max(0,realty),biz:Math.max(0,g.biz),salary:salary,misc:Math.max(0,misc)};
-  let keijou=K.int+K.div+K.realty+K.biz+K.salary+K.misc;
-  let jS=Math.max(0,cshortNet),jL=Math.max(0,clongNet),ich=Math.max(0,onetime),fo=Math.max(0,g.forest),re=Math.max(0,g.retire);
-  const before={keijou,jS,jL,ich,fo,re};
-  let lK=(g.biz<0?Math.abs(g.biz):0)+(realty<0?Math.abs(realty):0);
-  let lJ=(cshortNet<0?Math.abs(cshortNet):0)+(clongNet<0?Math.abs(clongNet):0);
-  let lF=g.forest<0?Math.abs(g.forest):0;
-  const trace=[];
-  const t1=[];
-  if(lK>0){const u=Math.min(keijou,lK);keijou-=u;lK-=u;t1.push(["不動産・事業の赤字 → 経常所得グループ内",yen(u)+" 充当／残り "+yen(-lK)]);}
-  if(lJ>0){const u=Math.min(ich,lJ);ich-=u;lJ-=u;t1.push(["譲渡の赤字 → 一時所得",yen(u)+" 充当／残り "+yen(-lJ)]);}
-  if(t1.length)trace.push({s:"第1次通算",o:"同じグループの中で相殺",r:t1});
-  const t2=[];
-  if(lK>0){
-    if(jS>0){const u=Math.min(jS,lK);jS-=u;lK-=u;t2.push(["経常の赤字 → 総合譲渡（短期）",yen(u)+" 充当"]);}
-    if(lK>0&&jL>0){const u=Math.min(jL,lK);jL-=u;lK-=u;t2.push(["経常の赤字 → 総合譲渡（長期）",yen(u)+" 充当"]);}
-    if(lK>0&&ich>0){const u=Math.min(ich,lK);ich-=u;lK-=u;t2.push(["経常の赤字 → 一時所得",yen(u)+" 充当"]);}
-    t2.push(["経常の赤字 残り",yen(-lK)]);}
-  if(lJ>0){if(keijou>0){const u=Math.min(keijou,lJ);keijou-=u;lJ-=u;t2.push(["譲渡の赤字 → 経常所得グループ",yen(u)+" 充当"]);}t2.push(["譲渡の赤字 残り",yen(-lJ)]);}
-  if(realToTotal>0){let rem=realToTotal;
-    if(keijou>0){const u=Math.min(keijou,rem);keijou-=u;rem-=u;t2.push(["居住用財産の譲渡損失 → 経常所得グループ",yen(u)+" 充当"]);}
-    if(rem>0&&jS>0){const u=Math.min(jS,rem);jS-=u;rem-=u;t2.push(["居住用財産の譲渡損失 → 短期譲渡",yen(u)+" 充当"]);}
-    if(rem>0&&jL>0){const u=Math.min(jL,rem);jL-=u;rem-=u;t2.push(["居住用財産の譲渡損失 → 長期譲渡",yen(u)+" 充当"]);}
-    if(rem>0&&ich>0){const u=Math.min(ich,rem);ich-=u;rem-=u;t2.push(["居住用財産の譲渡損失 → 一時所得",yen(u)+" 充当"]);}
-    lK+=rem;if(rem>0)t2.push(["居住用財産の譲渡損失 残り",yen(-rem)]);}
-  if(t2.length)trace.push({s:"第2次通算",o:"別のグループの黒字へ（経常の赤字は短期譲渡から先に）",r:t2});
-  const t3=[];
-  if(lK>0&&fo>0){const u=Math.min(fo,lK);fo-=u;lK-=u;t3.push(["不動産・事業の赤字 → 山林所得",yen(u)+" 充当"]);}
-  if(lJ>0&&fo>0){const u=Math.min(fo,lJ);fo-=u;lJ-=u;t3.push(["譲渡の赤字 → 山林所得",yen(u)+" 充当"]);}
-  if(lF>0){
-    if(keijou>0){const u=Math.min(keijou,lF);keijou-=u;lF-=u;t3.push(["山林の赤字 → 経常所得グループ",yen(u)+" 充当"]);}
-    if(lF>0&&jS>0){const u=Math.min(jS,lF);jS-=u;lF-=u;t3.push(["山林の赤字 → 短期譲渡",yen(u)+" 充当"]);}
-    if(lF>0&&jL>0){const u=Math.min(jL,lF);jL-=u;lF-=u;t3.push(["山林の赤字 → 長期譲渡",yen(u)+" 充当"]);}
-    if(lF>0&&ich>0){const u=Math.min(ich,lF);ich-=u;lF-=u;t3.push(["山林の赤字 → 一時所得",yen(u)+" 充当"]);}}
-  if(lK>0&&re>0){const u=Math.min(re,lK);re-=u;lK-=u;t3.push(["不動産・事業の赤字 → 退職所得",yen(u)+" 充当"]);}
-  if(lJ>0&&re>0){const u=Math.min(re,lJ);re-=u;lJ-=u;t3.push(["譲渡の赤字 → 退職所得",yen(u)+" 充当"]);}
-  if(lF>0&&re>0){const u=Math.min(re,lF);re-=u;lF-=u;t3.push(["山林の赤字 → 退職所得",yen(u)+" 充当"]);}
-  if(t3.length)trace.push({s:"第3次通算",o:"山林所得 → 退職所得（不動産・事業の損失を先に）",r:t3});
-  const residual=lK+lJ+lF;
-  const jLh=jL/2,ichh=ich/2,totalIncome=keijou+jS+jLh+ichh;
-  let afterTotal=totalIncome,afterStock=(stockLoss>0?0:stockNet+divSep),afterFut=Math.max(0,futNet);
-  let nextStock=stockLoss,nextFut=futLoss,nextPure=residual,csUse=0,csR="",cfUse=0,cpUse=0;
-  if(g.cstock>0){
-    if(!g.file||!g.cont)csR="要件不充足";
-    else if(afterStock>0){csUse=Math.min(g.cstock,afterStock);afterStock-=csUse;nextStock+=g.cstock-csUse;}
-    else{nextStock+=g.cstock;csR="控除先なし";}}
-  if(g.cfut>0&&g.file&&g.cont){if(afterFut>0){cfUse=Math.min(g.cfut,afterFut);afterFut-=cfUse;nextFut+=g.cfut-cfUse;}else nextFut+=g.cfut;}
-  if(g.cpure>0&&g.blue){cpUse=Math.min(g.cpure,afterTotal);afterTotal-=cpUse;nextPure+=g.cpure-cpUse;}
-  if(residual>0&&!g.blue)nextPure=0;
-  if(stockLoss>0&&(!g.file||nisa))nextStock=0;
-  if(futLoss>0&&!g.file)nextFut=0;
-  const taxTotal=Math.max(0,afterTotal-g.ded);
-  let dedRest=Math.max(0,g.ded-afterTotal),dedSep=0,dedPath=[];
-  let sRS=(realNet>0)?Math.max(0,g.rshort):0,sRL=(realNet>0)?Math.max(0,g.rlong):0;
-  let sStock=Math.max(0,afterStock),sUnl=Math.max(0,g.unlisted),sFut=afterFut,sFo=fo,sRe=re;
-  if(dedRest>0){let r=dedRest;
-    const st=[["土地建物（短期）",()=>sRS,x=>sRS=x],["土地建物（長期）",()=>sRL,x=>sRL=x],["上場株式等",()=>sStock,x=>sStock=x],["一般株式等",()=>sUnl,x=>sUnl=x],["先物取引",()=>sFut,x=>sFut=x],["山林所得",()=>sFo,x=>sFo=x],["退職所得",()=>sRe,x=>sRe=x]];
-    st.forEach(([nm,get,set])=>{const c=get();if(r>0&&c>0){const u=Math.min(c,r);set(c-u);r-=u;dedSep+=u;dedPath.push([nm,yen(u)]);}});}
-  return {g,dm,majorFix,nisa,listed,canOff,realty,rExcl,cshort,clong,cExcl,cshortNet,clongNet,inAb,misc,miscCut,onetime,salary,
-    stockLoss,stockNet,divSep,divUse,realNet,realToTotal,futNet,futLoss,K,before,keijou,jS,jL,jLh,ich,ichh,fo,re,
-    trace,residual,totalIncome,afterTotal,afterStock,afterFut,nextStock,nextFut,nextPure,csUse,csR,cfUse,cpUse,
-    taxTotal,dedRest,dedSep,dedPath,sStock,sUnl,sRS,sRL,sFut,sFo,sRe};
+  const taxYear=typeof GAME_YEAR==="number"?GAME_YEAR:2018+YEAR;
+  return window.TaxRuleRegistry.run(taxYear,g,yen).result;
 }
 function run(){LOG=[];USED=new Set();FSEQ=0;R=calc();
-  LOG.push("案件 "+(CURCASE||"個別入力")+"／令和"+YEAR+"年分"+(YEAR===9?"（見込み）":""));
+  if(!R){LOG.push("令和"+YEAR+"年分の計算ルールは未登録です。結果を表示できません。");return false;}
+  LOG.push("案件 "+(CURCASE||"個別入力")+"／令和"+YEAR+"年分");
   LOG.push("構造 内部通算→第1次→第2次→第3次→繰越控除→所得控除");
   LOG.push("山林・退職は総所得金額に含めず分離課税として表示");
   LOG.push("長期譲渡・一時所得は通算後に2分の1を算入");
-  LOG.push("改正情報の登録 "+Object.keys(AMENDMENTS).length+"件");}
+  LOG.push("改正情報の登録 "+Object.keys(AMENDMENTS).length+"件");return true;}
 
 /* ---------- 予測入力 ---------- */
 function ansQ(n,val){QA[n]=val;renderStep();}
@@ -791,7 +720,7 @@ function renderQuiz(n){
     h+=`<div class="qr"><div class="qj">あなたの回答：${myT}<br>${my==="?"?"わからないと回答しました。下の解説で確認してください。":(my===c?"正解です。":"誤りです。正しくは「"+cT+"」です。")}</div>${QEXP[n]}</div>`;}
   return h+`</div>`;
 }
-function renderStep(){if(!R)run();FSEQ=SCR*100;
+function renderStep(){if(!R)run();if(!R){$("stepbody").innerHTML=`<div class="note">令和${YEAR}年分の計算ルールは未登録です。別年分の解説・判定は表示していません。</div>`;return;}FSEQ=SCR*100;
   const f=[null,step1,step2,step3,step4,step5,step6][SCR];
   $("stepbody").innerHTML=renderQuiz(SCR)+f();}
 
@@ -1040,8 +969,9 @@ function chk(){
   return L;
 }
 function renderSum(){
+  if(!R){$("sumbody").innerHTML=`<div class="sec"><div class="st">令和${YEAR}年分の計算</div><div class="note">この年分の計算ルールは未登録です。判定・繰越試算は利用できません。</div><button class="btn ctr" onclick="setFirstSupportedYear()">登録済み年分へ戻る</button></div>`;return;}
   const g=R.g,h=[];
-  h.push(`<div class="sec"><div class="st">処理結果（令和${YEAR}年分${YEAR===9?"・見込み":""}）</div>
+  h.push(`<div class="sec"><div class="st">処理結果（令和${YEAR}年分）</div>
    ${dl("課税標準",[["課税総所得金額",yen(R.taxTotal)],["山林所得（五分五乗）",yen(R.sFo)],["退職所得",yen(R.sRe)],["上場株式等",yen(R.sStock)],["一般株式等",yen(R.sUnl)],["土地建物（短期）",yen(R.sRS)],["土地建物（長期）",yen(R.sRL)],["先物取引",yen(R.sFut)]])}
    ${dl("翌年繰越",[["上場株式等の譲渡損失",yen(-R.nextStock)],["先物取引の損失",yen(-R.nextFut)],["純損失（青色）",yen(-R.nextPure)]])}
    ${dl("前提の確認",[["配当の課税方式",DISP.s_divmode[R.dm]],["株損との相殺",R.canOff?"できた":"できない"],["申告の種類",DISP.c_blue[sv("c_blue")]],["連続申告",g.cont?"満たす":"満たさない"]],1)}
@@ -1051,10 +981,9 @@ function renderSum(){
   h.push(`<div class="box"><div class="boxt">申告書の記載先</div>${dl("",FORMS.map(f=>[f.i+'<br><span class="small">'+f.n+'</span>',f.f]),1)}<div class="small">様式名・欄番号は申告年分の様式でご確認ください。</div></div>`);
   const un=Object.keys(FIELDS).filter(id=>!USED.has(id));
   if(un.length)h.push(`<div class="unused"><b>この案件で参照しなかった入力項目</b><br>${un.map(id=>FIELDS[id]).join("／")}</div>`);
-  h.push(`<div class="sec"><div class="st">適用年分の切替</div><div class="note small">この研修では令和8年分で判定しています。初学者はまず令和8年分で全体を理解してから切り替えることをおすすめします。</div>
-   <button class="btn ctr${YEAR===8?" on":""}" onclick="setYear(8)">令和8年分（確定）</button>
-   <button class="btn ctr${YEAR===9?" on":""}" onclick="setYear(9)">令和9年分（改正見込み）</button>
-   <div class="small">改正情報の登録 ${Object.keys(AMENDMENTS).length}件${Object.keys(AMENDMENTS).length===0?"。未登録のため、令和9年分に切り替えても判定内容は令和8年分のままです。この結果をそのまま令和9年分の申告に用いないでください。":""}</div></div>`);
+  h.push(`<div class="sec"><div class="st">適用年分の切替</div><div class="note small">登録済みの年分ルールから選択できます。ルールがない年分の結果は表示しません。</div>
+   ${window.TaxRuleRegistry.years().map(taxYear=>{const reiwa=taxYear-2018;return `<button class="btn ctr${YEAR===reiwa?" on":""}" onclick="setYear(${reiwa})">令和${reiwa}年分</button>`;}).join("")}
+   <div class="small">改正情報の登録 ${Object.keys(AMENDMENTS).length}件。登録済みのルールと適用資料を確認してください。</div></div>`);
   h.push(`<div class="sec"><div class="st">翌年以降の繰越シミュレーション</div>
    <div class="fld"><div class="fn">翌年の譲渡益</div><div class="fr"><input type="number" id="n_gain" value="40"><span class="fu">万円</span></div></div>
    <div class="fld"><div class="fn">翌年の配当</div><div class="fr"><input type="number" id="n_div" value="20"><span class="fu">万円</span></div></div>
@@ -1062,17 +991,19 @@ function renderSum(){
   h.push(`<div class="sec"><div class="st">処理ログ</div><div class="log">${LOG.join("\n")}</div></div>`);
   $("sumbody").innerHTML=h.join("");
 }
-function setYear(y){YEAR=y;run();renderSum();}
+function setYear(y){YEAR=y;run();if(!R){$("stepbody").innerHTML=`<div class="note">令和${YEAR}年分の計算ルールは未登録です。別年分の結果は表示していません。</div>`;}else if(SCR>=1&&SCR<=6)renderStep();renderSum();if(SCR===0)renderCase0();renderProg();renderNav();}
+function setFirstSupportedYear(){const years=window.TaxRuleRegistry.years();if(years.length)setYear(years[0]-2018);}
 function runCarry(){
-  const loss=R.nextStock,gain=v("n_gain"),dv=v("n_div"),g=R.g;
+  if(!R){const out=$("carryout");if(out)out.innerHTML=`<div class="note">選択中の年分に計算ルールがないため、繰越試算を行えません。</div>`;return;}
+  const loss=R.nextStock,gain=v("n_gain"),dv=v("n_div"),g=R.g,policy=window.TaxRuleRegistry.getPolicy(2018+YEAR);
   if(!g.file||!g.cont){$("carryout").innerHTML=`<div class="note">確定申告または連続申告の要件を満たしていないため、繰越控除の試算は行いません。繰越控除は、損失が生じた年の申告と繰越期間中の連続した申告書の提出が要件です。</div>`;return;}
   if(loss<=0){$("carryout").innerHTML=`<div class="note">この案件では翌年にくり越す上場株式等の譲渡損失がないため、試算の対象がありません。</div>`;return;}
   let cur=loss,h=`<div class="small">繰越損失 ${yen(-loss)}／譲渡益 ${yen(gain)}／配当 ${yen(dv)}（${DISP.s_divmode[R.dm]}）</div>`;
-  for(let y=1;y<=3;y++){
+  for(let y=1;y<=policy.stockProjectionYears;y++){
     const us=R.dm==="separate"?dv:0,inc=gain+us,use=Math.min(cur,inc);
     h+=dl(y+"年目",[["控除前残高",yen(-cur)],["当年の株式等所得",yen(inc)],["控除額",yen(use)],["控除後残高",yen(cur-use)],["配当の扱い",R.dm==="separate"?"分離を選んだため対象に含む":"分離課税以外のため対象外"]]);
     cur-=use;}
-  h+=`<div class="note">${cur>0?"3年経過後の残高 "+yen(-cur)+" は繰越期間の満了により切り捨てとなります。":"3年以内に全額を控除できました。"}<br>繰越控除の期間は損失が生じた年の翌年以後3年間に限られます。期間内に控除しきれなかった金額は以後の年分から控除できません。</div>`;
+  h+=`<div class="note">この試算は令和${YEAR}年分ルールと同じ仮定を各年に当てはめた簡易試算です。合計残高に発生年別の内訳がないため、個別の失効額・控除期限は判定しません。${cur>0?"試算年数終了時の残高 "+yen(-cur)+" が残っています。":"試算年数内に残高を使い切りました。"}</div>`;
   $("carryout").innerHTML=h;
 }
 
@@ -1111,7 +1042,7 @@ function renderLec(){
     h+=`</div></div>`;}
   $("lecbody").innerHTML=h;
 }
-function jumpCase(cn){MODE="case";$("mdCase").className="on";$("mdLec").className="";hideAll();$("scrStep").style.display="block";SCR=1;renderIn();selCase(cn);renderClient();renderStep();renderProg();renderNav();window.scrollTo(0,0);}
+function jumpCase(cn){if(!window.TaxRuleRegistry.has(2018+YEAR)){setMode("case");return;}MODE="case";$("mdCase").className="on";$("mdLec").className="";hideAll();$("scrStep").style.display="block";SCR=1;renderIn();selCase(cn);renderClient();renderStep();renderProg();renderNav();window.scrollTo(0,0);}
 
 /* ---------- 初期化 ---------- */
 lecLoad();renderIn();goStep(0);

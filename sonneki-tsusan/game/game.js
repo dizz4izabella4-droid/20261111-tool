@@ -1,5 +1,5 @@
 /* 制作: dizz（損益通算・繰越控除 事務所シミュレーター）動き。画面の流れ・演出・保存・キーボード・効果音はここ。
-   計算と案件データは engine.js（kenshu.html から自動生成）を使う。先に engine.js を読み込むこと。 */
+   案件データは engine.js（kenshu.html から自動生成）、年分別計算は tax-rules.js を使う。 */
 /* ===== シミュレーター本体 ===== */
 const $=id=>document.getElementById(id);
 const SK="sonneki_office_v1";
@@ -18,12 +18,12 @@ const GAME_SEASONS={
   }
 };
 const GAME_YEAR=2026;
-const GAME_SEASON=GAME_SEASONS[GAME_YEAR];
+const GAME_SEASON=GAME_SEASONS[GAME_YEAR]||null;
 const toReiwa=y=>y-2018;
 const GAME_LABEL=`令和${toReiwa(GAME_YEAR)}年分`;
-const FILING_REIWA=toReiwa(GAME_SEASON.filingYear);
-const DEADLINE_DATE=new Date(GAME_SEASON.filingYear,GAME_SEASON.deadline.month-1,GAME_SEASON.deadline.day);
-const DEADLINE_MD=`${GAME_SEASON.deadline.month}月${GAME_SEASON.deadline.day}日`;
+const FILING_REIWA=GAME_SEASON?toReiwa(GAME_SEASON.filingYear):null;
+const DEADLINE_DATE=GAME_SEASON?new Date(GAME_SEASON.filingYear,GAME_SEASON.deadline.month-1,GAME_SEASON.deadline.day):null;
+const DEADLINE_MD=GAME_SEASON?`${GAME_SEASON.deadline.month}月${GAME_SEASON.deadline.day}日`:"";
 const KEYS=Object.keys(CASES);
 const MONTH={"基本":["1月　年明けの相談","まずは基本の案件から"],"応用":["2月　申告準備","判断の難しい案件が増える時期"],"追加論点":["3月　申告期限直前","複数の論点が重なる案件"]};
 const GR=["","B","A","S"],FIND=[0,2,1,0],RATE={"基本":15000,"応用":25000,"追加論点":40000};
@@ -39,8 +39,8 @@ function resetAll(){if(confirm("記録を消しますか？")){SAVE={done:{},fee
 const gauge=n=>`<span class="bar">所長の指摘 <b>${3-n}</b>／3件</span>`;
 
 function showBoard(){
-  Q=null;let n=0;const next=KEYS.find(k=>!SAVE.done[k]);
-  let h=`<div class="win"><div class="wt"><span>受付</span><span>${GAME_LABEL} 確定申告</span></div><img class="hero" src="game/img/bg_office.jpg" alt="" onload="this.style.display='block'"><div class="wb"><h2>案件ボード</h2>${status()}${curHtml()}<div class="row2" style="margin-bottom:8px"><button onclick="journal()">業務日誌</button><button onclick="manual(1)">事務所の手引き</button></div><p class="sub">新人スタッフとして、来客の依頼を順に担当します。面談で状況を聞き、所長の指示に沿って損益通算・繰越控除を処理してください。</p></div></div>`;
+  Q=null;if(!GAME_SEASON||!window.TaxRuleRegistry.has(GAME_YEAR)){R=null;S={};stage(`<div class="win"><div class="wt"><span>年分の選択</span></div><div class="wb"><h2>${GAME_LABEL}の計算は未対応です</h2><p class="sub">この年分の計算ルールは登録されていません。過去の保存記録は保持したまま、案件の開始・再開・結果表示を停止しています。</p></div></div>`);return;}let n=0;const next=KEYS.find(k=>!SAVE.done[k]);
+  let h=`<div class="win"><div class="wt"><span>受付</span><span>${GAME_LABEL} 確定申告</span></div><img class="hero" src="game/img/bg_office.jpg" alt="" onload="this.style.display='block'"><div class="wb"><h2>案件ボード</h2><section aria-label="新任者向け"><h3>新任者向け</h3><p><a href="newcomer.html">新任者向け：必要経費の計算から確定申告受付まで</a></p><p><a href="payroll-study.html">給与支払報告書（令和9年度）</a></p></section>${status()}${curHtml()}<div class="row2" style="margin-bottom:8px"><button onclick="journal()">業務日誌</button><button onclick="manual(1)">事務所の手引き</button></div><p class="sub">新人スタッフとして、来客の依頼を順に担当します。面談で状況を聞き、所長の指示に沿って損益通算・繰越控除を処理してください。</p></div></div>`;
   Object.keys(MONTH).forEach(g=>{
     const ks0=KEYS.filter(k=>CASES[k].grp===g),dn=ks0.filter(k=>SAVE.done[k]);
     h+=`<div class="sec">${MONTH[g][0]}<small>${dn.length?"完了 "+dn.length+"／"+ks0.length+"　指摘計 "+dn.reduce((a,k)=>a+FIND[SAVE.done[k]],0)+"件":MONTH[g][1]}</small></div><div class="grid">`;
@@ -51,7 +51,8 @@ function showBoard(){
 }
 
 function startCase(k){
-  S=Object.assign({},DEF,CASES[k].d);R=calc();
+  if(!GAME_SEASON||!window.TaxRuleRegistry.has(GAME_YEAR)){showBoard();return;}
+  S=Object.assign({},DEF,CASES[k].d);R=calc();if(!R){showBoard();return;}
   const c=CASES[k].cl,nm=c.nm.split("　")[0],ini=nm[0];
   Q={k,hp:3,gates:[1,2,3,4,5,6].filter(n=>QUIZ[n]&&!QUIZ[n].sk(R.g)),i:0,nm,ini,miss:0,missed:[],phase:"intro"};saveCur();
   const dl=daysLeft(k),tel=Math.random()<.25&&Object.keys(SAVE.done).length>1;if(tel)setTimeout(()=>snd("tel"),200);
@@ -161,8 +162,9 @@ function srcNotes(){return `<div class="sec">根拠メモ（国税庁の公開�
   <div class="r"><span>青色申告者は、損益通算をしても引ききれない純損失を、翌年以後3年間繰り越せる（財務省の公開資料）。白色申告者は、繰り越せるのは変動所得の損失と被災事業用資産の損失の部分に限られる。</span></div>
   <div class="r"><span>通達の確認先: ${lnk("tsu70")}</span></div></div>`}
 function manual(on){const m=$("man");if(!on){m.style.display="none";return}
+ if(!GAME_SEASON||!window.TaxRuleRegistry.has(GAME_YEAR)){m.innerHTML=`<div class="win"><div class="wt"><span>事務所の手引き</span><button onclick="manual(0)" style="padding:2px 10px;font-size:12px">閉じる</button></div><div class="wb"><p class="sub">${GAME_LABEL}の計算ルールは未登録のため、教材・判定を表示できません。</p></div></div>`;m.style.display="block";return;}
  m.innerHTML=`<div class="win"><div class="wt"><span>事務所の手引き</span><button onclick="manual(0)" style="padding:2px 10px;font-size:12px">閉じる</button></div><div class="wb"><div class="sec" style="margin-top:0">案件処理の流れ</div><div class="form">${STEPDEF.map((s,i)=>`<div class="r"><span><b>${i+1}. ${s.nm}</b>　${s.aim}</span></div>`).join("")}</div>
- <div class="sec">事務所の取り決め</div><div class="form"><div class="r"><span>報酬（税別）</span><span>基本 15,000円／応用 25,000円／追加論点 40,000円</span></div><div class="r"><span>所長レビュー</span><span>指摘3件で差し戻し・再作業</span></div><div class="r"><span>所長への相談</span><span>1回につき作業時間 +20分</span></div><div class="r"><span>申告期限</span><span>令和9年3月15日（令和8年分）</span></div></div>
+ <p><a href="home-loss.html">居住用譲渡損失の特例（算定対象額の練習）</a></p><p class="sub">教材上の該当前提。このチェックでは特例の資格・限度・失効を判定しません。実際の充当順は <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/3382.htm">国税庁No.3382</a> を参照。</p><div class="sec">事務所の取り決め</div><div class="form"><div class="r"><span>報酬（税別）</span><span>基本 15,000円／応用 25,000円／追加論点 40,000円</span></div><div class="r"><span>所長レビュー</span><span>指摘3件で差し戻し・再作業</span></div><div class="r"><span>所長への相談</span><span>1回につき作業時間 +20分</span></div><div class="r"><span>申告期限</span><span>令和9年3月15日（令和8年分）</span></div></div>
  <div class="sec">総合課税の通算の順序（所得税法施行令第198条）</div>
  <div class="form">
   <div class="r"><span><b>1</b>　不動産所得・事業所得の損失は、まず経常所得（利子・配当・不動産・事業・給与・雑）の中の他の所得から引く。</span></div>
@@ -216,8 +218,8 @@ const PHL={intro:"面談",docs:"資料の確認",gate:"確認項目",boss:"申�
 function curHtml(){const c=SAVE.cur;if(!c||!CASES[c.k])return"";
   return `<div class="form"><div class="fh">作業中の案件</div><div class="r"><span>案件 ${c.k.slice(0,2)}　${shortName(c.k)}</span><span>${PHL[c.phase]||""}</span></div><div class="row2" style="padding:8px"><button class="pri" onclick="resume()">再開する</button><button onclick="dropCur()">破棄する</button></div></div>`}
 function dropCur(){SAVE.cur=null;persist();showBoard()}
-function resume(){const c=SAVE.cur;if(!c||!CASES[c.k])return;
-  S=Object.assign({},DEF,CASES[c.k].d);R=calc();const nm=CASES[c.k].cl.nm.split("　")[0];
+function resume(){const c=SAVE.cur;if(!c||!CASES[c.k])return;if(!GAME_SEASON||!window.TaxRuleRegistry.has(GAME_YEAR)){showBoard();return;}
+  S=Object.assign({},DEF,CASES[c.k].d);R=calc();if(!R){showBoard();return;}const nm=CASES[c.k].cl.nm.split("　")[0];
   Q={k:c.k,hp:c.hp,gates:[1,2,3,4,5,6].filter(n=>QUIZ[n]&&!QUIZ[n].sk(R.g)),i:c.i,nm,ini:nm[0],miss:c.miss,missed:c.missed||[],asked:c.asked||0,phase:c.phase};
   ({docs:docsView,gate:gate,boss:boss}[c.phase]||(()=>startCase(c.k)))()}
 let CE="";
@@ -279,7 +281,8 @@ function bossSubmit(){
   if(Q.hp<=0){SAVE.cur=null;persist();document.querySelectorAll("#stage input").forEach(e=>e.disabled=true);$("sub").disabled=true}
 }
 function result(){
-  LAST=Q.k;const g=Math.max(1,Q.hp),first=!SAVE.done[Q.k],base=RATE[CASES[Q.k].grp]||15000,fee=base,wm=30+5*Q.gates.length+15*Q.miss+20*(Q.asked||0),wt=wm>=60?Math.floor(wm/60)+"時間"+(wm%60?wm%60+"分":""):wm+"分",d0=dateObj(Q.k),vd=`R9.${d0.getMonth()+1}.${d0.getDate()}`,verdict=["","修正のうえ承認","承認（軽微な修正あり）","承認（修正なし）"][g];
+  if(!R||!Q||!window.TaxRuleRegistry.has(GAME_YEAR)){showBoard();return;}
+  LAST=Q.k;const g=Math.max(1,Q.hp),first=!SAVE.done[Q.k],base=RATE[CASES[Q.k].grp]||15000,fee=base,wm=30+5*Q.gates.length+15*Q.miss+20*(Q.asked||0),wt=wm>=60?Math.floor(wm/60)+"時間"+(wm%60?wm%60+"分":""):wm+"分",d0=dateObj(Q.k),vd=`R${FILING_REIWA}.${d0.getMonth()+1}.${d0.getDate()}`,verdict=["","修正のうえ承認","承認（軽微な修正あり）","承認（修正なし）"][g];
   SAVE.done[Q.k]=Math.max(SAVE.done[Q.k]||0,g);if(first)SAVE.fee+=fee;SAVE.log=SAVE.log||{};SAVE.log[Q.k]={wm,fee:base,find:FIND[g],no:rno(Q.k)};SAVE.cur=null;persist();
   const carry=[];if(R.nextStock>0)carry.push(["上場株式等の譲渡損失",yen(R.nextStock)]);if(R.nextFut>0)carry.push(["先物取引の損失",yen(R.nextFut)]);if(R.nextPure>0)carry.push(["純損失",yen(R.nextPure)]);
   const tr=R.trace.map(t=>`<div class="r" style="background:#f4f7f9"><b>${t.s}</b><span style="font-size:12px;color:var(--dim)">${t.o}</span></div>${t.r.map(x=>`<div class="r"><span>${x[0]}</span><span>${x[1]}</span></div>`).join("")}`).join("");

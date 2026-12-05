@@ -1,4 +1,4 @@
-/* 制作: dizz。自動生成: tools/extract_engine.py（kenshu.html から抜き出し）。手で直さないこと。 */
+/* 制作: dizz。自動生成: tools/extract_engine.py（kenshu.html から抽出）。計算本体は ../tax-rules.js。手で直さないこと。 */
 let S={},R=null;                       /* S=入力値（案件データ）、R=calc()の結果 */
 const v=id=>parseFloat(S[id])||0;      /* 研修版は画面の入力欄から読むが、ゲーム版は S から読む */
 const sv=id=>S[id]==null?"":S[id];
@@ -72,85 +72,6 @@ function calc(){
     rlong:v("r_long"),rshort:v("r_short"),rhome:sv("r_home")==="yes",fut:v("f_fut"),
     cstock:Math.abs(v("c_stock")),cfut:Math.abs(v("c_fut")),cpure:Math.abs(v("c_pure")),
     blue:sv("c_blue")==="y",cont:sv("c_cont")==="y",ded:Math.abs(v("d_ded"))};
-  let dm=g.dm,majorFix=false;
-  if(g.major&&dm==="separate"){dm="total";majorFix=true;}
-  const nisa=g.account==="nisa",listed=nisa?0:g.listed,canOff=(dm==="separate"&&g.file&&!nisa);
-  let realty=g.realty,rExcl=0;
-  if(realty<0){const L=Math.abs(realty);rExcl=Math.min(L,g.landint+g.villa);realty=-(L-rExcl);}
-  let cshort=g.cshort,clong=g.clong,cExcl=0;
-  if(g.golf>0){let rem=g.golf;
-    if(clong<0){const u=Math.min(Math.abs(clong),rem);clong+=u;rem-=u;cExcl+=u;}
-    if(rem>0&&cshort<0){const u=Math.min(Math.abs(cshort),rem);cshort+=u;rem-=u;cExcl+=u;}}
-  const misc=g.misc<0?0:g.misc,miscCut=g.misc<0?Math.abs(g.misc):0;
-  const onetime=g.onetime<0?0:g.onetime,salary=g.salary<0?0:g.salary;
-  let stockLoss=0,stockNet=0,divSep=canOff?Math.max(0,g.div):0,divUse=0;
-  if(listed<0){stockLoss=Math.abs(listed);if(divSep>0){divUse=Math.min(stockLoss,divSep);stockLoss-=divUse;divSep-=divUse;}}
-  else if(listed>0)stockNet=listed;
-  const realNet=g.rlong+g.rshort,realToTotal=(realNet<0&&g.rhome)?Math.abs(realNet):0;
-  const futNet=g.fut,futLoss=futNet<0?Math.abs(futNet):0;
-  let cshortNet=cshort,clongNet=clong,inAb=null;
-  if(cshortNet<0&&clongNet>0){const u=Math.min(Math.abs(cshortNet),clongNet);cshortNet+=u;clongNet-=u;inAb={f:"短期の赤字",t:"長期の黒字",a:u};}
-  else if(clongNet<0&&cshortNet>0){const u=Math.min(Math.abs(clongNet),cshortNet);clongNet+=u;cshortNet-=u;inAb={f:"長期の赤字",t:"短期の黒字",a:u};}
-  const K={int:Math.max(0,g.int),div:(dm==="total"?Math.max(0,g.div):0)+Math.max(0,g.unldiv),realty:Math.max(0,realty),biz:Math.max(0,g.biz),salary:salary,misc:Math.max(0,misc)};
-  let keijou=K.int+K.div+K.realty+K.biz+K.salary+K.misc;
-  let jS=Math.max(0,cshortNet),jL=Math.max(0,clongNet),ich=Math.max(0,onetime),fo=Math.max(0,g.forest),re=Math.max(0,g.retire);
-  const before={keijou,jS,jL,ich,fo,re};
-  let lK=(g.biz<0?Math.abs(g.biz):0)+(realty<0?Math.abs(realty):0);
-  let lJ=(cshortNet<0?Math.abs(cshortNet):0)+(clongNet<0?Math.abs(clongNet):0);
-  let lF=g.forest<0?Math.abs(g.forest):0;
-  const trace=[];
-  const t1=[];
-  if(lK>0){const u=Math.min(keijou,lK);keijou-=u;lK-=u;t1.push(["不動産・事業の赤字 → 経常所得グループ内",yen(u)+" 充当／残り "+yen(-lK)]);}
-  if(lJ>0){const u=Math.min(ich,lJ);ich-=u;lJ-=u;t1.push(["譲渡の赤字 → 一時所得",yen(u)+" 充当／残り "+yen(-lJ)]);}
-  if(t1.length)trace.push({s:"第1次通算",o:"同じグループの中で相殺",r:t1});
-  const t2=[];
-  if(lK>0){
-    if(jS>0){const u=Math.min(jS,lK);jS-=u;lK-=u;t2.push(["経常の赤字 → 総合譲渡（短期）",yen(u)+" 充当"]);}
-    if(lK>0&&jL>0){const u=Math.min(jL,lK);jL-=u;lK-=u;t2.push(["経常の赤字 → 総合譲渡（長期）",yen(u)+" 充当"]);}
-    if(lK>0&&ich>0){const u=Math.min(ich,lK);ich-=u;lK-=u;t2.push(["経常の赤字 → 一時所得",yen(u)+" 充当"]);}
-    t2.push(["経常の赤字 残り",yen(-lK)]);}
-  if(lJ>0){if(keijou>0){const u=Math.min(keijou,lJ);keijou-=u;lJ-=u;t2.push(["譲渡の赤字 → 経常所得グループ",yen(u)+" 充当"]);}t2.push(["譲渡の赤字 残り",yen(-lJ)]);}
-  if(realToTotal>0){let rem=realToTotal;
-    if(keijou>0){const u=Math.min(keijou,rem);keijou-=u;rem-=u;t2.push(["居住用財産の譲渡損失 → 経常所得グループ",yen(u)+" 充当"]);}
-    if(rem>0&&jS>0){const u=Math.min(jS,rem);jS-=u;rem-=u;t2.push(["居住用財産の譲渡損失 → 短期譲渡",yen(u)+" 充当"]);}
-    if(rem>0&&jL>0){const u=Math.min(jL,rem);jL-=u;rem-=u;t2.push(["居住用財産の譲渡損失 → 長期譲渡",yen(u)+" 充当"]);}
-    if(rem>0&&ich>0){const u=Math.min(ich,rem);ich-=u;rem-=u;t2.push(["居住用財産の譲渡損失 → 一時所得",yen(u)+" 充当"]);}
-    lK+=rem;if(rem>0)t2.push(["居住用財産の譲渡損失 残り",yen(-rem)]);}
-  if(t2.length)trace.push({s:"第2次通算",o:"別のグループの黒字へ（経常の赤字は短期譲渡から先に）",r:t2});
-  const t3=[];
-  if(lK>0&&fo>0){const u=Math.min(fo,lK);fo-=u;lK-=u;t3.push(["不動産・事業の赤字 → 山林所得",yen(u)+" 充当"]);}
-  if(lJ>0&&fo>0){const u=Math.min(fo,lJ);fo-=u;lJ-=u;t3.push(["譲渡の赤字 → 山林所得",yen(u)+" 充当"]);}
-  if(lF>0){
-    if(keijou>0){const u=Math.min(keijou,lF);keijou-=u;lF-=u;t3.push(["山林の赤字 → 経常所得グループ",yen(u)+" 充当"]);}
-    if(lF>0&&jS>0){const u=Math.min(jS,lF);jS-=u;lF-=u;t3.push(["山林の赤字 → 短期譲渡",yen(u)+" 充当"]);}
-    if(lF>0&&jL>0){const u=Math.min(jL,lF);jL-=u;lF-=u;t3.push(["山林の赤字 → 長期譲渡",yen(u)+" 充当"]);}
-    if(lF>0&&ich>0){const u=Math.min(ich,lF);ich-=u;lF-=u;t3.push(["山林の赤字 → 一時所得",yen(u)+" 充当"]);}}
-  if(lK>0&&re>0){const u=Math.min(re,lK);re-=u;lK-=u;t3.push(["不動産・事業の赤字 → 退職所得",yen(u)+" 充当"]);}
-  if(lJ>0&&re>0){const u=Math.min(re,lJ);re-=u;lJ-=u;t3.push(["譲渡の赤字 → 退職所得",yen(u)+" 充当"]);}
-  if(lF>0&&re>0){const u=Math.min(re,lF);re-=u;lF-=u;t3.push(["山林の赤字 → 退職所得",yen(u)+" 充当"]);}
-  if(t3.length)trace.push({s:"第3次通算",o:"山林所得 → 退職所得（不動産・事業の損失を先に）",r:t3});
-  const residual=lK+lJ+lF;
-  const jLh=jL/2,ichh=ich/2,totalIncome=keijou+jS+jLh+ichh;
-  let afterTotal=totalIncome,afterStock=(stockLoss>0?0:stockNet+divSep),afterFut=Math.max(0,futNet);
-  let nextStock=stockLoss,nextFut=futLoss,nextPure=residual,csUse=0,csR="",cfUse=0,cpUse=0;
-  if(g.cstock>0){
-    if(!g.file||!g.cont)csR="要件不充足";
-    else if(afterStock>0){csUse=Math.min(g.cstock,afterStock);afterStock-=csUse;nextStock+=g.cstock-csUse;}
-    else{nextStock+=g.cstock;csR="控除先なし";}}
-  if(g.cfut>0&&g.file&&g.cont){if(afterFut>0){cfUse=Math.min(g.cfut,afterFut);afterFut-=cfUse;nextFut+=g.cfut-cfUse;}else nextFut+=g.cfut;}
-  if(g.cpure>0&&g.blue){cpUse=Math.min(g.cpure,afterTotal);afterTotal-=cpUse;nextPure+=g.cpure-cpUse;}
-  if(residual>0&&!g.blue)nextPure=0;
-  if(stockLoss>0&&(!g.file||nisa))nextStock=0;
-  if(futLoss>0&&!g.file)nextFut=0;
-  const taxTotal=Math.max(0,afterTotal-g.ded);
-  let dedRest=Math.max(0,g.ded-afterTotal),dedSep=0,dedPath=[];
-  let sRS=(realNet>0)?Math.max(0,g.rshort):0,sRL=(realNet>0)?Math.max(0,g.rlong):0;
-  let sStock=Math.max(0,afterStock),sUnl=Math.max(0,g.unlisted),sFut=afterFut,sFo=fo,sRe=re;
-  if(dedRest>0){let r=dedRest;
-    const st=[["土地建物（短期）",()=>sRS,x=>sRS=x],["土地建物（長期）",()=>sRL,x=>sRL=x],["上場株式等",()=>sStock,x=>sStock=x],["一般株式等",()=>sUnl,x=>sUnl=x],["先物取引",()=>sFut,x=>sFut=x],["山林所得",()=>sFo,x=>sFo=x],["退職所得",()=>sRe,x=>sRe=x]];
-    st.forEach(([nm,get,set])=>{const c=get();if(r>0&&c>0){const u=Math.min(c,r);set(c-u);r-=u;dedSep+=u;dedPath.push([nm,yen(u)]);}});}
-  return {g,dm,majorFix,nisa,listed,canOff,realty,rExcl,cshort,clong,cExcl,cshortNet,clongNet,inAb,misc,miscCut,onetime,salary,
-    stockLoss,stockNet,divSep,divUse,realNet,realToTotal,futNet,futLoss,K,before,keijou,jS,jL,jLh,ich,ichh,fo,re,
-    trace,residual,totalIncome,afterTotal,afterStock,afterFut,nextStock,nextFut,nextPure,csUse,csR,cfUse,cpUse,
-    taxTotal,dedRest,dedSep,dedPath,sStock,sUnl,sRS,sRL,sFut,sFo,sRe};
+  const taxYear=typeof GAME_YEAR==="number"?GAME_YEAR:2018+YEAR;
+  return window.TaxRuleRegistry.run(taxYear,g,yen).result;
 }

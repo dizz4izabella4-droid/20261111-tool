@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # 制作: dizz（損益通算・繰越控除 事務所シミュレーター）
-"""研修版 ../../kenshu.html から、計算エンジンと案件データを抜き出して ../engine.js を作る。
+"""研修版 ../../kenshu.html から、入力アダプターと案件データを抜き出して ../engine.js を作る。年分別の計算本体は ../../tax-rules.js に置く。
 
 使い方（game/tools/ で）:  python3 extract_engine.py
-研修版の案件データ・計算・問題文を直したら、必ずこれを実行して engine.js を作り直す。
-engine.js は自動生成物。手で直さない（直すのは kenshu.html 側）。
+研修版の案件データ・入力正規化・問題文を直したら、必ずこれを実行して engine.js を作り直す。計算本体の変更は tax-rules.js を更新する。
+engine.js は自動生成物。手で直さない（案件データ・入力アダプターは kenshu.html、計算本体は tax-rules.js が正本）。
 """
 import os, re, sys
 
@@ -16,7 +16,7 @@ OUT = os.path.join(HERE, '..', 'engine.js')
 NAMES = ['yen', 'FIELDS', 'DISP', 'DEF', 'INGRP', 'SELF', 'FORMS', 'STEPDEF', 'QUIZ', 'QEXP', 'CASES']
 FUNCS = ['calc']
 
-PRELUDE = '''/* 制作: dizz。自動生成: tools/extract_engine.py（kenshu.html から抜き出し）。手で直さないこと。 */
+PRELUDE = '''/* 制作: dizz。自動生成: tools/extract_engine.py（kenshu.html から抽出）。計算本体は ../tax-rules.js。手で直さないこと。 */
 let S={},R=null;                       /* S=入力値（案件データ）、R=calc()の結果 */
 const v=id=>parseFloat(S[id])||0;      /* 研修版は画面の入力欄から読むが、ゲーム版は S から読む */
 const sv=id=>S[id]==null?"":S[id];
@@ -46,7 +46,7 @@ def main():
     if bad:
         sys.exit('calc() が画面(DOM)を直接触っています: %s。v()/sv() 経由に直してください' % set(bad))
     open(OUT, 'w', encoding='utf-8').write(out)
-    print('OK: %s（%d 文字、案件 %d 件）' % (os.path.relpath(OUT), len(out), len(re.findall(r"^\s*'\d{2}\s", block('var', 'CASES'), re.M)) or -1))
+    print('OK: %s（%d 文字、案件 %d 件）' % (os.path.relpath(OUT), len(out), len(re.findall(r'^\s*\"\d{2}[^\"\n]*\":\{grp:', block('var', 'CASES'), re.M))))
 
 if __name__ == '__main__':
     main()

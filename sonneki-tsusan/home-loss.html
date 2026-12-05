@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>居住用譲渡損失の特例（算定対象額の練習）</title>
+<style>
+body{font:1rem/1.6 system-ui,sans-serif;max-width:52rem;margin:auto;padding:1rem;color:#172d3c;background:#f4f8fa}
+fieldset,article{margin:1rem 0;padding:1rem;border:1px solid #a8bdca;border-radius:.5rem;background:white}
+label{display:flex;justify-content:space-between;gap:.5rem;align-items:center;margin:.5rem 0}
+input,select,button{font:inherit;padding:.3rem;max-width:100%;box-sizing:border-box}button{background:#174963;color:white;border:0;border-radius:.3rem;padding:.6rem 1rem}
+@media(max-width:500px){label{display:grid;gap:.15rem}}
+</style>
+<nav><a href="kenshu.html">研修版へ戻る</a> ／ <a href="index.html">ゲーム版へ戻る</a></nav>
+<h1>居住用譲渡損失の特例（算定対象額の練習）</h1>
+<p>2特例とも譲渡期限は2027年12月31日まで延長されました。演習は所得の対象年が2026年・2027年の譲渡に限ります。提出年とは異なります。ほかの年の法的適用を否認するものではありません。</p>
+<p>条件は公的資料で確認してください。特殊な取得や複雑な事案は推測せず「未確認」を選びます。円はカンマなしの整数で入力してください。比較では二重適用しません。</p>
+<p>国税庁 <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3370.htm">No.3370</a>・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3375.htm">No.3375</a>・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3390.htm">No.3390</a>・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3392.htm">No.3392</a>・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/3382.htm">No.3382（買換え型の充当順）</a></p>
+<form id="study">
+<label>練習する方式<select name="mode"><option value="compare">比較</option><option value="replacement">買換え型</option><option value="loanBalance">旧住宅ローン残高型</option></select></label>
+<div id="groups"></div><button>算定する</button>
+</form>
+<section id="results" aria-live="polite"></section>
+<script src="home-loss.js"></script><script src="home-loss-ui.js"></script>

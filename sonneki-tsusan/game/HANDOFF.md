@@ -31,7 +31,8 @@
 ```
 sonneki-tsusan/
   index.html          ゲームの骨組み（作品のトップ。開くとゲームモードが開く。ここから game/ を読み込む）
-  kenshu.html         研修版（正本。案件データ・計算・問題文はここ。以前の index.html）。上部メニューの「事務所で実習（ゲーム）」で index.html へ戻れる
+  kenshu.html         研修版（案件データ・入力アダプター・問題文の正本）。上部メニューの「事務所で実習（ゲーム）」で index.html へ戻れる
+  tax-rules.js        年分別の計算本体とルール登録（現在は令和8年分だけ）
   game/
     game.css          見た目・部品・演出(keyframes)
     game.js           画面の流れ・演出・保存・キーボード・効果音（手で直すのはここ）
@@ -40,7 +41,8 @@ sonneki-tsusan/
     HANDOFF.md        この文書
     tools/
       extract_engine.py  kenshu.html → engine.js を作り直す
-      smoke_test.py      確認テスト（Playwright）
+      smoke_test.py      ゲーム動作テスト（Playwright）
+      tax_year_rules_test.py  年分ルール・未対応年・旧セーブ・繰越テスト
       bundle_game.py     分割ファイルを1つのHTML(game-single.html)に固める
 ```
 
@@ -48,7 +50,8 @@ sonneki-tsusan/
 
 | やりたいこと | 直す場所 | そのあと |
 |---|---|---|
-| 案件・計算・問題文・解説を直す | `kenshu.html`（研修版） | `python3 game/tools/extract_engine.py` → smoke_test |
+| 案件・入力項目・問題文・解説を直す | `kenshu.html`（研修版） | `python3 game/tools/extract_engine.py` → smoke_test |
+| 年分別の計算ルールを追加・修正 | `tax-rules.js`（要件資料と対象年分を照合） | `python3 game/tools/extract_engine.py` → 年分ルール回帰テスト |
 | 画面の色・余白・部品 | `game/game.css` | 画面で確認 |
 | 会話・通知の文言、報酬、日付、ルール | `game/game.js` | smoke_test |
 | 人物・背景の絵を差し替え／追加 | `game/img/` | 5章の命名・サイズを守る |
@@ -111,9 +114,11 @@ def crop(cx, top, S=380):   # cx=顔の中心x、top=髪の上端より少し上
 テーマ: 駅前のビルの2階にある小さな税理士事務所の外観。夕方の明るい空。看板の文字は入れない。
 ```
 
+年分別ルールの追加手順と未確認論点は `TAX-YEAR-RULES.md` を参照。生成エンジンの calc() は入力アダプターで、計算本体は `tax-rules.js` にある。
+
 ## 6. 確認の方法
 
-- `python3 game/tools/smoke_test.py`（要: `pip install playwright` と `playwright install chromium`）。JSエラー、全24案件の正解判定、3回間違えたときの動作、人物画像の有無、最終画面、電卓、書類カード、記録の復元の入力チェック、途中再開を確認する。**結果が OK になってから渡す。**
+- `python3 game/tools/smoke_test.py` と `python3 game/tools/tax_year_rules_test.py`（要: `pip install playwright` と `playwright install chromium`）。JSエラー、全24案件の正解判定、3回間違えたときの動作、人物画像の有無、最終画面、電卓、書類カード、記録の復元の入力チェック、途中再開を確認する。**結果が OK になってから渡す。**
 - 目で見る確認は、スマホ幅（390px）とPC幅の両方。特に会話の表示、記入画面、レビュー画面、案件ボード。
 - 2026-11-30 時点の確認: Playwright（Chromium）でスマホ幅390pxのみ。**iPhone/Androidの実機、PCの大画面、音を実際に聞くことは未確認。**
 

@@ -66,13 +66,13 @@
       <progress id="loadBar" max="1" value="0" hidden></progress>
       <span id="loadMsg"></span>
     </div>
-    <p style="margin:10px 0 0">もっと速く作りたいときは <a href="text-to-voice-server.zip" download>サーバー版（パソコンで動かす版・zip 約 30KB）</a> をダウンロード。展開して、Mac は <code>start-mac.command</code>、Windows は <code>start-windows.bat</code> をダブルクリック（Python 3.10〜3.13 が必要。初回にモデルなど約 400MB を自動でダウンロード）。</p>
-    <details style="margin:6px 0 0"><summary>Mac で「Apple は…検証できませんでした」と出て開けないとき</summary>
-      <p><b>やり方A（いちばん確実）</b>：「アプリケーション」→「ユーティリティ」→「ターミナル」を開き、次の1行を貼り付けて Enter（「ダウンロード」フォルダで展開した場合）。</p>
-      <pre>bash ~/Downloads/text-to-voice-server/start-mac.command</pre>
-      <p>別の場所で展開したときは、<code>bash</code> と打って空白を1つ入れ、<code>start-mac.command</code> をターミナルの窓にドラッグしてから Enter。次からも同じ手順で起動できます。</p>
-      <p><b>やり方B（一度だけ許可）</b>：警告は「完了」で閉じ、「システム設定」→「プライバシーとセキュリティ」を下へスクロールして、「start-mac.command はブロックされました」の横の「このまま開く」を押す（パスワードを入れて、もう一度「開く」）。次からはダブルクリックで開けます。</p>
-      <p>Windows で「Windows によって PC が保護されました」と出たら、「詳細情報」→「実行」。</p>
+    <details style="margin:10px 0 0" open><summary><b>もっと速く作りたいとき：サーバー版（パソコンで動かす版）</b></summary>
+      <p>ダブルクリックで開くファイルはありません。ターミナルに次の1行を貼って Enter を押すだけです（Python などの準備も自動。初回は約 400MB をダウンロードして 10分ほどかかります）。準備ができるとブラウザでこの画面が開きます。2回目からも同じ1行で起動します。</p>
+      <p><b>Mac</b>：「アプリケーション」→「ユーティリティ」→「ターミナル」を開いて貼る</p>
+      <pre>curl -fsSL https://dizz4izabella4-droid.github.io/20261111-tool/hokago-eigo/addons/text-to-voice/server-kit/install.sh | bash</pre>
+      <p><b>Windows</b>：スタートメニューで「PowerShell」を開いて貼る</p>
+      <pre>powershell -ExecutionPolicy Bypass -c "irm https://dizz4izabella4-droid.github.io/20261111-tool/hokago-eigo/addons/text-to-voice/server-kit/install-windows.ps1 | iex"</pre>
+      <p>終わるときはターミナル（PowerShell）の窓を閉じます。ファイルはホームフォルダの <code>text-to-voice-server</code> に入ります（消せば元どおり）。中身だけほしいときは <a href="text-to-voice-server.zip" download>zip（約 30KB）</a>。</p>
     </details>
   </div>
   <textarea id="text" spellcheck="false" placeholder="読ませたい英文（日本語も可）を入れてください。&#10;行ごとに別の台詞として読み、間に無音を入れます。&#10;&#10;例：&#10;Hello! Nice to meet you.&#10;mio: Hi! I'm Mio.&#10;mio: 日本語の行は日本語の声で読みます。"></textarea>
@@ -92,7 +92,9 @@
     <button id="stop" hidden>■ 止める</button>
     <button id="save" disabled>音声ファイルを保存</button>
     <button id="saveSeg" disabled>区間（JSON）を保存</button>
+    <button id="beepBtn" title="スピーカーから音が出るか確かめる">🔈 音のテスト</button>
     <span id="status"></span>
+    <audio id="beep" hidden></audio>
   </div>
 
   <audio id="player" controls hidden></audio>
@@ -194,9 +196,8 @@ async function initWeb() {
   else setStatus('「声を読み込む」を押してください');
 }
 
-async function pickDevice(dtype) {
-  if (dtype !== 'fp32' || !navigator.gpu) return 'wasm';
-  try { return (await navigator.gpu.requestAdapter()) ? 'webgpu' : 'wasm'; } catch (e) { return 'wasm'; }
+async function pickDevice() {
+  return 'wasm';   // GPU（WebGPU）は端末によって無音や雑音になることがあるので、確実な CPU だけを使う
 }
 
 async function loadModel() {
@@ -348,10 +349,25 @@ function livePlay(arrs, sr) {
     src.start(at); live.t = at + buf.duration;
   }
 }
-function liveBusy() { return live && live.t > live.ctx.currentTime + 0.05; }
+function liveBusy() { return !!live && live.ctx.state === 'running' && live.t > live.ctx.currentTime + 0.05; }   // 止まったまま（Safari など）は流していない扱い
 function liveStop() {
   if (live) { live.ctx.close().catch(() => {}); live = null; }
   $('stop').hidden = true;
+}
+
+// 下の再生ボタンで流す。ブラウザが自動再生を止めたら、押してもらうよう知らせる
+function playPlayer() {
+  const p = $('player'); p.hidden = false;
+  p.play().catch(() => setStatus('できました。下の ▶（再生ボタン）を押すと聞けます'));
+}
+
+// 音のテスト：スピーカー・音量・ブラウザの設定で音が出るかだけを確かめる（0.6 秒の「ピー」）
+function beep() {
+  const sr = 24000, n = Math.floor(sr * 0.6), a = new Float32Array(n);
+  for (let i = 0; i < n; i++) a[i] = 0.3 * Math.sin(2 * Math.PI * 660 * i / sr) * Math.min(1, i / 600, (n - i) / 600);
+  const p = $('beep'); p.src = URL.createObjectURL(encodeWav(a, sr));
+  p.play().then(() => setStatus('「ピー」と聞こえれば、スピーカーとブラウザは大丈夫です'))
+    .catch(e => setStatus('このブラウザが音を止めています：' + e.message, true));
 }
 
 function toInt16(pcm) {
@@ -422,7 +438,7 @@ async function go() {
     const reqKey = JSON.stringify(req);
     if (last && last.key === reqKey) {   // 同じ文・同じ設定なら作り直さず、頭から流す
       liveStop();
-      const p = $('player'); p.currentTime = 0; p.play().catch(() => {});
+      $('player').currentTime = 0; playPlayer();
       setStatus('前に作った声をもう一度流しています（文や設定を変えると作り直します）');
       return;
     }
@@ -430,7 +446,7 @@ async function go() {
     if (last) URL.revokeObjectURL(last.url);
     last = { key: reqKey, blob: r.blob, url: URL.createObjectURL(r.blob), name: stamp() + '.' + r.format, segments: r.segments, duration: r.duration };
     const p = $('player'); p.src = last.url; p.hidden = false;
-    if (!liveBusy()) { liveStop(); p.play().catch(() => {}); }   // まだ流している途中なら、そのまま最後まで流す
+    if (!liveBusy()) { liveStop(); playPlayer(); }   // まだ流している途中なら、そのまま最後まで流す
     else { const l = live; setTimeout(() => { if (live === l) liveStop(); }, (l.t - l.ctx.currentTime) * 1000 + 300); }
     showSegments(r.segments);
     $('save').disabled = $('saveSeg').disabled = false;
@@ -442,6 +458,7 @@ async function go() {
 }
 
 $('go').onclick = go;
+$('beepBtn').onclick = beep;
 $('stop').onclick = () => { liveStop(); $('player').pause(); };
 $('player').addEventListener('play', liveStop);
 $('load').onclick = loadModel;

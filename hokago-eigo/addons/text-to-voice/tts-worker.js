@@ -123,6 +123,8 @@ async function create(speaker, text, phonemes, speed) {
     if (i < batches.length - 1) { const p = pauseAfter(batches[i]); if (p) parts.push(new Float32Array(Math.floor(p * SR))); }
   }
   const len = parts.reduce((a, p) => a + p.length, 0), out = new Float32Array(len);
+  let peak = 0; for (const p of parts) for (let i = 0; i < p.length; i++) { const v = Math.abs(p[i]); if (!(v <= 1e9)) throw new Error('声の計算に失敗しました（数値が壊れています）。「読み込み直す」を押してください'); if (v > peak) peak = v; }
+  if (peak < 1e-3) throw new Error('声が無音になりました。「読み込み直す」を押してください');
   let o = 0; for (const p of parts) { out.set(p, o); o += p.length; }
   return out;
 }

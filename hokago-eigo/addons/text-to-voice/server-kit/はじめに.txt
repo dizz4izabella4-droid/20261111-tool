@@ -5,39 +5,28 @@
 パソコンで動かす版です。ブラウザ版より速く、同じ画面で使えます。
 入れた文はパソコンの外に送りません（最初の準備でだけインターネットを使います）。
 
-■ 用意するもの
-  Python 3.10〜3.13（https://www.python.org/downloads/ 。3.12 がおすすめ）
-  空き容量 約 1.3GB（部品・日本語の辞書・モデル）
+■ 起動のしかた（いちばん簡単。Python を自分で入れる必要もありません）
+  ダブルクリックで開くファイルはありません。ターミナルに1行貼るだけです。
 
-■ 起動
-  Mac     ：start-mac.command をダブルクリック
-  Windows ：start-windows.bat をダブルクリック
-            （「Windows によって PC が保護されました」と出たら「詳細情報」→「実行」）
-
-■ Mac で「Apple は…検証できませんでした」と出て開けないとき
-  インターネットから入れたファイルなので、Mac が止めています（このファイルに Apple の署名が無いため）。
-  次のどちらかで開けます。
-
-  やり方A（ターミナルから起動。いちばん確実）
+  Mac：
     1. 「アプリケーション」→「ユーティリティ」→「ターミナル」を開く
-    2. 次の1行を貼り付けて Enter（「ダウンロード」フォルダで展開した場合）
+    2. 次の1行を貼り付けて Enter
 
-         bash ~/Downloads/text-to-voice-server/start-mac.command
+       curl -fsSL https://dizz4izabella4-droid.github.io/20261111-tool/hokago-eigo/addons/text-to-voice/server-kit/install.sh | bash
 
-       別の場所で展開したときは、bash と打って空白を1つ入れ、start-mac.command のアイコンを
-       ターミナルの窓にドラッグしてから Enter。
-    次からも同じ手順で起動できます。
+  Windows：
+    1. スタートメニューで「PowerShell」と入れて開く
+    2. 次の1行を貼り付けて Enter
 
-  やり方B（一度だけ許可する）
-    1. 警告の窓は「完了」で閉じる
-    2. 「システム設定」→「プライバシーとセキュリティ」を開き、下のほうへスクロール
-    3. 「"start-mac.command"は Mac を保護するためにブロックされました」の横の「このまま開く」を押す
-    4. パスワード（または Touch ID）を入れ、もう一度「開く」
-    次からはダブルクリックで開けます。
+       powershell -ExecutionPolicy Bypass -c "irm https://dizz4izabella4-droid.github.io/20261111-tool/hokago-eigo/addons/text-to-voice/server-kit/install-windows.ps1 | iex"
 
-  初回だけ、部品を入れてモデル（約 340MB）をダウンロードします。10分ほどかかることがあります。
+  初回だけ、Python・部品・声のモデル（あわせて約 400MB）をダウンロードします。10分ほどかかることがあります。
   準備ができるとブラウザで http://localhost:8766/ が開きます。
-  終わるときは、黒い窓（ターミナル / コマンドプロンプト）を閉じます。
+  終わるときは、ターミナル（PowerShell）の窓を閉じます。2回目からも同じ1行で起動します（すぐ開きます）。
+  ファイルは、ホームフォルダの text-to-voice-server に入ります。消せば元どおりです。
+
+■ この zip を自分で展開して使う場合（Python 3.10〜3.13 が入っているとき）
+  展開したフォルダで、ターミナルから  python3 start.py （Windows は  py start.py ）
 
 ■ 使い方
   1. 英文か日本語の文を入れる（「mio: Hi!」のように行の頭に話者名を付けると、その声で読む。話者は you / mio / sora / brown）
@@ -47,8 +36,8 @@
   詳しくは README.md。
 
 ■ うまくいかないとき
-  ・準備の途中で止まった：もう一度起動する（続きから進みます）
-  ・最初からやり直す：このフォルダの .venv と models を消して起動
+  ・準備の途中で止まった：もう一度同じ1行を貼る（続きから進みます）
+  ・最初からやり直す：ホームフォルダの text-to-voice-server を消してから、もう一度
   ・MP3 の音質は 160kbps まで（ffmpeg が入っていれば 192kbps も可）
 
 ■ 中身
@@ -56,5 +45,5 @@
   server.py           画面用のサーバー
   render.py           声を作る本体（コマンドでも使える。README.md 参照）
   index.html          画面
-  voices.json         配役（声の配合と速さ。放課後えいごと同じ）
+  voices.json         配役（声の配合と速さ。放課後えいごと同じ。日本語の行の声も）
   voice-fixes.json    （置けば）読みの手直しを使う。放課後えいごの content/voice-fixes.json と同じ形

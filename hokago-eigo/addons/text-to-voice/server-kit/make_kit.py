@@ -16,8 +16,8 @@ TTV = os.path.dirname(KIT)
 OUT = os.path.join(TTV, 'text-to-voice-server.zip')
 TOP = 'text-to-voice-server/'
 FROM_TTV = ['render.py', 'server.py', 'index.html', 'voices.json', 'README.md']
-FROM_KIT = ['はじめに.txt', 'start.py', 'start-mac.command', 'start-windows.bat']
-EXEC = {'start-mac.command', 'start.py'}
+FROM_KIT = ['はじめに.txt', 'start.py']
+EXEC = {'start.py'}
 STAMP = (2026, 1, 1, 0, 0, 0)   # 中身が同じなら zip も同じバイト列になるように
 
 

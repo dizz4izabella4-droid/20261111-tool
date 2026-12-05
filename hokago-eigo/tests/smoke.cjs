@@ -38,6 +38,7 @@ const FAKE_TTS = () => {
   try {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await ctx.addInitScript(FAKE_TTS);
+    await ctx.route('**/audio/clips.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"clips":{}}' })); // ここから先は端末の合成音声で確かめる
     const p = await ctx.newPage();
     p.on('pageerror', e => errors.push(String(e)));
     p.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
@@ -242,6 +243,7 @@ const FAKE_TTS = () => {
       await p2.close();
       const ctx3 = await browser.newContext();
       await ctx3.addInitScript(FAKE_TTS);
+      await ctx3.route('**/audio/clips.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"clips":{}}' })); // ここから先は端末の合成音声で確かめる
       const p3 = await ctx3.newPage();
       await p3.route('**/content/episodes/e01-guitar.json', async route => {
         const r = await route.fetch(); const j = await r.json(); j.audio = tone.audio;
@@ -257,6 +259,26 @@ const FAKE_TTS = () => {
       await p3.waitForSelector('.endcard', { timeout: 15000 });
       ok(await p3.evaluate(() => window.__spoken.length >= 4), '通信失敗：合成音声で最後まで');
       await ctx3.close();
+    }
+
+    // ---- アプリの声（audio/clips.json の一文ずつのMP3）----
+    {
+      const ctx4 = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      await ctx4.addInitScript(FAKE_TTS);
+      await ctx4.addInitScript(() => {
+        window.__clips = [];
+        const play = HTMLMediaElement.prototype.play;
+        HTMLMediaElement.prototype.play = function () { if (/\/audio\/c\//.test(this.src)) window.__clips.push(this.src); return play.call(this); };
+      });
+      const p4 = await ctx4.newPage();
+      p4.on('pageerror', e => errors.push(String(e)));
+      await p4.goto(BASE + '#/ep/e01-guitar');
+      await p4.waitForSelector('#line-l1');
+      await p4.click('[data-act="toggle"]');
+      await p4.waitForSelector('#line-l3.cur', { timeout: 15000 });
+      const used = await p4.evaluate(() => ({ clips: window.__clips.length, spoken: window.__spoken.length }));
+      ok(used.clips >= 2 && used.spoken === 0, `アプリの声：台詞をMP3で再生し、合成音声は使わない（MP3 ${used.clips}・合成 ${used.spoken}）`);
+      await ctx4.close();
     }
 
     ok(errors.length === 0, 'コンソールにエラーなし' + (errors.length ? '：' + errors.join(' | ') : ''));

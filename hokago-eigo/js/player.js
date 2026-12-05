@@ -1,6 +1,7 @@
 // 音声プレイヤー。
 // ・収録音声（会話一本のMP3＋台詞ごとの開始・終了時刻）があれば MediaTrack で再生
-// ・なければ端末の合成音声（speechSynthesis）で台詞ごとに読み上げる SpeechTrack
+// ・なければ台詞ごとに読み上げる。前もって作った声（audio/clips.json の一文ずつのMP3）があればそれを、
+//   無ければ端末の合成音声（speechSynthesis）を使う
 // どちらも「台詞 i から j まで再生」「一文だけ」「止める」を同じ形で扱う。
 import * as sfx from './sfx.js';
 
@@ -8,6 +9,47 @@ class Stopped extends Error { constructor() { super('stopped'); this.stopped = t
 class Blocked extends Error { constructor(kind, err) { super(kind); this.blocked = kind; this.cause = err; } }
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
+
+// ---------- 前もって作った声（tools/build_voices.py が作る audio/clips.json と audio/c/*.mp3） ----------
+const SILENT = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+export const clips = {
+  map: null,
+  base: '',
+  audio: null,
+  primed: false,
+  enabled: () => true,
+  async load(url) {
+    try {
+      const r = await fetch(url, { cache: 'no-cache' });
+      if (!r.ok) return;
+      const j = await r.json();
+      this.map = j.clips || null;
+      this.base = new URL('.', new URL(url, location.href)).href;
+    } catch (e) {}
+  },
+  find(speaker, text) {
+    if (!this.map || !this.enabled()) return null;
+    return this.map[speaker + '|' + String(text).trim()] || null;
+  },
+  el() {
+    if (!this.audio) {
+      const a = new Audio();
+      a.preload = 'auto';
+      a.setAttribute('playsinline', '');
+      this.audio = a;
+    }
+    return this.audio;
+  },
+  // タップの最中に呼ぶ（iOS は、タップ中に一度鳴らした audio 要素なら、あとから続けて鳴らせる）
+  prime() {
+    if (this.primed || !this.map || !this.enabled()) return;
+    const a = this.el();
+    a.src = SILENT;
+    const p = a.play();
+    if (p && p.catch) p.catch(() => {});
+    this.primed = true;
+  }
+};
 
 // ---------- 合成音声 ----------
 export const tts = {
@@ -37,6 +79,7 @@ export const tts = {
   },
   // タップの最中に呼ぶ（iOS Safari は最初の読み上げをタップ中に始める必要がある）
   unlock() {
+    clips.prime();
     if (!this.ok || this.unlocked) return;
     try {
       const u = new SpeechSynthesisUtterance(' ');
@@ -46,6 +89,36 @@ export const tts = {
     } catch (e) {}
   },
   speak(text, speaker, cfg, rate = 1) {
+    const clip = clips.find(speaker, text);
+    if (clip) return this._clip(clip, text, speaker, cfg, rate);
+    return this._synth(text, speaker, cfg, rate);
+  },
+  // 前もって作った声を鳴らす。読み込めなければ合成音声で読む
+  _clip(clip, text, speaker, cfg, rate) {
+    return new Promise((resolve, reject) => {
+      const a = clips.el();
+      let done = false;
+      const off = () => { a.onended = null; a.onerror = null; clearTimeout(guard); if (this._cancelCb === cancel) this._cancelCb = null; };
+      const finish = err => { if (done) return; done = true; off(); err ? reject(err) : resolve(); };
+      const fallback = () => { if (done) return; done = true; off(); this._synth(text, speaker, cfg, rate).then(resolve, reject); };
+      const cancel = () => { try { a.pause(); } catch (e) {} finish(new Stopped()); };
+      const guard = setTimeout(() => finish(null), 20000);
+      a.onended = () => finish(null);
+      a.onerror = fallback;
+      this._cancelCb = cancel;
+      try { a.defaultPlaybackRate = rate; } catch (e) {}
+      a.src = clips.base + clip;
+      try { a.playbackRate = rate; a.preservesPitch = true; } catch (e) {}
+      const p = a.play();
+      if (p && p.catch) p.catch(err => {
+        if (done) return;
+        if (err && err.name === 'NotAllowedError') finish(new Blocked('not-allowed', err));
+        else if (err && err.name === 'AbortError') return; // 止めたとき・次の文に切り替えたとき
+        else fallback();
+      });
+    });
+  },
+  _synth(text, speaker, cfg, rate = 1) {
     if (!this.ok) return wait(400 + text.length * 55 / rate);
     return new Promise((resolve, reject) => {
       const u = new SpeechSynthesisUtterance(text);
@@ -75,9 +148,8 @@ export const tts = {
     });
   },
   cancel() {
-    if (!this.ok) return;
     const cb = this._cancelCb; this._cancelCb = null;
-    try { speechSynthesis.cancel(); } catch (e) {}
+    if (this.ok) { try { speechSynthesis.cancel(); } catch (e) {} }
     cb && cb();
   }
 };
@@ -153,6 +225,7 @@ export class Player {
     this.token = 0;
     this.playing = false;
     this.pos = 0;
+    clips.enabled = () => opts.getVoiceMode() !== 'tts';
   }
   load(episode) {
     this.stop();

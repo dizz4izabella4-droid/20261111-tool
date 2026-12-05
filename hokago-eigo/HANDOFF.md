@@ -60,3 +60,11 @@
 - `addons/voice-fix/`：一文ずつ試聴して読みを直すツール（自分のパソコンで動かす）。直した内容は `content/voice-fixes.json` に保存し、`build_voices.py` が読む。
 - `addons/text-to-voice/`：好きな英文を同じ声で読ませて MP3／WAV にする道具。公開サイトではブラウザの中で声を作る（`tts-worker.js`、配役は `voices.json` に写してある）。自分のパソコンでは `server.py`（画面）・`render.py`（コマンド）でも使える。ダウンロード用のサーバー版 `text-to-voice-server.zip` は `server-kit/make_kit.py` で作る（`render.py`・`server.py`・`index.html` を直したら作り直す）。`build_voices.py` の `VOICES`・`SPEED` を読むだけで、アプリ本体・`voice-fixes.json` は書き換えない。
 - アプリ側（`js/player.js` が clips.json を引く）はまだ組み込んでいない。
+
+## アプリの声（2026-12-05 組み込み）
+
+- 台詞・ヒント・参加・小窓の英文は、前もって作った声（`audio/c/*.mp3`、対応表 `audio/clips.json`）で鳴らす。表に無い文は端末の合成音声で読む。設定の「音声」を「端末の合成音声」にすると表を使わない。
+- 作り方：`python3 hokago-eigo/tools/build_voices.py --models <Kokoroモデルのフォルダ>`。**英文を足したり直したりしたら、必ず実行して audio/ もコミットする**（しないと、その文だけ端末の声になる）。配役は build_voices.py の `VOICES`。
+- 配役：あなた＝am_adam、ミオ＝af_bella 70％＋jf_alpha 30％、ソラ＝am_adam 70％＋af_heart 30％、ブラウン先生＝af_jessica。
+- 読みの手直しは `addons/voice-fix/`（直した内容は `content/voice-fixes.json`）。まだ手直しは入っていない。
+- 再生は `js/player.js` の `clips`（一つの audio 要素を使い回す。タップ中に無音を鳴らして iOS の再生許可を取る）。

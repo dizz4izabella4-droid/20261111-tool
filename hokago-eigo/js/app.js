@@ -1,6 +1,6 @@
 // 放課後えいご：画面とつなぎ。教材は content/ の JSON、記録は store.js、音は player.js。
 import * as S from './store.js';
-import { Player, tts } from './player.js';
+import { Player, tts, clips } from './player.js';
 import * as sfx from './sfx.js';
 import { sceneSVG, mioSVG } from './art.js';
 
@@ -24,6 +24,7 @@ async function boot() {
     D.map = await getJSON('content/map.json');
     D.chat = await getJSON('content/' + D.catalog.chat);
     D.episodes = await Promise.all(D.catalog.episodes.map(id => getJSON(`content/episodes/${id}.json`)));
+    await clips.load('audio/clips.json'); // 無くても動く（合成音声で読む）
   } catch (e) {
     view.innerHTML = `<div class="card"><b>教材を読み込めませんでした。</b><p class="sub">${location.protocol === 'file:' ? 'ファイルを直接開くと読み込めません。リポジトリ直下で <code>python3 -m http.server 8000</code> を起動し、http://localhost:8000/hokago-eigo/ を開いてください。' : esc(e.message)}</p></div>`;
     return;
@@ -564,7 +565,7 @@ function renderLog() {
       <div class="set-row">字幕 ${seg('subs', [['en', '英語'], ['enja', '英語＋日本語'], ['none', 'なし']])}</div>
       <div class="set-row">速さ ${seg('rate', [[1, 'ふつう'], [0.8, 'ゆっくり']])}</div>
       <div class="set-row">小窓（ミオ） ${seg('window', [[true, '表示'], [false, '隠す']])}</div>
-      <div class="set-row">音声 ${seg('voice', [['auto', '収録があれば収録'], ['tts', '合成音声のみ']])}</div>
+      <div class="set-row">音声 ${seg('voice', [['auto', 'アプリの声'], ['tts', '端末の合成音声']])}</div>
       <div class="set-row"><span>この端末の英語の声</span><span class="sub">${tts.ok ? `${tts.voices.length} 種類` : '合成音声が使えません'}</span></div>
       <div class="set-row"><span>声を試す</span><span class="row">${Object.entries(D.catalog.characters).map(([k, c]) => `<button class="btn s sm" data-act="say" data-text="Hi, I'm ${esc(c.en)}." data-sp="${k}">${esc(c.name)}</button>`).join('')}</span></div>
     </div>

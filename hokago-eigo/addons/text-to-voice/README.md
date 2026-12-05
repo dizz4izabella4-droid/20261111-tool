@@ -1,6 +1,6 @@
 # 読み上げ録音（text-to-voice）
 
-好きな英文を入れると、放課後えいごと同じ声（Kokoro-82M・同じ配合・同じ速さ）で読み上げて、録音データ（MP3 / WAV）にする道具です。
+好きな英文（日本語の文も可）を入れると、放課後えいごと同じ声（Kokoro-82M・同じ配合・同じ速さ）で読み上げて、録音データ（MP3 / WAV）にする道具です。
 使い方は2つあります。
 
 | | ブラウザだけで使う（公開サイト） | 自分のパソコンで server.py を起動 |
@@ -32,6 +32,8 @@
 
 公開ページの「サーバー版」リンク（`text-to-voice-server.zip`）を展開し、Mac は `start-mac.command`、Windows は `start-windows.bat` をダブルクリック。
 初回だけ `start.py` が作業環境（`.venv`）を作って部品（kokoro-onnx・soundfile・lameenc）を入れ、モデル（約 340MB）を `models/` にダウンロードします。必要なのは Python 3.10〜3.13 だけ（ffmpeg が無ければ MP3 は lameenc で作る。上限 160kbps）。
+Mac で「Apple は…検証できませんでした」と出たら（署名が無いため。Apple の公証はしていない）：ターミナルで `bash ~/Downloads/text-to-voice-server/start-mac.command`（別の場所なら `bash ` と打ってファイルを窓にドラッグ）して Enter（ターミナルから起動すれば止められない）。または「システム設定 → プライバシーとセキュリティ → このまま開く」で一度許可する。
+日本語の行は、`misaki[ja]`（fugashi＋unidic-lite の辞書。約 50MB）で音素にし、`voices.json` の `JA_VOICES` の声で読む。ブラウザ版は `ja/ja-g2p.js`（misaki の ja.py を JavaScript に写したもの。辞書は kuromoji.js の IPADIC、約 18MB を初回に読み込む）。
 詳しくは zip の中の `はじめに.txt`。zip は `server-kit/make_kit.py` で作ります（`render.py` などを直したら作り直す。`test_render.py` が古い zip を知らせます）。
 
 ## 用意するもの（server.py で使うとき。最初の一回）
@@ -119,7 +121,8 @@ python3 hokago-eigo/addons/text-to-voice/test_render.py
 | `server.py` | 画面用のサーバー（`POST /api/render`、`GET /api/config`） |
 | `index.html` | 画面（server.py が無ければブラウザ版で動く） |
 | `tts-worker.js` | ブラウザ版の声づくり（Web Worker。Kokoro をブラウザで動かす） |
-| `voices.json` | ブラウザ版・配布版が読む配役（`build_voices.py` の写し） |
+| `voices.json` | ブラウザ版・配布版が読む配役（`build_voices.py` の写し）と、日本語の行の声 `JA_VOICES` |
+| `ja/` | ブラウザ版の日本語の読み（`ja-g2p.js`、misaki の表 `hepburn.json`・単語表 `ja-words.txt.gz`。misaki は Apache-2.0） |
 | `server-kit/` | 配布用 zip の起動ファイル（`start.py`・`start-mac.command`・`start-windows.bat`・`はじめに.txt`）と、zip を作る `make_kit.py` |
 | `text-to-voice-server.zip` | 配布用（サーバー版）。モデルは入っていない |
 | `test_render.py` | 点検 |

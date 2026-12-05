@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 VENV = os.path.join(HERE, '.venv')
 MODELS = os.path.join(HERE, 'models')
 PORT = 8766
-PACKAGES = ['kokoro-onnx==0.6.1', 'soundfile', 'lameenc']
+PACKAGES = ['kokoro-onnx==0.6.1', 'soundfile', 'lameenc', 'misaki[ja]==0.7.4']   # misaki[ja] は日本語の読み（辞書 約50MB）
 BASE = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/'
 FILES = {'kokoro-v1.0.onnx': 300_000_000, 'voices-v1.0.bin': 25_000_000}   # 名前: おおよその最小サイズ（途中で切れた判定用）
 
@@ -34,14 +34,16 @@ def venv_python():
 def setup_venv():
     py = venv_python()
     ok = os.path.join(VENV, '.installed')
-    if os.path.isfile(ok):
+    want = '\n'.join(PACKAGES)
+    if os.path.isfile(ok) and open(ok, encoding='utf-8').read() == want:
         return py
     say('【初回の準備 1/2】部品を入れています（数分かかります）…')
     if not os.path.isfile(py):
         subprocess.check_call([sys.executable, '-m', 'venv', VENV])
     subprocess.check_call([py, '-m', 'pip', 'install', '--disable-pip-version-check', '-q', '--upgrade', 'pip'])
     subprocess.check_call([py, '-m', 'pip', 'install', '--disable-pip-version-check', *PACKAGES])
-    open(ok, 'w').close()
+    with open(ok, 'w', encoding='utf-8') as f:   # 部品の一覧を覚えておき、増えたら次の起動で入れ直す
+        f.write(want)
     return py
 
 

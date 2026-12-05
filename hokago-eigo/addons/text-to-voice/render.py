@@ -56,6 +56,13 @@ SPEED_RANGE = (0.6, 1.4)                               # 速さ（本番の速�
 MP3_BITRATES = ('48k', '64k', '96k', '128k', '192k')   # 48k はアプリの音声と同じ
 
 SPEAKERS = list(build_voices.VOICES)
+with open(os.path.join(HERE, 'voices.json'), encoding='utf-8') as _f:
+    JA_VOICES = json.load(_f).get('JA_VOICES', {})        # 日本語の行で使う声（英語の配役とは別）
+_JA = re.compile(r'[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff々〆ｦ-ﾟ]')
+
+
+def is_japanese(text):
+    return bool(_JA.search(text))
 _TAG = re.compile(r'^\s*(?:\[\s*([A-Za-z0-9_]+)\s*\]|([A-Za-z0-9_]+)\s*[:：])\s*(.*)$')
 
 
@@ -82,7 +89,7 @@ def parse_script(text, default_speaker='you'):
                 cur = sp
                 continue
         line = re.sub(r'\s+', ' ', line)
-        if not re.search(r'[A-Za-z0-9]', line):        # 記号だけの行は読めない
+        if not (re.search(r'[A-Za-z0-9]', line) or is_japanese(line)):   # 記号だけの行は読めない
             continue
         items.append({'speaker': sp, 'text': line, 'break': para})
         para = False
@@ -91,7 +98,7 @@ def parse_script(text, default_speaker='you'):
 
 def split_sentences(s):
     """長い行を文ごとに分ける（. ! ? の後ろの空白で切る）。"""
-    parts = [p.strip() for p in re.split(r'(?<=[.!?])\s+', s) if p.strip()]
+    parts = [p.strip() for p in re.split(r'(?<=[.!?])\s+|(?<=[。！？])', s) if p.strip()]
     out, buf = [], ''
     for p in parts:                                    # 短すぎる文は前とつなぐ
         buf = f'{buf} {p}'.strip() if len(buf) < 40 else (out.append(buf) or p)
@@ -107,7 +114,7 @@ class Engine:
         self.stub = stub
         self.lock = threading.Lock()
         self.k = None
-        self.styles = {}
+        self.styles, self.ja_styles = {}, {}
         if not stub:
             for n in ('kokoro-v1.0.onnx', 'voices-v1.0.bin'):
                 if not os.path.isfile(os.path.join(models, n)):
@@ -116,6 +123,22 @@ class Engine:
             self.k = Kokoro(os.path.join(models, 'kokoro-v1.0.onnx'), os.path.join(models, 'voices-v1.0.bin'))
             self.styles = {sp: sum(w * self.k.get_voice_style(n) for n, w in spec)
                            for sp, spec in build_voices.VOICES.items()}
+            self.ja_styles = {sp: sum(w * self.k.get_voice_style(n) for n, w in spec)
+                              for sp, spec in JA_VOICES.items()}
+        self.ja_g2p = None
+
+    def japanese(self, text):
+        """日本語の文 → 音素（misaki の JAG2P。初めて使うときに読み込む）。"""
+        if self.ja_g2p is None:
+            try:
+                from misaki import ja
+            except ImportError:
+                raise BadInput('日本語を読むには部品が要ります：pip install "misaki[ja]==0.7.4"')
+            self.ja_g2p = ja.JAG2P()
+        ph = self.ja_g2p(text)
+        if not ph.strip():
+            raise BadInput(f'読める音がありません：{text}')
+        return ph
 
     def create(self, speaker, text, fix, speed):
         """(音声 float32 の配列, サンプリング周波数)。build_voices.main() の合成部分と同じ分岐。"""
@@ -128,6 +151,10 @@ class Engine:
             t = np.arange(int(SR * sec)) / SR
             return (0.2 * np.sin(2 * math.pi * f * t)).astype('float32'), SR
         with self.lock:
+            if not fx.get('phonemes') and is_japanese(fx.get('sayAs') or text):
+                if speaker not in self.ja_styles:
+                    raise BadInput(f'日本語の声が決まっていません：{speaker}（voices.json の JA_VOICES）')
+                return self.k.create(self.japanese(fx.get('sayAs') or text), voice=self.ja_styles[speaker], speed=sp_, is_phonemes=True)
             if fx.get('phonemes'):
                 return self.k.create(fx['phonemes'], voice=self.styles[speaker], speed=sp_, is_phonemes=True)
             return self.k.create(fx.get('sayAs') or text, voice=self.styles[speaker], speed=sp_, lang='en-us')

@@ -86,6 +86,20 @@ class Synth(unittest.TestCase):
                 render.render(self.engine, **kw)
 
 
+class Japanese(unittest.TestCase):
+    def test_japanese_lines_are_read(self):
+        it = render.parse_script('こんにちは。\nmio: ありがとう！\n「」\n', 'you')
+        self.assertEqual([(i['speaker'], i['text']) for i in it], [('you', 'こんにちは。'), ('mio', 'ありがとう！')])
+        self.assertTrue(render.is_japanese('今日'))
+        self.assertFalse(render.is_japanese('Hello, Mio!'))
+
+    def test_japanese_sentences_split(self):
+        self.assertEqual(len(render.split_sentences('あ' * 50 + '。' + 'い' * 50 + '！' + 'う' * 50 + '。')), 3)
+
+    def test_every_speaker_has_a_japanese_voice(self):
+        self.assertEqual(set(render.JA_VOICES), set(render.SPEAKERS))
+
+
 class WebCopy(unittest.TestCase):
     """ブラウザ版（tts-worker.js）が読む voices.json が、build_voices.py の配役と同じか。"""
     def test_voices_json_matches_build_voices(self):

@@ -66,9 +66,16 @@
       <progress id="loadBar" max="1" value="0" hidden></progress>
       <span id="loadMsg"></span>
     </div>
-    <p style="margin:10px 0 0">もっと速く作りたいときは <a href="text-to-voice-server.zip" download>サーバー版（パソコンで動かす版・zip 約 30KB）</a> をダウンロード。展開して、Mac は <code>start-mac.command</code>、Windows は <code>start-windows.bat</code> をダブルクリック（Python 3.10〜3.13 が必要。初回にモデル約 340MB を自動でダウンロード）。</p>
+    <p style="margin:10px 0 0">もっと速く作りたいときは <a href="text-to-voice-server.zip" download>サーバー版（パソコンで動かす版・zip 約 30KB）</a> をダウンロード。展開して、Mac は <code>start-mac.command</code>、Windows は <code>start-windows.bat</code> をダブルクリック（Python 3.10〜3.13 が必要。初回にモデルなど約 400MB を自動でダウンロード）。</p>
+    <details style="margin:6px 0 0"><summary>Mac で「Apple は…検証できませんでした」と出て開けないとき</summary>
+      <p><b>やり方A（いちばん確実）</b>：「アプリケーション」→「ユーティリティ」→「ターミナル」を開き、次の1行を貼り付けて Enter（「ダウンロード」フォルダで展開した場合）。</p>
+      <pre>bash ~/Downloads/text-to-voice-server/start-mac.command</pre>
+      <p>別の場所で展開したときは、<code>bash</code> と打って空白を1つ入れ、<code>start-mac.command</code> をターミナルの窓にドラッグしてから Enter。次からも同じ手順で起動できます。</p>
+      <p><b>やり方B（一度だけ許可）</b>：警告は「完了」で閉じ、「システム設定」→「プライバシーとセキュリティ」を下へスクロールして、「start-mac.command はブロックされました」の横の「このまま開く」を押す（パスワードを入れて、もう一度「開く」）。次からはダブルクリックで開けます。</p>
+      <p>Windows で「Windows によって PC が保護されました」と出たら、「詳細情報」→「実行」。</p>
+    </details>
   </div>
-  <textarea id="text" spellcheck="false" placeholder="読ませたい英文を入れてください。&#10;行ごとに別の台詞として読み、間に無音を入れます。&#10;&#10;例：&#10;Hello! Nice to meet you.&#10;mio: Hi! I'm Mio."></textarea>
+  <textarea id="text" spellcheck="false" placeholder="読ませたい英文（日本語も可）を入れてください。&#10;行ごとに別の台詞として読み、間に無音を入れます。&#10;&#10;例：&#10;Hello! Nice to meet you.&#10;mio: Hi! I'm Mio.&#10;mio: 日本語の行は日本語の声で読みます。"></textarea>
   <div id="count" class="count">0 文字</div>
 
   <div class="opts">
@@ -98,12 +105,14 @@ mio: Nice to meet you.      ← 「話者名: 」を付けた行だけ、その�
 [sora] See you tomorrow.    ← 「[話者名] 」でもよい
 [brown]                     ← 話者名だけの行は、以降の行の話者を替える
 （空行）                    ← 段落の切れ目（無音が少し長くなる）</pre>
+    日本語の行（かな・漢字を含む行）は、自動で日本語の声で読みます（you=kumo、mio=alpha、sora=kumo と nezumi の混合、brown=gongitsune）。ブラウザ版は初めて日本語を読むときに辞書（約 18MB）を読み込みます。<br>
     話者名は you / mio / sora / brown。「Note: …」のようにほかの語で始まる行は、そのまま英文として読みます。<br>
     声はアプリと同じ（Kokoro-82M・同じ配合）。速さは、アプリの読みの速さに掛ける倍率です。MP3 の既定（48kbps）はアプリの音声と同じ。<br>
     ブラウザで声を作るときは、パソコン（Chrome・Edge・Safari の新しい版）を使ってください。1分の音声に数十秒〜数分かかります（端末の速さしだい）。スマホではメモリが足りずに止まることがあります。
   </details>
 </main>
 
+<script src="ja/ja-g2p.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 let cfg = null, last = null;   // last = {blob, url, name, segments, duration}
@@ -169,7 +178,7 @@ async function initWeb() {
   $('go').disabled = true;
   try {
     const v = await (await fetch('voices.json')).json();
-    web.voices = v.VOICES; web.baseSpeed = v.SPEED;
+    web.voices = v.VOICES; web.baseSpeed = v.SPEED; web.jaVoices = v.JA_VOICES || {};
   } catch (e) { setStatus('声の設定（voices.json）を読めません', true); return; }
   try {   // 読みの手直し（無くてよい）
     const r = await fetch('../../content/voice-fixes.json', { cache: 'no-store' });
@@ -223,7 +232,9 @@ async function loadModel() {
       m.type === 'audio' ? p.resolve(m.audio) : p.reject(new Error(m.error));
     }
   };
-  w.postMessage({ type: 'load', dtype, device, voices: web.voices });
+  const voices = { ...web.voices };
+  for (const [sp, spec] of Object.entries(web.jaVoices)) voices['ja:' + sp] = spec;   // 日本語の行の声
+  w.postMessage({ type: 'load', dtype, device, voices });
 }
 
 function failLoad(msg) {
@@ -233,13 +244,22 @@ function failLoad(msg) {
   setStatus('声を読み込めませんでした：' + msg + '（ネットにつながっているか、空き容量があるかを確かめて、もう一度押してください）', true);
 }
 
-function synthWeb(speaker, text, fix, speed) {
-  const id = ++web.seq;
+async function synthWeb(speaker, text, fix, speed) {
+  const id = ++web.seq, f = fix || {};
+  let phonemes = f.phonemes || '';
+  const say = f.sayAs || text;
+  if (!phonemes && JaG2P.isJapanese(say)) {   // 日本語の行：ここで音素にして、日本語の声で読む
+    if (!web.jaReady) setStatus('日本語の辞書を読み込み中…（初回だけ約 18MB）');
+    phonemes = await JaG2P.g2p(say);
+    web.jaReady = true;
+    if (!phonemes.trim()) throw new Error('読める音がありません：' + text);
+    if (!web.jaVoices[speaker]) throw new Error('日本語の声が決まっていません：' + speaker);
+    speaker = 'ja:' + speaker;
+  }
   return new Promise((resolve, reject) => {
     web.wait.set(id, { resolve, reject });
-    const f = fix || {};
     web.worker.postMessage({
-      type: 'synth', id, speaker, text: f.sayAs || text, phonemes: f.phonemes || '',
+      type: 'synth', id, speaker, text: say, phonemes,
       speed: web.baseSpeed * (f.speedScale || 1) * speed,
     });
   });
@@ -259,13 +279,13 @@ function parseScript(text, def) {
       if (!line) { cur = sp; continue; }
     }
     line = line.replace(/\s+/g, ' ');
-    if (!/[A-Za-z0-9]/.test(line)) continue;
+    if (!/[A-Za-z0-9]/.test(line) && !JaG2P.isJapanese(line)) continue;
     items.push({ speaker: sp, text: line, brk: para }); para = false;
   }
   return items;
 }
 function splitSentences(s) {   // render.py の split_sentences と同じ
-  const parts = s.split(/(?<=[.!?])\s+/).map(p => p.trim()).filter(Boolean), out = [];
+  const parts = s.split(/(?<=[.!?])\s+|(?<=[。！？])/).map(p => p.trim()).filter(Boolean), out = [];
   let buf = '';
   for (const p of parts) { if (buf.length < 40) buf = (buf + ' ' + p).trim(); else { out.push(buf); buf = p; } }
   if (buf) out.push(buf);

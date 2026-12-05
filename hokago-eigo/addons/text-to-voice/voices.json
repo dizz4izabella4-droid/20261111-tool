@@ -34,5 +34,36 @@
       ]
     ]
   },
-  "SPEED": 0.95
+  "SPEED": 0.95,
+  "JA_VOICES": {
+    "you": [
+      [
+        "jm_kumo",
+        1.0
+      ]
+    ],
+    "mio": [
+      [
+        "jf_alpha",
+        1.0
+      ]
+    ],
+    "sora": [
+      [
+        "jm_kumo",
+        0.7
+      ],
+      [
+        "jf_nezumi",
+        0.3
+      ]
+    ],
+    "brown": [
+      [
+        "jf_gongitsune",
+        1.0
+      ]
+    ]
+  },
+  "_note_ja": "日本語の行で使う声（Kokoro の日本語の声）。英語の配役とは別。2026-12-05 仮決め"
 }

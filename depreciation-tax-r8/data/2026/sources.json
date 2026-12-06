@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "sourceId": "ref0",
+      "title": "八戸市｜償却資産について",
+      "url": "https://www.city.hachinohe.aomori.jp/kurashi_tetsuzuki/zeikin/koteishisanzei/10201.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "ref1",
+      "title": "横浜市｜償却資産の申告の手引",
+      "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/jigyosya/tebiki/shou-tebiki.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "ref2",
+      "title": "横浜市｜令和8年度申告の手引（21〜23頁）",
+      "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/jigyosya/tebiki/shou-tebiki.files/tebiki2026.pdf#page=19",
+      "status": "official"
+    },
+    {
+      "sourceId": "ref3",
+      "title": "広島市｜少額の資産",
+      "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002293/1028148/1006331.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "ref4",
+      "title": "国税庁 No.5408｜少額減価償却資産の特例",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+      "status": "official"
+    },
+    {
+      "sourceId": "ref5",
+      "title": "神戸市｜固定資産税（償却資産）Q&A",
+      "url": "https://www.city.kobe.lg.jp/a03858/kurashi/tax/kotei/shokyakushisan/syokyaku_faq.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "ref6",
+      "title": "沼津市｜令和8年度 固定資産税の主な改正",
+      "url": "https://www.city.numazu.shizuoka.jp/kurashi/zei_hoken/shizei/topics/r8kaisei.htm",
+      "status": "official"
+    },
+    {
+      "sourceId": "ref7",
+      "title": "名古屋市｜固定資産税について",
+      "url": "https://www.city.nagoya.jp/kurashi/zeikin/1037356/1011931/1011932/1033971.html",
+      "status": "official"
+    }
+  ]
+}

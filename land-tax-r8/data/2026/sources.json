@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "sourceId": "ref0",
+      "title": "八戸市｜固定資産税の概要",
+      "url": "https://www.city.hachinohe.aomori.jp/soshikikarasagasu/shisanzeika/zeikin/1/4695.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "ref1",
+      "title": "指宿市｜年途中で土地を売った場合",
+      "url": "https://www.city.ibusuki.lg.jp/main/faq/zeikin/page002180.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "ref2",
+      "title": "福岡市｜土地に対する課税",
+      "url": "https://www.city.fukuoka.lg.jp/zaisei/zeisei/life/koteisisanzei/005.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "ref3",
+      "title": "大阪市｜宅地の評価の流れ",
+      "url": "https://www.city.osaka.lg.jp/zaisei/page/0000239723.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "ref4",
+      "title": "大阪市｜固定資産の評価替え",
+      "url": "https://www.city.osaka.lg.jp/zaisei/page/0000018669.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "ref5",
+      "title": "八戸市｜土地について",
+      "url": "https://www.city.hachinohe.aomori.jp/kurashi_tetsuzuki/zeikin/koteishisanzei/10202.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "ref6",
+      "title": "調布市｜建替え中の住宅用地の取扱い",
+      "url": "https://www.city.chofu.lg.jp/030020/p015006.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "ref7",
+      "title": "東京都主税局｜空家と住宅用地の特例",
+      "url": "https://www.tax.metro.tokyo.lg.jp/kazei/real_estate/kotei_tosi/tokuteiakiya",
+      "status": "official"
+    },
+    {
+      "sourceId": "ref8",
+      "title": "横浜市｜令和8年度 土地の税額計算の仕組み",
+      "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/koteishisan-toshikeikakuzei/koteishisan-toshikeikakuzei-shosai/tochishikumi.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "ref9",
+      "title": "つくば市｜課税明細書の見方",
+      "url": "https://www.city.tsukuba.lg.jp/kurashi/zeikin/shisan/27556.html",
+      "status": "official"
+    }
+  ]
+}

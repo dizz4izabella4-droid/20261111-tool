@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "taxYear": 2026,
+  "items": [
+    {
+      "title": "固定資産税（土地）の基礎学習（令和8年度）",
+      "fiscalYear": "令和8年度（2026年度）",
+      "assessmentDate": "2026年1月1日",
+      "storageKey": "landTaxR8.v1",
+      "rate": 0.014,
+      "exemptionThresholdYen": 300000,
+      "scope": "宅地と宅地に準じた商業地等を扱う、架空の研修町の教材です。",
+      "drillSources": [
+        [
+          "ref0",
+          "ref1",
+          "ref2"
+        ],
+        [
+          "ref2",
+          "ref3",
+          "ref4",
+          "ref5"
+        ],
+        [
+          "ref2",
+          "ref5",
+          "ref6",
+          "ref7"
+        ],
+        [
+          "ref5"
+        ],
+        [
+          "ref8"
+        ],
+        [
+          "ref0",
+          "ref8",
+          "ref9"
+        ]
+      ],
+      "drillTitles": [
+        "賦課期日と現況",
+        "評価と据置",
+        "住宅敷地と確認資料",
+        "面積と特例率",
+        "負担調整",
+        "通知と免税点"
+      ]
+    }
+  ]
+}

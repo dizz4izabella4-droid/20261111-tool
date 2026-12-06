@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "sourceId": "s1000",
+      "title": "国税庁 No.1000 所得税のしくみ",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1000.htm",
+      "status": "official"
+    },
+    {
+      "sourceId": "s1300",
+      "title": "国税庁 No.1300 所得の区分のあらまし",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1300.htm",
+      "status": "official"
+    },
+    {
+      "sourceId": "s2210",
+      "title": "国税庁 No.2210 必要経費の知識",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "status": "official"
+    },
+    {
+      "sourceId": "s1350",
+      "title": "国税庁 No.1350 事業所得の課税のしくみ(事業所得)",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm",
+      "status": "official"
+    },
+    {
+      "sourceId": "s1199",
+      "title": "国税庁 No.1199 基礎控除",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm",
+      "status": "official"
+    },
+    {
+      "sourceId": "s1410",
+      "title": "国税庁 No.1410 給与所得控除",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm",
+      "status": "official"
+    },
+    {
+      "sourceId": "s2260",
+      "title": "国税庁 No.2260 所得税の税率",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm",
+      "status": "official"
+    },
+    {
+      "sourceId": "s2020",
+      "title": "国税庁 No.2020 確定申告",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2020.htm",
+      "status": "official"
+    },
+    {
+      "sourceId": "sR8text",
+      "title": "国税庁 所得税のしくみ（令和8年）",
+      "url": "https://www.nta.go.jp/publication/pamph/koho/kurashi/html/01_1.htm",
+      "status": "official"
+    },
+    {
+      "sourceId": "sNencho",
+      "title": "国税庁 令和8年分年末調整のしかた（手順などの説明）",
+      "url": "https://www.nta.go.jp/users/gensen/nencho/index/shikata.htm",
+      "status": "official"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "sourceId": "r0",
+      "title": "さいたま市｜法人市民税の概要",
+      "url": "https://www.city.saitama.lg.jp/005/004/002/p002967.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "r1",
+      "title": "青森県｜法人県民税",
+      "url": "https://www.pref.aomori.lg.jp/soshiki/zaimu/zeimu/003_02houjinkenminzei.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "r2",
+      "title": "町田市｜法人市民税",
+      "url": "https://www.city.machida.tokyo.jp/kurashi/tax/hojin/hojin01.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "r3",
+      "title": "京都市｜法人市民税",
+      "url": "https://www.city.kyoto.lg.jp/gyozai/page/0000173150.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "r4",
+      "title": "名古屋市｜法人市民税の申告Q&A",
+      "url": "https://www.city.nagoya.jp/kurashi/zeikin/1035069/1012012/1012038/1012039.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "r5",
+      "title": "八戸市｜法人市民税",
+      "url": "https://www.city.hachinohe.aomori.jp/soshikikarasagasu/juminzeika/zeikin/4/4691.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "r6",
+      "title": "国税庁｜防衛特別法人税",
+      "url": "https://www.e-tax.nta.go.jp/topics/2026/topics_20260417.htm",
+      "status": "official"
+    },
+    {
+      "sourceId": "r7",
+      "title": "滋賀県｜法人県民税・法人事業税",
+      "url": "https://www.pref.shiga.lg.jp/bg00/1714.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "r8",
+      "title": "大阪府｜分割基準",
+      "url": "https://www.pref.osaka.lg.jp/o050040/zei/alacarte/bunnkatukijunn.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "r9",
+      "title": "横浜市｜法人市民税",
+      "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/jigyosya/shizei/hojin/houjin.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "r10",
+      "title": "八戸市｜法人市民税Q&A",
+      "url": "https://www.city.hachinohe.aomori.jp/soshikikarasagasu/juminzeika/zeikin/4/2012.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "r11",
+      "title": "豊田市｜法人市民税の申告と納税",
+      "url": "https://www.city.toyota.aichi.jp/sangyo/jigyogomi/zeikin/1073874/1004292.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "r12",
+      "title": "国税庁｜令和8年版 法人税のあらまし",
+      "url": "https://www.nta.go.jp/publication/pamph/hojin/aramashi2026/pdf/01.pdf#page=19",
+      "status": "official"
+    }
+  ]
+}

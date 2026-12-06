@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "taxYear": 2026,
+  "items": [
+    {
+      "title": "固定資産税（家屋）の基礎学習（令和8年度）",
+      "fiscalYear": "令和8年度（2026年度）",
+      "assessmentDate": "2026年1月1日",
+      "storageKey": "houseTaxR8.v1",
+      "scope": "家屋の税務研修・架空資料。土地、償却資産、都市計画税、不動産取得税は範囲外です。",
+      "comparison": [
+        "令和8年4月1日以降に新築した住宅の面積要件は40〜240㎡。本教材の令和8年度の事例には使いません。",
+        "令和9年度の家屋の免税点は30万円。令和8年度は20万円です。"
+      ],
+      "drillSources": [
+        [
+          "uji"
+        ],
+        [
+          "matsudo",
+          "yamato",
+          "ota"
+        ],
+        [
+          "survey"
+        ],
+        [
+          "kitakyushu",
+          "osaka"
+        ],
+        [
+          "nagoya"
+        ],
+        [
+          "saitama",
+          "mlit",
+          "reduction"
+        ]
+      ]
+    }
+  ]
+}

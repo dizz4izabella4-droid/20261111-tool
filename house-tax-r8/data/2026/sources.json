@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "sourceId": "uji",
+      "title": "宇治市｜家屋とは",
+      "url": "https://www.city.uji.kyoto.jp/soshiki/44/4479.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "matsudo",
+      "title": "松戸市｜固定資産税Q&A",
+      "url": "https://www.city.matsudo.chiba.jp/kurashi/zeikin_top/kotei/qa.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "yamato",
+      "title": "東大和市｜家屋の滅失時期",
+      "url": "https://www.city.higashiyamato.lg.jp/faq/zei/1005920/1005927.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "ota",
+      "title": "太田市｜固定資産税等に係るQ&A",
+      "url": "https://www.city.ota.gunma.jp/page/1021493.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "survey",
+      "title": "八戸市｜新築家屋の建築主の皆さまへ",
+      "url": "https://www.city.hachinohe.aomori.jp/kurashi_tetsuzuki/zeikin/koteishisanzei/21806.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "kitakyushu",
+      "title": "北九州市｜固定資産（家屋）の評価について",
+      "url": "https://www.city.kitakyushu.lg.jp/contents/26001063.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "osaka",
+      "title": "大阪市｜固定資産の評価替え",
+      "url": "https://www.city.osaka.lg.jp/zaisei/page/0000018669.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "nagoya",
+      "title": "名古屋市｜固定資産税について",
+      "url": "https://www.city.nagoya.jp/kurashi/zeikin/1037356/1011931/1011932/1033971.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "saitama",
+      "title": "さいたま市｜家屋の固定資産税の減額措置",
+      "url": "https://www.city.saitama.lg.jp/001/153/004/002/002/003/p007151.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "mlit",
+      "title": "国土交通省｜新築住宅に係る税額の減額措置",
+      "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk2_000021.html",
+      "status": "official"
+    },
+    {
+      "sourceId": "reduction",
+      "title": "八戸市｜家屋について",
+      "url": "https://www.city.hachinohe.aomori.jp/kurashi_tetsuzuki/zeikin/koteishisanzei/9676.html",
+      "status": "official"
+    }
+  ]
+}

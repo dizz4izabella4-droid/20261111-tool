@@ -1,0 +1,1487 @@
+{
+  "count" : 280,
+  "categories" : [
+    {
+      "label" : "基本",
+      "id" : "base"
+    },
+    {
+      "id" : "morning",
+      "label" : "朝・登校"
+    },
+    {
+      "id" : "afterschool",
+      "label" : "放課後"
+    },
+    {
+      "label" : "ギター",
+      "id" : "guitar"
+    },
+    {
+      "id" : "music_genre",
+      "label" : "音楽・リズム"
+    },
+    {
+      "id" : "study",
+      "label" : "英語・学習"
+    },
+    {
+      "label" : "ほめる・祝福",
+      "id" : "praise"
+    },
+    {
+      "id" : "laugh",
+      "label" : "笑い・上機嫌"
+    },
+    {
+      "id" : "shy_love",
+      "label" : "照れ・なかよし"
+    },
+    {
+      "id" : "trouble",
+      "label" : "あわて・困り"
+    },
+    {
+      "label" : "疑問・きょとん",
+      "id" : "question"
+    },
+    {
+      "label" : "元気・アクション",
+      "id" : "energy"
+    },
+    {
+      "id" : "calm",
+      "label" : "おだやか・休憩"
+    },
+    {
+      "label" : "眠い・夜",
+      "id" : "sleepy"
+    },
+    {
+      "id" : "season",
+      "label" : "季節・天気"
+    },
+    {
+      "id" : "snack",
+      "label" : "おやつ・グルメ"
+    },
+    {
+      "id" : "stage",
+      "label" : "文化祭・ステージ"
+    },
+    {
+      "label" : "友だち・先生",
+      "id" : "teacher_friends"
+    },
+    {
+      "label" : "あいづち・反応",
+      "id" : "reaction"
+    },
+    {
+      "id" : "special",
+      "label" : "スペシャル"
+    }
+  ],
+  "faces" : [
+    {
+      "label" : "待機",
+      "id" : "idle",
+      "cat" : "base"
+    },
+    {
+      "cat" : "base",
+      "label" : "おしゃべり",
+      "id" : "talk"
+    },
+    {
+      "cat" : "base",
+      "id" : "smile",
+      "label" : "笑顔"
+    },
+    {
+      "id" : "surprised",
+      "cat" : "base",
+      "label" : "びっくり"
+    },
+    {
+      "id" : "shy",
+      "cat" : "base",
+      "label" : "照れ"
+    },
+    {
+      "label" : "聞く",
+      "id" : "listen",
+      "cat" : "base"
+    },
+    {
+      "id" : "music",
+      "label" : "音楽",
+      "cat" : "base"
+    },
+    {
+      "cat" : "base",
+      "label" : "大喜び",
+      "id" : "happy"
+    },
+    {
+      "label" : "きょとん",
+      "id" : "curious",
+      "cat" : "base"
+    },
+    {
+      "label" : "応援",
+      "id" : "cheer",
+      "cat" : "base"
+    },
+    {
+      "label" : "眠い",
+      "cat" : "base",
+      "id" : "sleepy"
+    },
+    {
+      "cat" : "base",
+      "label" : "あわてる",
+      "id" : "flustered"
+    },
+    {
+      "cat" : "base",
+      "label" : "あいさつ",
+      "id" : "greet"
+    },
+    {
+      "cat" : "base",
+      "label" : "励まし",
+      "id" : "encourage"
+    },
+    {
+      "label" : "おはよう！",
+      "id" : "morning_hi",
+      "cat" : "morning"
+    },
+    {
+      "id" : "morning_fresh",
+      "label" : "すがすがしい朝",
+      "cat" : "morning"
+    },
+    {
+      "cat" : "morning",
+      "label" : "朝ねむい",
+      "id" : "morning_sleepy"
+    },
+    {
+      "cat" : "morning",
+      "id" : "morning_dash",
+      "label" : "急いで登校"
+    },
+    {
+      "label" : "朝から笑顔",
+      "id" : "morning_smile",
+      "cat" : "morning"
+    },
+    {
+      "label" : "朝の鼻歌",
+      "id" : "morning_hum",
+      "cat" : "morning"
+    },
+    {
+      "id" : "morning_ready",
+      "label" : "今日もがんばろう",
+      "cat" : "morning"
+    },
+    {
+      "id" : "morning_breeze",
+      "cat" : "morning",
+      "label" : "朝の風"
+    },
+    {
+      "label" : "朝のおしゃべり",
+      "id" : "morning_chat",
+      "cat" : "morning"
+    },
+    {
+      "label" : "あっ遅刻！？",
+      "cat" : "morning",
+      "id" : "morning_surprise"
+    },
+    {
+      "cat" : "morning",
+      "label" : "おはよう…",
+      "id" : "morning_shy"
+    },
+    {
+      "id" : "morning_nod",
+      "cat" : "morning",
+      "label" : "朝のあいさつ"
+    },
+    {
+      "id" : "morning_shine",
+      "cat" : "morning",
+      "label" : "キラキラの朝"
+    },
+    {
+      "id" : "morning_walk",
+      "cat" : "morning",
+      "label" : "てくてく登校"
+    },
+    {
+      "id" : "after_bell",
+      "label" : "チャイムが鳴った！",
+      "cat" : "afterschool"
+    },
+    {
+      "cat" : "afterschool",
+      "label" : "音楽室へダッシュ",
+      "id" : "after_dash"
+    },
+    {
+      "label" : "ほっと一息",
+      "id" : "after_chill",
+      "cat" : "afterschool"
+    },
+    {
+      "id" : "after_sunset",
+      "cat" : "afterschool",
+      "label" : "夕焼けの教室"
+    },
+    {
+      "id" : "after_plan",
+      "cat" : "afterschool",
+      "label" : "放課後の予定"
+    },
+    {
+      "id" : "after_fun",
+      "cat" : "afterschool",
+      "label" : "放課後たのしい"
+    },
+    {
+      "id" : "after_wait",
+      "cat" : "afterschool",
+      "label" : "キミを待ってたよ"
+    },
+    {
+      "label" : "もう5時だ！",
+      "id" : "after_hurry",
+      "cat" : "afterschool"
+    },
+    {
+      "label" : "また明日ね",
+      "cat" : "afterschool",
+      "id" : "after_bye"
+    },
+    {
+      "id" : "after_room",
+      "cat" : "afterschool",
+      "label" : "放課後の音楽室"
+    },
+    {
+      "cat" : "afterschool",
+      "id" : "after_talk",
+      "label" : "放課後トーク"
+    },
+    {
+      "cat" : "afterschool",
+      "label" : "きれいな空",
+      "id" : "after_sky"
+    },
+    {
+      "id" : "after_tired",
+      "label" : "練習おつかれ",
+      "cat" : "afterschool"
+    },
+    {
+      "cat" : "afterschool",
+      "id" : "after_spark",
+      "label" : "放課後最高！"
+    },
+    {
+      "id" : "guitar_tune",
+      "cat" : "guitar",
+      "label" : "チューニング中"
+    },
+    {
+      "cat" : "guitar",
+      "label" : "ジャラーン♪",
+      "id" : "guitar_strum"
+    },
+    {
+      "cat" : "guitar",
+      "id" : "guitar_chord",
+      "label" : "コードを練習"
+    },
+    {
+      "cat" : "guitar",
+      "id" : "guitar_solo",
+      "label" : "ギターソロ！"
+    },
+    {
+      "label" : "ピックどこ？",
+      "cat" : "guitar",
+      "id" : "guitar_pick"
+    },
+    {
+      "label" : "一緒に弾こう",
+      "cat" : "guitar",
+      "id" : "guitar_duet"
+    },
+    {
+      "cat" : "guitar",
+      "label" : "速弾きチャレンジ",
+      "id" : "guitar_fast"
+    },
+    {
+      "id" : "guitar_slow",
+      "cat" : "guitar",
+      "label" : "ゆっくり弾くよ"
+    },
+    {
+      "id" : "guitar_love",
+      "cat" : "guitar",
+      "label" : "ギター大好き"
+    },
+    {
+      "label" : "新しいフレーズ",
+      "id" : "guitar_new",
+      "cat" : "guitar"
+    },
+    {
+      "label" : "あっ音はずれた",
+      "cat" : "guitar",
+      "id" : "guitar_mistake"
+    },
+    {
+      "cat" : "guitar",
+      "label" : "いい音だね！",
+      "id" : "guitar_nice"
+    },
+    {
+      "cat" : "guitar",
+      "id" : "guitar_case",
+      "label" : "ギターケース"
+    },
+    {
+      "id" : "guitar_jam",
+      "cat" : "guitar",
+      "label" : "セッションしよう"
+    },
+    {
+      "cat" : "music_genre",
+      "id" : "rock_beat",
+      "label" : "ロックにノる！"
+    },
+    {
+      "label" : "ポップで軽快",
+      "id" : "pop_groove",
+      "cat" : "music_genre"
+    },
+    {
+      "id" : "tempo_fast",
+      "cat" : "music_genre",
+      "label" : "テンポアップ！"
+    },
+    {
+      "cat" : "music_genre",
+      "label" : "スローバラード",
+      "id" : "tempo_slow"
+    },
+    {
+      "id" : "encore",
+      "cat" : "music_genre",
+      "label" : "アンコール！"
+    },
+    {
+      "id" : "melody",
+      "cat" : "music_genre",
+      "label" : "きれいなメロディ"
+    },
+    {
+      "id" : "drum_beat",
+      "cat" : "music_genre",
+      "label" : "ドラムと合わせる"
+    },
+    {
+      "label" : "口ずさむ",
+      "cat" : "music_genre",
+      "id" : "sing_song"
+    },
+    {
+      "label" : "スマホで聴く",
+      "id" : "headphones",
+      "cat" : "music_genre"
+    },
+    {
+      "label" : "ボリューム全開",
+      "id" : "volume_up",
+      "cat" : "music_genre"
+    },
+    {
+      "id" : "harmony",
+      "cat" : "music_genre",
+      "label" : "ハモりバッチリ"
+    },
+    {
+      "id" : "rhythm_tap",
+      "cat" : "music_genre",
+      "label" : "リズム刻む"
+    },
+    {
+      "cat" : "music_genre",
+      "id" : "music_magic",
+      "label" : "音楽の魔法"
+    },
+    {
+      "label" : "演奏フィニッシュ",
+      "cat" : "music_genre",
+      "id" : "song_end"
+    },
+    {
+      "cat" : "study",
+      "label" : "うーん、なんだっけ",
+      "id" : "think_deep"
+    },
+    {
+      "label" : "あっ、わかった！",
+      "id" : "aha_moment",
+      "cat" : "study"
+    },
+    {
+      "id" : "memo_write",
+      "label" : "メモメモ…",
+      "cat" : "study"
+    },
+    {
+      "label" : "ゆっくり読むよ",
+      "id" : "read_word",
+      "cat" : "study"
+    },
+    {
+      "id" : "repeat_after",
+      "label" : "くり返してみよう",
+      "cat" : "study"
+    },
+    {
+      "cat" : "study",
+      "label" : "おぼえた！",
+      "id" : "memorize"
+    },
+    {
+      "label" : "英語たのしい！",
+      "cat" : "study",
+      "id" : "english_fun"
+    },
+    {
+      "id" : "grammar_check",
+      "cat" : "study",
+      "label" : "文の形をチェック"
+    },
+    {
+      "id" : "listen_careful",
+      "label" : "よく聞いてみよう",
+      "cat" : "study"
+    },
+    {
+      "id" : "dictionary",
+      "cat" : "study",
+      "label" : "意味を調べる"
+    },
+    {
+      "id" : "quiz_ready",
+      "cat" : "study",
+      "label" : "クイズに挑戦！"
+    },
+    {
+      "label" : "大正解！",
+      "cat" : "study",
+      "id" : "correct_ans"
+    },
+    {
+      "id" : "almost_there",
+      "cat" : "study",
+      "label" : "もうちょっと！"
+    },
+    {
+      "id" : "study_done",
+      "label" : "きょうの勉強完了",
+      "cat" : "study"
+    },
+    {
+      "cat" : "praise",
+      "label" : "すごいすごい！",
+      "id" : "great_job"
+    },
+    {
+      "cat" : "praise",
+      "label" : "ナイスファイト！",
+      "id" : "nice_try"
+    },
+    {
+      "id" : "you_can_do",
+      "label" : "キミならできる！",
+      "cat" : "praise"
+    },
+    {
+      "cat" : "praise",
+      "label" : "最高だね！",
+      "id" : "awesome"
+    },
+    {
+      "cat" : "praise",
+      "id" : "clap_clap",
+      "label" : "パチパチパチ！"
+    },
+    {
+      "id" : "star_get",
+      "cat" : "praise",
+      "label" : "スター獲得！"
+    },
+    {
+      "id" : "proud_of_you",
+      "cat" : "praise",
+      "label" : "さすがだね！"
+    },
+    {
+      "cat" : "praise",
+      "id" : "keep_going",
+      "label" : "その調子！"
+    },
+    {
+      "id" : "level_up",
+      "cat" : "praise",
+      "label" : "レベルアップ！"
+    },
+    {
+      "label" : "いい発音！",
+      "cat" : "praise",
+      "id" : "good_voice"
+    },
+    {
+      "label" : "助かったよ！",
+      "id" : "helpful",
+      "cat" : "praise"
+    },
+    {
+      "label" : "パーフェクト！",
+      "id" : "perfect",
+      "cat" : "praise"
+    },
+    {
+      "id" : "smart",
+      "cat" : "praise",
+      "label" : "かしこい！"
+    },
+    {
+      "label" : "やったね！",
+      "id" : "high_score",
+      "cat" : "praise"
+    },
+    {
+      "id" : "giggle",
+      "cat" : "laugh",
+      "label" : "くすくす"
+    },
+    {
+      "label" : "あははは！",
+      "id" : "big_laugh",
+      "cat" : "laugh"
+    },
+    {
+      "cat" : "laugh",
+      "id" : "grin",
+      "label" : "にっこり"
+    },
+    {
+      "cat" : "laugh",
+      "id" : "wink_vibe",
+      "label" : "いい感じ♪"
+    },
+    {
+      "label" : "わくわく！",
+      "id" : "excited",
+      "cat" : "laugh"
+    },
+    {
+      "label" : "きらきら笑顔",
+      "id" : "sparkle_joy",
+      "cat" : "laugh"
+    },
+    {
+      "id" : "happy_dance",
+      "cat" : "laugh",
+      "label" : "ルンルン気分"
+    },
+    {
+      "cat" : "laugh",
+      "label" : "うんうん（笑顔）",
+      "id" : "smile_nod"
+    },
+    {
+      "label" : "あはは、いいよ！",
+      "id" : "haha_ok",
+      "cat" : "laugh"
+    },
+    {
+      "cat" : "laugh",
+      "id" : "bright_smile",
+      "label" : "まぶしい笑顔"
+    },
+    {
+      "label" : "いたずら笑顔",
+      "cat" : "laugh",
+      "id" : "playful"
+    },
+    {
+      "cat" : "laugh",
+      "label" : "ごきげん",
+      "id" : "cheerful"
+    },
+    {
+      "label" : "ぴょんぴょん",
+      "id" : "joy_bounce",
+      "cat" : "laugh"
+    },
+    {
+      "label" : "ほっこり笑い",
+      "id" : "warm_laugh",
+      "cat" : "laugh"
+    },
+    {
+      "cat" : "shy_love",
+      "label" : "ぽっ…",
+      "id" : "blush_soft"
+    },
+    {
+      "cat" : "shy_love",
+      "id" : "heart_pop",
+      "label" : "きゅん！"
+    },
+    {
+      "cat" : "shy_love",
+      "label" : "ふわふわハート",
+      "id" : "heart_float"
+    },
+    {
+      "cat" : "shy_love",
+      "label" : "ありがとう…！",
+      "id" : "thank_you"
+    },
+    {
+      "label" : "信じてるよ",
+      "cat" : "shy_love",
+      "id" : "trust"
+    },
+    {
+      "cat" : "shy_love",
+      "id" : "best_friend",
+      "label" : "大親友！"
+    },
+    {
+      "id" : "shy_laugh",
+      "cat" : "shy_love",
+      "label" : "えへへ…"
+    },
+    {
+      "id" : "secret_talk",
+      "cat" : "shy_love",
+      "label" : "ここだけの話"
+    },
+    {
+      "label" : "会えてうれしい",
+      "id" : "glad_to_see",
+      "cat" : "shy_love"
+    },
+    {
+      "id" : "kind_heart",
+      "cat" : "shy_love",
+      "label" : "やさしいね"
+    },
+    {
+      "cat" : "shy_love",
+      "id" : "shy_ask",
+      "label" : "おねがい…"
+    },
+    {
+      "label" : "ずっと一緒",
+      "id" : "together",
+      "cat" : "shy_love"
+    },
+    {
+      "cat" : "shy_love",
+      "label" : "待ってたんだ",
+      "id" : "miss_you"
+    },
+    {
+      "id" : "love_music",
+      "cat" : "shy_love",
+      "label" : "音楽とキミ"
+    },
+    {
+      "id" : "oops",
+      "cat" : "trouble",
+      "label" : "しまった！"
+    },
+    {
+      "cat" : "trouble",
+      "id" : "forgot",
+      "label" : "忘れちゃった！"
+    },
+    {
+      "label" : "ピックがない！",
+      "id" : "lost_pick",
+      "cat" : "trouble"
+    },
+    {
+      "id" : "dizzy",
+      "label" : "目がまわる〜",
+      "cat" : "trouble"
+    },
+    {
+      "label" : "たじたじ…",
+      "cat" : "trouble",
+      "id" : "sweat_drop"
+    },
+    {
+      "label" : "あわわわ",
+      "cat" : "trouble",
+      "id" : "uh_oh"
+    },
+    {
+      "label" : "どうしよう！？",
+      "cat" : "trouble",
+      "id" : "panic"
+    },
+    {
+      "cat" : "trouble",
+      "label" : "見つからない…",
+      "id" : "cant_find"
+    },
+    {
+      "id" : "cold_sweat",
+      "label" : "ひやっ",
+      "cat" : "trouble"
+    },
+    {
+      "id" : "sorry_late",
+      "label" : "ごめん遅れた！",
+      "cat" : "trouble"
+    },
+    {
+      "label" : "弦が切れそう",
+      "id" : "broken_string",
+      "cat" : "trouble"
+    },
+    {
+      "id" : "nervous",
+      "cat" : "trouble",
+      "label" : "ドキドキする"
+    },
+    {
+      "cat" : "trouble",
+      "label" : "雨に降られた",
+      "id" : "rain_caught"
+    },
+    {
+      "cat" : "trouble",
+      "id" : "bummer",
+      "label" : "ざんねん…"
+    },
+    {
+      "label" : "えっ？",
+      "cat" : "question",
+      "id" : "huh"
+    },
+    {
+      "id" : "what_is_it",
+      "cat" : "question",
+      "label" : "これなあに？"
+    },
+    {
+      "cat" : "question",
+      "label" : "なんでだろう？",
+      "id" : "why"
+    },
+    {
+      "id" : "where",
+      "label" : "どこかな？",
+      "cat" : "question"
+    },
+    {
+      "cat" : "question",
+      "label" : "だれのこと？",
+      "id" : "who"
+    },
+    {
+      "label" : "ふむふむ…",
+      "id" : "listening_close",
+      "cat" : "question"
+    },
+    {
+      "cat" : "question",
+      "label" : "ほんとに！？",
+      "id" : "really"
+    },
+    {
+      "id" : "when_time",
+      "label" : "何時にする？",
+      "cat" : "question"
+    },
+    {
+      "cat" : "question",
+      "label" : "どっちが好き？",
+      "id" : "which_one"
+    },
+    {
+      "cat" : "question",
+      "label" : "やっていい？",
+      "id" : "can_i"
+    },
+    {
+      "cat" : "question",
+      "label" : "お願いできる？",
+      "id" : "can_you"
+    },
+    {
+      "label" : "どうだった？",
+      "cat" : "question",
+      "id" : "how_was_it"
+    },
+    {
+      "cat" : "question",
+      "label" : "教えて！",
+      "id" : "tell_me"
+    },
+    {
+      "label" : "興味しんしん",
+      "cat" : "question",
+      "id" : "curious_big"
+    },
+    {
+      "id" : "jump_high",
+      "label" : "大ジャンプ！",
+      "cat" : "energy"
+    },
+    {
+      "label" : "弾むよ〜！",
+      "cat" : "energy",
+      "id" : "bounce"
+    },
+    {
+      "cat" : "energy",
+      "label" : "うーん、伸び！",
+      "id" : "stretch"
+    },
+    {
+      "cat" : "energy",
+      "label" : "よーいドン！",
+      "id" : "ready_go"
+    },
+    {
+      "label" : "全力疾走！",
+      "id" : "dash",
+      "cat" : "energy"
+    },
+    {
+      "id" : "victory",
+      "label" : "やったー勝利！",
+      "cat" : "energy"
+    },
+    {
+      "label" : "パワー満タン！",
+      "cat" : "energy",
+      "id" : "power_up"
+    },
+    {
+      "cat" : "energy",
+      "label" : "くるっとステップ",
+      "id" : "spin_vibe"
+    },
+    {
+      "id" : "fist_pump",
+      "cat" : "energy",
+      "label" : "よっしゃ！"
+    },
+    {
+      "id" : "go_ahead",
+      "cat" : "energy",
+      "label" : "いってみよう！"
+    },
+    {
+      "id" : "active_nod",
+      "label" : "まかせて！",
+      "cat" : "energy"
+    },
+    {
+      "cat" : "energy",
+      "label" : "元気いっぱい",
+      "id" : "full_energy"
+    },
+    {
+      "id" : "lets_go",
+      "cat" : "energy",
+      "label" : "レッツゴー！"
+    },
+    {
+      "cat" : "energy",
+      "label" : "バンザーイ！",
+      "id" : "hurray"
+    },
+    {
+      "cat" : "calm",
+      "id" : "deep_breath",
+      "label" : "深呼吸…"
+    },
+    {
+      "label" : "ティータイム",
+      "cat" : "calm",
+      "id" : "tea_time"
+    },
+    {
+      "id" : "daydream",
+      "cat" : "calm",
+      "label" : "ぼんやり空想"
+    },
+    {
+      "cat" : "calm",
+      "id" : "peaceful",
+      "label" : "のんびり〜"
+    },
+    {
+      "cat" : "calm",
+      "label" : "鼻歌ふふん♪",
+      "id" : "hum_song"
+    },
+    {
+      "label" : "やさしい相槌",
+      "id" : "soft_nod",
+      "cat" : "calm"
+    },
+    {
+      "cat" : "calm",
+      "label" : "窓の外を見る",
+      "id" : "window_view"
+    },
+    {
+      "cat" : "calm",
+      "id" : "gentle_smile",
+      "label" : "おだやかな笑顔"
+    },
+    {
+      "label" : "ベンチで休憩",
+      "id" : "rest_bench",
+      "cat" : "calm"
+    },
+    {
+      "label" : "クールダウン",
+      "cat" : "calm",
+      "id" : "cool_down"
+    },
+    {
+      "label" : "静かに読む",
+      "id" : "quiet_read",
+      "cat" : "calm"
+    },
+    {
+      "cat" : "calm",
+      "id" : "slow_blink",
+      "label" : "まったり"
+    },
+    {
+      "id" : "warm_sun",
+      "cat" : "calm",
+      "label" : "ぽかぽか"
+    },
+    {
+      "cat" : "calm",
+      "id" : "serene",
+      "label" : "やすらぎ"
+    },
+    {
+      "cat" : "sleepy",
+      "label" : "ふぁ〜あ…",
+      "id" : "yawn"
+    },
+    {
+      "cat" : "sleepy",
+      "label" : "こっくりこっくり",
+      "id" : "doze"
+    },
+    {
+      "id" : "nod_off",
+      "label" : "うつらうつら",
+      "cat" : "sleepy"
+    },
+    {
+      "id" : "goodnight",
+      "label" : "おやすみ〜",
+      "cat" : "sleepy"
+    },
+    {
+      "label" : "ねむいけど笑顔",
+      "id" : "tired_smile",
+      "cat" : "sleepy"
+    },
+    {
+      "label" : "月あかり",
+      "cat" : "sleepy",
+      "id" : "moonlight"
+    },
+    {
+      "id" : "late_night",
+      "cat" : "sleepy",
+      "label" : "夜ふかし？"
+    },
+    {
+      "cat" : "sleepy",
+      "id" : "sleepy_talk",
+      "label" : "むにゃむにゃ"
+    },
+    {
+      "label" : "午後の眠気",
+      "id" : "afternoon_nap",
+      "cat" : "sleepy"
+    },
+    {
+      "cat" : "sleepy",
+      "id" : "sleepy_music",
+      "label" : "子守唄みたい"
+    },
+    {
+      "id" : "bedtime",
+      "cat" : "sleepy",
+      "label" : "そろそろ寝よう"
+    },
+    {
+      "id" : "wake_up",
+      "cat" : "sleepy",
+      "label" : "ハッ、起きてる！"
+    },
+    {
+      "cat" : "sleepy",
+      "label" : "いい夢みそう",
+      "id" : "dreaming"
+    },
+    {
+      "id" : "night_star",
+      "cat" : "sleepy",
+      "label" : "星がきれい"
+    },
+    {
+      "id" : "sunny_day",
+      "label" : "快晴！",
+      "cat" : "season"
+    },
+    {
+      "id" : "rainy_room",
+      "cat" : "season",
+      "label" : "雨の日の音楽室"
+    },
+    {
+      "label" : "桜が舞う春",
+      "id" : "sakura_wind",
+      "cat" : "season"
+    },
+    {
+      "cat" : "season",
+      "label" : "あつい〜！",
+      "id" : "summer_hot"
+    },
+    {
+      "cat" : "season",
+      "id" : "autumn_leaf",
+      "label" : "秋のかぜ"
+    },
+    {
+      "label" : "冬はあたたかく",
+      "cat" : "season",
+      "id" : "winter_warm"
+    },
+    {
+      "label" : "雨あがりの虹",
+      "cat" : "season",
+      "id" : "rainbow_after"
+    },
+    {
+      "id" : "snow_joy",
+      "cat" : "season",
+      "label" : "雪だー！"
+    },
+    {
+      "label" : "雷びっくり！",
+      "id" : "thunder_eek",
+      "cat" : "season"
+    },
+    {
+      "id" : "windy",
+      "cat" : "season",
+      "label" : "風がつよい！"
+    },
+    {
+      "cat" : "season",
+      "label" : "雲をながめる",
+      "id" : "cloud_watch"
+    },
+    {
+      "id" : "starry_sky",
+      "cat" : "season",
+      "label" : "満天の星空"
+    },
+    {
+      "cat" : "season",
+      "id" : "spring_start",
+      "label" : "新学期スタート"
+    },
+    {
+      "id" : "evening_glow",
+      "cat" : "season",
+      "label" : "きれいな夕焼け"
+    },
+    {
+      "cat" : "snack",
+      "id" : "hungry",
+      "label" : "おなかすいた〜"
+    },
+    {
+      "label" : "ジュース飲もう！",
+      "cat" : "snack",
+      "id" : "juice_break"
+    },
+    {
+      "id" : "sweet_cake",
+      "label" : "甘いスイーツ♪",
+      "cat" : "snack"
+    },
+    {
+      "label" : "お昼ごはん！",
+      "id" : "lunch_time",
+      "cat" : "snack"
+    },
+    {
+      "label" : "おいし〜い！",
+      "id" : "yummy",
+      "cat" : "snack"
+    },
+    {
+      "id" : "cafe_vibe",
+      "cat" : "snack",
+      "label" : "カフェ気分"
+    },
+    {
+      "cat" : "snack",
+      "id" : "ice_cream",
+      "label" : "アイス食べたい"
+    },
+    {
+      "cat" : "snack",
+      "label" : "ドーナツどう？",
+      "id" : "donut"
+    },
+    {
+      "label" : "クッキーあげる",
+      "cat" : "snack",
+      "id" : "cookie_share"
+    },
+    {
+      "id" : "spicy",
+      "label" : "からっ！！",
+      "cat" : "snack"
+    },
+    {
+      "cat" : "snack",
+      "label" : "おなかいっぱい",
+      "id" : "full_tummy"
+    },
+    {
+      "id" : "melon_bread",
+      "cat" : "snack",
+      "label" : "メロンパン！"
+    },
+    {
+      "cat" : "snack",
+      "id" : "water_break",
+      "label" : "水分補給"
+    },
+    {
+      "cat" : "snack",
+      "id" : "tea_party",
+      "label" : "放課後おやつ会"
+    },
+    {
+      "id" : "stage_dream",
+      "cat" : "stage",
+      "label" : "ステージの夢"
+    },
+    {
+      "cat" : "stage",
+      "label" : "スポットライト！",
+      "id" : "spotlight"
+    },
+    {
+      "cat" : "stage",
+      "label" : "バンド結成！",
+      "id" : "band_ready"
+    },
+    {
+      "label" : "本番まえ緊張…",
+      "cat" : "stage",
+      "id" : "nervous_stage"
+    },
+    {
+      "cat" : "stage",
+      "label" : "アンコール拍手",
+      "id" : "curtain_call"
+    },
+    {
+      "cat" : "stage",
+      "id" : "confetti",
+      "label" : "紙吹雪のフィナーレ"
+    },
+    {
+      "id" : "poster_look",
+      "cat" : "stage",
+      "label" : "ポスター発見"
+    },
+    {
+      "cat" : "stage",
+      "label" : "リハーサル中",
+      "id" : "rehearsal"
+    },
+    {
+      "cat" : "stage",
+      "label" : "マイクチェック！",
+      "id" : "mic_check"
+    },
+    {
+      "cat" : "stage",
+      "id" : "audience",
+      "label" : "お客さんいっぱい"
+    },
+    {
+      "cat" : "stage",
+      "label" : "最高のチーム！",
+      "id" : "dream_team"
+    },
+    {
+      "label" : "ステージ笑顔",
+      "cat" : "stage",
+      "id" : "stage_smile"
+    },
+    {
+      "cat" : "stage",
+      "label" : "見に来てね！",
+      "id" : "ticket"
+    },
+    {
+      "id" : "legend_live",
+      "label" : "伝説のライブ！",
+      "cat" : "stage"
+    },
+    {
+      "label" : "ソラの話",
+      "cat" : "teacher_friends",
+      "id" : "talk_sora"
+    },
+    {
+      "label" : "ブラウン先生の話",
+      "cat" : "teacher_friends",
+      "id" : "talk_brown"
+    },
+    {
+      "id" : "talk_mom",
+      "label" : "お母さんの話",
+      "cat" : "teacher_friends"
+    },
+    {
+      "cat" : "teacher_friends",
+      "label" : "一緒に行こう！",
+      "id" : "invite_friend"
+    },
+    {
+      "label" : "じゃあね〜！",
+      "id" : "wave_bye",
+      "cat" : "teacher_friends"
+    },
+    {
+      "label" : "ハイタッチ！",
+      "id" : "high_five",
+      "cat" : "teacher_friends"
+    },
+    {
+      "label" : "クラスメイト",
+      "id" : "classmate",
+      "cat" : "teacher_friends"
+    },
+    {
+      "cat" : "teacher_friends",
+      "id" : "call_you",
+      "label" : "ねえねえ！"
+    },
+    {
+      "id" : "listen_friend",
+      "label" : "うん、それで？",
+      "cat" : "teacher_friends"
+    },
+    {
+      "cat" : "teacher_friends",
+      "label" : "先生ありがとう",
+      "id" : "thank_teacher"
+    },
+    {
+      "id" : "sora_cool",
+      "cat" : "teacher_friends",
+      "label" : "ソラってすごい"
+    },
+    {
+      "cat" : "teacher_friends",
+      "id" : "introduce",
+      "label" : "紹介するね！"
+    },
+    {
+      "id" : "promise",
+      "cat" : "teacher_friends",
+      "label" : "約束だよ！"
+    },
+    {
+      "cat" : "teacher_friends",
+      "label" : "みんなで話そう",
+      "id" : "group_fun"
+    },
+    {
+      "cat" : "reaction",
+      "label" : "へえ、そうなんだ",
+      "id" : "oh_really"
+    },
+    {
+      "label" : "うそっ！？",
+      "id" : "no_way",
+      "cat" : "reaction"
+    },
+    {
+      "id" : "agree_nod",
+      "label" : "それわかる！",
+      "cat" : "reaction"
+    },
+    {
+      "cat" : "reaction",
+      "label" : "ちょっと待って！",
+      "id" : "wait_sec"
+    },
+    {
+      "cat" : "reaction",
+      "id" : "check_this",
+      "label" : "これ見て見て！"
+    },
+    {
+      "label" : "たしかに！",
+      "id" : "good_point",
+      "cat" : "reaction"
+    },
+    {
+      "id" : "me_too",
+      "cat" : "reaction",
+      "label" : "私も同じ！"
+    },
+    {
+      "id" : "of_course",
+      "cat" : "reaction",
+      "label" : "もちろん！"
+    },
+    {
+      "cat" : "reaction",
+      "label" : "そうかも？",
+      "id" : "maybe"
+    },
+    {
+      "cat" : "reaction",
+      "label" : "すごーい！",
+      "id" : "amazing"
+    },
+    {
+      "label" : "りょうかい！",
+      "id" : "got_it",
+      "cat" : "reaction"
+    },
+    {
+      "cat" : "reaction",
+      "label" : "気にしないで！",
+      "id" : "never_mind"
+    },
+    {
+      "label" : "ここだよ！",
+      "cat" : "reaction",
+      "id" : "look_here"
+    },
+    {
+      "label" : "ほんとそれ！",
+      "cat" : "reaction",
+      "id" : "so_true"
+    },
+    {
+      "id" : "rainbow_star",
+      "label" : "レインボースター",
+      "cat" : "special"
+    },
+    {
+      "cat" : "special",
+      "label" : "スーパーミオ",
+      "id" : "super_mio"
+    },
+    {
+      "cat" : "special",
+      "id" : "crown_star",
+      "label" : "王冠スマイル"
+    },
+    {
+      "id" : "magic_note",
+      "cat" : "special",
+      "label" : "魔法の音符"
+    },
+    {
+      "label" : "パーティー！",
+      "id" : "party_pop",
+      "cat" : "special"
+    },
+    {
+      "id" : "legend_smile",
+      "label" : "最高の笑顔",
+      "cat" : "special"
+    },
+    {
+      "id" : "angel_vibe",
+      "cat" : "special",
+      "label" : "天使のスマイル"
+    },
+    {
+      "id" : "rock_star",
+      "cat" : "special",
+      "label" : "ロックスター"
+    },
+    {
+      "cat" : "special",
+      "label" : "花咲く笑顔",
+      "id" : "flower_bloom"
+    },
+    {
+      "label" : "四つ葉の幸運",
+      "id" : "clover_luck",
+      "cat" : "special"
+    },
+    {
+      "id" : "diamond_spark",
+      "cat" : "special",
+      "label" : "キラッキラ"
+    },
+    {
+      "cat" : "special",
+      "id" : "ribbon_cute",
+      "label" : "リボン揺れる"
+    },
+    {
+      "id" : "golden_hour",
+      "cat" : "special",
+      "label" : "黄金の放課後"
+    },
+    {
+      "label" : "これからもよろしく！",
+      "id" : "finale_mio",
+      "cat" : "special"
+    }
+  ]
+}

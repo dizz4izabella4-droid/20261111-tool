@@ -80,7 +80,7 @@
       "id": "l2",
       "speaker": "sora",
       "en": "It was made by my brother.",
-      "ja": "兄が作ったんだ。",
+      "ja": "これ、ぼくの兄が作ったんだ。",
       "items": {
         "new": [
           "was_made_by"

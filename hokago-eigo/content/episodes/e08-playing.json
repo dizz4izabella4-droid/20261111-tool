@@ -5,7 +5,7 @@
   "place": "放課後の廊下",
   "scene": {
     "ja": "廊下で、ソラが机を指でたたいている。新しいリズムを試しているらしい。",
-    "art": "hallway",
+    "art": "hallwayDrums",
     "objects": {
       "phone": "ソラのスマホ",
       "sora": "ソラ",

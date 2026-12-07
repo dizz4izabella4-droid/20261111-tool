@@ -2,7 +2,7 @@
 import * as S from './store.js';
 import { Player, tts, clips } from './player.js';
 import * as sfx from './sfx.js';
-import { sceneSVG, mioSVG } from './art.js';
+import { sceneSVG, mioSVG, charAvatarSVG, FACES, FACE_CATALOG, pickFace, introGIF } from './art.js';
 
 const D = { catalog: null, map: null, chat: null, episodes: [], epById: {}, items: {}, grammar: {}, canDo: {}, appear: {} };
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -17,14 +17,38 @@ async function getJSON(path) {
   if (!r.ok) throw new Error(path + ' ' + r.status);
   return r.json();
 }
+const idle = fn => ('requestIdleCallback' in window) ? requestIdleCallback(fn, { timeout: 1200 }) : setTimeout(fn, 180);
+const prefetched = new Set();
+function prefetchImg(url) {
+  if (!url || prefetched.has(url)) return;
+  prefetched.add(url);
+  const img = new Image();
+  img.decoding = 'async';
+  img.src = url;
+}
+function prefetchEpisodeAssets(ep) {
+  if (!ep) return;
+  prefetchImg(introGIF(ep.id));
+  for (const k of ['idle', 'talk', 'smile', 'happy', 'curious']) prefetchImg(`assets/portraits/gif/mio-${k}.gif`);
+  for (const l of (ep.lines || []).slice(0, 3)) {
+    const c = clips.find(l.speaker, l.en);
+    if (c && !prefetched.has(c)) {
+      prefetched.add(c);
+      fetch(clips.base + c, { priority: 'low' }).catch(() => {});
+    }
+  }
+}
+
 async function boot() {
   S.load();
   try {
-    D.catalog = await getJSON('content/catalog.json');
-    D.map = await getJSON('content/map.json');
-    D.chat = await getJSON('content/' + D.catalog.chat);
+    const [catalog, map] = await Promise.all([getJSON('content/catalog.json'), getJSON('content/map.json')]);
+    D.catalog = catalog; D.map = map;
+    const chatP = getJSON('content/' + D.catalog.chat);
+    const clipsP = clips.load('audio/clips.json'); // 非同期で先行取得（画面描画を止めない）
     D.episodes = await Promise.all(D.catalog.episodes.map(id => getJSON(`content/episodes/${id}.json`)));
-    await clips.load('audio/clips.json'); // 無くても動く（合成音声で読む）
+    D.chat = await chatP;
+    clipsP.then(() => { if (D.episodes[0]) idle(() => prefetchEpisodeAssets(D.episodes[0])); });
   } catch (e) {
     view.innerHTML = `<div class="card"><b>教材を読み込めませんでした。</b><p class="sub">${location.protocol === 'file:' ? 'ファイルを直接開くと読み込めません。リポジトリ直下で <code>python3 -m http.server 8000</code> を起動し、http://localhost:8000/hokago-eigo/ を開いてください。' : esc(e.message)}</p></div>`;
     return;
@@ -53,7 +77,7 @@ const player = new Player({
   getVoiceMode: () => S.get().settings.voice,
   onLine: i => EV && setCur(i),
   onLineEnd: () => {},
-  onSfx: (name, on) => { const sc = $('.scene'); sc && sc.classList.toggle('sfx', on); },
+  onSfx: (name, on) => { const sc = $('.scene'); sc && sc.classList.toggle('sfx', on); if (on && (name === 'guitarDuet' || name === 'song' || name === 'band')) mioFace(pickFace('guitar', 'music_genre')); else if (!on && EV && EV.phase !== 'end') mioFace('idle'); },
   onIdle: (reason, i) => EV && onPlayerIdle(i),
   onBlocked: (kind, i) => EV && onBlocked(kind, i),
   onEnd: () => EV && onEpisodeEnd()
@@ -77,6 +101,7 @@ function route() {
   const [path, q] = h.slice(1).split('?');
   const params = new URLSearchParams(q || '');
   const parts = path.split('/').filter(Boolean);
+  if (EV?.introTimer) clearTimeout(EV.introTimer);
   EV = null;
   if (MIO.open) { MIO.open = false; MIO.busy = false; if (MIO.done) { MIO.talk = null; MIO.log = []; } }
   $$('.nav button').forEach(b => b.removeAttribute('aria-current'));
@@ -121,6 +146,7 @@ function renderHome() {
         <a class="btn s" href="addons/vocab-quest.html">単語クエスト</a>
         <a class="btn s" href="addons/sentence-builder.html">語順パズル道場</a>
         <a class="btn s" href="addons/chat-plus.html">コミュニケーション広場 Plus</a>
+        <a class="btn s" href="addons/gallery.html">🎬 アニメ・動画ギャラリー</a>
       </div>
     </section>
     <h2>すべての会話</h2>
@@ -130,9 +156,14 @@ function renderHome() {
       <button class="btn s" data-go="#/map?tab=grammar">文法から探す</button>
       <button class="btn s" data-go="#/map?tab=cando">できることから探す</button>
     </div>
+    <h2>登場人物</h2>
+    <div class="row">
+      ${Object.entries(D.catalog.characters).map(([k, c]) => `<button class="btn s sm char-pill" data-act="char" data-char="${k}"><span class="dot" style="background:${esc(c.color || 'var(--known)')}"></span>${esc(c.name)}</button>`).join('')}
+    </div>
     ${st.dayOffset ? `<p class="sub" style="margin-top:16px">試作用：日付を ${st.dayOffset} 日進めています（記録画面で戻せます）</p>` : ''}
   `;
   homeGreeting();
+  if (recs[0]?.ep) idle(() => prefetchEpisodeAssets(recs[0].ep));
 }
 
 // ---------------------------------------------------------------- 会話画面
@@ -161,43 +192,81 @@ function markedEn(line, refWord) {
 }
 function speakerSide(ep, sp) { return sp === 'you' ? 'right' : 'left'; }
 
+function startIntro(ep) {
+  if (!EV || EV.ep.id !== ep.id) return;
+  clearTimeout(EV.introTimer);
+  player.stop();
+  const box = $('#ep-intro');
+  const main = $('#ep-main');
+  if (!box || !main) return;
+  setCtrlVisible(false);
+  main.hidden = true;
+  box.hidden = false;
+  box.classList.remove('fade-out');
+  box.innerHTML = `<div class="intro-card" data-act="skip-intro">
+    <img class="intro-gif" src="${introGIF(ep.id)}?t=${Date.now()}" alt="${esc(ep.title)} 冒頭アニメーション">
+    <div class="intro-bar">
+      <div><div class="sub">${esc(ep.place)}</div><b>${esc(ep.title)}</b></div>
+      <button class="btn s sm" data-act="skip-intro">スキップ ▶</button>
+    </div>
+  </div>`;
+  prefetchEpisodeAssets(ep);
+  EV.introTimer = setTimeout(() => finishIntro(), 2150);
+}
+function finishIntro() {
+  if (!EV) return;
+  clearTimeout(EV.introTimer);
+  const box = $('#ep-intro');
+  const main = $('#ep-main');
+  if (box && !box.hidden) { box.hidden = true; box.innerHTML = ''; }
+  if (main) main.hidden = false;
+  setCtrlVisible(true);
+  renderCtrl();
+}
+
 function renderEpisode(ep, focusLine) {
   player.o.characters = D.catalog.characters;
   player.load(ep);
   S.startSession(ep);
   const st = S.get();
-  EV = { ep, mode: 'listen', pos: 0, phase: 'idle', tried: new Set(), revealed: new Set(), showJa: new Set(), banner: null, seq: 0, choice: null, ended: false };
+  EV = { ep, mode: 'listen', pos: 0, phase: 'idle', tried: new Set(), revealed: new Set(), showJa: new Set(), banner: null, seq: 0, choice: null, ended: false, introTimer: null };
   const k = ep.interact ? ep.lines.findIndex(l => l.id === ep.interact.line) : -1;
   EV.k = k;
   const focusItems = [...(ep.focus.new || []), ...(ep.focus.review || [])];
   const chip = (id, kind, extraAct = '') => `<button class="chip ${kind}" data-act="${extraAct || 'item'}" data-item="${id}"><i>${KIND_JA[kind]}</i><span class="en">${esc(D.items[id]?.label || id)}</span></button>`;
   view.innerHTML = `
-    <div class="row" style="justify-content:space-between"><button class="btn s sm" data-go="#/">← ホーム</button><span class="sub">${esc(ep.place)}</span></div>
+    <div class="row" style="justify-content:space-between"><button class="btn s sm" data-go="#/">← ホーム</button><span class="row"><span class="sub">${esc(ep.place)}</span><button class="btn s sm" data-act="play-intro">🎬 冒頭</button></span></div>
     <h1 class="en">${esc(ep.titleEn)}</h1>
     <div class="sub">${esc(ep.title)}</div>
-    <div class="scene" style="margin-top:10px">${sceneSVG(ep.scene.art)}</div>
-    <p class="scene-cap">${esc(ep.scene.ja)}</p>
-    <div class="prehear">
-      <div class="sub" style="margin-bottom:4px">今日の表現（押すと使われた一文が光る）</div>
-      <div class="chips">${focusItems.map(id => chip(id, (ep.focus.new || []).includes(id) ? 'new' : 'review', 'focus')).join('')}</div>
-      ${ep.preHear?.length ? `<div class="sub" style="margin:8px 0 4px">先に聞いておく決まり文句</div>
-      <div class="chips">${ep.preHear.map((p, i) => `<button class="chip set" data-act="prehear" data-i="${i}"><i>定型</i><span class="en">${esc(p.en)}</span> 🔊 <span class="sub">${esc(p.ja)}</span></button>`).join('')}</div>` : ''}
-      ${ep.focus.known?.length ? `<div class="sub" style="margin:8px 0 4px">前に習った表現</div><div class="chips">${ep.focus.known.map(id => chip(id, 'known')).join('')}</div>` : ''}
+    <div id="ep-intro" class="ep-intro" hidden></div>
+    <div id="ep-main">
+      <div class="scene" style="margin-top:10px">${sceneSVG(ep.scene.art)}</div>
+      <p class="scene-cap">${esc(ep.scene.ja)}</p>
+      <div class="prehear">
+        <div class="sub" style="margin-bottom:4px">今日の表現（押すと使われた一文が光る）</div>
+        <div class="chips">${focusItems.map(id => chip(id, (ep.focus.new || []).includes(id) ? 'new' : 'review', 'focus')).join('')}</div>
+        ${ep.preHear?.length ? `<div class="sub" style="margin:8px 0 4px">先に聞いておく決まり文句</div>
+        <div class="chips">${ep.preHear.map((p, i) => `<button class="chip set" data-act="prehear" data-i="${i}"><i>定型</i><span class="en">${esc(p.en)}</span> 🔊 <span class="sub">${esc(p.ja)}</span></button>`).join('')}</div>` : ''}
+        ${ep.focus.known?.length ? `<div class="sub" style="margin:8px 0 4px">前に習った表現</div><div class="chips">${ep.focus.known.map(id => chip(id, 'known')).join('')}</div>` : ''}
+      </div>
+      ${ep.interact ? `<div class="modebar" role="group" aria-label="聞き方">
+        <button data-act="mode" data-mode="listen" aria-pressed="true">🎧 聞く</button>
+        <button data-act="mode" data-mode="talk" aria-pressed="false">💬 参加する</button>
+      </div>` : '<div style="height:12px"></div>'}
+      <div id="banner"></div>
+      <div class="lines" id="lines"></div>
+      <div id="after"></div>
     </div>
-    ${ep.interact ? `<div class="modebar" role="group" aria-label="聞き方">
-      <button data-act="mode" data-mode="listen" aria-pressed="true">🎧 聞く</button>
-      <button data-act="mode" data-mode="talk" aria-pressed="false">💬 参加する</button>
-    </div>` : '<div style="height:12px"></div>'}
-    <div id="banner"></div>
-    <div class="lines" id="lines"></div>
-    <div id="after"></div>
   `;
   renderLines();
-  setCtrlVisible(true);
-  renderCtrl();
   if (focusLine) {
+    finishIntro();
     const i = ep.lines.findIndex(l => l.id === focusLine);
     if (i >= 0) { EV.pos = i; setCur(i, true); flashLines([ep.lines[i].id]); }
+  } else if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    finishIntro();
+  } else {
+    startIntro(ep);
   }
   if (st.episodes[ep.id]?.done) renderAfter();
 }
@@ -213,7 +282,7 @@ function renderLines() {
     const hideEn = subs === 'none' && !EV.revealed.has(l.id);
     const showJa = subs === 'enja' || EV.showJa.has(l.id);
     return `<div class="line ${speakerSide(ep, l.speaker)} ${i === EV.pos && EV.phase !== 'idle' ? 'cur' : ''}" id="line-${l.id}" data-i="${i}">
-      <div class="who"><span class="dot" style="background:${l.speaker === 'you' ? 'var(--acc)' : l.speaker === 'mio' ? '#e06d8a' : 'var(--known)'}"></span>${esc(ch?.name || l.speaker)} <span class="en">${esc(ch?.en || '')}</span></div>
+      <button class="who who-btn" data-act="char" data-char="${l.speaker}" title="${esc(ch?.name || l.speaker)}のプロフィール"><span class="dot" style="background:${esc(ch?.color || 'var(--known)')}"></span>${esc(ch?.name || l.speaker)} <span class="en">${esc(ch?.en || '')}</span></button>
       ${hideEn ? `<button class="hidden-en mk" data-act="reveal" data-line="${l.id}" aria-label="英文を表示">• • • •</button>` : `<div class="en-big en" lang="en">${markedEn(l)}</div>`}
       ${showJa ? `<div class="ja">${esc(l.ja)}</div>` : ''}
       <div class="acts">
@@ -309,7 +378,7 @@ function onEpisodeEnd() {
   EV.pos = ep.lines.length - 1;
   S.markListened(ep, EV.mode);
   litObjects([]);
-  mioFace('smile');
+  mioFace(pickFace('praise', 'laugh', 'stage'));
   renderCtrl();
   renderAfter(true);
   renderMio();
@@ -363,7 +432,7 @@ async function pick(i) {
       refreshChoices();
       if (r.speaker === 'mio') mioFace('talk', true);
       await player.say(r.en, r.speaker);
-      mioFace('listen');
+      mioFace(o.kind === 'target' ? pickFace('praise', 'energy') : pickFace('reaction', 'shy_love'));
       if (seq !== EV?.seq) return;
     }
   }
@@ -436,7 +505,7 @@ function openHelp(i) {
   EV.phase = EV.phase === 'choice' ? 'choice' : 'idle';
   EV.pos = EV.phase === 'choice' ? EV.k : i;
   renderCtrl();
-  mioFace('idle');
+  mioFace(pickFace('study', 'question'));
   S.markHint(ep, l.id);
   const refLine = h.refer?.toLine && ep.lines.find(x => x.id === h.refer.toLine);
   if (h.refer?.object) litObjects([h.refer.object]);
@@ -511,6 +580,38 @@ function openItem(id) {
   openSheet(html);
 }
 
+function faceGridHTML(cat) {
+  const list = (FACE_CATALOG.faces || []).filter(f => f.cat === cat);
+  return list.map(f => `<button class="face-chip" data-act="mio-preview" data-face="${f.id}" data-label="${esc(f.label)}" ${MIO.face === f.id ? 'aria-pressed="true"' : ''}>${mioSVG(f.id, true)}<span>${esc(f.label)}</span></button>`).join('');
+}
+function openCharacter(key, faceCat) {
+  const ch = D.catalog.characters[key]; if (!ch) return;
+  const lv = S.level(D.chat.levels);
+  const isMio = key === 'mio';
+  const secrets = ch.secrets || [];
+  const cats = FACE_CATALOG.categories || [];
+  const curCat = faceCat || (FACE_CATALOG.faces?.find(f => f.id === MIO.face)?.cat) || cats[0]?.id || 'base';
+  const html = `
+    <div class="sheet-head">
+      <div class="char-head">
+        <div class="char-av" style="border-color:${esc(ch.color || 'var(--line)')}">${charAvatarSVG(key)}</div>
+        <div><h3>${esc(ch.name)} <span class="en sub">${esc(ch.en)}</span></h3>
+        <div class="sub">${esc(ch.role || '')}</div></div>
+      </div>
+      <button class="x" data-act="close-sheet" aria-label="閉じる">×</button>
+    </div>
+    ${ch.personality ? `<div class="box"><h4>性格・話し方</h4>${esc(ch.personality)}</div>` : ''}
+    ${ch.likes?.length ? `<div class="box"><h4>好きなこと</h4><div class="chips">${ch.likes.map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div></div>` : ''}
+    ${ch.quote ? `<div class="box"><h4>ひとこと</h4><div class="row"><button class="btn s sm" data-act="say" data-text="${esc(ch.quote.en)}" data-sp="${key}">🔊</button><b class="en" lang="en">${esc(ch.quote.en)}</b></div><div class="sub" style="margin-top:4px">${esc(ch.quote.ja)}</div></div>` : ''}
+    ${secrets.length ? `<div class="box"><h4>${isMio ? `ミオのメモ（いま：${esc(D.chat.levels[lv].label)}）` : 'ちょっとしたメモ'}</h4>${secrets.map(s => (s.minLevel ?? 0) <= lv || !isMio ? `<p class="char-secret">・${esc(s.text)}</p>` : `<p class="char-secret locked">・🔒 なかよし度「${esc(D.chat.levels[s.minLevel]?.label || '')}」でひらく</p>`).join('')}</div>` : ''}
+    ${isMio ? `<div class="box"><div class="row" style="justify-content:space-between"><h4 style="margin:0">表情アニメーション図鑑（全${FACES.length}種）</h4><button class="btn s sm" data-act="mio-rand">🎲 おまかせ</button></div>
+      <div class="cat-tabs">${cats.map(c => `<button class="cat-tab" data-act="mio-cat" data-cat="${c.id}" aria-pressed="${c.id === curCat}">${esc(c.label)}</button>`).join('')}</div>
+      <div class="face-grid" id="face-grid">${faceGridHTML(curCat)}</div></div>` : ''}
+    <div class="box"><h4>ほかの登場人物</h4><div class="row">${Object.entries(D.catalog.characters).map(([k, c]) => `<button class="btn s sm char-pill" ${k === key ? 'aria-pressed="true"' : ''} data-act="char" data-char="${k}"><span class="dot" style="background:${esc(c.color || 'var(--known)')}"></span>${esc(c.name)}</button>`).join('')}</div></div>
+    <div class="sheet-foot" style="grid-template-columns:1fr"><button class="btn p" data-act="close-sheet">閉じる</button></div>`;
+  openSheet(html);
+}
+
 // ---------------------------------------------------------------- マップ
 function renderMap(tab) {
   setCtrlVisible(false);
@@ -565,9 +666,10 @@ function renderLog() {
     <div class="card"><table class="log"><tr><th>会話</th><th>聞いた回数</th><th>参加</th><th>確かめ</th></tr>
       ${D.episodes.map(e => { const r = st.episodes[e.id]; return `<tr><td>${esc(e.title)}</td><td>${r?.listens || 0}</td><td>${r?.interact ? (r.interact.target ? '✓' : '△') : '—'}</td><td>${r?.checks?.length ? (r.checks.some(c => c.ok) ? '◎' : '△') : '—'}</td></tr>`; }).join('')}
     </table></div>
-    <h2>ミオ</h2>
-    <div class="card"><b>${esc(D.chat.levels[lv].label)}</b> <span class="hearts">${'♥'.repeat(lv + 1)}${'♡'.repeat(D.chat.levels.length - lv - 1)}</span>
-      <div class="sub">小窓での短い会話が一往復成立するたびに近づきます（ヒントを使ってもOK。同じ音声を何度聞いても変わりません）。</div></div>
+    <h2>登場人物・ミオ</h2>
+    <div class="card"><div class="row" style="justify-content:space-between"><span><b>${esc(D.chat.levels[lv].label)}</b> <span class="hearts">${'♥'.repeat(lv + 1)}${'♡'.repeat(D.chat.levels.length - lv - 1)}</span></span><button class="btn s sm" data-act="char" data-char="mio">ミオのプロフィール</button></div>
+      <div class="sub" style="margin-top:4px">小窓での短い会話が一往復成立するたびに近づきます（ヒントを使ってもOK。同じ音声を何度聞いても変わりません）。</div>
+      <div class="row" style="margin-top:10px">${Object.entries(D.catalog.characters).map(([k, c]) => `<button class="btn s sm char-pill" data-act="char" data-char="${k}"><span class="dot" style="background:${esc(c.color || 'var(--known)')}"></span>${esc(c.name)}</button>`).join('')}</div></div>
     <h2>設定</h2>
     <div class="card">
       <div class="set-row">字幕 ${seg('subs', [['en', '英語'], ['enja', '英語＋日本語'], ['none', 'なし']])}</div>
@@ -612,7 +714,7 @@ function renderMio() {
   const t = MIO.talk;
   root.innerHTML = `<div class="mio-panel" role="dialog" aria-label="ミオ">
     <div class="head"><div class="pic ${MIO.talking ? 'talking' : ''}">${mioSVG(MIO.face)}</div>
-      <div style="flex:1"><div class="name">ミオ <span class="en sub">Mio</span></div>
+      <div style="flex:1"><button class="who-btn name" data-act="char" data-char="mio" title="プロフィールを見る">ミオ <span class="en sub">Mio</span> ⓘ</button>
       <div class="hearts" aria-label="なかよし度">${'♥'.repeat(lv + 1)}${'♡'.repeat(D.chat.levels.length - lv - 1)}</div>
       <div class="sub">${esc(D.chat.levels[lv].label)}</div></div>
       <button class="x" data-act="mio-close" aria-label="小窓を閉じる">×</button></div>
@@ -634,10 +736,13 @@ function homeGreeting() {
   const ini = availableTalks().filter(t => t.initiative);
   if (ini.length) { mioFace(ini[0].say.face || 'talk'); mioBubble(ini[0].say.en.split(/(?<=[!?.])\s/)[0], 7000); return; }
   const lv = S.level(D.chat.levels);
+  const hr = new Date().getHours();
+  const timeFace = hr >= 5 && hr < 11 ? pickFace('morning') : hr >= 15 && hr < 19 ? pickFace('afterschool') : hr >= 21 || hr < 5 ? pickFace('sleepy') : pickFace('calm', 'laugh');
   if (st.aff.greetedDay !== S.today()) {
     const g = [...D.chat.greetings].reverse().find(x => lv >= x.minLevel);
-    if (g) { st.aff.greetedDay = S.today(); S.save(); mioFace(g.face || 'smile'); mioBubble(g.en); }
+    if (g) { st.aff.greetedDay = S.today(); S.save(); mioFace(g.face || timeFace); mioBubble(g.en); return; }
   }
+  mioFace(timeFace);
 }
 async function mioStartTalk() {
   const t = availableTalks()[0];
@@ -689,6 +794,8 @@ function onClick(ev) {
 }
 const ACTIONS = {
   'open-ep': d => { if (S.unlocked(D.epById[d.ep]).ok) location.hash = '#/ep/' + d.ep; else toast(S.unlocked(D.epById[d.ep]).why); },
+  'skip-intro': () => finishIntro(),
+  'play-intro': () => EV && startIntro(EV.ep),
   toggle: () => {
     if (player.playing) { player.stop(); EV.phase = 'idle'; mioFace('idle'); renderCtrl(); return; }
     if (EV.phase === 'choice') { showChoices(); return; }
@@ -720,6 +827,10 @@ const ACTIONS = {
   },
   prehear: d => { const p = EV.ep.preHear[+d.i]; player.unlock(); player.say(p.en, p.speaker); },
   item: d => openItem(d.item),
+  char: d => openCharacter(d.char),
+  'mio-cat': d => { $$('.cat-tab').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === d.cat))); const g = $('#face-grid'); if (g) g.innerHTML = faceGridHTML(d.cat); },
+  'mio-rand': () => { const f = FACES[Math.floor(Math.random() * FACES.length)]; const meta = FACE_CATALOG.faces?.find(x => x.id === f); openCharacter('mio', meta?.cat); mioFace(f); if (meta) toast(`ミオの表情：${meta.label}`); },
+  'mio-preview': d => { mioFace(d.face); $$('.face-chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.face === d.face))); if (d.label) toast(`ミオの表情：${d.label}`); },
   say: d => { player.unlock(); player.say(d.text, d.sp); },
   'close-sheet': () => closeSheet(),
   'sheet-back': (d, el, ev) => { if (ev.target === el) closeSheet(); },

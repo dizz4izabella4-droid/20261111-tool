@@ -17,7 +17,7 @@
   "lines": [
     {
       "id": "l1", "speaker": "sora",
-      "en": "Look. This is my song.", "ja": "見て。これ、ぼくの曲なんだ。",
+      "en": "Look. This is my song.", "ja": "ねえ、見て。これ、ぼくの曲なんだ。",
       "show": ["phone"],
       "help": {
         "chunks": ["Look.", "This is", "my song."],

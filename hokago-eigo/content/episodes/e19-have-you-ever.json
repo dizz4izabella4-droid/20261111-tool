@@ -5,7 +5,7 @@
   "place": "放課後の音楽室",
   "scene": {
     "ja": "音楽室。ミオが、文化祭のステージの話を切り出す。",
-    "art": "musicRoom",
+    "art": "musicRoomStage",
     "objects": {
       "mio": "ミオ",
       "you": "あなた",

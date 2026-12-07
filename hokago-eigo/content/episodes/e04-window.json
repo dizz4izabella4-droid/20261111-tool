@@ -29,14 +29,14 @@
     },
     {
       "id": "l2", "speaker": "brown",
-      "en": "Sure. Go ahead.", "ja": "ええ、どうぞ。",
+      "en": "Sure. Go ahead.", "ja": "ええ、もちろん。どうぞ開けて。",
       "items": { "known": ["sure"], "set": ["go_ahead"] },
       "marks": [{ "text": "Go ahead.", "item": "go_ahead" }],
       "help": { "chunks": ["Sure.", "Go ahead."], "note": "Go ahead. は「どうぞ、やって」。許可する返事です。" }
     },
     {
       "id": "l3", "speaker": "brown",
-      "en": "Can you close the door, too?", "ja": "ドアも閉めてくれる？",
+      "en": "Can you close the door, too?", "ja": "あ、ついでにドアも閉めてくれるかな？",
       "items": { "new": ["can_request"] },
       "marks": [{ "text": "Can you", "item": "can_request" }],
       "show": ["door"],
@@ -64,7 +64,7 @@
     "options": [
       { "en": "It's hot. Can I open the window?", "ja": "暑いですね。窓を開けてもいいですか。", "kind": "target", "note": "自分がしていいか聞けました。" },
       { "en": "It's hot. Can you open the window?", "ja": "暑いですね。窓を開けてくれますか。", "kind": "other",
-        "reply": [{ "speaker": "brown", "en": "Me? OK. ... Can you close the door, then?", "ja": "私が？ いいわよ。…じゃあドアを閉めてくれる？" }],
+        "reply": [{ "speaker": "brown", "en": "Me? OK. ... Can you close the door, then?", "ja": "あら、私が？ いいですよ。…それじゃあ、ドアはお願いできるかな？" }],
         "note": "これは先生に開けてもらう頼み方。通じるけれど、自分で開けたいときは Can I。", "next": "retry" }
     ]
   },

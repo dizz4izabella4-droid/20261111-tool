@@ -1,6 +1,18 @@
 {
- "version": 1,
- "about": "画像の対応表。art-studio.html が書き出す。js/art.js はこれを読み、無い表情・場面は従来の画像／SVGにもどる。",
- "portraits": { "mio": { "idle": "portraits/mio-idle.webp", "talk": "portraits/mio-question.webp", "smile": "portraits/mio-laugh.webp" } },
- "scenes": { "musicRoom": "scenes/guitar-rain-guitar-music-room.webp" }
+  "version": 2,
+  "about": "画像の対応表。全シナリオの場面イラストを scenes に登録。portraits は GIF アニメーション（assets/portraits/gif/）を使用するため空。",
+  "portraits": {},
+  "scenes": {
+    "musicRoom": "scenes/guitar-rain-guitar-music-room.webp",
+    "musicRoomPick": "scenes/musicRoomPick.png",
+    "musicRoomFive": "scenes/musicRoomFive.png",
+    "musicRoomStage": "scenes/musicRoomStage.png",
+    "classroomSong": "scenes/classroomSong.png",
+    "hallway": "scenes/hallway.png",
+    "hallwayDrums": "scenes/hallwayDrums.png",
+    "hallwayPoster": "scenes/hallwayPoster.png",
+    "classroomWindow": "scenes/classroomWindow.png",
+    "bench": "scenes/bench.png",
+    "schoolGate": "scenes/schoolGate.png"
+  }
 }

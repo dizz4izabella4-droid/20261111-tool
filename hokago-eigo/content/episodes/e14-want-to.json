@@ -5,7 +5,7 @@
   "place": "放課後の廊下",
   "scene": {
     "ja": "廊下で、ソラが文化祭のポスターを見ている。",
-    "art": "hallway",
+    "art": "hallwayPoster",
     "objects": {
       "phone": "ソラのスマホ",
       "sora": "ソラ",
@@ -44,7 +44,7 @@
       "id": "l1",
       "speaker": "sora",
       "en": "I want to play on stage. Do you want to?",
-      "ja": "ステージで演奏したいんだ。きみは？",
+      "ja": "文化祭のステージで演奏してみたいんだ。きみもどう？",
       "items": {
         "new": [
           "want_to"

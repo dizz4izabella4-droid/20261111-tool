@@ -109,29 +109,29 @@
 </div>
 <script>
 const CHARS = {
-  mio: { name: "ミオ", idle: "../assets/portraits/violet-faces-idle.webp", ok: "../assets/portraits/violet-faces-laugh.webp", ng: "../assets/portraits/violet-faces-question.webp" },
-  denim: { name: "アオイ", idle: "../assets/archive/panels/denim-faces-idle.webp", ok: "../assets/archive/panels/denim-faces-wave.webp", ng: "../assets/archive/panels/denim-faces-talk.webp" },
-  teal: { name: "ヒナタ", idle: "../assets/archive/panels/teal-faces-listen.webp", ok: "../assets/archive/panels/teal-faces-thumbs-up.webp", ng: "../assets/archive/panels/teal-faces-round-mouth.webp" }
+  mio: { name: "ミオ", idle: "../assets/portraits/gif/mio-idle.gif", ok: "../assets/portraits/gif/mio-happy.gif", ng: "../assets/portraits/gif/mio-curious.gif" },
+  denim: { name: "アオイ", idle: "../assets/portraits/gif/denim-idle.gif", ok: "../assets/portraits/gif/denim-happy.gif", ng: "../assets/portraits/gif/denim-think.gif" },
+  teal: { name: "ヒナタ", idle: "../assets/portraits/gif/teal-idle.gif", ok: "../assets/portraits/gif/teal-happy.gif", ng: "../assets/portraits/gif/teal-oops.gif" }
 };
 const QUESTIONS = [
-  { id: "s01", lvl: 1, char: "mio", tag: "can（できる）", ja: "私はギターを弾くことができます。", words: ["I", "can", "play", "the", "guitar."], hint: "「だれが ＋ can ＋ 動詞の原形」の順だよ。", img: "../assets/archive/panels/violet-scenes-guitar-picks.webp" },
-  { id: "s02", lvl: 1, char: "denim", tag: "What time（何時）", ja: "何時に電車が来ますか？", words: ["What", "time", "does", "the", "train", "come?"], hint: "まずは「What time」を先頭に置こう！", img: "../assets/archive/panels/denim-scenes-train-time.webp" },
-  { id: "s03", lvl: 1, char: "teal", tag: "現在進行形", ja: "私たちは今、バスケットボールをしています。", words: ["We", "are", "playing", "basketball", "now."], hint: "「be動詞 ＋ 〜ing」で「いま〜している」。", img: "../assets/archive/panels/teal-scenes-basketball.webp" },
-  { id: "s04", lvl: 1, char: "mio", tag: "Where is（どこ）", ja: "私のカメラはどこにありますか？", words: ["Where", "is", "my", "camera?"], hint: "「Where ＋ is ＋ もの」の語順だよ。", img: "../assets/archive/panels/violet-scenes-museum-camera.webp" },
-  { id: "s05", lvl: 1, char: "denim", tag: "Don't（〜しないで）", ja: "バス停で走るな（走らないで）。", words: ["Don't", "run", "at", "the", "bus", "stop."], hint: "禁止の文は「Don't ＋ 動詞の原形」からスタート！", img: "../assets/archive/panels/denim-scenes-bus-stop.webp" },
-  { id: "s06", lvl: 1, char: "teal", tag: "How about（〜はどう？）", ja: "イチゴ味はいかがですか？", words: ["How", "about", "the", "strawberry", "flavor?"], hint: "提案するときは「How about 〜?」。", img: "../assets/archive/panels/teal-scenes-ice-cream.webp" },
-  { id: "s07", lvl: 2, char: "mio", tag: "be going to（予定）", ja: "私は明日、映画を見る予定です。", words: ["I", "am", "going", "to", "watch", "a", "movie", "tomorrow."], hint: "「I am going to ＋ 動詞の原形」で未来の予定。", img: "../assets/archive/panels/violet-scenes-cinema.webp" },
-  { id: "s08", lvl: 2, char: "denim", tag: "want to（〜したい）", ja: "私はその博物館を訪れたいです。", words: ["I", "want", "to", "visit", "that", "museum."], hint: "「want to ＋ 動詞」で「〜したい」。", img: "../assets/archive/panels/denim-scenes-dinosaur.webp" },
-  { id: "s09", lvl: 2, char: "teal", tag: "because（理由）", ja: "海が好きなので、ここに来ました。", words: ["I", "came", "here", "because", "I", "like", "the", "sea."], hint: "後半に「because ＋ 主語 ＋ 動詞」をつなげよう。", img: "../assets/archive/panels/teal-scenes-seashell.webp" },
-  { id: "s10", lvl: 2, char: "mio", tag: "like 〜ing（〜するのが好き）", ja: "私はりんごをスケッチするのが好きです。", words: ["I", "like", "sketching", "apples."], hint: "「like ＋ 動詞ing」で「〜することが好き」。", img: "../assets/archive/panels/violet-scenes-art-sketch.webp" },
-  { id: "s11", lvl: 2, char: "denim", tag: "過去形", ja: "昨日、私はきれいな花を買いました。", words: ["I", "bought", "pretty", "flowers", "yesterday."], hint: "「買った」は buy の過去形 bought。時は最後におくことが多いよ。", img: "../assets/archive/panels/denim-scenes-flowers.webp" },
-  { id: "s12", lvl: 2, char: "teal", tag: "比較（better）", ja: "私は夏より秋の方が好きです。", words: ["I", "like", "autumn", "better", "than", "summer."], hint: "「like A better than B」で「BよりAが好き」。", img: "../assets/archive/panels/teal-scenes-garden.webp" },
-  { id: "s13", lvl: 3, char: "teal", tag: "have to（〜しなければならない）", ja: "自転車に乗るときはヘルメットをかぶらなければなりません。", words: ["You", "have", "to", "wear", "a", "helmet."], hint: "「have to ＋ 動詞の原形」で義務を表すよ。", img: "../assets/archive/panels/teal-scenes-bicycle-helmet.webp" },
-  { id: "s14", lvl: 3, char: "mio", tag: "受動態（drawn by）", ja: "この絵はミオによって描かれました。", words: ["This", "picture", "was", "drawn", "by", "Mio."], hint: "「be動詞 ＋ 過去分詞 ＋ by 〜」の形にしよう。", img: "../assets/archive/panels/violet-scenes-postcard.webp" },
-  { id: "s15", lvl: 3, char: "teal", tag: "現在完了（経験）", ja: "あなたはあの島に行ったことがありますか？", words: ["Have", "you", "ever", "been", "to", "that", "island?"], hint: "経験の疑問文は「Have you ever been to 〜?」。", img: "../assets/archive/panels/teal-scenes-ferry.webp" },
-  { id: "s16", lvl: 3, char: "denim", tag: "It is ... to ~", ja: "地図を読むことはとても大切です。", words: ["It", "is", "important", "to", "read", "the", "map."], hint: "「It is ＋ 形容詞 ＋ to ＋ 動詞」の語順だよ。", img: "../assets/archive/panels/denim-scenes-park-map.webp" },
-  { id: "s17", lvl: 3, char: "mio", tag: "Who（主語をたずねる）", ja: "だれがこのうさぎの世話をしていますか？", words: ["Who", "takes", "care", "of", "this", "rabbit?"], hint: "Who が主語のときは do/does を使わずそのまま動詞（s付き）！", img: "../assets/archive/panels/violet-scenes-rabbit.webp" },
-  { id: "s18", lvl: 3, char: "teal", tag: "最上級", ja: "これはここで一番明るい懐中電灯です。", words: ["This", "is", "the", "brightest", "flashlight", "here."], hint: "「the ＋ 最上級(-est) ＋ 名詞」の順だよ。", img: "../assets/archive/panels/teal-scenes-camp-flashlight.webp" }
+  { id: "s01", lvl: 1, char: "mio", tag: "can（できる）", ja: "私はギターを弾くことができます。", words: ["I", "can", "play", "the", "guitar."], hint: "「だれが ＋ can ＋ 動詞の原形」の順だよ。", img: "../assets/scenes/light/violet-scenes-guitar-picks.webp" },
+  { id: "s02", lvl: 1, char: "denim", tag: "What time（何時）", ja: "何時に電車が来ますか？", words: ["What", "time", "does", "the", "train", "come?"], hint: "まずは「What time」を先頭に置こう！", img: "../assets/scenes/light/denim-scenes-train-time.webp" },
+  { id: "s03", lvl: 1, char: "teal", tag: "現在進行形", ja: "私たちは今、バスケットボールをしています。", words: ["We", "are", "playing", "basketball", "now."], hint: "「be動詞 ＋ 〜ing」で「いま〜している」。", img: "../assets/scenes/light/teal-scenes-basketball.webp" },
+  { id: "s04", lvl: 1, char: "mio", tag: "Where is（どこ）", ja: "私のカメラはどこにありますか？", words: ["Where", "is", "my", "camera?"], hint: "「Where ＋ is ＋ もの」の語順だよ。", img: "../assets/scenes/light/violet-scenes-museum-camera.webp" },
+  { id: "s05", lvl: 1, char: "denim", tag: "Don't（〜しないで）", ja: "バス停で走るな（走らないで）。", words: ["Don't", "run", "at", "the", "bus", "stop."], hint: "禁止の文は「Don't ＋ 動詞の原形」からスタート！", img: "../assets/scenes/light/denim-scenes-bus-stop.webp" },
+  { id: "s06", lvl: 1, char: "teal", tag: "How about（〜はどう？）", ja: "イチゴ味はいかがですか？", words: ["How", "about", "the", "strawberry", "flavor?"], hint: "提案するときは「How about 〜?」。", img: "../assets/scenes/light/teal-scenes-ice-cream.webp" },
+  { id: "s07", lvl: 2, char: "mio", tag: "be going to（予定）", ja: "私は明日、映画を見る予定です。", words: ["I", "am", "going", "to", "watch", "a", "movie", "tomorrow."], hint: "「I am going to ＋ 動詞の原形」で未来の予定。", img: "../assets/scenes/light/violet-scenes-cinema.webp" },
+  { id: "s08", lvl: 2, char: "denim", tag: "want to（〜したい）", ja: "私はその博物館を訪れたいです。", words: ["I", "want", "to", "visit", "that", "museum."], hint: "「want to ＋ 動詞」で「〜したい」。", img: "../assets/scenes/light/denim-scenes-dinosaur.webp" },
+  { id: "s09", lvl: 2, char: "teal", tag: "because（理由）", ja: "海が好きなので、ここに来ました。", words: ["I", "came", "here", "because", "I", "like", "the", "sea."], hint: "後半に「because ＋ 主語 ＋ 動詞」をつなげよう。", img: "../assets/scenes/light/teal-scenes-seashell.webp" },
+  { id: "s10", lvl: 2, char: "mio", tag: "like 〜ing（〜するのが好き）", ja: "私はりんごをスケッチするのが好きです。", words: ["I", "like", "sketching", "apples."], hint: "「like ＋ 動詞ing」で「〜することが好き」。", img: "../assets/scenes/light/violet-scenes-art-sketch.webp" },
+  { id: "s11", lvl: 2, char: "denim", tag: "過去形", ja: "昨日、私はきれいな花を買いました。", words: ["I", "bought", "pretty", "flowers", "yesterday."], hint: "「買った」は buy の過去形 bought。時は最後におくことが多いよ。", img: "../assets/scenes/light/denim-scenes-flowers.webp" },
+  { id: "s12", lvl: 2, char: "teal", tag: "比較（better）", ja: "私は夏より秋の方が好きです。", words: ["I", "like", "autumn", "better", "than", "summer."], hint: "「like A better than B」で「BよりAが好き」。", img: "../assets/scenes/light/teal-scenes-garden.webp" },
+  { id: "s13", lvl: 3, char: "teal", tag: "have to（〜しなければならない）", ja: "自転車に乗るときはヘルメットをかぶらなければなりません。", words: ["You", "have", "to", "wear", "a", "helmet."], hint: "「have to ＋ 動詞の原形」で義務を表すよ。", img: "../assets/scenes/light/teal-scenes-bicycle-helmet.webp" },
+  { id: "s14", lvl: 3, char: "mio", tag: "受動態（drawn by）", ja: "この絵はミオによって描かれました。", words: ["This", "picture", "was", "drawn", "by", "Mio."], hint: "「be動詞 ＋ 過去分詞 ＋ by 〜」の形にしよう。", img: "../assets/scenes/light/violet-scenes-postcard.webp" },
+  { id: "s15", lvl: 3, char: "teal", tag: "現在完了（経験）", ja: "あなたはあの島に行ったことがありますか？", words: ["Have", "you", "ever", "been", "to", "that", "island?"], hint: "経験の疑問文は「Have you ever been to 〜?」。", img: "../assets/scenes/light/teal-scenes-ferry.webp" },
+  { id: "s16", lvl: 3, char: "denim", tag: "It is ... to ~", ja: "地図を読むことはとても大切です。", words: ["It", "is", "important", "to", "read", "the", "map."], hint: "「It is ＋ 形容詞 ＋ to ＋ 動詞」の語順だよ。", img: "../assets/scenes/light/denim-scenes-park-map.webp" },
+  { id: "s17", lvl: 3, char: "mio", tag: "Who（主語をたずねる）", ja: "だれがこのうさぎの世話をしていますか？", words: ["Who", "takes", "care", "of", "this", "rabbit?"], hint: "Who が主語のときは do/does を使わずそのまま動詞（s付き）！", img: "../assets/scenes/light/violet-scenes-rabbit.webp" },
+  { id: "s18", lvl: 3, char: "teal", tag: "最上級", ja: "これはここで一番明るい懐中電灯です。", words: ["This", "is", "the", "brightest", "flashlight", "here."], hint: "「the ＋ 最上級(-est) ＋ 名詞」の順だよ。", img: "../assets/scenes/light/teal-scenes-camp-flashlight.webp" }
 ];
 const SAVE_KEY = "hokagoEigo.sentenceBuilder.v1";
 let saved;
@@ -145,12 +145,14 @@ document.querySelectorAll(".lvl-btn").forEach(btn => {
   btn.onclick = () => { document.querySelectorAll(".lvl-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); curLvl = Number(btn.dataset.lvl); loadLevel(); };
 });
 function loadLevel() { list = QUESTIONS.filter(q => q.lvl === curLvl); idx = 0; renderQuestion(); }
+const _pre=new Set(); function preloadImg(u){ if(!u||_pre.has(u))return; _pre.add(u); const i=new Image(); i.decoding='async'; i.src=u; }
 function renderQuestion() {
   const q = list[idx], ch = CHARS[q.char];
   document.getElementById("char-img").src = ch.idle;
   document.getElementById("char-name").textContent = ch.name;
   document.getElementById("char-msg").textContent = "タップで英文を組み立てよう！";
   document.getElementById("scene-img").src = q.img;
+  if (list[idx + 1]) { preloadImg(list[idx + 1].img); preloadImg(CHARS[list[idx + 1].char].idle); }
   document.getElementById("grammar-tag").textContent = q.tag;
   document.getElementById("ja-prompt").textContent = q.ja;
   document.getElementById("q-num").textContent = `問題 ${idx + 1} / ${list.length}`;

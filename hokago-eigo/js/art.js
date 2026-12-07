@@ -114,6 +114,11 @@ const scenes = {
     ${person(140, 96, { kind: 'mio', top: '#3c5a8a', obj: 'mio' })}
     ${person(222, 96, { kind: 'you', top: C.youTop, obj: 'you', flip: true })}`
 };
+scenes.musicRoomPick = scenes.musicRoom;
+scenes.musicRoomFive = scenes.musicRoom;
+scenes.musicRoomStage = scenes.musicRoom;
+scenes.hallwayDrums = scenes.hallway;
+scenes.hallwayPoster = scenes.hallway;
 
 export function sceneSVG(name) {
   const body = (scenes[name] || scenes.musicRoom)();
@@ -124,13 +129,29 @@ export function sceneSVG(name) {
   return `<div class="scene-illustrated"><img class="scene-photo" src="${photo}" alt="${name === 'musicRoom' ? '音楽室でギターを弾くミオ' : '場面の挿絵'}" decoding="async"><div class="scene-diagram">${diagram}<span class="diagram-label">会話の見取り図</span></div></div>`;
 }
 
-// ---- 小窓の女の子（ミオ）の表情 ----
-export const FACES = ['idle', 'talk', 'smile', 'surprised', 'shy', 'listen'];
-export function mioSVG(face = 'idle') {
-  // 限られた表情素材で意味が近い状態を共用。口の形を音素とは対応させない。
-  const key = face === 'talk' || face === 'surprised' ? 'talk' : face === 'smile' ? 'smile' : 'idle';
-  const src = artFile('face', 'mio', face) || portraits[key];
-  return `<img class="mio-portrait face-${FACES.includes(face) ? face : 'idle'}" src="${src}" alt="" decoding="async">`;
+export function introGIF(epId) {
+  return assetURL(`intros/${epId}.gif`);
+}
+
+// ---- 小窓の女の子（ミオ）の表情（280種類のアニメーションGIF） ----
+export const FACE_CATALOG = await fetch(assetURL('portraits/gif/manifest.json'))
+  .then(r => r.ok ? r.json() : { categories: [], faces: [] })
+  .catch(() => ({ categories: [], faces: [] }));
+export const FACES = FACE_CATALOG.faces?.length
+  ? FACE_CATALOG.faces.map(f => f.id)
+  : ['idle', 'talk', 'smile', 'surprised', 'shy', 'listen', 'music', 'happy', 'curious', 'cheer', 'sleepy', 'flustered', 'greet', 'encourage'];
+const FACE_SET = new Set(FACES);
+
+export function pickFace(...cats) {
+  const pool = FACE_CATALOG.faces?.filter(f => cats.includes(f.cat)) || [];
+  if (!pool.length) return FACES[Math.floor(Math.random() * FACES.length)] || 'idle';
+  return pool[Math.floor(Math.random() * pool.length)].id;
+}
+
+export function mioSVG(face = 'idle', lazy = false) {
+  const key = FACE_SET.has(face) ? face : 'idle';
+  const src = artFile('face', 'mio', key) || assetURL(`portraits/gif/mio-${key}.gif`);
+  return `<img class="mio-portrait face-${key}" src="${src}" alt="" decoding="async"${lazy ? ' loading="lazy"' : ''}>`;
 }
 
 // 旧SVGは素材が揃わない状態の参照として保持。
@@ -168,5 +189,17 @@ export function legacyMioSVG(face = 'idle') {
     <ellipse cx="34" cy="70" rx="6" ry="3.5" fill="#ff8b8b" opacity="${blush}"/>
     <ellipse cx="86" cy="70" rx="6" ry="3.5" fill="#ff8b8b" opacity="${blush}"/>
     ${eyes}${mouth}
+  </svg>`;
+}
+
+// キャラクタープロフィール用の丸アイコン
+export function charAvatarSVG(kind) {
+  if (kind === 'mio') return mioSVG('smile');
+  if (kind === 'brown') return `<img class="mio-portrait" src="${assetURL('portraits/brown-idle.gif')}" alt="ブラウン先生" decoding="async">`;
+  const tops = { you: C.youTop, sora: C.soraTop, brown: C.brownTop };
+  const bgs = { you: '#e4f0f6', sora: '#e5f4ec', brown: '#f5e8ef' };
+  return `<svg viewBox="0 0 64 64" class="char-avatar-svg" aria-hidden="true">
+    <rect width="64" height="64" fill="${bgs[kind] || '#eef1f5'}"/>
+    ${person(32, 34, { kind, top: tops[kind] || C.youTop, obj: kind })}
   </svg>`;
 }

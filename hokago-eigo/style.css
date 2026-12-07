@@ -258,3 +258,30 @@ body.noctrl .mio { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
   .line .en-big { font-size: 19px; }
   .nav button { padding: 6px 6px; font-size: 13px; }
 }
+
+/* ---- キャラクター個性・プロフィール ---- */
+.who-btn { background: none; border: 0; padding: 0; text-align: left; }
+.who-btn:hover { text-decoration: underline; }
+.char-pill { display: inline-flex; align-items: center; gap: 6px; }
+.char-pill .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.char-pill[aria-pressed="true"] { border-color: var(--acc); background: var(--accbg); font-weight: 700; }
+.char-head { display: flex; align-items: center; gap: 12px; flex: 1; }
+.char-av { width: 58px; height: 58px; border-radius: 50%; overflow: hidden; border: 3px solid var(--line); flex: none; background: var(--card); }
+.char-av svg, .char-av img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.char-secret { margin: 4px 0; line-height: 1.5; }
+.char-secret.locked { color: var(--sub); }
+.face-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; margin-top: 8px; max-height: 280px; overflow: auto; }
+.face-chip { display: flex; flex-direction: column; align-items: center; gap: 3px; border: 1px solid var(--line); background: var(--bg); border-radius: 10px; padding: 5px 3px; font-size: 10px; color: var(--sub); line-height: 1.25; }
+.face-chip img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; display: block; }
+.face-chip[aria-pressed="true"] { border-color: var(--acc); background: var(--accbg); color: var(--acc); font-weight: 700; }
+.cat-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.cat-tab { border: 1px solid var(--line); background: var(--bg); border-radius: 99px; padding: 3px 9px; font-size: 11px; color: var(--sub); }
+.cat-tab[aria-pressed="true"] { border-color: var(--acc); background: var(--acc); color: var(--accink); font-weight: 700; }
+
+/* ---- 冒頭アニメーション ---- */
+.ep-intro { margin-top: 12px; }
+.intro-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); cursor: pointer; }
+.intro-gif { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; }
+.intro-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--line); }
+#ep-main { animation: epFadeIn .28s ease-out; }
+@keyframes epFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }

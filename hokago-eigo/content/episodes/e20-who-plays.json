@@ -5,7 +5,7 @@
   "place": "放課後の廊下",
   "scene": {
     "ja": "廊下。ソラが、音楽室から聞こえるギターを気にしている。",
-    "art": "hallway",
+    "art": "hallwayPoster",
     "objects": {
       "phone": "ソラのスマホ",
       "sora": "ソラ",
@@ -120,7 +120,7 @@
       "id": "l3",
       "speaker": "sora",
       "en": "Really? She is good!",
-      "ja": "へえ！ 上手だね！",
+      "ja": "へえ、そうなんだ！ すごく上手だよね！",
       "items": {},
       "help": {
         "chunks": [

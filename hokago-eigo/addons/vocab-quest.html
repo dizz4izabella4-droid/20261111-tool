@@ -83,9 +83,17 @@
     display: flex; align-items: center; justify-content: center;
   }
   .scene-row { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+    @keyframes sceneFloat {
+    0%, 100% { transform: scale(1) translateY(0px); }
+    50% { transform: scale(1.03) translateY(-3px); }
+  }
   .scene-img {
     width: 136px; height: 136px; border-radius: 16px; object-fit: cover;
     box-shadow: 0 6px 16px rgba(0,0,0,0.1); background: #f2f0f8; flex-shrink: 0;
+    animation: sceneFloat 4.2s ease-in-out infinite;
+  }
+  .dex-item.unlocked img {
+    animation: sceneFloat 5s ease-in-out infinite;
   }
   .word-big { font-size: 2rem; font-weight: 900; letter-spacing: 0.02em; margin: 0; }
   .phonetic { color: var(--muted); font-size: 0.92rem; margin: 4px 0 8px; }
@@ -146,12 +154,12 @@
       <span style="font-size:1.6rem;">✨</span>
       <div>
         <h1>放課後えいご｜単語クエスト</h1>
-        <div style="font-size:0.8rem;color:var(--muted);">3人のキャラクターと一緒に30シーンの英単語をマスター！</div>
+        <div style="font-size:0.8rem;color:var(--muted);">3人のキャラクターと一緒に45シーンのアニメーション英単語をマスター！</div>
       </div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <span class="pill">🔥 コンボ <strong id="combo-num">0</strong></span>
-      <span class="pill">⭐ 覚えた単語 <strong id="master-num">0</strong>/30</span>
+      <span class="pill">⭐ 覚えた単語 <strong id="master-num">0</strong>/45</span>
     </div>
   </header>
   <div class="tabs">
@@ -233,10 +241,10 @@ const CASTS = {
     id: "mio", name: "ミオ（紫リボン）",
     desc: "音楽とアートが大好き！明るくテンポよく応援してくれる。",
     faces: {
-      idle: "../assets/portraits/violet-faces-idle.webp",
-      happy: "../assets/portraits/violet-faces-laugh.webp",
-      think: "../assets/portraits/violet-faces-question.webp",
-      oops: "../assets/archive/panels/violet-faces-pout.webp"
+      idle: "../assets/portraits/gif/mio-idle.gif",
+      happy: "../assets/portraits/gif/mio-happy.gif",
+      think: "../assets/portraits/gif/mio-curious.gif",
+      oops: "../assets/portraits/gif/mio-oops.gif"
     },
     lines: {
       start: "いっしょに単語クエスト行こう！",
@@ -248,10 +256,10 @@ const CASTS = {
     id: "denim", name: "アオイ（デニム）",
     desc: "街歩きやカフェが好きな行動派。やさしくリードしてくれる。",
     faces: {
-      idle: "../assets/archive/panels/denim-faces-idle.webp",
-      happy: "../assets/archive/panels/denim-faces-wave.webp",
-      think: "../assets/archive/panels/denim-faces-talk.webp",
-      oops: "../assets/archive/panels/denim-faces-smile.webp"
+      idle: "../assets/portraits/gif/denim-idle.gif",
+      happy: "../assets/portraits/gif/denim-happy.gif",
+      think: "../assets/portraits/gif/denim-think.gif",
+      oops: "../assets/portraits/gif/denim-oops.gif"
     },
     lines: {
       start: "お出かけシーンの単語、サクッと覚えよう！",
@@ -263,10 +271,10 @@ const CASTS = {
     id: "teal", name: "ヒナタ（緑パーカー）",
     desc: "スポーツと自然が大好きな元気印！全力でほめてくれる。",
     faces: {
-      idle: "../assets/archive/panels/teal-faces-listen.webp",
-      happy: "../assets/archive/panels/teal-faces-thumbs-up.webp",
-      think: "../assets/archive/panels/teal-faces-point.webp",
-      oops: "../assets/archive/panels/teal-faces-round-mouth.webp"
+      idle: "../assets/portraits/gif/teal-idle.gif",
+      happy: "../assets/portraits/gif/teal-happy.gif",
+      think: "../assets/portraits/gif/teal-think.gif",
+      oops: "../assets/portraits/gif/teal-oops.gif"
     },
     lines: {
       start: "全力でいくよ！準備はいい？",
@@ -276,36 +284,51 @@ const CASTS = {
   }
 };
 const WORDS = [
-  { id: "w01", char: "mio", w: "sketch", pos: "動詞 / 名詞", ja: "スケッチする・下絵", ex: "I sketch an apple in the art room.", exJa: "美術室でりんごをスケッチします。", img: "../assets/archive/panels/violet-scenes-art-sketch.webp" },
-  { id: "w02", char: "mio", w: "choose", pos: "動詞", ja: "選ぶ", ex: "Which guitar pick should I choose?", exJa: "どのギターピックを選ぼうかな？", img: "../assets/archive/panels/violet-scenes-guitar-picks.webp" },
-  { id: "w03", char: "mio", w: "fresh", pos: "形容詞", ja: "新鮮な", ex: "These oranges look very fresh!", exJa: "このオレンジ、とても新鮮そう！", img: "../assets/archive/panels/violet-scenes-fruit-market.webp" },
-  { id: "w04", char: "mio", w: "theater", pos: "名詞", ja: "映画館・劇場", ex: "Let's buy popcorn at the theater.", exJa: "映画館でポップコーンを買おう。", img: "../assets/archive/panels/violet-scenes-cinema.webp" },
-  { id: "w05", char: "mio", w: "outside", pos: "副詞 / 前置詞", ja: "外で・外に", ex: "Look! It is snowing outside.", exJa: "見て！外で雪が降っているよ。", img: "../assets/archive/panels/violet-scenes-snow-window.webp" },
-  { id: "w06", char: "mio", w: "notice", pos: "名詞 / 動詞", ja: "掲示・気づく", ex: "I put a notice on the board.", exJa: "掲示板にお知らせを貼りました。", img: "../assets/archive/panels/violet-scenes-notice-board.webp" },
-  { id: "w07", char: "mio", w: "festival", pos: "名詞", ja: "お祭り", ex: "The summer festival is so bright!", exJa: "夏祭りはすごくキラキラしているね！", img: "../assets/archive/panels/violet-scenes-festival.webp" },
-  { id: "w08", char: "mio", w: "cute", pos: "形容詞", ja: "かわいい", ex: "That little rabbit is really cute.", exJa: "あの小さなうさぎ、本当にかわいい。", img: "../assets/archive/panels/violet-scenes-rabbit.webp" },
-  { id: "w09", char: "mio", w: "postcard", pos: "名詞", ja: "絵はがき", ex: "I got a postcard of Mt. Fuji.", exJa: "富士山の絵はがきをもらったよ。", img: "../assets/archive/panels/violet-scenes-postcard.webp" },
-  { id: "w10", char: "mio", w: "camera", pos: "名詞", ja: "カメラ", ex: "Can I take a photo with my camera?", exJa: "カメラで写真を撮ってもいい？", img: "../assets/archive/panels/violet-scenes-museum-camera.webp" },
-  { id: "w11", char: "denim", w: "hurry", pos: "動詞 / 名詞", ja: "急ぐ", ex: "Look at the watch! We must hurry.", exJa: "時計を見て！急がないと。", img: "../assets/archive/panels/denim-scenes-train-time.webp" },
-  { id: "w12", char: "denim", w: "drink", pos: "名詞 / 動詞", ja: "飲み物・飲む", ex: "I ordered a cold orange drink.", exJa: "冷たいオレンジの飲み物を頼んだよ。", img: "../assets/archive/panels/denim-scenes-cafe-drinks.webp" },
-  { id: "w13", char: "denim", w: "borrow", pos: "動詞", ja: "借りる", ex: "May I borrow a pen from you?", exJa: "ペンを1本借りてもいいですか？", img: "../assets/archive/panels/denim-scenes-pencil-case.webp" },
-  { id: "w14", char: "denim", w: "museum", pos: "名詞", ja: "博物館", ex: "We saw a huge dinosaur at the museum.", exJa: "博物館で大きな恐竜を見たよ。", img: "../assets/archive/panels/denim-scenes-dinosaur.webp" },
-  { id: "w15", char: "denim", w: "windy", pos: "形容詞", ja: "風が強い", ex: "Hold your cap! It's windy today.", exJa: "帽子を押さえて！今日は風が強いよ。", img: "../assets/archive/panels/denim-scenes-windy-hat.webp" },
-  { id: "w16", char: "denim", w: "flower", pos: "名詞", ja: "花", ex: "These yellow flowers smell nice.", exJa: "この黄色い花、いい香りがするね。", img: "../assets/archive/panels/denim-scenes-flowers.webp" },
-  { id: "w17", char: "denim", w: "wait", pos: "動詞", ja: "待つ", ex: "Let's wait at the bus stop.", exJa: "バス停で待とう。", img: "../assets/archive/panels/denim-scenes-bus-stop.webp" },
-  { id: "w18", char: "denim", w: "sweet", pos: "形容詞", ja: "甘い", ex: "The strawberries look very sweet!", exJa: "いちごがとても甘そう！", img: "../assets/archive/panels/denim-scenes-strawberries.webp" },
-  { id: "w19", char: "denim", w: "pair", pos: "名詞", ja: "一足・一対", ex: "Where is my pair of indoor shoes?", exJa: "私の上履きはどこかな？", img: "../assets/archive/panels/denim-scenes-shoe-shop.webp" },
-  { id: "w20", char: "denim", w: "map", pos: "名詞", ja: "地図", ex: "Let's check the park map together.", exJa: "公園の地図を一緒に確認しよう。", img: "../assets/archive/panels/denim-scenes-park-map.webp" },
-  { id: "w21", char: "teal", w: "pass", pos: "動詞", ja: "パスする・渡す", ex: "Pass me the basketball, please!", exJa: "バスケットボールをパスして！", img: "../assets/archive/panels/teal-scenes-basketball.webp" },
-  { id: "w22", char: "teal", w: "wear", pos: "動詞", ja: "身につける・かぶる", ex: "Always wear a helmet on your bike.", exJa: "自転車ではいつもヘルメットをかぶろう。", img: "../assets/archive/panels/teal-scenes-bicycle-helmet.webp" },
-  { id: "w23", char: "teal", w: "flavor", pos: "名詞", ja: "味・フレーバー", ex: "Strawberry is my favorite flavor.", exJa: "イチゴが一番好きな味だよ。", img: "../assets/archive/panels/teal-scenes-ice-cream.webp" },
-  { id: "w24", char: "teal", w: "towel", pos: "名詞", ja: "タオル", ex: "Bring a clean towel to the pool.", exJa: "プールにきれいなタオルを持っていこう。", img: "../assets/archive/panels/teal-scenes-pool-towel.webp" },
-  { id: "w25", char: "teal", w: "prize", pos: "名詞", ja: "景品・賞品", ex: "I won a penguin prize at the arcade!", exJa: "ゲームセンターでペンギンの景品を取ったよ！", img: "../assets/archive/panels/teal-scenes-arcade-prize.webp" },
-  { id: "w26", char: "teal", w: "water", pos: "動詞 / 名詞", ja: "水をやる・水", ex: "I water the plants every morning.", exJa: "毎朝植物に水をやります。", img: "../assets/archive/panels/teal-scenes-garden.webp" },
-  { id: "w27", char: "teal", w: "find", pos: "動詞", ja: "見つける", ex: "Look what I found on the beach!", exJa: "浜辺で見つけたものを見て！", img: "../assets/archive/panels/teal-scenes-seashell.webp" },
-  { id: "w28", char: "teal", w: "thirsty", pos: "形容詞", ja: "のどが渇いた", ex: "Are you thirsty after running?", exJa: "走ったあとのどが渇いた？", img: "../assets/archive/panels/teal-scenes-sports-water.webp" },
-  { id: "w29", char: "teal", w: "bright", pos: "形容詞", ja: "明るい", ex: "This flashlight is super bright.", exJa: "この懐中電灯、すごく明るいよ。", img: "../assets/archive/panels/teal-scenes-camp-flashlight.webp" },
-  { id: "w30", char: "teal", w: "island", pos: "名詞", ja: "島", ex: "Look! We can see the island from here.", exJa: "見て！ここから島が見えるよ。", img: "../assets/archive/panels/teal-scenes-ferry.webp" }
+  { id: "w01", char: "mio", w: "sketch", pos: "動詞 / 名詞", ja: "スケッチする・下絵", ex: "I sketch an apple in the art room.", exJa: "美術室でりんごをスケッチします。", img: "../assets/scenes/light/violet-scenes-art-sketch.webp" },
+  { id: "w02", char: "mio", w: "choose", pos: "動詞", ja: "選ぶ", ex: "Which guitar pick should I choose?", exJa: "どのギターピックを選ぼうかな？", img: "../assets/scenes/light/violet-scenes-guitar-picks.webp" },
+  { id: "w03", char: "mio", w: "fresh", pos: "形容詞", ja: "新鮮な", ex: "These oranges look very fresh!", exJa: "このオレンジ、とても新鮮そう！", img: "../assets/scenes/light/violet-scenes-fruit-market.webp" },
+  { id: "w04", char: "mio", w: "theater", pos: "名詞", ja: "映画館・劇場", ex: "Let's buy popcorn at the theater.", exJa: "映画館でポップコーンを買おう。", img: "../assets/scenes/light/violet-scenes-cinema.webp" },
+  { id: "w05", char: "mio", w: "outside", pos: "副詞 / 前置詞", ja: "外で・外に", ex: "Look! It is snowing outside.", exJa: "見て！外で雪が降っているよ。", img: "../assets/scenes/light/violet-scenes-snow-window.webp" },
+  { id: "w06", char: "mio", w: "notice", pos: "名詞 / 動詞", ja: "掲示・気づく", ex: "I put a notice on the board.", exJa: "掲示板にお知らせを貼りました。", img: "../assets/scenes/light/violet-scenes-notice-board.webp" },
+  { id: "w07", char: "mio", w: "festival", pos: "名詞", ja: "お祭り", ex: "The summer festival is so bright!", exJa: "夏祭りはすごくキラキラしているね！", img: "../assets/scenes/light/violet-scenes-festival.webp" },
+  { id: "w08", char: "mio", w: "cute", pos: "形容詞", ja: "かわいい", ex: "That little rabbit is really cute.", exJa: "あの小さなうさぎ、本当にかわいい。", img: "../assets/scenes/light/violet-scenes-rabbit.webp" },
+  { id: "w09", char: "mio", w: "postcard", pos: "名詞", ja: "絵はがき", ex: "I got a postcard of Mt. Fuji.", exJa: "富士山の絵はがきをもらったよ。", img: "../assets/scenes/light/violet-scenes-postcard.webp" },
+  { id: "w10", char: "mio", w: "camera", pos: "名詞", ja: "カメラ", ex: "Can I take a photo with my camera?", exJa: "カメラで写真を撮ってもいい？", img: "../assets/scenes/light/violet-scenes-museum-camera.webp" },
+  { id: "w11", char: "denim", w: "hurry", pos: "動詞 / 名詞", ja: "急ぐ", ex: "Look at the watch! We must hurry.", exJa: "時計を見て！急がないと。", img: "../assets/scenes/light/denim-scenes-train-time.webp" },
+  { id: "w12", char: "denim", w: "drink", pos: "名詞 / 動詞", ja: "飲み物・飲む", ex: "I ordered a cold orange drink.", exJa: "冷たいオレンジの飲み物を頼んだよ。", img: "../assets/scenes/light/denim-scenes-cafe-drinks.webp" },
+  { id: "w13", char: "denim", w: "borrow", pos: "動詞", ja: "借りる", ex: "May I borrow a pen from you?", exJa: "ペンを1本借りてもいいですか？", img: "../assets/scenes/light/denim-scenes-pencil-case.webp" },
+  { id: "w14", char: "denim", w: "museum", pos: "名詞", ja: "博物館", ex: "We saw a huge dinosaur at the museum.", exJa: "博物館で大きな恐竜を見たよ。", img: "../assets/scenes/light/denim-scenes-dinosaur.webp" },
+  { id: "w15", char: "denim", w: "windy", pos: "形容詞", ja: "風が強い", ex: "Hold your cap! It's windy today.", exJa: "帽子を押さえて！今日は風が強いよ。", img: "../assets/scenes/light/denim-scenes-windy-hat.webp" },
+  { id: "w16", char: "denim", w: "flower", pos: "名詞", ja: "花", ex: "These yellow flowers smell nice.", exJa: "この黄色い花、いい香りがするね。", img: "../assets/scenes/light/denim-scenes-flowers.webp" },
+  { id: "w17", char: "denim", w: "wait", pos: "動詞", ja: "待つ", ex: "Let's wait at the bus stop.", exJa: "バス停で待とう。", img: "../assets/scenes/light/denim-scenes-bus-stop.webp" },
+  { id: "w18", char: "denim", w: "sweet", pos: "形容詞", ja: "甘い", ex: "The strawberries look very sweet!", exJa: "いちごがとても甘そう！", img: "../assets/scenes/light/denim-scenes-strawberries.webp" },
+  { id: "w19", char: "denim", w: "pair", pos: "名詞", ja: "一足・一対", ex: "Where is my pair of indoor shoes?", exJa: "私の上履きはどこかな？", img: "../assets/scenes/light/denim-scenes-shoe-shop.webp" },
+  { id: "w20", char: "denim", w: "map", pos: "名詞", ja: "地図", ex: "Let's check the park map together.", exJa: "公園の地図を一緒に確認しよう。", img: "../assets/scenes/light/denim-scenes-park-map.webp" },
+  { id: "w21", char: "teal", w: "pass", pos: "動詞", ja: "パスする・渡す", ex: "Pass me the basketball, please!", exJa: "バスケットボールをパスして！", img: "../assets/scenes/light/teal-scenes-basketball.webp" },
+  { id: "w22", char: "teal", w: "wear", pos: "動詞", ja: "身につける・かぶる", ex: "Always wear a helmet on your bike.", exJa: "自転車ではいつもヘルメットをかぶろう。", img: "../assets/scenes/light/teal-scenes-bicycle-helmet.webp" },
+  { id: "w23", char: "teal", w: "flavor", pos: "名詞", ja: "味・フレーバー", ex: "Strawberry is my favorite flavor.", exJa: "イチゴが一番好きな味だよ。", img: "../assets/scenes/light/teal-scenes-ice-cream.webp" },
+  { id: "w24", char: "teal", w: "towel", pos: "名詞", ja: "タオル", ex: "Bring a clean towel to the pool.", exJa: "プールにきれいなタオルを持っていこう。", img: "../assets/scenes/light/teal-scenes-pool-towel.webp" },
+  { id: "w25", char: "teal", w: "prize", pos: "名詞", ja: "景品・賞品", ex: "I won a penguin prize at the arcade!", exJa: "ゲームセンターでペンギンの景品を取ったよ！", img: "../assets/scenes/light/teal-scenes-arcade-prize.webp" },
+  { id: "w26", char: "teal", w: "water", pos: "動詞 / 名詞", ja: "水をやる・水", ex: "I water the plants every morning.", exJa: "毎朝植物に水をやります。", img: "../assets/scenes/light/teal-scenes-garden.webp" },
+  { id: "w27", char: "teal", w: "find", pos: "動詞", ja: "見つける", ex: "Look what I found on the beach!", exJa: "浜辺で見つけたものを見て！", img: "../assets/scenes/light/teal-scenes-seashell.webp" },
+  { id: "w28", char: "teal", w: "thirsty", pos: "形容詞", ja: "のどが渇いた", ex: "Are you thirsty after running?", exJa: "走ったあとのどが渇いた？", img: "../assets/scenes/light/teal-scenes-sports-water.webp" },
+  { id: "w29", char: "teal", w: "bright", pos: "形容詞", ja: "明るい", ex: "This flashlight is super bright.", exJa: "この懐中電灯、すごく明るいよ。", img: "../assets/scenes/light/teal-scenes-camp-flashlight.webp" },
+  { id: "w30", char: "teal", w: "island", pos: "名詞", ja: "島", ex: "Look! We can see the island from here.", exJa: "見て！ここから島が見えるよ。", img: "../assets/scenes/light/teal-scenes-ferry.webp" }
+  ,{ id: "w31", char: "teal", w: "bakery", pos: "名詞", ja: "パン屋", ex: "Let's buy fresh bread at the bakery.", exJa: "パン屋で焼きたてのパンを買おう。", img: "../assets/scenes/light/shops-aquarium-bakery.webp" },
+  { id: "w32", char: "denim", w: "notebook", pos: "名詞", ja: "ノート", ex: "I bought two new notebooks.", exJa: "新しいノートを2冊買ったよ。", img: "../assets/scenes/light/shops-aquarium-stationery.webp" },
+  { id: "w33", char: "mio", w: "aquarium", pos: "名詞", ja: "水族館", ex: "The blue fish at the aquarium are beautiful.", exJa: "水族館の青い魚たちがきれいだね。", img: "../assets/scenes/light/shops-aquarium-aquarium.webp" },
+  { id: "w34", char: "mio", w: "umbrella", pos: "名詞", ja: "傘", ex: "Take an umbrella because it's raining.", exJa: "雨が降っているから傘を持っていって。", img: "../assets/scenes/light/guitar-rain-rain-umbrella.webp" },
+  { id: "w35", char: "denim", w: "library", pos: "名詞", ja: "図書館", ex: "We study quietly in the library.", exJa: "図書館では静かに勉強します。", img: "../assets/scenes/light/school-library-library-book.webp" },
+  { id: "w36", char: "teal", w: "lunch", pos: "名詞", ja: "昼食・ランチ", ex: "Let's eat lunch together under the trees.", exJa: "木の下で一緒にランチを食べよう。", img: "../assets/scenes/light/path-lunch-lunch-invitation.webp" },
+  { id: "w37", char: "mio", w: "spring", pos: "名詞", ja: "春", ex: "Cherry blossoms bloom in spring.", exJa: "春には桜が咲きます。", img: "../assets/scenes/light/path-lunch-spring-path.webp" },
+  { id: "w38", char: "denim", w: "gate", pos: "名詞", ja: "門・校門", ex: "Meet me at the school gate after class.", exJa: "放課後に校門で会おう。", img: "../assets/scenes/light/school-library-school-gate.webp" },
+  { id: "w39", char: "mio", w: "guitar", pos: "名詞", ja: "ギター", ex: "She practices the guitar in the music room.", exJa: "彼女は音楽室でギターを練習しています。", img: "../assets/scenes/guitar-rain-guitar-music-room.webp" },
+  { id: "w40", char: "mio", w: "stage", pos: "名詞", ja: "ステージ・舞台", ex: "Everyone is shining on the stage.", exJa: "みんなステージの上で輝いているね。", img: "../assets/scenes/musicRoomStage.png" },
+  { id: "w41", char: "teal", w: "drums", pos: "名詞", ja: "ドラム", ex: "Can you hear the drums from the hallway?", exJa: "廊下からドラムの音が聞こえる？", img: "../assets/scenes/hallwayDrums.png" },
+  { id: "w42", char: "mio", w: "song", pos: "名詞", ja: "歌", ex: "Let's sing this English song together.", exJa: "この英語の歌を一緒に歌おう。", img: "../assets/scenes/classroomSong.png" },
+  { id: "w43", char: "denim", w: "bench", pos: "名詞", ja: "ベンチ", ex: "Let's sit on the bench and talk.", exJa: "ベンチに座ってお話ししよう。", img: "../assets/scenes/bench.png" },
+  { id: "w44", char: "mio", w: "window", pos: "名詞", ja: "窓", ex: "Open the classroom window for fresh air.", exJa: "新鮮な空気を入れるために教室の窓を開けよう。", img: "../assets/scenes/classroomWindow.png" },
+  { id: "w45", char: "denim", w: "hallway", pos: "名詞", ja: "廊下", ex: "Please walk slowly in the hallway.", exJa: "廊下ではゆっくり歩いてね。", img: "../assets/scenes/hallway.png" }
 ];
 const TIPS = [
   "声に出しながら覚えると、定着がぐっと早くなるよ！",
@@ -377,10 +400,12 @@ function startQuiz() {
   deck = [...WORDS].sort(() => Math.random() - 0.5).slice(0, 10); qIdx = 0;
   updatePartner("quiz", "idle", CASTS[state.cast].lines.start); showQuestion();
 }
+const _pre=new Set(); function preloadImg(u){ if(!u||_pre.has(u))return; _pre.add(u); const i=new Image(); i.decoding='async'; i.src=u; }
 function showQuestion() {
   answered = false; const item = deck[qIdx];
   document.getElementById("quiz-progress").textContent = `Q ${qIdx + 1} / ${deck.length}`;
   document.getElementById("quiz-scene-img").src = item.img;
+  if (deck[qIdx + 1]) preloadImg(deck[qIdx + 1].img);
   document.getElementById("quiz-word").textContent = item.w;
   document.getElementById("quiz-pos").textContent = `(${item.pos})`;
   document.getElementById("quiz-explain").style.display = "none";
@@ -423,6 +448,7 @@ function renderCard() {
   const item = WORDS[cardIdx];
   document.getElementById("card-index").textContent = `${cardIdx + 1} / ${WORDS.length}`;
   document.getElementById("card-scene-img").src = item.img;
+  preloadImg(WORDS[(cardIdx + 1) % WORDS.length].img);
   document.getElementById("card-word").textContent = item.w;
   document.getElementById("card-meaning").textContent = `(${item.pos}) ${item.ja}`;
   document.getElementById("card-example").innerHTML = `<strong>${item.ex}</strong><br><small style="color:var(--muted);">${item.exJa}</small>`;
@@ -436,7 +462,7 @@ function renderDex() {
   WORDS.forEach(item => {
     const ok = state.mastered.includes(item.id);
     const div = document.createElement("div"); div.className = "dex-item" + (ok ? " unlocked" : "");
-    div.innerHTML = `<img src="${item.img}" alt="${item.w}" /><div style="font-weight:800;">${ok ? item.w : "???"}</div><div style="font-size:0.78rem;color:var(--muted);">${ok ? item.ja : "クエストで解放"}</div>`;
+    div.innerHTML = `<img src="${item.img}" loading="lazy" decoding="async" alt="${item.w}" /><div style="font-weight:800;">${ok ? item.w : "???"}</div><div style="font-size:0.78rem;color:var(--muted);">${ok ? item.ja : "クエストで解放"}</div>`;
     grid.appendChild(div);
   });
 }

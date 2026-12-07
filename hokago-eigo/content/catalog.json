@@ -2,10 +2,60 @@
   "about": "教材の目次。episodes の順番が「おすすめの順」。順番を入れ替えても各会話の id は変えない（記録が id に結びついているため）。",
   "title": "放課後えいご",
   "characters": {
-    "you":   { "name": "あなた", "en": "You",   "voice": { "prefer": ["Daniel", "Alex", "Google UK English Male", "Aaron", "Fred"], "pitch": 1.0, "rate": 0.95 } },
-    "mio":   { "name": "ミオ",   "en": "Mio",   "voice": { "prefer": ["Samantha", "Karen", "Google US English", "Moira", "Victoria"], "pitch": 1.15, "rate": 0.95 }, "window": true },
-    "sora":  { "name": "ソラ",   "en": "Sora",  "voice": { "prefer": ["Fred", "Tom", "Google UK English Male", "Rishi", "Daniel"], "pitch": 0.95, "rate": 1.0 } },
-    "brown": { "name": "ブラウン先生", "en": "Ms. Brown", "voice": { "prefer": ["Karen", "Tessa", "Serena", "Google UK English Female", "Moira"], "pitch": 1.0, "rate": 0.95 } }
+    "you": {
+      "name": "あなた",
+      "en": "You",
+      "color": "#2f6f8f",
+      "role": "ギターを始めたばかりの中学生",
+      "personality": "英語にはちょっと苦手意識があるけれど、音楽がきっかけで少しずつ話す楽しさを知っていく。同級生には気さくに、先生にはていねいに話します。",
+      "likes": ["ギターの練習", "放課後の音楽室", "ロックな曲"],
+      "quote": { "en": "Can I play with you?", "ja": "一緒に弾いてもいい？" },
+      "voice": { "prefer": ["Daniel", "Alex", "Google UK English Male", "Aaron", "Fred"], "pitch": 1.0, "rate": 0.95 }
+    },
+    "mio": {
+      "name": "ミオ",
+      "en": "Mio",
+      "color": "#e06d8a",
+      "role": "音楽室にいるクラスメイト（ギター担当）",
+      "personality": "明るくて行動派！ 楽しいこととギターが大好きで、うれしいときはすぐ顔に出る。ちょっとおっちょこちょいでピックをよくなくすけれど、人をほめるのが上手なムードメーカー。",
+      "likes": ["アコースティックギター", "ロックもポップも聴くこと", "放課後の音楽室"],
+      "quote": { "en": "Sure! Let's play together.", "ja": "いいよ！一緒に弾こう。" },
+      "secrets": [
+        { "minLevel": 0, "text": "放課後はだいたい音楽室にいて、自分のギターを弾いている。" },
+        { "minLevel": 1, "text": "じつはギターのピックをポケットに入れたまま忘れがち。ピアノの上に置いたのも昨日で3回目。" },
+        { "minLevel": 2, "text": "おうちではお母さんによく新しい曲を聴いてもらっている。" },
+        { "minLevel": 3, "text": "いつかはソラやあなたと一緒に、文化祭のステージに立ってみたいと思っている。" },
+        { "minLevel": 4, "text": "あなたのギターの上達が早くて、いつもこっそりすごいなと思っている。" }
+      ],
+      "voice": { "prefer": ["Samantha", "Karen", "Google US English", "Moira", "Victoria"], "pitch": 1.15, "rate": 0.95 },
+      "window": true
+    },
+    "sora": {
+      "name": "ソラ",
+      "en": "Sora",
+      "color": "#3d9a7a",
+      "role": "隣のクラスの友だち（ドラム・作曲担当）",
+      "personality": "マイペースで落ち着いた「ぼく」口調。ふだんは静かだけど、新しいビートや音楽の話題になると目が輝く。兄の影響で曲作りにも興味がある。",
+      "likes": ["ドラム", "新しいビート作り", "音楽好きの兄の曲"],
+      "quote": { "en": "I'm playing a new beat. Listen.", "ja": "新しいリズムを叩いてるんだ。聞いて。" },
+      "secrets": [
+        { "minLevel": 0, "text": "廊下の窓際や机で、よく指先だけでリズムを刻んでいる。" }
+      ],
+      "voice": { "prefer": ["Fred", "Tom", "Google UK English Male", "Rishi", "Daniel"], "pitch": 0.95, "rate": 1.0 }
+    },
+    "brown": {
+      "name": "ブラウン先生",
+      "en": "Ms. Brown",
+      "color": "#a45c7b",
+      "role": "英語のALTの先生",
+      "personality": "やさしくて少しお茶目な先生。生徒が英語で話しかけてくれるととても喜び、ちょっとした言い間違いもユーモアで返してくれる。かなりの暑がり。",
+      "likes": ["生徒と英語で話すこと", "涼しい教室", "午後の紅茶"],
+      "quote": { "en": "Sure. Go ahead.", "ja": "ええ、どうぞ。" },
+      "secrets": [
+        { "minLevel": 0, "text": "授業の前はいつも早めに教室に来て、窓を開けたり黒板を整えたりしている。" }
+      ],
+      "voice": { "prefer": ["Karen", "Tessa", "Serena", "Google UK English Female", "Moira"], "pitch": 1.0, "rate": 0.95 }
+    }
   },
   "episodes": [
     "e01-guitar",

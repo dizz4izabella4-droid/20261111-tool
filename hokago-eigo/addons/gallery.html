@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>放課後えいご｜軽量アニメ・動画ギャラリー</title>
+<style>
+  body { margin: 0; font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui, sans-serif; background: #fbf7f0; color: #2b2938; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 18px 14px 48px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: 1.25rem; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tab { border: 2px solid #e4dff2; background: #fff; padding: 8px 16px; border-radius: 999px; font-weight: 800; cursor: pointer; }
+  .tab.active { background: #6c5ce7; color: #fff; border-color: #6c5ce7; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+  .item { background: #fff; border-radius: 16px; padding: 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); text-align: center; overflow: hidden; }
+  @keyframes sceneFloat {
+    0%, 100% { transform: scale(1) translateY(0px); }
+    50% { transform: scale(1.03) translateY(-3px); }
+  }
+  .item img, .item video { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; background: #f4f2fa; }
+  .item.scene img { animation: sceneFloat 4.5s ease-in-out infinite; }
+  .cap { font-size: 0.78rem; font-weight: 700; margin-top: 6px; word-break: break-all; color: #555268; }
+  .back { text-decoration: none; background: #ece8f8; color: #2b2938; padding: 7px 14px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🎬 放課後えいご｜軽量アニメ・動画ギャラリー</h1>
+    <a class="back" href="../index.html">← ホームへ戻る</a>
+  </header>
+  <div class="tabs">
+    <button class="tab active" data-kind="scenes">✨ シーン一覧（45枚・CSSアニメ）</button>
+    <button class="tab" data-kind="apng">🌈 非GIF APNG（5本・軽量版）</button>
+    <button class="tab" data-kind="videos">🎥 動画 .mov（50本・軽量版）</button>
+    <button class="tab" data-kind="portraits">🎀 キャラ表情GIF（12種）</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const SCENES = [
+  "light/violet-scenes-art-sketch.webp","light/violet-scenes-guitar-picks.webp","light/violet-scenes-fruit-market.webp",
+  "light/violet-scenes-cinema.webp","light/violet-scenes-snow-window.webp","light/violet-scenes-notice-board.webp",
+  "light/violet-scenes-festival.webp","light/violet-scenes-rabbit.webp","light/violet-scenes-postcard.webp",
+  "light/violet-scenes-museum-camera.webp",
+  "light/denim-scenes-train-time.webp","light/denim-scenes-cafe-drinks.webp","light/denim-scenes-pencil-case.webp",
+  "light/denim-scenes-dinosaur.webp","light/denim-scenes-windy-hat.webp","light/denim-scenes-flowers.webp",
+  "light/denim-scenes-bus-stop.webp","light/denim-scenes-strawberries.webp","light/denim-scenes-shoe-shop.webp",
+  "light/denim-scenes-park-map.webp",
+  "light/teal-scenes-basketball.webp","light/teal-scenes-bicycle-helmet.webp","light/teal-scenes-ice-cream.webp",
+  "light/teal-scenes-pool-towel.webp","light/teal-scenes-arcade-prize.webp","light/teal-scenes-garden.webp",
+  "light/teal-scenes-seashell.webp","light/teal-scenes-sports-water.webp","light/teal-scenes-camp-flashlight.webp",
+  "light/teal-scenes-ferry.webp",
+  "light/shops-aquarium-bakery.webp","light/shops-aquarium-stationery.webp","light/shops-aquarium-aquarium.webp",
+  "light/guitar-rain-rain-umbrella.webp","light/school-library-library-book.webp","light/path-lunch-lunch-invitation.webp",
+  "light/path-lunch-spring-path.webp","light/school-library-school-gate.webp","guitar-rain-guitar-music-room.webp",
+  "musicRoomStage.png","hallwayDrums.png","classroomSong.png","bench.png","classroomWindow.png","hallway.png"
+];
+const APNGS = [
+  "01_apng_mio_music_room.png","02_apng_aoi_cafe_walk.png","03_apng_hinata_basketball.png","04_apng_brown_classroom.png","05_apng_cast_showcase.png"
+];
+const VIDEOS = [
+  "01_a_art_sketch.mov","02_a_guitar_picks.mov","03_a_fruit_market.mov","04_a_cinema.mov","05_a_snow_window.mov",
+  "06_a_notice_board.mov","07_a_festival.mov","08_a_rabbit.mov","09_a_postcard.mov","10_a_museum_camera.mov",
+  "11_b_train_time.mov","12_b_cafe_drinks.mov","13_b_pencil_case.mov","14_b_dinosaur.mov","15_b_windy_hat.mov",
+  "16_b_flowers.mov","17_b_bus_stop.mov","18_b_strawberries.mov","19_b_shoe_shop.mov","20_b_park_map.mov",
+  "21_c_basketball.mov","22_c_bicycle_helmet.mov","23_c_ice_cream.mov","24_c_pool_towel.mov","25_c_arcade_prize.mov",
+  "26_c_garden.mov","27_c_seashell.mov","28_c_sports_water.mov","29_c_camp_flashlight.mov","30_c_ferry.mov",
+  "31_cast_a_expression_loop.mov","32_cast_a_zoom_smile.mov","33_cast_a_question_tilt.mov","34_cast_a_pout_bounce.mov",
+  "35_cast_b_expression_loop.mov","36_cast_b_wave_hello.mov","37_cast_b_smile_sparkle.mov","38_cast_b_talk_motion.mov",
+  "39_cast_c_expression_loop.mov","40_cast_c_thumbs_up.mov","41_cast_c_point_idea.mov","42_cast_c_surprised_pop.mov",
+  "43_extra_guitar_music_room.mov","44_extra_rain_umbrella.mov","45_extra_spring_path.mov","46_extra_lunch_invitation.mov",
+  "47_extra_school_gate.mov","48_extra_library_book.mov","49_extra_aquarium.mov","50_cast_abc_showcase.mov"
+];
+const PORTRAITS = [
+  "mio-idle.gif","mio-happy.gif","mio-curious.gif","mio-oops.gif",
+  "denim-idle.gif","denim-happy.gif","denim-think.gif","denim-oops.gif",
+  "teal-idle.gif","teal-happy.gif","teal-think.gif","teal-oops.gif"
+];
+
+function show(kind) {
+  const g = document.getElementById("grid"); g.innerHTML = "";
+  if (kind === "scenes") {
+    SCENES.forEach(f => {
+      const label = f.split("/").pop();
+      g.innerHTML += `<div class="item scene"><img src="../assets/scenes/${f}" loading="lazy" decoding="async" alt="${label}"><div class="cap">${label}</div></div>`;
+    });
+  } else if (kind === "apng") {
+    APNGS.forEach(f => {
+      g.innerHTML += `<div class="item"><img src="../assets/animations/${f}" loading="lazy" alt="${f}"><div class="cap">${f}</div></div>`;
+    });
+  } else if (kind === "videos") {
+    VIDEOS.forEach(f => {
+      g.innerHTML += `<div class="item"><video src="../assets/videos/${f}" controls muted playsinline loop preload="metadata"></video><div class="cap">${f}</div></div>`;
+    });
+  } else {
+    PORTRAITS.forEach(f => {
+      g.innerHTML += `<div class="item"><img src="../assets/portraits/gif/${f}" loading="lazy" alt="${f}"><div class="cap">${f}</div></div>`;
+    });
+  }
+}
+
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  show(b.dataset.kind);
+});
+show("scenes");
+</script>
+</body>
+</html>

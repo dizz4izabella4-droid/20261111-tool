@@ -5,7 +5,7 @@
   "place": "放課後の音楽室",
   "scene": {
     "ja": "音楽室。時計は5時。ミオがあわてて荷物をまとめている。",
-    "art": "musicRoom",
+    "art": "musicRoomFive",
     "objects": {
       "mio": "ミオ",
       "you": "あなた",

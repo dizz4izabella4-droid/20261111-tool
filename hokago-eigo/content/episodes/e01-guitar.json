@@ -30,7 +30,7 @@
     },
     {
       "id": "l2", "speaker": "mio",
-      "en": "Yes, I do.", "ja": "うん、弾くよ。",
+      "en": "Yes, I do.", "ja": "うん、弾くよ！",
       "items": { "known": ["yes_i_do"] },
       "marks": [{ "text": "Yes, I do.", "item": "yes_i_do" }],
       "help": {
@@ -58,7 +58,7 @@
     },
     {
       "id": "l4", "speaker": "mio",
-      "en": "Sure! Let's play together.", "ja": "いいよ！一緒に弾こう。",
+      "en": "Sure! Let's play together.", "ja": "いいよ！一緒に弾こうよ！",
       "items": { "set": ["sure", "lets"] },
       "marks": [{ "text": "Sure!", "item": "sure" }, { "text": "Let's", "item": "lets" }],
       "show": ["guitarMio", "guitarYou"],

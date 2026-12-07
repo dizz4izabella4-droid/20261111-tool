@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>放課後えいご｜コミュニケーション広場 Plus</title>
+<style>
+  :root {
+    --bg: #f6f8ff; --card: #ffffff; --ink: #252638; --muted: #686b82;
+    --accent: #6c5ce7; --accent-soft: #efeaff; --you: #3b82f6; --ok: #16a34a;
+    --shadow: 0 10px 28px rgba(37, 38, 56, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+    background: linear-gradient(155deg, #eef3ff 0%, #fffaf4 55%, #fff0f6 100%);
+    color: var(--ink); min-height: 100vh;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 16px 14px 42px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: 1.25rem; }
+  .pill { background: #fff; border-radius: 999px; padding: 6px 14px; font-size: 0.84rem; font-weight: 800; box-shadow: 0 3px 10px rgba(0,0,0,0.05); }
+  .layout { display: grid; grid-template-columns: 260px 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 16px; }
+  .char-list { display: flex; flex-direction: column; gap: 8px; }
+  .char-btn { display: flex; align-items: center; gap: 10px; width: 100%; border: 2px solid #ece8f8; background: #fff; border-radius: 14px; padding: 8px 10px; cursor: pointer; text-align: left; transition: 0.14s; }
+  .char-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+  .char-btn img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: #f2f0fa; }
+  .topic-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .topic-btn { border: 1.5px solid #e0dcf5; background: #faf9ff; border-radius: 999px; padding: 6px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+  .topic-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .stage-head { display: flex; align-items: center; gap: 14px; padding-bottom: 12px; border-bottom: 2px solid #f2f0fa; margin-bottom: 12px; flex-wrap: wrap; }
+  .stage-head img.avatar { width: 78px; height: 78px; border-radius: 18px; object-fit: cover; box-shadow: 0 4px 14px rgba(0,0,0,0.1); background: #f6f4fc; }
+  .stage-head img.scene { width: 78px; height: 78px; border-radius: 14px; object-fit: cover; margin-left: auto; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .chat-log { height: 310px; overflow-y: auto; padding: 8px 4px; display: flex; flex-direction: column; gap: 10px; }
+  .bubble { max-width: 82%; padding: 11px 14px; border-radius: 16px; font-size: 0.96rem; line-height: 1.45; position: relative; }
+  .bubble.npc { align-self: flex-start; background: #f3f1fc; border-bottom-left-radius: 4px; }
+  .bubble.you { align-self: flex-end; background: var(--you); color: #fff; border-bottom-right-radius: 4px; }
+  .bubble .ja { display: block; font-size: 0.78rem; margin-top: 4px; opacity: 0.78; }
+  .bubble-tools { display: flex; gap: 8px; margin-top: 6px; }
+  .mini-btn { border: none; background: rgba(255,255,255,0.85); border-radius: 8px; padding: 3px 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+  .reply-zone { margin-top: 12px; border-top: 2px solid #f2f0fa; padding-top: 12px; }
+  .chips { display: flex; flex-direction: column; gap: 8px; }
+  .reply-chip { border: 2px solid #e2ddf8; background: #fff; border-radius: 14px; padding: 10px 14px; text-align: left; cursor: pointer; transition: 0.12s; }
+  .reply-chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .reply-chip strong { display: block; font-size: 0.96rem; }
+  .reply-chip small { color: var(--muted); font-size: 0.78rem; }
+  .free-row { display: flex; gap: 8px; margin-top: 10px; }
+  .free-row input { flex: 1; border: 2px solid #e2ddf8; border-radius: 12px; padding: 10px 12px; font-size: 0.95rem; outline: none; }
+  .free-row input:focus { border-color: var(--accent); }
+  .btn { border: none; background: var(--accent); color: #fff; font-weight: 800; border-radius: 12px; padding: 10px 16px; cursor: pointer; }
+  .btn.sub { background: #ece8f8; color: var(--ink); }
+  .back-home{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700;text-decoration:underline}
+  #audio-status{font-size:.85rem;color:var(--muted);margin:.35rem 0}
+  #audio-status:empty{display:none}
+  :focus-visible{outline:3px solid #5636aa;outline-offset:3px}
+  [style="display:flex;gap:8px;"]{flex-wrap:wrap}
+  .bubble{overflow-wrap:anywhere} .ja[hidden]{display:none}
+  .free-row input{min-width:0}
+  .layout>*,.top-row>*{min-width:0}
+  .cast-card{font:inherit;color:inherit;width:100%}
+  .prompt-box{flex-wrap:wrap}
+  .prompt-box>div{min-width:0!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="追加レッスン"><a class="back-home" href="../#/">← 放課後えいごのホーム</a></nav>
+  <p id="audio-status" role="status"></p>
+  <header>
+    <div>
+      <h1>💬 放課後えいご｜コミュニケーション広場 Plus</h1>
+      <div style="font-size:0.82rem;color:var(--muted);">4人と分岐会話を練習。自由入力への返答は用意された会話から選ばれます。</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <span class="pill">💬 やり取り回数 <strong id="turn-count">0</strong></span>
+      <span class="pill">💖 なかよし度 <strong id="bond-score">0</strong></span>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="card">
+      <div style="font-weight:800;margin-bottom:8px;">相手を選ぶ</div>
+      <div class="char-list" id="char-list"></div>
+      <div style="font-weight:800;margin:14px 0 4px;">話題を選ぶ</div>
+      <div class="topic-list" id="topic-list"></div>
+      <div style="margin-top:14px;">
+        <button class="btn sub" id="toggle-ja" aria-pressed="true" style="width:100%;" type="button">🇯🇵 日本語訳：ON</button>
+      </div>
+    </aside>
+    <main class="card">
+      <div class="stage-head">
+        <img class="avatar" id="npc-avatar" alt="avatar" />
+        <div>
+          <div style="font-weight:900;font-size:1.1rem;" id="npc-name"></div>
+          <div style="font-size:0.82rem;color:var(--muted);" id="npc-topic-label"></div>
+        </div>
+        <img class="scene" id="scene-img" alt="scene" />
+      </div>
+      <div class="chat-log" id="chat-log" role="log" aria-live="polite"></div>
+      <div class="reply-zone">
+        <div class="chips" id="reply-chips"></div>
+        <div class="free-row">
+          <input id="free-input" type="text" maxlength="240" aria-label="英語の返答" placeholder="英語で自由に入力もOK（例: Yes, I like music!）" />
+          <button class="btn" id="free-send" type="button">送信</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script>
+const NPCS = {
+  mio: {
+    id: "mio", name: "ミオ", role: "音楽＆アート担当",
+    faces: { idle: "../assets/portraits/violet-faces-idle.webp", happy: "../assets/portraits/violet-faces-laugh.webp", think: "../assets/portraits/violet-faces-question.webp", pout: "../assets/archive/panels/violet-faces-pout.webp" },
+    topics: [
+      {
+        title: "🎸 放課後の音楽室", scene: "../assets/archive/panels/violet-scenes-guitar-picks.webp", start: "n1",
+        nodes: {
+          n1: { en: "Hi! Do you like listening to music after school?", ja: "やっほー！放課後に音楽を聴くのって好き？", mood: "idle", replies: [
+            { en: "Yes, I love listening to pop music!", ja: "うん、ポップミュージックを聴くのが大好き！", next: "n2_pop" },
+            { en: "Actually, I want to play the guitar.", ja: "実は、ギターを弾いてみたいな。", next: "n2_guitar" },
+            { en: "Not really. What do you listen to?", ja: "あんまりかな。ミオは何を聴くの？", next: "n2_ask" }
+          ]},
+          n2_pop: { en: "Nice! Pop music makes me happy too. Who is your favorite singer?", ja: "いいね！私もポップ聴くと元気が出るよ。お気に入りの歌手は誰？", mood: "happy", replies: [
+            { en: "I like energetic band songs!", ja: "元気なバンドの曲が好き！", next: "n3_end" },
+            { en: "I'm still looking for a favorite.", ja: "まだお気に入りを探してる途中なんだ。", next: "n3_end" }
+          ]},
+          n2_guitar: { en: "Really?! I have two picks here. Do you want to try one?", ja: "ほんとに！？ピックが2枚あるんだ。1つ試してみる？", mood: "happy", replies: [
+            { en: "Yes, please! Teach me one chord.", ja: "ぜひ！コードを1つ教えて！", next: "n3_end" },
+            { en: "Maybe next time! I'll just listen today.", ja: "また今度！今日は聴くだけにしておくよ。", next: "n3_end" }
+          ]},
+          n2_ask: { en: "I like rock and acoustic songs! Let's share headphones sometime.", ja: "私はロックとアコースティックが好き！今度イヤホン片方ずつで聴こうよ。", mood: "think", replies: [
+            { en: "Sounds fun! Let's do that.", ja: "楽しそう！そうしよう。", next: "n3_end" },
+            { en: "Sure! Tell me your best song.", ja: "もちろん！一番おすすめの曲を教えて。", next: "n3_end" }
+          ]},
+          n3_end: { en: "Awesome! Talking about music with you is so fun. Let's chat again tomorrow!", ja: "最高！キミと音楽の話をするのすごく楽しい。明日もまた話そうね！", mood: "happy", replies: [{ en: "See you tomorrow, Mio!", ja: "また明日ね、ミオ！", next: "n1" }] }
+        }
+      },
+      {
+        title: "🐰 ペットショップ", scene: "../assets/archive/panels/violet-scenes-rabbit.webp", start: "n1",
+        nodes: {
+          n1: { en: "Look at this little rabbit! Isn't it super cute?", ja: "この小さなうさぎ見て！めちゃくちゃかわいくない？", mood: "happy", replies: [
+            { en: "Yes! It looks so soft and fluffy.", ja: "うん！すごくふわふわしてそうだね。", next: "n2" },
+            { en: "Do you have any pets at home?", ja: "お家でペットを飼ってるの？", next: "n2" }
+          ]},
+          n2: { en: "I wish I could take it home! What animal do you like best?", ja: "お家に連れて帰れたらいいのに！キミは何の動物が一番好き？", mood: "think", replies: [
+            { en: "I like dogs because they are friendly.", ja: "人なつっこいから犬が好きだよ。", next: "n3" },
+            { en: "Cats! They are quiet and cute.", ja: "猫！静かでかわいいからね。", next: "n3" }
+          ]},
+          n3: { en: "Great choice! Animals always make us smile.", ja: "いい選び方だね！動物はいつも笑顔にしてくれるよね。", mood: "happy", replies: [{ en: "Let's come see them again!", ja: "また見に来ようね！", next: "n1" }] }
+        }
+      },
+      {
+        title: "🏮 夏祭りの夜", scene: "../assets/archive/panels/violet-scenes-festival.webp", start: "n1",
+        nodes: {
+          n1: { en: "The festival lights are so pretty tonight! Are you hungry?", ja: "今夜のお祭りの明かり、すごくきれいだね！お腹すいた？", mood: "happy", replies: [
+            { en: "Yes! Let's get yakisoba or shaved ice.", ja: "うん！焼きそばやかき氷を食べよう。", next: "n2" },
+            { en: "A little. Look at these glow sticks!", ja: "ちょっとね。このペンライト見て！", next: "n2" }
+          ]},
+          n2: { en: "Yay! Summer nights are the best. What should we do after eating?", ja: "やった！夏の夜は最高だね。食べたあと何しようか？", mood: "idle", replies: [
+            { en: "How about watching the fireworks?", ja: "花火を見るのはどう？", next: "n3" },
+            { en: "Let's walk around the stalls!", ja: "屋台を見て回ろう！", next: "n3" }
+          ]},
+          n3: { en: "Perfect plan! Let's make great memories tonight!", ja: "完璧なプラン！今夜は最高の思い出を作ろう！", mood: "happy", replies: [{ en: "Yeah! Let's go!", ja: "うん、行こう！", next: "n1" }] }
+        }
+      }
+    ]
+  },
+  denim: {
+    id: "denim", name: "アオイ", role: "お出かけ＆日常担当",
+    faces: { idle: "../assets/archive/panels/denim-faces-idle.webp", happy: "../assets/archive/panels/denim-faces-wave.webp", think: "../assets/archive/panels/denim-faces-talk.webp", pout: "../assets/archive/panels/denim-faces-smile.webp" },
+    topics: [
+      {
+        title: "☕ カフェで休憩", scene: "../assets/archive/panels/denim-scenes-cafe-drinks.webp", start: "n1",
+        nodes: {
+          n1: { en: "Whew, we walked a lot! What would you like to drink?", ja: "ふう、たくさん歩いたね！何を飲みたい？", mood: "happy", replies: [
+            { en: "I'd like cold orange juice, please.", ja: "冷たいオレンジジュースにしたいな。", next: "n2" },
+            { en: "Hot tea sounds nice today.", ja: "今日は温かい紅茶がいいな。", next: "n2" }
+          ]},
+          n2: { en: "Good choice! Should we share some strawberry cake too?", ja: "いいね！いちごのケーキもシェアしようか？", mood: "think", replies: [
+            { en: "Yes! I love sweet things.", ja: "うん！甘いもの大好きなんだ。", next: "n3" },
+            { en: "I'm full, so just a drink for me.", ja: "お腹いっぱいだから飲み物だけにするよ。", next: "n3" }
+          ]},
+          n3: { en: "Got it! Let's relax here for twenty minutes.", ja: "了解！ここで20分くらいのんびりしよう。", mood: "happy", replies: [{ en: "Sounds good!", ja: "いいね！", next: "n1" }] }
+        }
+      },
+      {
+        title: "🦕 恐竜博物館", scene: "../assets/archive/panels/denim-scenes-dinosaur.webp", start: "n1",
+        nodes: {
+          n1: { en: "Whoa, look at that giant dinosaur! Isn't it amazing?", ja: "うわあ、あの巨大な恐竜見て！すごくない？", mood: "think", replies: [
+            { en: "It's huge! Can we take a picture?", ja: "大きいね！写真撮ってもいいかな？", next: "n2" },
+            { en: "Which dinosaur is your favorite?", ja: "アオイはどの恐竜が好き？", next: "n2" }
+          ]},
+          n2: { en: "I think T-Rex is cool! Next, should we check the space room?", ja: "ティラノサウルスがかっこいいと思う！次は宇宙の展示室に行ってみる？", mood: "happy", replies: [
+            { en: "Yes, let's go see the stars!", ja: "うん、星を見に行こう！", next: "n3" },
+            { en: "Let's read the map first.", ja: "先に地図を確認しよう。", next: "n3" }
+          ]},
+          n3: { en: "Museums are way more fun when we explore together!", ja: "一緒に回ると博物館って何倍も楽しいね！", mood: "happy", replies: [{ en: "Totally agree!", ja: "ほんとにそう思う！", next: "n1" }] }
+        }
+      },
+      {
+        title: "🚉 駅で待ち合わせ", scene: "../assets/archive/panels/denim-scenes-train-time.webp", start: "n1",
+        nodes: {
+          n1: { en: "Oh! What time is the next train? Are we late?", ja: "あっ！次の電車は何時だろう？遅れちゃったかな？", mood: "think", replies: [
+            { en: "Don't worry, it comes in five minutes.", ja: "大丈夫、5分後に来るよ。", next: "n2" },
+            { en: "Let's hurry to platform two!", ja: "2番ホームへ急ごう！", next: "n2" }
+          ]},
+          n2: { en: "Phew, good thing we checked! Do you have your ticket?", ja: "ふう、確認してよかった！切符は持ってる？", mood: "idle", replies: [
+            { en: "Yes, right here in my pocket.", ja: "うん、ポケットの中にあるよ。", next: "n3" },
+            { en: "I use an IC card on my phone!", ja: "スマホのICカードを使ってるよ！", next: "n3" }
+          ]},
+          n3: { en: "Smart! Here comes the train—let's get on!", ja: "スマートだね！電車が来たよ、乗ろう！", mood: "happy", replies: [{ en: "Let's go!", ja: "行こう！", next: "n1" }] }
+        }
+      }
+    ]
+  },
+  teal: {
+    id: "teal", name: "ヒナタ", role: "スポーツ＆自然担当",
+    faces: { idle: "../assets/archive/panels/teal-faces-listen.webp", happy: "../assets/archive/panels/teal-faces-thumbs-up.webp", think: "../assets/archive/panels/teal-faces-point.webp", pout: "../assets/archive/panels/teal-faces-round-mouth.webp" },
+    topics: [
+      {
+        title: "🏀 バスケの練習", scene: "../assets/archive/panels/teal-scenes-basketball.webp", start: "n1",
+        nodes: {
+          n1: { en: "Hey! Want to play basketball with me for ten minutes?", ja: "ねえ！10分だけ一緒にバスケしない？", mood: "happy", replies: [
+            { en: "Sure! Pass me the ball!", ja: "いいよ！ボールをパスして！", next: "n2" },
+            { en: "I'm not very good, but I'll try!", ja: "あんまり上手くないけどやってみる！", next: "n2" }
+          ]},
+          n2: { en: "Nice catch! Let's try a three-point shot together!", ja: "ナイスキャッチ！一緒にスリーポイントシュートに挑戦しよう！", mood: "think", replies: [
+            { en: "Watch this! Here I go!", ja: "見てて！いくよ！", next: "n3" },
+            { en: "Are you thirsty? Let's take a water break after.", ja: "のど渇いた？あとで給水休憩しようね。", next: "n3" }
+          ]},
+          n3: { en: "Awesome energy! Moving our bodies feels great!", ja: "最高の元気だね！体を動かすと気持ちいい！", mood: "happy", replies: [{ en: "Let's play again soon!", ja: "またすぐ遊ぼう！", next: "n1" }] }
+        }
+      },
+      {
+        title: "🍨 ジェラート屋さん", scene: "../assets/archive/panels/teal-scenes-ice-cream.webp", start: "n1",
+        nodes: {
+          n1: { en: "Look at all these flavors! Which one looks best to you?", ja: "このたくさんの味を見て！どれが一番おいしそう？", mood: "happy", replies: [
+            { en: "I want strawberry! It looks so fresh.", ja: "いちごがいいな！すごく新鮮そう。", next: "n2" },
+            { en: "Vanilla is classic and always good.", ja: "バニラは定番でいつもおいしいよね。", next: "n2" }
+          ]},
+          n2: { en: "Good pick! Cup or cone?", ja: "ナイスチョイス！カップにする？コーンにする？", mood: "think", replies: [
+            { en: "A cone, please!", ja: "コーンでお願い！", next: "n3" },
+            { en: "A cup is easier to eat.", ja: "カップの方が食べやすいかな。", next: "n3" }
+          ]},
+          n3: { en: "Yum! Cold gelato after practice is heaven!", ja: "おいしー！練習のあとの冷たいジェラートは天国だね！", mood: "happy", replies: [{ en: "So delicious!", ja: "ほんとにおいしい！", next: "n1" }] }
+        }
+      },
+      {
+        title: "⛺ 夕暮れのキャンプ", scene: "../assets/archive/panels/teal-scenes-camp-flashlight.webp", start: "n1",
+        nodes: {
+          n1: { en: "It's getting dark! Can you hold the flashlight for me?", ja: "暗くなってきたね！懐中電灯を持っててくれる？", mood: "think", replies: [
+            { en: "Sure! Look how bright it is.", ja: "いいよ！すごく明るいね。", next: "n2" },
+            { en: "Be careful! Watch your step.", ja: "気をつけて！足元を見てね。", next: "n2" }
+          ]},
+          n2: { en: "Thanks! Look up—can you see the stars tonight?", ja: "ありがとう！上を見て、今夜は星が見えるかな？", mood: "happy", replies: [
+            { en: "Wow, there are so many stars!", ja: "わあ、星がいっぱいあるよ！", next: "n3" },
+            { en: "Let's drink hot cocoa by the tent.", ja: "テントの横でホットココアを飲もう。", next: "n3" }
+          ]},
+          n3: { en: "Camping is the best adventure ever!", ja: "キャンプって最高の冒険だね！", mood: "happy", replies: [{ en: "Yeah, I'm having a blast!", ja: "うん、最高に楽しい！", next: "n1" }] }
+        }
+      }
+    ]
+  },
+  brown: {
+    id: "brown", name: "ブラウン先生", role: "英語のアドバイザー",
+    faces: { idle: "brown-placeholder.svg", happy: "brown-placeholder.svg", think: "brown-placeholder.svg", pout: "brown-placeholder.svg" },
+    topics: [
+      {
+        title: "🏫 今日の英語チェック", scene: "../assets/scenes/guitar-rain-guitar-music-room.webp", start: "n1",
+        nodes: {
+          n1: { en: "Good afternoon! How was your English practice today?", ja: "こんにちは！今日の英語の練習はどうだった？", mood: "idle", replies: [
+            { en: "It was fun! I learned new words.", ja: "楽しかった！新しい単語を覚えたよ。", next: "n2" },
+            { en: "A little hard, but I didn't give up.", ja: "少し難しかったけど、あきらめなかったよ。", next: "n2" }
+          ]},
+          n2: { en: "I'm proud of you! Remember, mistakes help you grow. Ready for one more?", ja: "素晴らしい！間違いは成長の種だよ。もうひとつ話してみる？", mood: "happy", replies: [
+            { en: "Yes! I'll keep practicing every day.", ja: "はい！毎日練習を続けます。", next: "n3" },
+            { en: "What is the best tip for speaking?", ja: "話すときのいちばんのコツは何ですか？", next: "n3" }
+          ]},
+          n3: { en: "Speak with a big smile and short sentences. You're doing great!", ja: "笑顔で短い文を口に出すことだよ。とてもよくできているね！", mood: "happy", replies: [{ en: "Thank you, Mr. Brown!", ja: "ありがとうございます、ブラウン先生！", next: "n1" }] }
+        }
+      }
+    ]
+  }
+};
+const SAVE_KEY = "hokagoEigo.chatPlus.v1";
+let saved;
+try { saved = JSON.parse(localStorage.getItem(SAVE_KEY) || "null"); } catch {}
+let state = saved && Number.isFinite(saved.turns) && Number.isFinite(saved.bond) ? saved : { turns: 0, bond: 0 };
+let curNpc = "mio", curTopicIdx = 0, curNodeId = "n1", showJa = true;
+function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch {} document.getElementById("turn-count").textContent = state.turns; document.getElementById("bond-score").textContent = state.bond; }
+function speak(text, rate = 0.94) { if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) { document.getElementById("audio-status").textContent = "このブラウザでは読み上げを利用できません。"; return; }
+  document.getElementById("audio-status").textContent = ""; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = rate; u.onerror = e => { if (!["interrupted", "canceled"].includes(e.error)) document.getElementById("audio-status").textContent = "読み上げを再生できませんでした。端末の音声設定をご確認ください。"; }; speechSynthesis.speak(u); }
+function renderSidebar() {
+  const cl = document.getElementById("char-list"); cl.innerHTML = "";
+  Object.values(NPCS).forEach(n => {
+    const b = document.createElement("button"); b.className = "char-btn" + (n.id === curNpc ? " active" : "");
+    b.innerHTML = `<img src="${n.faces.happy}" alt="${n.name}" /><div><div style="font-weight:800;">${n.name}</div><div style="font-size:0.75rem;color:var(--muted);">${n.role}</div></div>`;
+    b.onclick = () => { curNpc = n.id; curTopicIdx = 0; startTopic(); }; cl.appendChild(b);
+  });
+  const tl = document.getElementById("topic-list"); tl.innerHTML = "";
+  NPCS[curNpc].topics.forEach((t, i) => {
+    const b = document.createElement("button"); b.className = "topic-btn" + (i === curTopicIdx ? " active" : ""); b.textContent = t.title;
+    b.onclick = () => { curTopicIdx = i; startTopic(); }; tl.appendChild(b);
+  });
+}
+function addBubble(who, en, ja) {
+  const log = document.getElementById("chat-log"), div = document.createElement("div");
+  div.className = "bubble " + who;
+  const line = document.createElement("div"); line.textContent = en; div.appendChild(line);
+  if (ja) { const translation = document.createElement("span"); translation.className = "ja"; translation.textContent = ja; translation.hidden = !showJa; div.appendChild(translation); }
+  if (who === "npc") {
+    const tools = document.createElement("div"); tools.className = "bubble-tools";
+    const s1 = document.createElement("button"); s1.className = "mini-btn"; s1.textContent = "🔊 聞く"; s1.onclick = () => speak(en, 0.94);
+    const s2 = document.createElement("button"); s2.className = "mini-btn"; s2.textContent = "🐢 ゆっくり"; s2.onclick = () => speak(en, 0.72);
+    tools.appendChild(s1); tools.appendChild(s2); div.appendChild(tools);
+  }
+  log.appendChild(div); log.scrollTop = log.scrollHeight;
+}
+function startTopic() {
+  renderSidebar(); const npc = NPCS[curNpc], topic = npc.topics[curTopicIdx]; curNodeId = topic.start;
+  document.getElementById("chat-log").innerHTML = ""; document.getElementById("npc-name").textContent = npc.name;
+  document.getElementById("npc-topic-label").textContent = topic.title; document.getElementById("scene-img").src = topic.scene;
+  showNode(curNodeId);
+}
+function showNode(nodeId) {
+  const npc = NPCS[curNpc], topic = npc.topics[curTopicIdx], node = topic.nodes[nodeId]; curNodeId = nodeId;
+  document.getElementById("npc-avatar").src = npc.faces[node.mood] || npc.faces.idle;
+  document.getElementById("npc-avatar").alt = npc.name;
+  addBubble("npc", node.en, node.ja);
+  renderReplies(node);
+}
+function renderReplies(node) {
+  const chips = document.getElementById("reply-chips"); chips.innerHTML = "";
+  node.replies.forEach(r => {
+    const b = document.createElement("button"); b.className = "reply-chip";
+    b.innerHTML = `<strong>${r.en}</strong>` + (showJa ? `<small>${r.ja}</small>` : "");
+    b.onclick = () => handleReply(r.en, r.ja, r.next); chips.appendChild(b);
+  });
+}
+function handleReply(en, ja, nextId) { addBubble("you", en, ja); state.turns += 1; state.bond += 2; save(); showNode(nextId); }
+document.getElementById("free-send").onclick = () => {
+  const inp = document.getElementById("free-input"), text = inp.value.trim(); if (!text) return; inp.value = "";
+  const node = NPCS[curNpc].topics[curTopicIdx].nodes[curNodeId], lower = text.toLowerCase();
+  const exact = node.replies.find(r => r.en.toLowerCase().replace(/[.!?]+$/, "") === lower.replace(/[.!?]+$/, ""));
+  const negative = /\b(no|not|maybe)\b/.test(lower);
+  const musicGuitar = node.replies.find(r => r.next === "n2_guitar");
+  const nextId = (exact || (/\bguitar\b/.test(lower) && !negative && musicGuitar) || node.replies[negative ? node.replies.length - 1 : 0]).next;
+  handleReply(text, "（自由入力）", nextId);
+};
+document.getElementById("toggle-ja").onclick = (e) => { showJa = !showJa; e.currentTarget.textContent = showJa ? "🇯🇵 日本語訳：ON" : "🇯🇵 日本語訳：OFF"; e.currentTarget.setAttribute("aria-pressed", String(showJa)); document.querySelectorAll("#chat-log .ja").forEach(el => { el.hidden = !showJa; }); renderReplies(NPCS[curNpc].topics[curTopicIdx].nodes[curNodeId]); };
+document.getElementById("free-input").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); document.getElementById("free-send").click(); } });
+save(); startTopic();
+</script>
+</body>
+</html>

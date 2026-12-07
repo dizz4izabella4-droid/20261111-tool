@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>放課後えいご｜語順パズル道場</title>
+<style>
+  :root {
+    --bg: #f3f7ff; --card: #ffffff; --ink: #242636; --muted: #666a80;
+    --accent: #3b82f6; --accent-soft: #e8f1ff; --ok: #16a34a; --ok-soft: #e8f9ee;
+    --ng: #dc2626; --ng-soft: #feecec; --shadow: 0 10px 28px rgba(36, 38, 54, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+    background: linear-gradient(160deg, #eef4ff 0%, #fff9f2 60%, #fef0f6 100%);
+    color: var(--ink); min-height: 100vh;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 18px 16px 44px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+  h1 { margin: 0; font-size: 1.25rem; }
+  .pill { background: #fff; border-radius: 999px; padding: 6px 14px; font-size: 0.85rem; font-weight: 700; box-shadow: 0 3px 10px rgba(0,0,0,0.05); }
+  .level-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .lvl-btn { border: 2px solid #dce6fa; background: #fff; color: var(--muted); padding: 8px 16px; border-radius: 999px; font-weight: 800; cursor: pointer; }
+  .lvl-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .card { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 20px; margin-bottom: 16px; }
+  .top-row { display: grid; grid-template-columns: 180px 1fr; gap: 16px; align-items: center; }
+  @media (max-width: 640px) { .top-row { grid-template-columns: 1fr; } }
+  .char-panel { background: #f7f9ff; border: 2px solid #e3ebff; border-radius: 16px; padding: 12px; text-align: center; }
+  .char-panel img { width: 112px; height: 112px; object-fit: cover; border-radius: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .char-msg { margin-top: 8px; font-size: 0.84rem; background: #fff; border-radius: 10px; padding: 8px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+  .prompt-box { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .scene-thumb { width: 110px; height: 110px; border-radius: 14px; object-fit: cover; box-shadow: 0 4px 12px rgba(0,0,0,0.08); flex-shrink: 0; }
+  .ja-prompt { font-size: 1.2rem; font-weight: 800; margin: 6px 0; }
+  .grammar-tag { display: inline-block; background: var(--accent-soft); color: #1d4ed8; font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+  .answer-zone { min-height: 68px; border: 2px dashed #c7d7fa; border-radius: 16px; background: #f9fbff; padding: 12px; margin: 16px 0 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .answer-zone.ok { border-color: var(--ok); background: var(--ok-soft); border-style: solid; }
+  .answer-zone.ng { border-color: var(--ng); background: var(--ng-soft); border-style: solid; }
+  .pool-zone { display: flex; flex-wrap: wrap; gap: 8px; min-height: 52px; padding: 8px 0; }
+  .chip { border: 2px solid #dbe4f7; background: #fff; color: var(--ink); border-radius: 12px; padding: 10px 14px; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 #dbe4f7; transition: transform 0.08s; }
+  .chip:active { transform: translateY(2px); box-shadow: 0 1px 0 #dbe4f7; }
+  .chip.used { opacity: 0.28; pointer-events: none; }
+  .chip.placed { background: #eef4ff; border-color: var(--accent); box-shadow: 0 3px 0 #b6cffc; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .btn { border: none; border-radius: 12px; padding: 11px 18px; font-weight: 800; font-size: 0.95rem; cursor: pointer; background: var(--accent); color: #fff; }
+  .btn.sub { background: #e9eef9; color: var(--ink); }
+  .hint-box { margin-top: 12px; background: #fffbeb; border: 2px solid #fde68a; border-radius: 12px; padding: 10px 14px; font-size: 0.88rem; display: none; }
+  .back-home{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700;text-decoration:underline}
+  #audio-status{font-size:.85rem;color:var(--muted);margin:.35rem 0}
+  #audio-status:empty{display:none}
+  :focus-visible{outline:3px solid #5636aa;outline-offset:3px}
+  [style="display:flex;gap:8px;"]{flex-wrap:wrap}
+  .bubble{overflow-wrap:anywhere}
+  .free-row input{min-width:0}
+  .layout>*,.top-row>*{min-width:0}
+  .cast-card{font:inherit;color:inherit;width:100%}
+  .prompt-box{flex-wrap:wrap}
+  .prompt-box>div{min-width:0!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="追加レッスン"><a class="back-home" href="../#/">← 放課後えいごのホーム</a></nav>
+  <p id="audio-status" role="status"></p>
+  <header>
+    <div>
+      <h1>🧩 放課後えいご｜語順パズル道場</h1>
+      <div style="font-size:0.82rem;color:var(--muted);">単語をタップして英語の語順をマスターしよう！</div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <span class="pill">🔥 連続クリア <strong id="streak">0</strong></span>
+      <span class="pill">⭐ クリア数 <strong id="cleared">0</strong>/18</span>
+    </div>
+  </header>
+  <div class="level-bar">
+    <button class="lvl-btn active" data-lvl="1">🌱 基礎（中1）</button>
+    <button class="lvl-btn" data-lvl="2">🚀 表現ひろがる（中2）</button>
+    <button class="lvl-btn" data-lvl="3">🏆 ステップアップ（中3）</button>
+  </div>
+  <div class="card">
+    <div class="top-row">
+      <div class="char-panel">
+        <img id="char-img" alt="character" />
+        <div style="font-weight:800;margin-top:6px;" id="char-name"></div>
+        <div class="char-msg" id="char-msg" aria-live="polite">タップで英文を組み立てよう！</div>
+      </div>
+      <div>
+        <div class="prompt-box">
+          <img class="scene-thumb" id="scene-img" alt="scene" />
+          <div style="flex:1;min-width:190px;">
+            <span class="grammar-tag" id="grammar-tag"></span>
+            <div class="ja-prompt" id="ja-prompt"></div>
+            <div style="font-size:0.84rem;color:var(--muted);" id="q-num"></div>
+          </div>
+        </div>
+        <div class="answer-zone" id="answer-zone"></div>
+        <div class="pool-zone" id="pool-zone"></div>
+        <div class="hint-box" id="hint-box"></div>
+        <div class="actions">
+          <button class="btn" id="check-btn" type="button">✅ 答え合わせ</button>
+          <button class="btn sub" id="hint-btn" type="button">👨‍🏫 ヒント</button>
+          <button class="btn sub" id="clear-btn" type="button">↩ やり直す</button>
+          <button class="btn sub" id="speak-btn" type="button" style="display:none;">🔊 聞く</button>
+          <button class="btn" id="next-btn" type="button" style="display:none;">次の問題 ▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const CHARS = {
+  mio: { name: "ミオ", idle: "../assets/portraits/violet-faces-idle.webp", ok: "../assets/portraits/violet-faces-laugh.webp", ng: "../assets/portraits/violet-faces-question.webp" },
+  denim: { name: "アオイ", idle: "../assets/archive/panels/denim-faces-idle.webp", ok: "../assets/archive/panels/denim-faces-wave.webp", ng: "../assets/archive/panels/denim-faces-talk.webp" },
+  teal: { name: "ヒナタ", idle: "../assets/archive/panels/teal-faces-listen.webp", ok: "../assets/archive/panels/teal-faces-thumbs-up.webp", ng: "../assets/archive/panels/teal-faces-round-mouth.webp" }
+};
+const QUESTIONS = [
+  { id: "s01", lvl: 1, char: "mio", tag: "can（できる）", ja: "私はギターを弾くことができます。", words: ["I", "can", "play", "the", "guitar."], hint: "「だれが ＋ can ＋ 動詞の原形」の順だよ。", img: "../assets/archive/panels/violet-scenes-guitar-picks.webp" },
+  { id: "s02", lvl: 1, char: "denim", tag: "What time（何時）", ja: "何時に電車が来ますか？", words: ["What", "time", "does", "the", "train", "come?"], hint: "まずは「What time」を先頭に置こう！", img: "../assets/archive/panels/denim-scenes-train-time.webp" },
+  { id: "s03", lvl: 1, char: "teal", tag: "現在進行形", ja: "私たちは今、バスケットボールをしています。", words: ["We", "are", "playing", "basketball", "now."], hint: "「be動詞 ＋ 〜ing」で「いま〜している」。", img: "../assets/archive/panels/teal-scenes-basketball.webp" },
+  { id: "s04", lvl: 1, char: "mio", tag: "Where is（どこ）", ja: "私のカメラはどこにありますか？", words: ["Where", "is", "my", "camera?"], hint: "「Where ＋ is ＋ もの」の語順だよ。", img: "../assets/archive/panels/violet-scenes-museum-camera.webp" },
+  { id: "s05", lvl: 1, char: "denim", tag: "Don't（〜しないで）", ja: "バス停で走るな（走らないで）。", words: ["Don't", "run", "at", "the", "bus", "stop."], hint: "禁止の文は「Don't ＋ 動詞の原形」からスタート！", img: "../assets/archive/panels/denim-scenes-bus-stop.webp" },
+  { id: "s06", lvl: 1, char: "teal", tag: "How about（〜はどう？）", ja: "イチゴ味はいかがですか？", words: ["How", "about", "the", "strawberry", "flavor?"], hint: "提案するときは「How about 〜?」。", img: "../assets/archive/panels/teal-scenes-ice-cream.webp" },
+  { id: "s07", lvl: 2, char: "mio", tag: "be going to（予定）", ja: "私は明日、映画を見る予定です。", words: ["I", "am", "going", "to", "watch", "a", "movie", "tomorrow."], hint: "「I am going to ＋ 動詞の原形」で未来の予定。", img: "../assets/archive/panels/violet-scenes-cinema.webp" },
+  { id: "s08", lvl: 2, char: "denim", tag: "want to（〜したい）", ja: "私はその博物館を訪れたいです。", words: ["I", "want", "to", "visit", "that", "museum."], hint: "「want to ＋ 動詞」で「〜したい」。", img: "../assets/archive/panels/denim-scenes-dinosaur.webp" },
+  { id: "s09", lvl: 2, char: "teal", tag: "because（理由）", ja: "海が好きなので、ここに来ました。", words: ["I", "came", "here", "because", "I", "like", "the", "sea."], hint: "後半に「because ＋ 主語 ＋ 動詞」をつなげよう。", img: "../assets/archive/panels/teal-scenes-seashell.webp" },
+  { id: "s10", lvl: 2, char: "mio", tag: "like 〜ing（〜するのが好き）", ja: "私はりんごをスケッチするのが好きです。", words: ["I", "like", "sketching", "apples."], hint: "「like ＋ 動詞ing」で「〜することが好き」。", img: "../assets/archive/panels/violet-scenes-art-sketch.webp" },
+  { id: "s11", lvl: 2, char: "denim", tag: "過去形", ja: "昨日、私はきれいな花を買いました。", words: ["I", "bought", "pretty", "flowers", "yesterday."], hint: "「買った」は buy の過去形 bought。時は最後におくことが多いよ。", img: "../assets/archive/panels/denim-scenes-flowers.webp" },
+  { id: "s12", lvl: 2, char: "teal", tag: "比較（better）", ja: "私は夏より秋の方が好きです。", words: ["I", "like", "autumn", "better", "than", "summer."], hint: "「like A better than B」で「BよりAが好き」。", img: "../assets/archive/panels/teal-scenes-garden.webp" },
+  { id: "s13", lvl: 3, char: "teal", tag: "have to（〜しなければならない）", ja: "自転車に乗るときはヘルメットをかぶらなければなりません。", words: ["You", "have", "to", "wear", "a", "helmet."], hint: "「have to ＋ 動詞の原形」で義務を表すよ。", img: "../assets/archive/panels/teal-scenes-bicycle-helmet.webp" },
+  { id: "s14", lvl: 3, char: "mio", tag: "受動態（drawn by）", ja: "この絵はミオによって描かれました。", words: ["This", "picture", "was", "drawn", "by", "Mio."], hint: "「be動詞 ＋ 過去分詞 ＋ by 〜」の形にしよう。", img: "../assets/archive/panels/violet-scenes-postcard.webp" },
+  { id: "s15", lvl: 3, char: "teal", tag: "現在完了（経験）", ja: "あなたはあの島に行ったことがありますか？", words: ["Have", "you", "ever", "been", "to", "that", "island?"], hint: "経験の疑問文は「Have you ever been to 〜?」。", img: "../assets/archive/panels/teal-scenes-ferry.webp" },
+  { id: "s16", lvl: 3, char: "denim", tag: "It is ... to ~", ja: "地図を読むことはとても大切です。", words: ["It", "is", "important", "to", "read", "the", "map."], hint: "「It is ＋ 形容詞 ＋ to ＋ 動詞」の語順だよ。", img: "../assets/archive/panels/denim-scenes-park-map.webp" },
+  { id: "s17", lvl: 3, char: "mio", tag: "Who（主語をたずねる）", ja: "だれがこのうさぎの世話をしていますか？", words: ["Who", "takes", "care", "of", "this", "rabbit?"], hint: "Who が主語のときは do/does を使わずそのまま動詞（s付き）！", img: "../assets/archive/panels/violet-scenes-rabbit.webp" },
+  { id: "s18", lvl: 3, char: "teal", tag: "最上級", ja: "これはここで一番明るい懐中電灯です。", words: ["This", "is", "the", "brightest", "flashlight", "here."], hint: "「the ＋ 最上級(-est) ＋ 名詞」の順だよ。", img: "../assets/archive/panels/teal-scenes-camp-flashlight.webp" }
+];
+const SAVE_KEY = "hokagoEigo.sentenceBuilder.v1";
+let saved;
+try { saved = JSON.parse(localStorage.getItem(SAVE_KEY) || "null"); } catch {}
+let state = saved && Number.isFinite(saved.streak) && Array.isArray(saved.cleared) ? saved : { streak: 0, cleared: [] };
+let curLvl = 1, list = [], idx = 0, pool = [], chosen = [];
+function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch {} document.getElementById("streak").textContent = state.streak; document.getElementById("cleared").textContent = state.cleared.length; }
+function speak(text) { if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) { document.getElementById("audio-status").textContent = "このブラウザでは読み上げを利用できません。"; return; }
+  document.getElementById("audio-status").textContent = ""; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = 0.92; u.onerror = e => { if (!["interrupted", "canceled"].includes(e.error)) document.getElementById("audio-status").textContent = "読み上げを再生できませんでした。端末の音声設定をご確認ください。"; }; speechSynthesis.speak(u); }
+document.querySelectorAll(".lvl-btn").forEach(btn => {
+  btn.onclick = () => { document.querySelectorAll(".lvl-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); curLvl = Number(btn.dataset.lvl); loadLevel(); };
+});
+function loadLevel() { list = QUESTIONS.filter(q => q.lvl === curLvl); idx = 0; renderQuestion(); }
+function renderQuestion() {
+  const q = list[idx], ch = CHARS[q.char];
+  document.getElementById("char-img").src = ch.idle;
+  document.getElementById("char-name").textContent = ch.name;
+  document.getElementById("char-msg").textContent = "タップで英文を組み立てよう！";
+  document.getElementById("scene-img").src = q.img;
+  document.getElementById("grammar-tag").textContent = q.tag;
+  document.getElementById("ja-prompt").textContent = q.ja;
+  document.getElementById("q-num").textContent = `問題 ${idx + 1} / ${list.length}`;
+  document.getElementById("answer-zone").className = "answer-zone";
+  document.getElementById("hint-box").style.display = "none";
+  document.getElementById("speak-btn").style.display = "none";
+  document.getElementById("next-btn").style.display = "none";
+  document.getElementById("check-btn").style.display = "inline-block";
+  pool = q.words.map((w, i) => ({ w, i, used: false })).sort(() => Math.random() - 0.5);
+  solved = false; document.getElementById("clear-btn").disabled = false; chosen = []; renderChips();
+}
+let solved = false;
+function renderChips() {
+  const az = document.getElementById("answer-zone"), pz = document.getElementById("pool-zone");
+  az.innerHTML = ""; pz.innerHTML = "";
+  if (chosen.length === 0) { az.innerHTML = '<span style="color:#9aa3b8;font-size:0.9rem;">ここに単語を並べてね</span>'; }
+  else {
+    chosen.forEach((item, pos) => {
+      const b = document.createElement("button"); b.className = "chip placed"; b.textContent = item.w;
+      b.disabled = solved; b.onclick = () => { item.used = false; chosen.splice(pos, 1); renderChips(); };
+      az.appendChild(b);
+    });
+  }
+  pool.forEach(item => {
+    const b = document.createElement("button"); b.className = "chip" + (item.used ? " used" : ""); b.textContent = item.w;
+    b.disabled = item.used || solved; b.onclick = () => { if (item.used) return; item.used = true; chosen.push(item); renderChips(); };
+    pz.appendChild(b);
+  });
+}
+document.getElementById("clear-btn").onclick = () => { pool.forEach(p => p.used = false); chosen = []; document.getElementById("answer-zone").className = "answer-zone"; renderChips(); };
+document.getElementById("hint-btn").onclick = () => {
+  const q = list[idx], hb = document.getElementById("hint-box"); hb.style.display = "block";
+  hb.innerHTML = `<strong>👨‍🏫 ヒント：</strong>${q.hint}<br><small>最初の2語：<code>${q.words.slice(0, 2).join(" ")} ...</code></small>`;
+};
+document.getElementById("check-btn").onclick = () => {
+  const q = list[idx], ch = CHARS[q.char], ans = chosen.map(x => x.w).join(" "), target = q.words.join(" "), az = document.getElementById("answer-zone");
+  if (ans === target) {
+    solved = true; renderChips(); document.getElementById("clear-btn").disabled = true; az.className = "answer-zone ok"; state.streak += 1; if (!state.cleared.includes(q.id)) state.cleared.push(q.id); save();
+    document.getElementById("char-img").src = ch.ok; document.getElementById("char-msg").textContent = "完璧！自然な英語になったね！";
+    document.getElementById("speak-btn").style.display = "inline-block"; document.getElementById("next-btn").style.display = "inline-block"; document.getElementById("check-btn").style.display = "none";
+    speak(target);
+  } else {
+    az.className = "answer-zone ng"; state.streak = 0; save();
+    document.getElementById("char-img").src = ch.ng; document.getElementById("char-msg").textContent = "おしい！ヒントも見て並び替えてみよう！";
+  }
+};
+document.getElementById("speak-btn").onclick = () => speak(list[idx].words.join(" "));
+document.getElementById("next-btn").onclick = () => { idx = (idx + 1) % list.length; renderQuestion(); };
+save(); loadLevel();
+</script>
+</body>
+</html>

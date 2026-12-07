@@ -115,6 +115,14 @@ function renderHome() {
     <h1>今日の会話</h1>
     <p class="sub">聞いて、わからない一文だけ確かめる。気が向いたら、台詞を選んで会話に参加。</p>
     <div class="rec">${recs.length ? recs.map(r => epCard(r.ep, r.reason, r.kind === 'review' ? 'review' : r.kind === 'locked' ? 'locked' : '')).join('') : '<div class="card sub">今日の分はおしまい。マップから好きな会話をもう一度聞けます。</div>'}</div>
+    <section aria-labelledby="addon-title">
+      <h2 id="addon-title">追加レッスン</h2>
+      <div class="row">
+        <a class="btn s" href="addons/vocab-quest.html">単語クエスト</a>
+        <a class="btn s" href="addons/sentence-builder.html">語順パズル道場</a>
+        <a class="btn s" href="addons/chat-plus.html">コミュニケーション広場 Plus</a>
+      </div>
+    </section>
     <h2>すべての会話</h2>
     <div class="ep-list">${D.episodes.map(e => epCard(e, '')).join('')}</div>
     <h2>探す</h2>

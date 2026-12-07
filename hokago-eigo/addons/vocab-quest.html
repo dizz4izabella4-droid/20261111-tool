@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>放課後えいご｜キャラと覚える単語クエスト</title>
+<style>
+  :root {
+    --bg: #fffaf3;
+    --card: #ffffff;
+    --ink: #2b2938;
+    --muted: #6e6a7c;
+    --accent: #7c5cff;
+    --accent-soft: #efeaff;
+    --ok: #22a06b;
+    --ok-soft: #e6f7ef;
+    --ng: #e25563;
+    --ng-soft: #fdecef;
+    --gold: #f59e0b;
+    --radius: 18px;
+    --shadow: 0 10px 28px rgba(43, 41, 56, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+    background: radial-gradient(circle at top right, #ffe9d6 0%, #fffaf3 45%, #eef4ff 100%);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 18px 16px 48px; }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 12px; margin-bottom: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand h1 { font-size: 1.25rem; margin: 0; }
+  .pill {
+    background: var(--card); border-radius: 999px; padding: 6px 14px;
+    font-size: 0.85rem; font-weight: 700; box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab-btn {
+    border: 2px solid transparent; background: var(--card); color: var(--muted);
+    font-weight: 700; padding: 10px 18px; border-radius: 999px; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04); transition: 0.15s;
+  }
+  .tab-btn.active { background: var(--accent); color: #fff; }
+  .card {
+    background: var(--card); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 20px; margin-bottom: 16px;
+  }
+  .cast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .cast-card {
+    border: 3px solid #eeeaf7; border-radius: 16px; padding: 14px; text-align: center;
+    cursor: pointer; transition: transform 0.15s, border-color 0.15s, background 0.15s; background: #fff;
+  }
+  .cast-card:hover { transform: translateY(-2px); }
+  .cast-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .cast-card img {
+    width: 112px; height: 112px; object-fit: cover; border-radius: 50%;
+    border: 3px solid #fff; box-shadow: 0 4px 14px rgba(0,0,0,0.1); background: #f5f3fa;
+  }
+  .cast-name { font-weight: 800; margin: 8px 0 4px; font-size: 1.05rem; }
+  .cast-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
+  .meter { height: 8px; background: #ece8f6; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+  .meter > span { display: block; height: 100%; background: linear-gradient(90deg, #7c5cff, #ff7eb3); transition: width 0.3s; }
+  .stage { display: grid; grid-template-columns: 220px 1fr; gap: 18px; align-items: center; }
+  @media (max-width: 680px) { .stage { grid-template-columns: 1fr; } }
+  .partner-box {
+    background: linear-gradient(180deg, #f8f5ff 0%, #fff 100%);
+    border: 2px solid #ebe4ff; border-radius: 16px; padding: 14px; text-align: center;
+  }
+  .partner-box img {
+    width: 140px; height: 140px; object-fit: cover; border-radius: 20px;
+    background: #fff; box-shadow: 0 6px 16px rgba(0,0,0,0.08); transition: transform 0.2s;
+  }
+  .partner-box.pop img { transform: scale(1.06) rotate(-2deg); }
+  .speech {
+    margin-top: 10px; background: #fff; border: 2px solid #e7e1f8; border-radius: 12px;
+    padding: 10px; font-size: 0.88rem; line-height: 1.45; min-height: 54px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .scene-row { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+  .scene-img {
+    width: 136px; height: 136px; border-radius: 16px; object-fit: cover;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1); background: #f2f0f8; flex-shrink: 0;
+  }
+  .word-big { font-size: 2rem; font-weight: 900; letter-spacing: 0.02em; margin: 0; }
+  .phonetic { color: var(--muted); font-size: 0.92rem; margin: 4px 0 8px; }
+  .example {
+    background: #f8f7fc; border-left: 4px solid var(--accent);
+    padding: 8px 12px; border-radius: 8px; font-size: 0.92rem; line-height: 1.45;
+  }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  @media (max-width: 520px) { .choices { grid-template-columns: 1fr; } }
+  .choice-btn {
+    border: 2px solid #e6e2f2; background: #fff; border-radius: 14px; padding: 14px 12px;
+    font-size: 1rem; font-weight: 700; cursor: pointer; text-align: left; transition: 0.12s;
+  }
+  .choice-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+  .choice-btn.ok { background: var(--ok-soft); border-color: var(--ok); color: #126140; }
+  .choice-btn.ng { background: var(--ng-soft); border-color: var(--ng); color: #9b2230; }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+  .btn {
+    border: none; border-radius: 12px; padding: 11px 18px; font-weight: 800;
+    cursor: pointer; font-size: 0.95rem; background: var(--accent); color: #fff;
+  }
+  .btn.sub { background: #ece8f8; color: var(--ink); }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+  .combo-badge {
+    background: linear-gradient(135deg, #ff9a44, #ff5e7e); color: #fff;
+    padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: 0.85rem;
+  }
+  .dex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .dex-item {
+    border: 2px solid #eeeaf7; border-radius: 14px; padding: 10px;
+    text-align: center; background: #fff; opacity: 0.45;
+  }
+  .dex-item.unlocked { opacity: 1; border-color: #c9bcff; background: #fcfaff; }
+  .dex-item img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; margin-bottom: 6px; }
+  .sensei-bar {
+    display: flex; align-items: center; gap: 12px; background: #f4f7ff;
+    border: 2px solid #dce5ff; border-radius: 14px; padding: 10px 14px; font-size: 0.88rem;
+  }
+  .back-home{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700;text-decoration:underline}
+  #audio-status{font-size:.85rem;color:var(--muted);margin:.35rem 0}
+  #audio-status:empty{display:none}
+  :focus-visible{outline:3px solid #5636aa;outline-offset:3px}
+  [style="display:flex;gap:8px;"]{flex-wrap:wrap}
+  .bubble{overflow-wrap:anywhere}
+  .free-row input{min-width:0}
+  .layout>*,.top-row>*{min-width:0}
+  .cast-card{font:inherit;color:inherit;width:100%}
+  .prompt-box{flex-wrap:wrap}
+  .prompt-box>div{min-width:0!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="追加レッスン"><a class="back-home" href="../#/">← 放課後えいごのホーム</a></nav>
+  <p id="audio-status" role="status"></p>
+  <header>
+    <div class="brand">
+      <span style="font-size:1.6rem;">✨</span>
+      <div>
+        <h1>放課後えいご｜単語クエスト</h1>
+        <div style="font-size:0.8rem;color:var(--muted);">3人のキャラクターと一緒に30シーンの英単語をマスター！</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <span class="pill">🔥 コンボ <strong id="combo-num">0</strong></span>
+      <span class="pill">⭐ 覚えた単語 <strong id="master-num">0</strong>/30</span>
+    </div>
+  </header>
+  <div class="tabs">
+    <button class="tab-btn active" aria-pressed="true" data-tab="quiz">🎯 4択クエスト</button>
+    <button class="tab-btn" aria-pressed="false" data-tab="cards">🃏 イラスト単語帳</button>
+    <button class="tab-btn" aria-pressed="false" data-tab="cast">🎀 キャラ選択</button>
+    <button class="tab-btn" aria-pressed="false" data-tab="dex">📖 単語ずかん</button>
+  </div>
+  <section id="tab-cast" class="card" style="display:none;">
+    <h2 style="margin-top:0;font-size:1.1rem;">今日のパートナーを選ぼう</h2>
+    <div class="cast-grid" id="cast-grid"></div>
+  </section>
+  <section id="tab-quiz" class="card">
+    <div class="stage">
+      <div class="partner-box" id="quiz-partner-box">
+        <img id="quiz-partner-img" alt="partner" />
+        <div style="font-weight:800;margin-top:6px;" id="quiz-partner-name"></div>
+        <div class="speech" id="quiz-speech"></div>
+      </div>
+      <div>
+        <div class="scene-row">
+          <img class="scene-img" id="quiz-scene-img" alt="scene" />
+          <div style="flex:1;min-width:200px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="pill" id="quiz-progress">Q 1 / 10</span>
+              <span class="combo-badge" id="quiz-combo-tag" style="display:none;">COMBO!</span>
+            </div>
+            <p class="word-big" id="quiz-word" style="margin-top:8px;"></p>
+            <div class="phonetic" id="quiz-pos"></div>
+            <button class="btn sub" id="quiz-speak-btn" type="button">🔊 発音を聞く</button>
+          </div>
+        </div>
+        <div class="choices" id="quiz-choices"></div>
+        <div class="example" id="quiz-explain" style="display:none;margin-top:12px;"></div>
+        <div class="controls">
+          <button class="btn" id="quiz-next-btn" type="button" style="display:none;">次の問題へ ▶</button>
+          <button class="btn sub" id="quiz-restart-btn" type="button" style="display:none;">もう10問チャレンジ！</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="tab-cards" class="card" style="display:none;">
+    <div class="stage">
+      <div class="partner-box">
+        <img id="card-partner-img" alt="partner" />
+        <div style="font-weight:800;margin-top:6px;" id="card-partner-name"></div>
+        <div class="speech" id="card-speech">イラストを見ながら発音してみよう！</div>
+      </div>
+      <div>
+        <div class="scene-row">
+          <img class="scene-img" id="card-scene-img" alt="scene" />
+          <div style="flex:1;min-width:200px;">
+            <span class="pill" id="card-index">1 / 30</span>
+            <p class="word-big" id="card-word" style="margin-top:8px;"></p>
+            <div class="phonetic" id="card-meaning"></div>
+          </div>
+        </div>
+        <div class="example" id="card-example"></div>
+        <div class="controls">
+          <button class="btn sub" id="card-prev" type="button">◀ 前へ</button>
+          <button class="btn" id="card-speak" type="button">🔊 単語＋例文を読む</button>
+          <button class="btn sub" id="card-next" type="button">次へ ▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="tab-dex" class="card" style="display:none;">
+    <h2 style="margin-top:0;font-size:1.1rem;">覚えた単語ずかん（クエスト正解でカラー解放！）</h2>
+    <div class="dex-grid" id="dex-grid"></div>
+  </section>
+  <div class="sensei-bar">
+    <span style="font-size:1.5rem;">👨‍🏫</span>
+    <div><strong>ブラウン先生のひとこと：</strong> <span id="sensei-tip">声に出しながら覚えると、定着がぐっと早くなるよ！</span></div>
+  </div>
+</div>
+<script>
+const CASTS = {
+  mio: {
+    id: "mio", name: "ミオ（紫リボン）",
+    desc: "音楽とアートが大好き！明るくテンポよく応援してくれる。",
+    faces: {
+      idle: "../assets/portraits/violet-faces-idle.webp",
+      happy: "../assets/portraits/violet-faces-laugh.webp",
+      think: "../assets/portraits/violet-faces-question.webp",
+      oops: "../assets/archive/panels/violet-faces-pout.webp"
+    },
+    lines: {
+      start: "いっしょに単語クエスト行こう！",
+      ok: ["ナイス！その調子♪", "バッチリだね！", "すごい、一発で正解！"],
+      ng: ["おしい！もう一回見てみよう", "大丈夫、次で取り返そう！"]
+    }
+  },
+  denim: {
+    id: "denim", name: "アオイ（デニム）",
+    desc: "街歩きやカフェが好きな行動派。やさしくリードしてくれる。",
+    faces: {
+      idle: "../assets/archive/panels/denim-faces-idle.webp",
+      happy: "../assets/archive/panels/denim-faces-wave.webp",
+      think: "../assets/archive/panels/denim-faces-talk.webp",
+      oops: "../assets/archive/panels/denim-faces-smile.webp"
+    },
+    lines: {
+      start: "お出かけシーンの単語、サクッと覚えよう！",
+      ok: ["いい感じ！センスあるね！", "完璧！すぐ使えそう！", "やったね！次もいこう！"],
+      ng: ["ドンマイ！例文も一緒に見ておこうね", "あともうちょっと！"]
+    }
+  },
+  teal: {
+    id: "teal", name: "ヒナタ（緑パーカー）",
+    desc: "スポーツと自然が大好きな元気印！全力でほめてくれる。",
+    faces: {
+      idle: "../assets/archive/panels/teal-faces-listen.webp",
+      happy: "../assets/archive/panels/teal-faces-thumbs-up.webp",
+      think: "../assets/archive/panels/teal-faces-point.webp",
+      oops: "../assets/archive/panels/teal-faces-round-mouth.webp"
+    },
+    lines: {
+      start: "全力でいくよ！準備はいい？",
+      ok: ["最高！！サムズアップ！", "キレキレだね！ナイスプレー！", "その勢いでどんどん行こう！"],
+      ng: ["おっと！でもチャレンジが大事！", "次こそ決めるぞー！"]
+    }
+  }
+};
+const WORDS = [
+  { id: "w01", char: "mio", w: "sketch", pos: "動詞 / 名詞", ja: "スケッチする・下絵", ex: "I sketch an apple in the art room.", exJa: "美術室でりんごをスケッチします。", img: "../assets/archive/panels/violet-scenes-art-sketch.webp" },
+  { id: "w02", char: "mio", w: "choose", pos: "動詞", ja: "選ぶ", ex: "Which guitar pick should I choose?", exJa: "どのギターピックを選ぼうかな？", img: "../assets/archive/panels/violet-scenes-guitar-picks.webp" },
+  { id: "w03", char: "mio", w: "fresh", pos: "形容詞", ja: "新鮮な", ex: "These oranges look very fresh!", exJa: "このオレンジ、とても新鮮そう！", img: "../assets/archive/panels/violet-scenes-fruit-market.webp" },
+  { id: "w04", char: "mio", w: "theater", pos: "名詞", ja: "映画館・劇場", ex: "Let's buy popcorn at the theater.", exJa: "映画館でポップコーンを買おう。", img: "../assets/archive/panels/violet-scenes-cinema.webp" },
+  { id: "w05", char: "mio", w: "outside", pos: "副詞 / 前置詞", ja: "外で・外に", ex: "Look! It is snowing outside.", exJa: "見て！外で雪が降っているよ。", img: "../assets/archive/panels/violet-scenes-snow-window.webp" },
+  { id: "w06", char: "mio", w: "notice", pos: "名詞 / 動詞", ja: "掲示・気づく", ex: "I put a notice on the board.", exJa: "掲示板にお知らせを貼りました。", img: "../assets/archive/panels/violet-scenes-notice-board.webp" },
+  { id: "w07", char: "mio", w: "festival", pos: "名詞", ja: "お祭り", ex: "The summer festival is so bright!", exJa: "夏祭りはすごくキラキラしているね！", img: "../assets/archive/panels/violet-scenes-festival.webp" },
+  { id: "w08", char: "mio", w: "cute", pos: "形容詞", ja: "かわいい", ex: "That little rabbit is really cute.", exJa: "あの小さなうさぎ、本当にかわいい。", img: "../assets/archive/panels/violet-scenes-rabbit.webp" },
+  { id: "w09", char: "mio", w: "postcard", pos: "名詞", ja: "絵はがき", ex: "I got a postcard of Mt. Fuji.", exJa: "富士山の絵はがきをもらったよ。", img: "../assets/archive/panels/violet-scenes-postcard.webp" },
+  { id: "w10", char: "mio", w: "camera", pos: "名詞", ja: "カメラ", ex: "Can I take a photo with my camera?", exJa: "カメラで写真を撮ってもいい？", img: "../assets/archive/panels/violet-scenes-museum-camera.webp" },
+  { id: "w11", char: "denim", w: "hurry", pos: "動詞 / 名詞", ja: "急ぐ", ex: "Look at the watch! We must hurry.", exJa: "時計を見て！急がないと。", img: "../assets/archive/panels/denim-scenes-train-time.webp" },
+  { id: "w12", char: "denim", w: "drink", pos: "名詞 / 動詞", ja: "飲み物・飲む", ex: "I ordered a cold orange drink.", exJa: "冷たいオレンジの飲み物を頼んだよ。", img: "../assets/archive/panels/denim-scenes-cafe-drinks.webp" },
+  { id: "w13", char: "denim", w: "borrow", pos: "動詞", ja: "借りる", ex: "May I borrow a pen from you?", exJa: "ペンを1本借りてもいいですか？", img: "../assets/archive/panels/denim-scenes-pencil-case.webp" },
+  { id: "w14", char: "denim", w: "museum", pos: "名詞", ja: "博物館", ex: "We saw a huge dinosaur at the museum.", exJa: "博物館で大きな恐竜を見たよ。", img: "../assets/archive/panels/denim-scenes-dinosaur.webp" },
+  { id: "w15", char: "denim", w: "windy", pos: "形容詞", ja: "風が強い", ex: "Hold your cap! It's windy today.", exJa: "帽子を押さえて！今日は風が強いよ。", img: "../assets/archive/panels/denim-scenes-windy-hat.webp" },
+  { id: "w16", char: "denim", w: "flower", pos: "名詞", ja: "花", ex: "These yellow flowers smell nice.", exJa: "この黄色い花、いい香りがするね。", img: "../assets/archive/panels/denim-scenes-flowers.webp" },
+  { id: "w17", char: "denim", w: "wait", pos: "動詞", ja: "待つ", ex: "Let's wait at the bus stop.", exJa: "バス停で待とう。", img: "../assets/archive/panels/denim-scenes-bus-stop.webp" },
+  { id: "w18", char: "denim", w: "sweet", pos: "形容詞", ja: "甘い", ex: "The strawberries look very sweet!", exJa: "いちごがとても甘そう！", img: "../assets/archive/panels/denim-scenes-strawberries.webp" },
+  { id: "w19", char: "denim", w: "pair", pos: "名詞", ja: "一足・一対", ex: "Where is my pair of indoor shoes?", exJa: "私の上履きはどこかな？", img: "../assets/archive/panels/denim-scenes-shoe-shop.webp" },
+  { id: "w20", char: "denim", w: "map", pos: "名詞", ja: "地図", ex: "Let's check the park map together.", exJa: "公園の地図を一緒に確認しよう。", img: "../assets/archive/panels/denim-scenes-park-map.webp" },
+  { id: "w21", char: "teal", w: "pass", pos: "動詞", ja: "パスする・渡す", ex: "Pass me the basketball, please!", exJa: "バスケットボールをパスして！", img: "../assets/archive/panels/teal-scenes-basketball.webp" },
+  { id: "w22", char: "teal", w: "wear", pos: "動詞", ja: "身につける・かぶる", ex: "Always wear a helmet on your bike.", exJa: "自転車ではいつもヘルメットをかぶろう。", img: "../assets/archive/panels/teal-scenes-bicycle-helmet.webp" },
+  { id: "w23", char: "teal", w: "flavor", pos: "名詞", ja: "味・フレーバー", ex: "Strawberry is my favorite flavor.", exJa: "イチゴが一番好きな味だよ。", img: "../assets/archive/panels/teal-scenes-ice-cream.webp" },
+  { id: "w24", char: "teal", w: "towel", pos: "名詞", ja: "タオル", ex: "Bring a clean towel to the pool.", exJa: "プールにきれいなタオルを持っていこう。", img: "../assets/archive/panels/teal-scenes-pool-towel.webp" },
+  { id: "w25", char: "teal", w: "prize", pos: "名詞", ja: "景品・賞品", ex: "I won a penguin prize at the arcade!", exJa: "ゲームセンターでペンギンの景品を取ったよ！", img: "../assets/archive/panels/teal-scenes-arcade-prize.webp" },
+  { id: "w26", char: "teal", w: "water", pos: "動詞 / 名詞", ja: "水をやる・水", ex: "I water the plants every morning.", exJa: "毎朝植物に水をやります。", img: "../assets/archive/panels/teal-scenes-garden.webp" },
+  { id: "w27", char: "teal", w: "find", pos: "動詞", ja: "見つける", ex: "Look what I found on the beach!", exJa: "浜辺で見つけたものを見て！", img: "../assets/archive/panels/teal-scenes-seashell.webp" },
+  { id: "w28", char: "teal", w: "thirsty", pos: "形容詞", ja: "のどが渇いた", ex: "Are you thirsty after running?", exJa: "走ったあとのどが渇いた？", img: "../assets/archive/panels/teal-scenes-sports-water.webp" },
+  { id: "w29", char: "teal", w: "bright", pos: "形容詞", ja: "明るい", ex: "This flashlight is super bright.", exJa: "この懐中電灯、すごく明るいよ。", img: "../assets/archive/panels/teal-scenes-camp-flashlight.webp" },
+  { id: "w30", char: "teal", w: "island", pos: "名詞", ja: "島", ex: "Look! We can see the island from here.", exJa: "見て！ここから島が見えるよ。", img: "../assets/archive/panels/teal-scenes-ferry.webp" }
+];
+const TIPS = [
+  "声に出しながら覚えると、定着がぐっと早くなるよ！",
+  "単語単体じゃなく、イラストの場面ごとイメージするのがコツ！",
+  "間違えてもOK！思い出した回数だけ記憶が強くなるんだ。",
+  "1日10問だけでも毎日続けると、1週間で自信がつくよ！"
+];
+const SAVE_KEY = "hokagoEigo.vocabQuest.v1";
+let saved;
+try { saved = JSON.parse(localStorage.getItem(SAVE_KEY) || "null"); } catch {}
+let state = saved && Object.hasOwn(CASTS, saved.cast) && Number.isFinite(saved.combo) && Array.isArray(saved.mastered) && saved.affinity && typeof saved.affinity === "object" ? saved : { cast: "mio", combo: 0, mastered: [], affinity: { mio: 0, denim: 0, teal: 0 } };
+function save() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch {}
+  document.getElementById("combo-num").textContent = state.combo;
+  document.getElementById("master-num").textContent = state.mastered.length;
+}
+function beep(freq, dur = 0.12, type = "sine") {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = type; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + dur);
+  } catch (e) {}
+}
+function speak(text) {
+  if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) { document.getElementById("audio-status").textContent = "このブラウザでは読み上げを利用できません。"; return; }
+  document.getElementById("audio-status").textContent = "";
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; u.rate = 0.92;
+  u.onerror = e => { if (!["interrupted", "canceled"].includes(e.error)) document.getElementById("audio-status").textContent = "読み上げを再生できませんでした。端末の音声設定をご確認ください。"; }; speechSynthesis.speak(u);
+}
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const t = btn.dataset.tab;
+    ["quiz", "cards", "cast", "dex"].forEach(id => {
+      document.getElementById("tab-" + id).style.display = (id === t) ? "block" : "none";
+    });
+    document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-pressed", String(b === btn))); if (t === "cast") renderCast();
+    if (t === "dex") renderDex();
+    if (t === "cards") renderCard();
+  });
+});
+function renderCast() {
+  const grid = document.getElementById("cast-grid"); grid.innerHTML = "";
+  Object.values(CASTS).forEach(c => {
+    const div = document.createElement("button"); div.type = "button"; div.setAttribute("aria-pressed", String(state.cast === c.id));
+    div.className = "cast-card" + (state.cast === c.id ? " selected" : "");
+    const lv = Math.min(100, (state.affinity[c.id] || 0) * 5);
+    div.innerHTML = `<img src="${c.faces.happy}" alt="${c.name}" /><div class="cast-name">${c.name}</div><div class="cast-desc">${c.desc}</div><div style="font-size:0.78rem;margin-top:8px;font-weight:700;">なかよし度 ${lv}%</div><div class="meter"><span style="width:${lv}%"></span></div>`;
+    div.onclick = () => { state.cast = c.id; save(); renderCast(); updatePartner("quiz", "happy", c.lines.start); updatePartner("card", "idle", "イラストを見ながら発音してみよう！"); beep(660, 0.1); };
+    grid.appendChild(div);
+  });
+}
+function updatePartner(prefix, mood, text) {
+  const c = CASTS[state.cast];
+  document.getElementById(prefix + "-partner-img").src = c.faces[mood] || c.faces.idle;
+  document.getElementById(prefix + "-partner-name").textContent = c.name;
+  document.getElementById(prefix + "-speech").textContent = text;
+  if (prefix === "quiz") { const box = document.getElementById("quiz-partner-box"); box.classList.remove("pop"); void box.offsetWidth; box.classList.add("pop"); }
+}
+let deck = [], qIdx = 0, answered = false;
+function startQuiz() {
+  deck = [...WORDS].sort(() => Math.random() - 0.5).slice(0, 10); qIdx = 0;
+  updatePartner("quiz", "idle", CASTS[state.cast].lines.start); showQuestion();
+}
+function showQuestion() {
+  answered = false; const item = deck[qIdx];
+  document.getElementById("quiz-progress").textContent = `Q ${qIdx + 1} / ${deck.length}`;
+  document.getElementById("quiz-scene-img").src = item.img;
+  document.getElementById("quiz-word").textContent = item.w;
+  document.getElementById("quiz-pos").textContent = `(${item.pos})`;
+  document.getElementById("quiz-explain").style.display = "none";
+  document.getElementById("quiz-next-btn").style.display = "none";
+  document.getElementById("quiz-restart-btn").style.display = "none";
+  const ctag = document.getElementById("quiz-combo-tag");
+  if (state.combo >= 2) { ctag.style.display = "inline-block"; ctag.textContent = `${state.combo} COMBO! 🔥`; } else { ctag.style.display = "none"; }
+  const distractors = WORDS.filter(x => x.id !== item.id).sort(() => Math.random() - 0.5).slice(0, 3);
+  const options = [item, ...distractors].sort(() => Math.random() - 0.5);
+  const box = document.getElementById("quiz-choices"); box.innerHTML = "";
+  options.forEach(opt => {
+    const btn = document.createElement("button"); btn.className = "choice-btn"; btn.textContent = opt.ja;
+    btn.onclick = () => checkAnswer(btn, opt.id === item.id, item); box.appendChild(btn);
+  });
+}
+function checkAnswer(btn, isOk, item) {
+  if (answered) return; answered = true; const c = CASTS[state.cast];
+  document.querySelectorAll(".choice-btn").forEach(b => { b.disabled = true; if (b.textContent === item.ja) b.classList.add("ok"); });
+  if (isOk) {
+    state.combo += 1; state.affinity[state.cast] = (state.affinity[state.cast] || 0) + 1;
+    if (!state.mastered.includes(item.id)) state.mastered.push(item.id);
+    updatePartner("quiz", "happy", c.lines.ok[Math.floor(Math.random() * c.lines.ok.length)]);
+    beep(880, 0.12); setTimeout(() => beep(1174, 0.16), 90);
+  } else {
+    btn.classList.add("ng"); state.combo = 0;
+    updatePartner("quiz", "oops", c.lines.ng[Math.floor(Math.random() * c.lines.ng.length)]);
+    beep(240, 0.2, "triangle");
+  }
+  save();
+  const exp = document.getElementById("quiz-explain"); exp.style.display = "block";
+  exp.innerHTML = `<strong>${item.w}</strong> ＝ ${item.ja}<br><span style="color:var(--muted);">${item.ex}</span><br><small>${item.exJa}</small>`;
+  if (qIdx < deck.length - 1) { document.getElementById("quiz-next-btn").style.display = "inline-block"; }
+  else { document.getElementById("quiz-restart-btn").style.display = "inline-block"; document.getElementById("sensei-tip").textContent = TIPS[Math.floor(Math.random() * TIPS.length)]; }
+}
+document.getElementById("quiz-speak-btn").onclick = () => speak(deck[qIdx].w);
+document.getElementById("quiz-next-btn").onclick = () => { qIdx++; showQuestion(); };
+document.getElementById("quiz-restart-btn").onclick = startQuiz;
+let cardIdx = 0;
+function renderCard() {
+  const item = WORDS[cardIdx];
+  document.getElementById("card-index").textContent = `${cardIdx + 1} / ${WORDS.length}`;
+  document.getElementById("card-scene-img").src = item.img;
+  document.getElementById("card-word").textContent = item.w;
+  document.getElementById("card-meaning").textContent = `(${item.pos}) ${item.ja}`;
+  document.getElementById("card-example").innerHTML = `<strong>${item.ex}</strong><br><small style="color:var(--muted);">${item.exJa}</small>`;
+  updatePartner("card", "idle", `「${item.w}」は「${item.ja}」だよ！`);
+}
+document.getElementById("card-prev").onclick = () => { cardIdx = (cardIdx - 1 + WORDS.length) % WORDS.length; renderCard(); };
+document.getElementById("card-next").onclick = () => { cardIdx = (cardIdx + 1) % WORDS.length; renderCard(); };
+document.getElementById("card-speak").onclick = () => { const item = WORDS[cardIdx]; speak(`${item.w}. ${item.ex}`); };
+function renderDex() {
+  const grid = document.getElementById("dex-grid"); grid.innerHTML = "";
+  WORDS.forEach(item => {
+    const ok = state.mastered.includes(item.id);
+    const div = document.createElement("div"); div.className = "dex-item" + (ok ? " unlocked" : "");
+    div.innerHTML = `<img src="${item.img}" alt="${item.w}" /><div style="font-weight:800;">${ok ? item.w : "???"}</div><div style="font-size:0.78rem;color:var(--muted);">${ok ? item.ja : "クエストで解放"}</div>`;
+    grid.appendChild(div);
+  });
+}
+save(); startQuiz();
+</script>
+</body>
+</html>

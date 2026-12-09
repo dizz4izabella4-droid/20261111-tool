@@ -149,6 +149,7 @@
 <div class="wrap">
   <nav aria-label="追加レッスン"><a class="back-home" href="../#/">← 放課後えいごのホーム</a></nav>
   <p id="audio-status" role="status"></p>
+  <label class="auto-voice" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;margin:.2rem 0"><input type="checkbox" id="auto-voice-sw" checked> 自動で声を読む</label>
   <header>
     <div class="brand">
       <span style="font-size:1.6rem;">✨</span>
@@ -364,6 +365,20 @@ function speak(parts, ch = "mio") {
   if (window.HokagoVoice) { document.getElementById("audio-status").textContent = ""; HokagoVoice.play(VOICE_SP[ch] || "mio", parts, 0.92, () => ttsSpeak(text)); }
   else ttsSpeak(text);
 }
+// 自動で読む：最初に画面に触れてから（ブラウザの決まり）、スイッチがオンの間だけ
+let voiceOn = false;
+document.addEventListener("pointerdown", () => { voiceOn = true; }, { capture: true, once: true });
+const AUTO_KEY = "vocabQuest.autoVoice";
+let autoVoice = true;
+try { autoVoice = localStorage.getItem(AUTO_KEY) !== "0"; } catch {}
+const _sw = document.getElementById("auto-voice-sw");
+_sw.checked = autoVoice;
+_sw.addEventListener("change", () => { autoVoice = _sw.checked; try { localStorage.setItem(AUTO_KEY, autoVoice ? "1" : "0"); } catch {} if (!autoVoice && window.HokagoVoice) HokagoVoice.stop(); });
+function autoSay(parts, ch, delay = 0) {
+  if (!voiceOn || !autoVoice) return;
+  const go = () => speak(parts, ch);
+  delay ? setTimeout(go, delay) : go();
+}
 function ttsSpeak(text) {
   if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) { document.getElementById("audio-status").textContent = "このブラウザでは読み上げを利用できません。"; return; }
   document.getElementById("audio-status").textContent = "";
@@ -415,6 +430,7 @@ function showQuestion() {
   document.getElementById("quiz-scene-img").src = item.img;
   if (deck[qIdx + 1]) preloadImg(deck[qIdx + 1].img);
   document.getElementById("quiz-word").textContent = item.w;
+  autoSay(item.w, item.char);
   document.getElementById("quiz-pos").textContent = `(${item.pos})`;
   document.getElementById("quiz-explain").style.display = "none";
   document.getElementById("quiz-next-btn").style.display = "none";
@@ -443,6 +459,7 @@ function checkAnswer(btn, isOk, item) {
     beep(240, 0.2, "triangle");
   }
   save();
+  autoSay(item.ex, item.char, 450);
   const exp = document.getElementById("quiz-explain"); exp.style.display = "block";
   exp.innerHTML = `<strong>${item.w}</strong> ＝ ${item.ja}<br><span style="color:var(--muted);">${item.ex}</span><br><small>${item.exJa}</small>`;
   if (qIdx < deck.length - 1) { document.getElementById("quiz-next-btn").style.display = "inline-block"; }
@@ -461,6 +478,7 @@ function renderCard() {
   document.getElementById("card-meaning").textContent = `(${item.pos}) ${item.ja}`;
   document.getElementById("card-example").innerHTML = `<strong>${item.ex}</strong><br><small style="color:var(--muted);">${item.exJa}</small>`;
   updatePartner("card", "idle", `「${item.w}」は「${item.ja}」だよ！`);
+  autoSay([item.w, item.ex], item.char);
 }
 document.getElementById("card-prev").onclick = () => { cardIdx = (cardIdx - 1 + WORDS.length) % WORDS.length; renderCard(); };
 document.getElementById("card-next").onclick = () => { cardIdx = (cardIdx + 1) % WORDS.length; renderCard(); };

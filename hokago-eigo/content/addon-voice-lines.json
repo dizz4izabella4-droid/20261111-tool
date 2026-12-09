@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 165,
+  "count": 220,
   "lines": [
     {
       "speaker": "mio",
@@ -598,6 +598,106 @@
       "source": "chat-plus:mio"
     },
     {
+      "speaker": "you",
+      "text": "Yes, I love listening to pop music!",
+      "source": "chat-plus:mio:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Actually, I want to play the guitar.",
+      "source": "chat-plus:mio:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Not really. What do you listen to?",
+      "source": "chat-plus:mio:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "I like energetic band songs!",
+      "source": "chat-plus:mio:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "I'm still looking for a favorite.",
+      "source": "chat-plus:mio:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, please! Teach me one chord.",
+      "source": "chat-plus:mio:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Maybe next time! I'll just listen today.",
+      "source": "chat-plus:mio:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Sounds fun! Let's do that.",
+      "source": "chat-plus:mio:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Sure! Tell me your best song.",
+      "source": "chat-plus:mio:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "See you tomorrow, Mio!",
+      "source": "chat-plus:mio:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes! It looks so soft and fluffy.",
+      "source": "chat-plus:mio:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Do you have any pets at home?",
+      "source": "chat-plus:mio:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "I like dogs because they are friendly.",
+      "source": "chat-plus:mio:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Cats! They are quiet and cute.",
+      "source": "chat-plus:mio:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Let's come see them again!",
+      "source": "chat-plus:mio:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes! Let's get yakisoba or shaved ice.",
+      "source": "chat-plus:mio:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "A little. Look at these glow sticks!",
+      "source": "chat-plus:mio:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "How about watching the fireworks?",
+      "source": "chat-plus:mio:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Let's walk around the stalls!",
+      "source": "chat-plus:mio:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Yeah! Let's go!",
+      "source": "chat-plus:mio:reply"
+    },
+    {
       "speaker": "girlB",
       "text": "Whew, we walked a lot! What would you like to drink?",
       "source": "chat-plus:denim"
@@ -641,6 +741,81 @@
       "speaker": "girlB",
       "text": "Smart! Here comes the train—let's get on!",
       "source": "chat-plus:denim"
+    },
+    {
+      "speaker": "you",
+      "text": "I'd like cold orange juice, please.",
+      "source": "chat-plus:denim:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Hot tea sounds nice today.",
+      "source": "chat-plus:denim:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes! I love sweet things.",
+      "source": "chat-plus:denim:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "I'm full, so just a drink for me.",
+      "source": "chat-plus:denim:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Sounds good!",
+      "source": "chat-plus:denim:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "It's huge! Can we take a picture?",
+      "source": "chat-plus:denim:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Which dinosaur is your favorite?",
+      "source": "chat-plus:denim:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, let's go see the stars!",
+      "source": "chat-plus:denim:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Let's read the map first.",
+      "source": "chat-plus:denim:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Totally agree!",
+      "source": "chat-plus:denim:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Don't worry, it comes in five minutes.",
+      "source": "chat-plus:denim:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Let's hurry to platform two!",
+      "source": "chat-plus:denim:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, right here in my pocket.",
+      "source": "chat-plus:denim:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "I use an IC card on my phone!",
+      "source": "chat-plus:denim:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Let's go!",
+      "source": "chat-plus:denim:reply"
     },
     {
       "speaker": "girlC",
@@ -688,6 +863,81 @@
       "source": "chat-plus:teal"
     },
     {
+      "speaker": "you",
+      "text": "Sure! Pass me the ball!",
+      "source": "chat-plus:teal:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "I'm not very good, but I'll try!",
+      "source": "chat-plus:teal:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Watch this! Here I go!",
+      "source": "chat-plus:teal:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Are you thirsty? Let's take a water break after.",
+      "source": "chat-plus:teal:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Let's play again soon!",
+      "source": "chat-plus:teal:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "I want strawberry! It looks so fresh.",
+      "source": "chat-plus:teal:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Vanilla is classic and always good.",
+      "source": "chat-plus:teal:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "A cone, please!",
+      "source": "chat-plus:teal:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "A cup is easier to eat.",
+      "source": "chat-plus:teal:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "So delicious!",
+      "source": "chat-plus:teal:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Sure! Look how bright it is.",
+      "source": "chat-plus:teal:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Be careful! Watch your step.",
+      "source": "chat-plus:teal:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Wow, there are so many stars!",
+      "source": "chat-plus:teal:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Let's drink hot cocoa by the tent.",
+      "source": "chat-plus:teal:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Yeah, I'm having a blast!",
+      "source": "chat-plus:teal:reply"
+    },
+    {
       "speaker": "brown",
       "text": "Good afternoon! How was your English practice today?",
       "source": "chat-plus:brown"
@@ -701,6 +951,31 @@
       "speaker": "brown",
       "text": "Speak with a big smile and short sentences. You're doing great!",
       "source": "chat-plus:brown"
+    },
+    {
+      "speaker": "you",
+      "text": "It was fun! I learned new words.",
+      "source": "chat-plus:brown:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "A little hard, but I didn't give up.",
+      "source": "chat-plus:brown:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes! I'll keep practicing every day.",
+      "source": "chat-plus:brown:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "What is the best tip for speaking?",
+      "source": "chat-plus:brown:reply"
+    },
+    {
+      "speaker": "you",
+      "text": "Thank you, Mr. Brown!",
+      "source": "chat-plus:brown:reply"
     },
     {
       "speaker": "mio",

@@ -105,6 +105,18 @@ def collect():
         for o in t.get('options', []):
             add('you', o.get('en'), f"chat {t['id']} option")
             add('mio', (o.get('reply') or {}).get('en'), f"chat {t['id']} reply")
+    # 小窓のミオの暮らし（content/life.json のひとりごと・起きたとき・戻ってきたとき）
+    try:
+        with open(os.path.join(CONTENT, 'life.json'), encoding='utf-8') as f:
+            life = json.load(f)
+        for sl in life.get('slots', []):
+            for m in sl.get('murmurs', []):
+                add('mio', m.get('en'), f"life {sl['id']}")
+        add('mio', (life.get('wake') or {}).get('en'), 'life wake')
+        for r in life.get('returns', []):
+            add('mio', r.get('en'), 'life return')
+    except FileNotFoundError:
+        pass
     # 追加モジュールの台詞（tools/collect_addon_voices.py が書き出す）
     try:
         with open(os.path.join(CONTENT, 'addon-voice-lines.json'), encoding='utf-8') as f:

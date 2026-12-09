@@ -1,0 +1,99 @@
+{
+ "about": "小窓のミオの暮らし（js/life.js が読む）。利用者の端末の時刻・曜日・月に合わせて、ミオが過ごしている様子（表情）と、ときどきのひとりごと（英語の吹き出し。声は build_voices.py が作る）を決める。主人公は登場しない。英語は人の確認が必要（2026-12-09 追加・未確認）。",
+ "slots": [
+  {
+   "id": "morning", "label": "朝・登校", "days": "weekday", "from": 6, "to": 8,
+   "faces": ["morning_hi", "morning_sleepy", "morning_hum", "morning_ready", "morning_breeze", "morning_smile", "morning_walk", "yawn"],
+   "murmurs": [
+    { "en": "Good morning!", "ja": "おはよう！", "face": "morning_hi" },
+    { "en": "I'm still sleepy...", "ja": "まだねむい…", "face": "morning_sleepy" },
+    { "en": "Let's do our best today!", "ja": "今日もがんばろう！", "face": "morning_ready" },
+    { "en": "It's a nice morning.", "ja": "気持ちのいい朝だね。", "face": "morning_breeze" }
+   ]
+  },
+  {
+   "id": "school", "label": "授業中", "days": "weekday", "from": 8, "to": 12,
+   "faces": ["quiet_read", "memo_write", "think_deep", "listen_careful", "window_view", "daydream", "gentle_smile", "read_word"],
+   "murmurs": [
+    { "en": "I'm in class now.", "ja": "いま授業中なんだ。", "face": "quiet_read" },
+    { "en": "Shh! The teacher is talking.", "ja": "しーっ、先生が話してるよ。", "face": "listen_careful" },
+    { "en": "I want to play the guitar after school.", "ja": "放課後、ギター弾きたいな。", "face": "daydream" },
+    { "en": "What does this word mean?", "ja": "この単語、どういう意味だろう？", "face": "dictionary" }
+   ]
+  },
+  {
+   "id": "lunch", "label": "昼休み", "days": "weekday", "from": 12, "to": 13,
+   "faces": ["lunch_time", "hungry", "yummy", "melon_bread", "juice_break", "full_tummy"],
+   "murmurs": [
+    { "en": "It's lunch time!", "ja": "お昼ごはんの時間！", "face": "lunch_time" },
+    { "en": "I love melon bread!", "ja": "メロンパン大好き！", "face": "melon_bread" },
+    { "en": "This is so good!", "ja": "これ、すごくおいしい！", "face": "yummy" }
+   ]
+  },
+  {
+   "id": "school2", "label": "午後の授業", "days": "weekday", "from": 13, "to": 15,
+   "faces": ["afternoon_nap", "memo_write", "think_deep", "window_view", "cloud_watch", "listen_careful"],
+   "murmurs": [
+    { "en": "I'm a little sleepy after lunch.", "ja": "お昼のあとって、ちょっとねむいね。", "face": "afternoon_nap" },
+    { "en": "Look at the clouds!", "ja": "雲を見て！", "face": "cloud_watch" },
+    { "en": "I want to play the guitar after school.", "ja": "放課後、ギター弾きたいな。", "face": "daydream" }
+   ]
+  },
+  {
+   "id": "after", "label": "放課後", "days": "weekday", "from": 15, "to": 18,
+   "faces": ["after_bell", "after_room", "guitar_tune", "guitar_strum", "guitar_chord", "after_wait", "hum_song", "after_sunset", "guitar_love"],
+   "murmurs": [
+    { "en": "School is over!", "ja": "学校おわった！", "face": "after_bell" },
+    { "en": "Time for practice!", "ja": "練習の時間だ！", "face": "after_room" },
+    { "en": "This chord is hard...", "ja": "このコード、むずかしい…", "face": "guitar_chord" },
+    { "en": "I'm waiting for you!", "ja": "キミを待ってるよ！", "face": "after_wait" },
+    { "en": "Can you hear my guitar?", "ja": "私のギター、聞こえる？", "face": "guitar_strum" }
+   ]
+  },
+  {
+   "id": "holiday", "label": "休みの日", "days": "weekend", "from": 6, "to": 18,
+   "faces": ["sunny_day", "cafe_vibe", "guitar_jam", "guitar_love", "peaceful", "ice_cream", "cloud_watch", "hum_song"],
+   "murmurs": [
+    { "en": "It's the weekend!", "ja": "週末だー！", "face": "excited" },
+    { "en": "I'm practicing at home.", "ja": "家で練習してるよ。", "face": "guitar_love" },
+    { "en": "I want to go to a cafe.", "ja": "カフェに行きたいな。", "face": "cafe_vibe" },
+    { "en": "What are you doing today?", "ja": "今日は何してるの？", "face": "curious" }
+   ]
+  },
+  {
+   "id": "evening", "label": "夕方・夜", "days": "all", "from": 18, "to": 21,
+   "faces": ["evening_glow", "tea_time", "memo_write", "headphones", "peaceful", "sweet_cake", "hum_song"],
+   "murmurs": [
+    { "en": "I'm doing my homework.", "ja": "いま宿題してるところ。", "face": "memo_write" },
+    { "en": "Look at the sunset!", "ja": "夕焼け見て！", "face": "evening_glow" },
+    { "en": "I'm listening to music.", "ja": "音楽を聞いてるんだ。", "face": "headphones" }
+   ]
+  },
+  {
+   "id": "night", "label": "寝る前", "days": "all", "from": 21, "to": 23,
+   "faces": ["yawn", "sleepy_talk", "moonlight", "night_star", "bedtime", "tired_smile"],
+   "murmurs": [
+    { "en": "I'm getting sleepy...", "ja": "ねむくなってきた…", "face": "yawn" },
+    { "en": "The stars are pretty tonight.", "ja": "今夜は星がきれい。", "face": "night_star" },
+    { "en": "Good night!", "ja": "おやすみ！", "face": "goodnight" }
+   ]
+  },
+  {
+   "id": "asleep", "label": "ねている", "days": "all", "from": 23, "to": 6, "asleep": true,
+   "faces": ["doze", "nod_off", "dreaming"],
+   "murmurs": []
+  }
+ ],
+ "wake": { "en": "Huh? Oh, it's you!", "ja": "ん？あ、キミか！", "face": "wake_up" },
+ "returns": [
+  { "minHours": 168, "en": "Long time no see!", "ja": "ひさしぶり！", "face": "really" },
+  { "minHours": 20, "en": "You're back! I was waiting.", "ja": "来てくれた！待ってたよ。", "face": "miss_you" },
+  { "minHours": 1, "en": "Welcome back!", "ja": "おかえり！", "face": "glad_to_see" }
+ ],
+ "seasons": [
+  { "months": [3, 4, 5], "faces": ["sakura_wind", "spring_start"] },
+  { "months": [6, 7, 8], "faces": ["summer_hot", "ice_cream"] },
+  { "months": [9, 10, 11], "faces": ["autumn_leaf", "cloud_watch"] },
+  { "months": [12, 1, 2], "faces": ["snow_joy", "winter_warm"] }
+ ]
+}

@@ -44,13 +44,16 @@ def extract_lines():
     cp_path = os.path.join(ADDONS, 'chat-plus.html')
     if os.path.isfile(cp_path):
         txt = open(cp_path, encoding='utf-8').read()
-        # 話し相手の台詞（nodes の en）だけ。主人公の返事（replies）は声にしない（主人公＝利用者のため）
+        # 話し相手の台詞（nodes の en）
         npc_sp = {'mio': 'mio', 'denim': 'girlB', 'teal': 'girlC', 'brown': 'brown'}
         body = txt[txt.index('const NPCS'):txt.index('const TEACH_PACKS')]
         blocks = re.split(r'^\s{2}(\w+): \{\n\s+id:', body, flags=re.M)
         for name, blk in zip(blocks[1::2], blocks[2::2]):
             for m in re.finditer(r'\b\w+:\s*\{\s*en:\s*"([^"]+)"', blk):
                 add(npc_sp.get(name, 'mio'), m.group(1), f'chat-plus:{name}')
+            # 主人公の返事（リスニング用に主人公の声で読む）
+            for m in re.finditer(r'[\[,]\s*\{\s*en:\s*"([^"]+)"', blk):
+                add('you', m.group(1), f'chat-plus:{name}:reply')
         # 「英語でなんて言うの？」はミオが教える
         for m in re.finditer(r'id:\s*"t\d+".*?\ben:\s*"([^"]+)".*?altEn:\s*"([^"]+)"', txt):
             add('mio', m.group(1), 'chat-plus:teach')

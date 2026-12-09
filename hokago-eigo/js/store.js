@@ -11,7 +11,7 @@ function blank() {
     episodes: {},
     items: {},
     flags: {},
-    aff: { points: 0, talks: {}, greetedDay: null },
+    aff: { points: 0, talks: {}, greetedDay: null, lastSeen: 0 },
     log: []
   };
 }

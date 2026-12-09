@@ -285,3 +285,18 @@ body.noctrl .mio { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
 .intro-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--line); }
 #ep-main { animation: epFadeIn .28s ease-out; }
 @keyframes epFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ミオの暮らし（js/life.js）：時間帯で小窓のふちの色・明るさが変わる */
+#mio[data-slot="morning"] .mio-face { border-color: #ffe08a; }
+#mio[data-slot="after"] .mio-face, #mio[data-slot="evening"] .mio-face { border-color: #f4a46a; }
+#mio[data-slot="night"] .mio-face { border-color: #5b6a9a; }
+#mio[data-slot="night"] .mio-face img { filter: brightness(.9) saturate(.9); }
+#mio[data-slot="asleep"] .mio-face { border-color: #39406a; }
+#mio[data-slot="asleep"] .mio-face img { filter: brightness(.72) saturate(.8); }
+#mio[data-slot="asleep"] .mio-face::after { content: 'z z'; position: absolute; top: 2px; right: 6px; font: 700 11px/1 system-ui, sans-serif; color: #fff; text-shadow: 0 0 3px #1c2040; letter-spacing: 2px; }
+/* 息づかい：枠（押すボタン）は動かさず、中の絵だけゆっくり上下させる */
+@media (prefers-reduced-motion: no-preference) {
+  #mio .mio-face img { animation: mio-breathe 4.5s ease-in-out infinite; }
+  #mio[data-slot="asleep"] .mio-face img { animation-duration: 7s; }
+}
+@keyframes mio-breathe { 0%, 100% { transform: scale(1.05) translateY(0); } 50% { transform: scale(1.05) translateY(-2px); } }

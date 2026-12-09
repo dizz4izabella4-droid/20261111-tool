@@ -349,7 +349,10 @@ function save() {
   document.getElementById("bond-score").textContent = state.bond;
   document.getElementById("nb-count").textContent = state.notebook.length;
 }
-const VOICE_SP = { mio: 'mio', denim: 'girlB', teal: 'girlC', brown: 'brown' };
+const VOICE_SP = { mio: 'mio', denim: 'girlB', teal: 'girlC', brown: 'brown', you: 'you' };
+// 最初に画面に触れてから声を出す（ブラウザは、触れる前の自動再生を止めるため）
+let voiceOn = false;
+document.addEventListener('pointerdown', () => { voiceOn = true; }, { capture: true, once: true });
 // 前もって作った声を優先し、無ければ端末の読み上げ
 function speak(text, rate = 0.94, who = "mio") {
   if (window.HokagoVoice) HokagoVoice.play(VOICE_SP[who] || "mio", text, rate, () => ttsSpeak(text, rate));
@@ -411,6 +414,10 @@ function addBubble(who, en, ja) {
     const s1 = document.createElement("button"); s1.className = "mini-btn"; s1.textContent = "🔊 Pardon?（もう一度）"; s1.onclick = () => speak(en, 0.94, curNpc);
     const s2 = document.createElement("button"); s2.className = "mini-btn"; s2.textContent = "🐢 Slowly, please.（ゆっくり）"; s2.onclick = () => speak(en, 0.72, curNpc);
     tools.appendChild(s1); tools.appendChild(s2); div.appendChild(tools);
+  } else if (who === "you") {
+    const tools = document.createElement("div"); tools.className = "bubble-tools";
+    const s1 = document.createElement("button"); s1.className = "mini-btn"; s1.textContent = "🔊"; s1.setAttribute("aria-label", "自分の台詞を聞く"); s1.onclick = () => speak(en, 0.94, "you");
+    tools.appendChild(s1); div.appendChild(tools);
   }
   log.appendChild(div); log.scrollTop = log.scrollHeight;
 }
@@ -422,10 +429,11 @@ function startTopic() {
   showNode(curNodeId);
 }
 
-function showNode(nodeId) {
+function showNode(nodeId, say = true) {
   const npc = NPCS[curNpc], topic = npc.topics[curTopicIdx], node = topic.nodes[nodeId]; curNodeId = nodeId;
   document.getElementById("npc-avatar").src = npc.faces[node.mood] || npc.faces.idle;
   addBubble("npc", node.en, node.ja);
+  if (say && voiceOn) speak(node.en, 0.94, curNpc);   // 相手の台詞は、出たらそのまま話す
   const chips = document.getElementById("reply-chips"); chips.innerHTML = "";
   node.replies.forEach(r => {
     const b = document.createElement("button"); b.className = "reply-chip";
@@ -439,7 +447,11 @@ function handleReply(en, ja, nextId, fact) {
   state.turns += 1; state.bond += 2;
   if (fact) state.facts[fact[0]] = fact[1];
   save(); renderFacts();
-  setTimeout(() => showNode(nextId), 320);
+  // 自分の返事（主人公の声）→ 相手の台詞、の順に続けて聞かせる
+  const nextNode = NPCS[curNpc].topics[curTopicIdx].nodes[nextId];
+  const chained = voiceOn && window.HokagoVoice && nextNode;
+  if (chained) HokagoVoice.seq([{ speaker: "you", text: en }, { speaker: VOICE_SP[curNpc] || "mio", text: nextNode.en }], 0.94);
+  setTimeout(() => showNode(nextId, !chained), 320);
 }
 
 document.getElementById("free-send").onclick = () => {

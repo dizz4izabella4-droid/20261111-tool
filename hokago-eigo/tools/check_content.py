@@ -238,7 +238,45 @@ def main():
             if ep.get('afterChat') and ep['afterChat'] not in talk_ids:
                 err(f'{eid}.json', f"afterChat「{ep['afterChat']}」が chat.json にありません")
 
+    check_life()
     return finish(len(episodes))
+
+
+def check_life():
+    """content/life.json（小窓のミオの暮らし）：表情が素材にあるか、時間帯の抜け、台詞の英文。"""
+    path = os.path.join(ROOT, 'content', 'life.json')
+    if not os.path.isfile(path):
+        return
+    life = load(path)
+    try:
+        with open(os.path.join(ROOT, 'assets', 'portraits', 'gif', 'manifest.json'), encoding='utf-8') as f:
+            faces = {x['id'] for x in json.load(f).get('faces', [])}
+    except (OSError, ValueError):
+        faces = set()
+    w = 'life.json'
+
+    def face_ok(where, f):
+        if faces and f not in faces:
+            err(where, f'表情「{f}」が assets/portraits/gif/manifest.json にありません')
+    for s in life.get('slots', []):
+        sw = f"{w} slots[{s.get('id')}]"
+        if s.get('days') not in ('weekday', 'weekend', 'all'):
+            err(sw, 'days は weekday / weekend / all のどれか')
+        if not s.get('faces'):
+            err(sw, '表情（faces）がありません')
+        for f in s.get('faces', []):
+            face_ok(sw, f)
+        for m in s.get('murmurs', []):
+            if not m.get('en') or not m.get('ja'):
+                err(sw, 'ひとりごとに en と ja が必要です')
+            face_ok(sw, m.get('face'))
+    for day in ('weekday', 'weekend'):
+        for h in range(24):
+            if not any(s.get('days') in (day, 'all') and (s['from'] <= h < s['to'] if s['from'] <= s['to'] else (h >= s['from'] or h < s['to'])) for s in life.get('slots', [])):
+                warn(w, f'{day} の {h} 時に合う時間帯がありません（近い時間帯で代用）')
+    for r in [life.get('wake') or {}] + life.get('returns', []):
+        if r:
+            face_ok(w, r.get('face'))
 
 
 def finish(n=0):

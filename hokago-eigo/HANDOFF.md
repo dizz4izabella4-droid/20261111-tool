@@ -58,7 +58,15 @@
 
 - `tools/build_voices.py`：アプリが読み上げる英文（約400）を一文ずつ MP3 にし、`audio/clips.json` に対応表を書く。配役は中の `VOICES`。手順は冒頭の説明。
 - 追加モジュール（`addons/vocab-quest.html`・`sentence-builder.html`・`chat-plus.html`）も、`addons/voice-clips.js` で同じ `audio/clips.json` の声を鳴らす（無い文は端末の読み上げ）。台詞の一覧は `tools/collect_addon_voices.py` → `content/addon-voice-lines.json`、`build_voices.py` がそれも集める。配役：アオイ（denim）＝`girlB`、ヒナタ（teal）＝`girlC`（2026-12-09）。
-- チャットで声にするのは話し相手の台詞と、ミオが教える表現だけ。主人公（利用者）の返事は声にしない。挿絵にも主人公は描かない。
+- チャット＋では、相手の台詞は出たら自動で話す（最初に画面に触れてから）。主人公の返事もリスニング用に `you` の声で読む（返事→相手の台詞の順）。自由入力の文だけは前もって作れないので端末の読み上げ。挿絵には主人公を描かない。
+
+## 小窓のミオの暮らし（2026-12-09）
+
+- `js/life.js` が `content/life.json` を読む。端末の時刻・曜日・月で時間帯（朝・授業中・昼休み・放課後・休みの日・夕方・寝る前・ねている）を決め、表情を20〜35秒ごとに変え、3回に1回くらい英語のひとりごとを吹き出しに出す。吹き出しを押すとその一言を声つきで言ってから、いつもの会話に入る。
+- 会話の再生中・小窓を開いているとき・タブが裏のときは動かない（`app.js` の `canAct`）。
+- 前回見た時刻は `hokagoEigo.state` の `aff.lastSeen`。1時間以上あけて戻ると「Welcome back!」など（`returns`）。その日最初のあいさつがあるときは、あいさつを優先。
+- 23〜6時はねている（ふちが暗く z z）。押すと「Huh? Oh, it's you!」で起きる。
+- ひとりごとの英文は人が未確認。直したら `build_voices.py` で声を作り直す。`check_content.py` が表情名と時間帯の抜けを検査する。
 - `addons/voice-fix/`：一文ずつ試聴して読みを直すツール（自分のパソコンで動かす）。直した内容は `content/voice-fixes.json` に保存し、`build_voices.py` が読む。
 - `addons/text-to-voice/`：好きな英文を同じ声で読ませて MP3／WAV にする道具。公開サイトではブラウザの中で声を作る（`tts-worker.js`、配役は `voices.json` に写してある）。自分のパソコンでは `server.py`（画面）・`render.py`（コマンド）でも使える。ダウンロード用のサーバー版 `text-to-voice-server.zip` は `server-kit/make_kit.py` で作る（`render.py`・`server.py`・`index.html` を直したら作り直す）。`build_voices.py` の `VOICES`・`SPEED` を読むだけで、アプリ本体・`voice-fixes.json` は書き換えない。
 - アプリ側（`js/player.js` が clips.json を引く）はまだ組み込んでいない。

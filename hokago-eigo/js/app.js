@@ -3,6 +3,7 @@ import * as S from './store.js';
 import { Player, tts, clips } from './player.js';
 import * as sfx from './sfx.js';
 import { sceneSVG, mioSVG, charAvatarSVG, FACES, FACE_CATALOG, pickFace, introGIF } from './art.js';
+import { createLife } from './life.js';
 
 const D = { catalog: null, map: null, chat: null, episodes: [], epById: {}, items: {}, grammar: {}, canDo: {}, appear: {} };
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -45,9 +46,11 @@ async function boot() {
     const [catalog, map] = await Promise.all([getJSON('content/catalog.json'), getJSON('content/map.json')]);
     D.catalog = catalog; D.map = map;
     const chatP = getJSON('content/' + D.catalog.chat);
+    const lifeP = getJSON('content/life.json').catch(() => null); // 小窓のミオの暮らし（無くても動く）
     const clipsP = clips.load('audio/clips.json'); // 非同期で先行取得（画面描画を止めない）
     D.episodes = await Promise.all(D.catalog.episodes.map(id => getJSON(`content/episodes/${id}.json`)));
     D.chat = await chatP;
+    D.life = await lifeP;
     clipsP.then(() => { if (D.episodes[0]) idle(() => prefetchEpisodeAssets(D.episodes[0])); });
   } catch (e) {
     view.innerHTML = `<div class="card"><b>教材を読み込めませんでした。</b><p class="sub">${location.protocol === 'file:' ? 'ファイルを直接開くと読み込めません。リポジトリ直下で <code>python3 -m http.server 8000</code> を起動し、http://localhost:8000/hokago-eigo/ を開いてください。' : esc(e.message)}</p></div>`;
@@ -66,6 +69,8 @@ async function boot() {
   document.addEventListener('click', onClick);
   document.addEventListener('pointerdown', () => { sfx.unlock(); }, { once: true });
   document.addEventListener('visibilitychange', onVisibility);
+  window.addEventListener('pagehide', markSeen);
+  startLife();
   route();
 }
 function applyTheme() { /* 端末の明暗設定に従う（style.css） */ }
@@ -84,6 +89,8 @@ const player = new Player({
 });
 
 function onVisibility() {
+  if (document.hidden) markSeen();
+  else if (LIFE && !MIO.open) { const r = LIFE.returnLine(hoursAway()); markSeen(); if (r) { mioFace(r.face || 'smile'); mioBubble(r.en, 7000, r); } }
   if (document.hidden && player.playing && EV) {
     player.stop();
     EV.phase = 'idle';
@@ -689,7 +696,26 @@ function renderLog() {
 }
 
 // ---------------------------------------------------------------- 小窓（ミオ）
-const MIO = { open: false, face: 'idle', talking: false, talk: null, log: [], showJa: false, hinted: false, done: false, busy: false, bubble: null, bubbleTimer: null };
+const MIO = { open: false, face: 'idle', talking: false, talk: null, log: [], showJa: false, hinted: false, done: false, busy: false, bubble: null, bubbleTimer: null, murmur: null, woke: false };
+
+// ---- ミオの暮らし（js/life.js・content/life.json）：小窓の中で、端末の時刻に合わせて過ごしている
+let LIFE = null, RETURN_LINE = null;
+function hoursAway() { const t = S.get().aff.lastSeen; return t ? (Date.now() - t) / 3600000 : -1; }
+function markSeen() { S.get().aff.lastSeen = Date.now(); S.save(); }
+function startLife() {
+  LIFE = createLife(D.life, f => FACES.includes(f), {
+    canAct: () => !document.hidden && !!D.chat && S.get().settings.window && !MIO.open && !MIO.bubble && !MIO.talking && !player.playing,
+    setFace: f => mioFace(f),
+    murmur: m => { mioFace(FACES.includes(m.face) ? m.face : LIFE.face(), false); mioBubble(m.en, 6500, m); },
+    slot: s => { const r = $('#mio'); if (r) r.dataset.slot = s.id; }
+  });
+  if (!LIFE) return;
+  RETURN_LINE = LIFE.returnLine(hoursAway());
+  markSeen();
+  const r = $('#mio'); if (r) r.dataset.slot = LIFE.slotAt().id;
+  LIFE.start();
+}
+function lifeFace() { return LIFE ? LIFE.face() : 'idle'; }
 
 function availableTalks() {
   return D.chat.talks.filter(t => S.talkAvailable(t, D.chat.levels)).sort((a, b) => (b.initiative ? 1 : 0) - (a.initiative ? 1 : 0) || b.priority - a.priority);
@@ -725,10 +751,10 @@ function renderMio() {
   </div>`;
   const lg = $('.mio-log', root); if (lg) lg.scrollTop = lg.scrollHeight;
 }
-function mioBubble(text, ms = 5000) {
-  MIO.bubble = text;
+function mioBubble(text, ms = 5000, line = null) {
+  MIO.bubble = text; MIO.murmur = line;
   clearTimeout(MIO.bubbleTimer);
-  MIO.bubbleTimer = setTimeout(() => { MIO.bubble = null; if (!MIO.open) renderMio(); }, ms);
+  MIO.bubbleTimer = setTimeout(() => { MIO.bubble = null; MIO.murmur = null; if (!MIO.open) renderMio(); }, ms);
   renderMio();
 }
 function homeGreeting() {
@@ -738,11 +764,13 @@ function homeGreeting() {
   const lv = S.level(D.chat.levels);
   const hr = new Date().getHours();
   const timeFace = hr >= 5 && hr < 11 ? pickFace('morning') : hr >= 15 && hr < 19 ? pickFace('afterschool') : hr >= 21 || hr < 5 ? pickFace('sleepy') : pickFace('calm', 'laugh');
+  if (LIFE?.asleep) { mioFace(lifeFace()); return; } // ねている時間は起こさない（小窓を開くと起きる）
   if (st.aff.greetedDay !== S.today()) {
     const g = [...D.chat.greetings].reverse().find(x => lv >= x.minLevel);
-    if (g) { st.aff.greetedDay = S.today(); S.save(); mioFace(g.face || timeFace); mioBubble(g.en); return; }
+    if (g) { st.aff.greetedDay = S.today(); S.save(); RETURN_LINE = null; mioFace(g.face || timeFace); mioBubble(g.en, 5000, g); return; }
   }
-  mioFace(timeFace);
+  if (RETURN_LINE) { const r = RETURN_LINE; RETURN_LINE = null; mioFace(r.face || 'smile'); mioBubble(r.en, 7000, r); return; }
+  mioFace(LIFE ? lifeFace() : timeFace);
 }
 async function mioStartTalk() {
   const t = availableTalks()[0];
@@ -851,14 +879,24 @@ const ACTIONS = {
   },
   day: d => { S.advanceDay(+d.n); MIO.talk = null; MIO.log = []; MIO.done = false; renderLog(); renderMio(); toast(+d.n > 0 ? '次の日になりました（試作用）' : '日付を戻しました'); },
   reset: () => { if (confirm('記録をすべて消しますか？')) { S.reset(); MIO.log = []; MIO.talk = null; renderLog(); renderMio(); toast('記録を消しました'); } },
-  'mio-open': () => {
+  'mio-open': async () => {
     if (EV && player.playing) { player.stop(); EV.phase = 'idle'; renderCtrl(); }
-    MIO.open = true; MIO.bubble = null;
+    const first = MIO.murmur || (LIFE?.asleep && !MIO.woke ? LIFE.wake : null);
+    MIO.open = true; MIO.bubble = null; MIO.murmur = null; clearTimeout(MIO.bubbleTimer);
     player.unlock();
+    if (first) {
+      MIO.woke = true; MIO.busy = true;
+      if (MIO.done) { MIO.talk = null; MIO.log = []; }
+      MIO.log.push({ en: first.en, ja: first.ja || '', me: false });
+      mioFace(FACES.includes(first.face) ? first.face : 'talk', true); renderMio();
+      await player.say(first.en, 'mio');
+      MIO.busy = false; mioFace(FACES.includes(first.face) ? first.face : 'smile');
+      if (!MIO.open) return;
+    }
     if (!MIO.talk || MIO.done) { if (availableTalks().length) mioStartTalk(); else renderMio(); }
     else renderMio();
   },
-  'mio-close': () => { player.stop(); MIO.open = false; MIO.busy = false; if (MIO.done) { MIO.talk = null; MIO.log = []; } mioFace('idle'); renderMio(); },
+  'mio-close': () => { player.stop(); MIO.open = false; MIO.busy = false; if (MIO.done || !MIO.talk) { MIO.talk = null; MIO.log = []; } mioFace(lifeFace()); renderMio(); },
   'mio-pick': d => mioPick(+d.i),
   'mio-ja': () => { MIO.showJa = !MIO.showJa; renderMio(); },
   'mio-help': () => { MIO.hinted = true; MIO.showJa = true; renderMio(); },

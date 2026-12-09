@@ -56,6 +56,7 @@
 
 ## 音声（Kokoro、2026-12-05）
 
+- **声の作り方の手順書は `VOICE.md`**（配役表・準備・手順・検査 `tools/check_voices.py`）。声を作る前に読む。
 - `tools/build_voices.py`：アプリが読み上げる英文（約400）を一文ずつ MP3 にし、`audio/clips.json` に対応表を書く。配役は中の `VOICES`。手順は冒頭の説明。
 - 追加モジュール（`addons/vocab-quest.html`・`sentence-builder.html`・`chat-plus.html`）も、`addons/voice-clips.js` で同じ `audio/clips.json` の声を鳴らす（無い文は端末の読み上げ）。台詞の一覧は `tools/collect_addon_voices.py` → `content/addon-voice-lines.json`、`build_voices.py` がそれも集める。配役：アオイ（denim）＝`girlB`、ヒナタ（teal）＝`girlC`（2026-12-09）。
 - チャット＋では、相手の台詞は出たら自動で話す（最初に画面に触れてから）。主人公の返事もリスニング用に `you` の声で読む（返事→相手の台詞の順）。自由入力の文だけは前もって作れないので端末の読み上げ。挿絵には主人公を描かない。

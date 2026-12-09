@@ -153,7 +153,6 @@ function renderHome() {
         <a class="btn s" href="addons/vocab-quest.html">単語クエスト</a>
         <a class="btn s" href="addons/sentence-builder.html">語順パズル道場</a>
         <a class="btn s" href="addons/chat-plus.html">コミュニケーション広場 Plus</a>
-        <a class="btn s" href="addons/gallery.html">🎬 アニメ・動画ギャラリー</a>
       </div>
     </section>
     <h2>すべての会話</h2>

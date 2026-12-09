@@ -57,6 +57,8 @@
 ## 音声（Kokoro、2026-12-05）
 
 - `tools/build_voices.py`：アプリが読み上げる英文（約400）を一文ずつ MP3 にし、`audio/clips.json` に対応表を書く。配役は中の `VOICES`。手順は冒頭の説明。
+- 追加モジュール（`addons/vocab-quest.html`・`sentence-builder.html`・`chat-plus.html`）も、`addons/voice-clips.js` で同じ `audio/clips.json` の声を鳴らす（無い文は端末の読み上げ）。台詞の一覧は `tools/collect_addon_voices.py` → `content/addon-voice-lines.json`、`build_voices.py` がそれも集める。配役：アオイ（denim）＝`girlB`、ヒナタ（teal）＝`girlC`（2026-12-09）。
+- チャットで声にするのは話し相手の台詞と、ミオが教える表現だけ。主人公（利用者）の返事は声にしない。挿絵にも主人公は描かない。
 - `addons/voice-fix/`：一文ずつ試聴して読みを直すツール（自分のパソコンで動かす）。直した内容は `content/voice-fixes.json` に保存し、`build_voices.py` が読む。
 - `addons/text-to-voice/`：好きな英文を同じ声で読ませて MP3／WAV にする道具。公開サイトではブラウザの中で声を作る（`tts-worker.js`、配役は `voices.json` に写してある）。自分のパソコンでは `server.py`（画面）・`render.py`（コマンド）でも使える。ダウンロード用のサーバー版 `text-to-voice-server.zip` は `server-kit/make_kit.py` で作る（`render.py`・`server.py`・`index.html` を直したら作り直す）。`build_voices.py` の `VOICES`・`SPEED` を読むだけで、アプリ本体・`voice-fixes.json` は書き換えない。
 - アプリ側（`js/player.js` が clips.json を引く）はまだ組み込んでいない。

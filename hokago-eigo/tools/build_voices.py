@@ -35,11 +35,12 @@ VOICES = {
     'mio':   [['af_bella', 0.7], ['jf_alpha', 0.3]],      # ミオ（絵A）
     'sora':  [['am_adam', 0.7], ['af_heart', 0.3]],       # ソラ
     'brown': [['af_jessica', 1.0]],                       # ブラウン先生
+    # 追加モジュール（vocab-quest・sentence-builder・chat-plus）の配役（2026-12-09 正式化）
+    'girlB': [['jf_nezumi', 0.5], ['jf_tebukuro', 0.5]],  # アオイ（denim、黒髪・赤いリボン）
+    'girlC': [['af_jessica', 0.3], ['jf_tebukuro', 0.7]], # ヒナタ（teal、茶色の三つ編み）
 }
-# まだ会話に出ていない配役（catalog.json の characters に足したら VOICES へ移す）
+# まだ使っていない配役
 RESERVED = {
-    'girlB': [['jf_nezumi', 0.5], ['jf_tebukuro', 0.5]],  # 絵B（黒髪・赤いリボン）
-    'girlC': [['af_jessica', 0.3], ['jf_tebukuro', 0.7]], # 絵C（茶色の三つ編み）
     'adultF1': [['af_heart', 1.0]],                       # 大人の女性（候補）
     'adultF2': [['af_bella', 1.0]],                       # 大人の女性（候補）
 }
@@ -104,6 +105,13 @@ def collect():
         for o in t.get('options', []):
             add('you', o.get('en'), f"chat {t['id']} option")
             add('mio', (o.get('reply') or {}).get('en'), f"chat {t['id']} reply")
+    # 追加モジュールの台詞（tools/collect_addon_voices.py が書き出す）
+    try:
+        with open(os.path.join(CONTENT, 'addon-voice-lines.json'), encoding='utf-8') as f:
+            for l in json.load(f).get('lines', []):
+                add(l['speaker'], l['text'], f"addon {l['source']}")
+    except FileNotFoundError:
+        pass
     seen, uniq = set(), []
     for sp, t in out:
         if key(sp, t) not in seen:

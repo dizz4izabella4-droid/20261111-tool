@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 177,
+  "count": 165,
   "lines": [
     {
       "speaker": "mio",
@@ -303,6 +303,156 @@
       "source": "vocab-quest:example"
     },
     {
+      "speaker": "girlC",
+      "text": "bakery",
+      "source": "vocab-quest:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Let's buy fresh bread at the bakery.",
+      "source": "vocab-quest:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "notebook",
+      "source": "vocab-quest:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "I bought two new notebooks.",
+      "source": "vocab-quest:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "aquarium",
+      "source": "vocab-quest:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The blue fish at the aquarium are beautiful.",
+      "source": "vocab-quest:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "umbrella",
+      "source": "vocab-quest:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Take an umbrella because it's raining.",
+      "source": "vocab-quest:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "library",
+      "source": "vocab-quest:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "We study quietly in the library.",
+      "source": "vocab-quest:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "lunch",
+      "source": "vocab-quest:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Let's eat lunch together under the trees.",
+      "source": "vocab-quest:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "spring",
+      "source": "vocab-quest:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Cherry blossoms bloom in spring.",
+      "source": "vocab-quest:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "gate",
+      "source": "vocab-quest:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Meet me at the school gate after class.",
+      "source": "vocab-quest:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "guitar",
+      "source": "vocab-quest:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "She practices the guitar in the music room.",
+      "source": "vocab-quest:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "stage",
+      "source": "vocab-quest:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Everyone is shining on the stage.",
+      "source": "vocab-quest:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "drums",
+      "source": "vocab-quest:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Can you hear the drums from the hallway?",
+      "source": "vocab-quest:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "song",
+      "source": "vocab-quest:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's sing this English song together.",
+      "source": "vocab-quest:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "bench",
+      "source": "vocab-quest:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Let's sit on the bench and talk.",
+      "source": "vocab-quest:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "window",
+      "source": "vocab-quest:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Open the classroom window for fresh air.",
+      "source": "vocab-quest:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "hallway",
+      "source": "vocab-quest:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Please walk slowly in the hallway.",
+      "source": "vocab-quest:example"
+    },
+    {
       "speaker": "mio",
       "text": "I can play the guitar.",
       "source": "sentence-builder"
@@ -395,497 +545,287 @@
     {
       "speaker": "mio",
       "text": "Hi! Do you like listening to music after school?",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "Yes, I love listening to pop music!",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "Actually, I want to play the guitar.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "Not really. What do you listen to?",
-      "source": "chat-plus"
+      "source": "chat-plus:mio"
     },
     {
       "speaker": "mio",
       "text": "Nice! Pop music makes me happy too. Who is your favorite singer?",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "I like energetic band songs!",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "I'm still looking for a favorite.",
-      "source": "chat-plus"
+      "source": "chat-plus:mio"
     },
     {
       "speaker": "mio",
       "text": "Really?! I have two picks here. Do you want to try one?",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "Yes, please! Teach me one chord.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "Maybe next time! I'll just listen today.",
-      "source": "chat-plus"
+      "source": "chat-plus:mio"
     },
     {
       "speaker": "mio",
       "text": "I like rock and acoustic songs! Let's share headphones sometime.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "Sounds fun! Let's do that.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "Sure! Tell me your best song.",
-      "source": "chat-plus"
+      "source": "chat-plus:mio"
     },
     {
       "speaker": "mio",
       "text": "Awesome! Talking about music with you is so fun. Let's chat again tomorrow!",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "See you tomorrow, Mio!",
-      "source": "chat-plus"
+      "source": "chat-plus:mio"
     },
     {
       "speaker": "mio",
       "text": "Look at this little rabbit! Isn't it super cute?",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "Yes! It looks so soft and fluffy.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "Do you have any pets at home?",
-      "source": "chat-plus"
+      "source": "chat-plus:mio"
     },
     {
       "speaker": "mio",
       "text": "I wish I could take it home! What animal do you like best?",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "I like dogs because they are friendly.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "Cats! They are quiet and cute.",
-      "source": "chat-plus"
+      "source": "chat-plus:mio"
     },
     {
       "speaker": "mio",
       "text": "Great choice! Animals always make us smile.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "Let's come see them again!",
-      "source": "chat-plus"
+      "source": "chat-plus:mio"
     },
     {
       "speaker": "mio",
       "text": "The festival lights are so pretty tonight! Are you hungry?",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "Yes! Let's get yakisoba or shaved ice.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "A little. Look at these glow sticks!",
-      "source": "chat-plus"
+      "source": "chat-plus:mio"
     },
     {
       "speaker": "mio",
       "text": "Yay! Summer nights are the best. What should we do after eating?",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "How about watching the fireworks?",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "Let's walk around the stalls!",
-      "source": "chat-plus"
+      "source": "chat-plus:mio"
     },
     {
       "speaker": "mio",
       "text": "Perfect plan! Let's make great memories tonight!",
-      "source": "chat-plus"
+      "source": "chat-plus:mio"
     },
     {
-      "speaker": "mio",
-      "text": "Yeah! Let's go!",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
+      "speaker": "girlB",
       "text": "Whew, we walked a lot! What would you like to drink?",
-      "source": "chat-plus"
+      "source": "chat-plus:denim"
     },
     {
-      "speaker": "mio",
-      "text": "I'd like cold orange juice, please.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "Hot tea sounds nice today.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
+      "speaker": "girlB",
       "text": "Good choice! Should we share some strawberry cake too?",
-      "source": "chat-plus"
+      "source": "chat-plus:denim"
     },
     {
-      "speaker": "mio",
-      "text": "Yes! I love sweet things.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "I'm full, so just a drink for me.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
+      "speaker": "girlB",
       "text": "Got it! Let's relax here for twenty minutes.",
-      "source": "chat-plus"
+      "source": "chat-plus:denim"
     },
     {
-      "speaker": "mio",
-      "text": "Sounds good!",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
+      "speaker": "girlB",
       "text": "Whoa, look at that giant dinosaur! Isn't it amazing?",
-      "source": "chat-plus"
+      "source": "chat-plus:denim"
     },
     {
-      "speaker": "mio",
-      "text": "It's huge! Can we take a picture?",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "Which dinosaur is your favorite?",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
+      "speaker": "girlB",
       "text": "I think T-Rex is cool! Next, should we check the space room?",
-      "source": "chat-plus"
+      "source": "chat-plus:denim"
     },
     {
-      "speaker": "mio",
-      "text": "Yes, let's go see the stars!",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "Let's read the map first.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
+      "speaker": "girlB",
       "text": "Museums are way more fun when we explore together!",
-      "source": "chat-plus"
+      "source": "chat-plus:denim"
     },
     {
-      "speaker": "mio",
-      "text": "Totally agree!",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
+      "speaker": "girlB",
       "text": "Oh! What time is the next train? Are we late?",
-      "source": "chat-plus"
+      "source": "chat-plus:denim"
     },
     {
-      "speaker": "mio",
-      "text": "Don't worry, it comes in five minutes.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "Let's hurry to platform two!",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
+      "speaker": "girlB",
       "text": "Phew, good thing we checked! Do you have your ticket?",
-      "source": "chat-plus"
+      "source": "chat-plus:denim"
     },
     {
-      "speaker": "mio",
-      "text": "Yes, right here in my pocket.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "I use an IC card on my phone!",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
+      "speaker": "girlB",
       "text": "Smart! Here comes the train—let's get on!",
-      "source": "chat-plus"
+      "source": "chat-plus:denim"
     },
     {
-      "speaker": "mio",
-      "text": "Let's go!",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
+      "speaker": "girlC",
       "text": "Hey! Want to play basketball with me for ten minutes?",
-      "source": "chat-plus"
+      "source": "chat-plus:teal"
     },
     {
-      "speaker": "mio",
-      "text": "Sure! Pass me the ball!",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "I'm not very good, but I'll try!",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
+      "speaker": "girlC",
       "text": "Nice catch! Let's try a three-point shot together!",
-      "source": "chat-plus"
+      "source": "chat-plus:teal"
     },
     {
-      "speaker": "mio",
-      "text": "Watch this! Here I go!",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "Are you thirsty? Let's take a water break after.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
+      "speaker": "girlC",
       "text": "Awesome energy! Moving our bodies feels great!",
-      "source": "chat-plus"
+      "source": "chat-plus:teal"
     },
     {
-      "speaker": "mio",
-      "text": "Let's play again soon!",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
+      "speaker": "girlC",
       "text": "Look at all these flavors! Which one looks best to you?",
-      "source": "chat-plus"
+      "source": "chat-plus:teal"
     },
     {
-      "speaker": "mio",
-      "text": "I want strawberry! It looks so fresh.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "Vanilla is classic and always good.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
+      "speaker": "girlC",
       "text": "Good pick! Cup or cone?",
-      "source": "chat-plus"
+      "source": "chat-plus:teal"
     },
     {
-      "speaker": "mio",
-      "text": "A cone, please!",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "A cup is easier to eat.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
+      "speaker": "girlC",
       "text": "Yum! Cold gelato after practice is heaven!",
-      "source": "chat-plus"
+      "source": "chat-plus:teal"
     },
     {
-      "speaker": "mio",
-      "text": "So delicious!",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
+      "speaker": "girlC",
       "text": "It's getting dark! Can you hold the flashlight for me?",
-      "source": "chat-plus"
+      "source": "chat-plus:teal"
     },
     {
-      "speaker": "mio",
-      "text": "Sure! Look how bright it is.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "Be careful! Watch your step.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
+      "speaker": "girlC",
       "text": "Thanks! Look up—can you see the stars tonight?",
-      "source": "chat-plus"
+      "source": "chat-plus:teal"
     },
     {
-      "speaker": "mio",
-      "text": "Wow, there are so many stars!",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "Let's drink hot cocoa by the tent.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
+      "speaker": "girlC",
       "text": "Camping is the best adventure ever!",
-      "source": "chat-plus"
+      "source": "chat-plus:teal"
     },
     {
-      "speaker": "mio",
-      "text": "Yeah, I'm having a blast!",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
+      "speaker": "brown",
       "text": "Good afternoon! How was your English practice today?",
-      "source": "chat-plus"
+      "source": "chat-plus:brown"
     },
     {
-      "speaker": "mio",
-      "text": "It was fun! I learned new words.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "A little hard, but I didn't give up.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
+      "speaker": "brown",
       "text": "I'm proud of you! Remember, mistakes help you grow. Ready for one more?",
-      "source": "chat-plus"
+      "source": "chat-plus:brown"
     },
     {
-      "speaker": "mio",
-      "text": "Yes! I'll keep practicing every day.",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "What is the best tip for speaking?",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
+      "speaker": "brown",
       "text": "Speak with a big smile and short sentences. You're doing great!",
-      "source": "chat-plus"
-    },
-    {
-      "speaker": "mio",
-      "text": "Thank you, Mr. Brown!",
-      "source": "chat-plus"
+      "source": "chat-plus:brown"
     },
     {
       "speaker": "mio",
       "text": "Can I use your pen?",
-      "source": "chat-plus"
+      "source": "chat-plus:teach"
+    },
+    {
+      "speaker": "mio",
+      "text": "May I borrow your pen?",
+      "source": "chat-plus:teach"
     },
     {
       "speaker": "mio",
       "text": "Pardon?",
-      "source": "chat-plus"
+      "source": "chat-plus:teach"
+    },
+    {
+      "speaker": "mio",
+      "text": "One more time, please.",
+      "source": "chat-plus:teach"
     },
     {
       "speaker": "mio",
       "text": "Slowly, please.",
-      "source": "chat-plus"
+      "source": "chat-plus:teach"
+    },
+    {
+      "speaker": "mio",
+      "text": "Can you speak slowly?",
+      "source": "chat-plus:teach"
     },
     {
       "speaker": "mio",
       "text": "Can you help me?",
-      "source": "chat-plus"
+      "source": "chat-plus:teach"
+    },
+    {
+      "speaker": "mio",
+      "text": "Could you give me a hand?",
+      "source": "chat-plus:teach"
     },
     {
       "speaker": "mio",
       "text": "Let's play together!",
-      "source": "chat-plus"
+      "source": "chat-plus:teach"
+    },
+    {
+      "speaker": "mio",
+      "text": "How about playing together?",
+      "source": "chat-plus:teach"
     },
     {
       "speaker": "mio",
       "text": "Can I take a photo?",
-      "source": "chat-plus"
+      "source": "chat-plus:teach"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's take a picture!",
+      "source": "chat-plus:teach"
     },
     {
       "speaker": "mio",
       "text": "Where is the station?",
-      "source": "chat-plus"
+      "source": "chat-plus:teach"
+    },
+    {
+      "speaker": "mio",
+      "text": "Where is my bag?",
+      "source": "chat-plus:teach"
     },
     {
       "speaker": "mio",
       "text": "What is this?",
-      "source": "chat-plus"
+      "source": "chat-plus:teach"
+    },
+    {
+      "speaker": "mio",
+      "text": "What is that?",
+      "source": "chat-plus:teach"
     },
     {
       "speaker": "mio",
       "text": "This is delicious!",
-      "source": "chat-plus"
+      "source": "chat-plus:teach"
+    },
+    {
+      "speaker": "mio",
+      "text": "It's so yummy!",
+      "source": "chat-plus:teach"
     },
     {
       "speaker": "mio",
       "text": "I'm hungry.",
-      "source": "chat-plus"
+      "source": "chat-plus:teach"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's get something to eat.",
+      "source": "chat-plus:teach"
     },
     {
       "speaker": "mio",
       "text": "This is fun!",
-      "source": "chat-plus"
+      "source": "chat-plus:teach"
+    },
+    {
+      "speaker": "mio",
+      "text": "I'm having a great time.",
+      "source": "chat-plus:teach"
     },
     {
       "speaker": "mio",
       "text": "See you tomorrow!",
-      "source": "chat-plus"
+      "source": "chat-plus:teach"
+    },
+    {
+      "speaker": "mio",
+      "text": "See you later!",
+      "source": "chat-plus:teach"
+    },
+    {
+      "speaker": "mio",
+      "text": "You're welcome! Anytime.",
+      "source": "chat-plus:teach"
     }
   ]
 }

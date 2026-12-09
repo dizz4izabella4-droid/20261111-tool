@@ -146,6 +146,7 @@
   </div>
 </div>
 
+<script src="voice-clips.js"></script>
 <script>
 const NPCS = {
   mio: {
@@ -348,7 +349,13 @@ function save() {
   document.getElementById("bond-score").textContent = state.bond;
   document.getElementById("nb-count").textContent = state.notebook.length;
 }
-function speak(text, rate = 0.94) {
+const VOICE_SP = { mio: 'mio', denim: 'girlB', teal: 'girlC', brown: 'brown' };
+// 前もって作った声を優先し、無ければ端末の読み上げ
+function speak(text, rate = 0.94, who = "mio") {
+  if (window.HokagoVoice) HokagoVoice.play(VOICE_SP[who] || "mio", text, rate, () => ttsSpeak(text, rate));
+  else ttsSpeak(text, rate);
+}
+function ttsSpeak(text, rate = 0.94) {
   if (!("speechSynthesis" in window)) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
@@ -401,8 +408,8 @@ function addBubble(who, en, ja) {
   div.innerHTML = `<div>${en}</div>` + (showJa && ja ? `<span class="ja">${ja}</span>` : "");
   if (who === "npc") {
     const tools = document.createElement("div"); tools.className = "bubble-tools";
-    const s1 = document.createElement("button"); s1.className = "mini-btn"; s1.textContent = "🔊 Pardon?（もう一度）"; s1.onclick = () => speak(en, 0.94);
-    const s2 = document.createElement("button"); s2.className = "mini-btn"; s2.textContent = "🐢 Slowly, please.（ゆっくり）"; s2.onclick = () => speak(en, 0.72);
+    const s1 = document.createElement("button"); s1.className = "mini-btn"; s1.textContent = "🔊 Pardon?（もう一度）"; s1.onclick = () => speak(en, 0.94, curNpc);
+    const s2 = document.createElement("button"); s2.className = "mini-btn"; s2.textContent = "🐢 Slowly, please.（ゆっくり）"; s2.onclick = () => speak(en, 0.72, curNpc);
     tools.appendChild(s1); tools.appendChild(s2); div.appendChild(tools);
   }
   log.appendChild(div); log.scrollTop = log.scrollHeight;

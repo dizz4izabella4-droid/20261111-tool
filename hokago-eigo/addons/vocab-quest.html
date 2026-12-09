@@ -235,6 +235,7 @@
     <div><strong>ブラウン先生のひとこと：</strong> <span id="sensei-tip">声に出しながら覚えると、定着がぐっと早くなるよ！</span></div>
   </div>
 </div>
+<script src="voice-clips.js"></script>
 <script>
 const CASTS = {
   mio: {
@@ -356,7 +357,14 @@ function beep(freq, dur = 0.12, type = "sine") {
     osc.start(); osc.stop(ctx.currentTime + dur);
   } catch (e) {}
 }
-function speak(text) {
+const VOICE_SP = { mio: 'mio', denim: 'girlB', teal: 'girlC', brown: 'brown' };
+// 前もって作った声を優先し、無ければ端末の読み上げ。parts は1文または文の配列
+function speak(parts, ch = "mio") {
+  const text = [].concat(parts).join(" ");
+  if (window.HokagoVoice) { document.getElementById("audio-status").textContent = ""; HokagoVoice.play(VOICE_SP[ch] || "mio", parts, 0.92, () => ttsSpeak(text)); }
+  else ttsSpeak(text);
+}
+function ttsSpeak(text) {
   if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) { document.getElementById("audio-status").textContent = "このブラウザでは読み上げを利用できません。"; return; }
   document.getElementById("audio-status").textContent = "";
   speechSynthesis.cancel();
@@ -440,7 +448,7 @@ function checkAnswer(btn, isOk, item) {
   if (qIdx < deck.length - 1) { document.getElementById("quiz-next-btn").style.display = "inline-block"; }
   else { document.getElementById("quiz-restart-btn").style.display = "inline-block"; document.getElementById("sensei-tip").textContent = TIPS[Math.floor(Math.random() * TIPS.length)]; }
 }
-document.getElementById("quiz-speak-btn").onclick = () => speak(deck[qIdx].w);
+document.getElementById("quiz-speak-btn").onclick = () => speak(deck[qIdx].w, deck[qIdx].char);
 document.getElementById("quiz-next-btn").onclick = () => { qIdx++; showQuestion(); };
 document.getElementById("quiz-restart-btn").onclick = startQuiz;
 let cardIdx = 0;
@@ -456,7 +464,7 @@ function renderCard() {
 }
 document.getElementById("card-prev").onclick = () => { cardIdx = (cardIdx - 1 + WORDS.length) % WORDS.length; renderCard(); };
 document.getElementById("card-next").onclick = () => { cardIdx = (cardIdx + 1) % WORDS.length; renderCard(); };
-document.getElementById("card-speak").onclick = () => { const item = WORDS[cardIdx]; speak(`${item.w}. ${item.ex}`); };
+document.getElementById("card-speak").onclick = () => { const item = WORDS[cardIdx]; speak([item.w, item.ex], item.char); };
 function renderDex() {
   const grid = document.getElementById("dex-grid"); grid.innerHTML = "";
   WORDS.forEach(item => {

@@ -4,15 +4,15 @@
   "portraits": {},
   "scenes": {
     "musicRoom": "scenes/guitar-rain-guitar-music-room.webp",
-    "musicRoomPick": "scenes/musicRoomPick.png",
-    "musicRoomFive": "scenes/musicRoomFive.png",
-    "musicRoomStage": "scenes/musicRoomStage.png",
-    "classroomSong": "scenes/classroomSong.png",
-    "hallway": "scenes/hallway.png",
-    "hallwayDrums": "scenes/hallwayDrums.png",
-    "hallwayPoster": "scenes/hallwayPoster.png",
-    "classroomWindow": "scenes/classroomWindow.png",
-    "bench": "scenes/bench.png",
-    "schoolGate": "scenes/schoolGate.png"
+    "musicRoomPick": "scenes/musicRoomPick.webp",
+    "musicRoomFive": "scenes/musicRoomFive.webp",
+    "musicRoomStage": "scenes/musicRoomStage.webp",
+    "classroomSong": "scenes/classroomSong.webp",
+    "hallway": "scenes/hallway.webp",
+    "hallwayDrums": "scenes/hallwayDrums.webp",
+    "hallwayPoster": "scenes/hallwayPoster.webp",
+    "classroomWindow": "scenes/classroomWindow.webp",
+    "bench": "scenes/bench.webp",
+    "schoolGate": "scenes/schoolGate.webp"
   }
 }

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>放課後えいご｜聞き流しモード</title>
+<style>
+  :root { --bg:#fffaf3; --card:#fff; --ink:#2b2938; --muted:#6e6a7c; --accent:#7c5cff; --accent-soft:#efeaff; --ng:#e25563; --ng-soft:#fdecef; --ok:#22a06b; --radius:16px; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP",sans-serif; background:var(--bg); color:var(--ink); min-height:100vh; }
+  main { max-width:640px; margin:0 auto; padding:14px 14px 40px; }
+  a { color:var(--accent); }
+  h1 { font-size:20px; margin:8px 0 4px; }
+  .sub { color:var(--muted); font-size:13px; margin:0 0 12px; }
+  .card { background:var(--card); border-radius:var(--radius); padding:14px; margin:10px 0; box-shadow:0 6px 18px rgba(43,41,56,.07); }
+  .now { text-align:center; min-height:150px; }
+  .now .en { font-size:30px; font-weight:700; margin:6px 0 2px; word-break:break-word; }
+  .now .ja { font-size:18px; color:var(--muted); min-height:26px; }
+  .now .ex { font-size:15px; margin-top:8px; }
+  .now .exja { font-size:13px; color:var(--muted); }
+  .badge { display:inline-block; font-size:12px; background:var(--accent-soft); color:var(--accent); border-radius:999px; padding:2px 10px; margin:0 3px; }
+  .ctl { display:flex; gap:10px; justify-content:center; align-items:center; margin:10px 0 4px; }
+  button { font:inherit; border:0; border-radius:999px; padding:12px 18px; background:var(--accent-soft); color:var(--accent); font-weight:700; cursor:pointer; min-height:48px; }
+  button.main { background:var(--accent); color:#fff; min-width:140px; font-size:17px; }
+  button:disabled { opacity:.45; }
+  label.row { display:flex; gap:8px; align-items:center; margin:8px 0; font-size:15px; }
+  select { font:inherit; padding:8px; border-radius:10px; border:1px solid #d8d4e6; background:#fff; max-width:100%; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .chip { border:1px solid #d8d4e6; background:#fff; color:var(--ink); font-weight:500; padding:6px 12px; min-height:36px; font-size:14px; }
+  .chip[aria-pressed="true"] { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .note { font-size:13px; color:var(--muted); line-height:1.6; }
+  .warn { background:var(--ng-soft); color:#7a1f2b; border-radius:12px; padding:8px 12px; font-size:13px; margin:8px 0; display:none; }
+  .bar { height:6px; border-radius:6px; background:#ece8f6; overflow:hidden; margin-top:8px; }
+  .bar > i { display:block; height:100%; background:var(--accent); width:0; }
+  h2 { font-size:15px; margin:0 0 6px; }
+  details summary { cursor:pointer; font-weight:700; }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="vocab-quest.html">← 単語クエストへ</a></nav>
+  <h1>聞き流しモード</h1>
+  <p class="sub">答えを押さなくても、選んだ単語が英語→日本語の順に続けて流れます。</p>
+
+  <section class="card now" aria-live="polite">
+    <div><span class="badge" id="b-lv">-</span><span class="badge" id="b-g">-</span><span class="badge" id="b-n">0 / 0</span></div>
+    <div class="en" id="t-en">「はじめる」を押してください</div>
+    <div class="ja" id="t-ja"></div>
+    <div class="ex" id="t-ex"></div>
+    <div class="exja" id="t-exja"></div>
+    <div class="bar"><i id="bar"></i></div>
+  </section>
+
+  <div class="ctl">
+    <button id="prev" aria-label="前の単語">⏮</button>
+    <button id="play" class="main">▶ はじめる</button>
+    <button id="next" aria-label="次の単語">⏭</button>
+  </div>
+  <p class="note" id="status" style="text-align:center;min-height:20px"></p>
+  <div class="warn" id="warn"></div>
+
+  <section class="card">
+    <h2>レベル</h2>
+    <select id="lv"></select>
+    <h2 style="margin-top:12px">ジャンル（いくつでも選べます。選ばなければ全部）</h2>
+    <div class="chips" id="genres"></div>
+    <p class="note" id="count"></p>
+  </section>
+
+  <section class="card">
+    <h2>流し方</h2>
+    <label class="row"><input type="checkbox" id="o-ja" checked> 日本語の訳も聞く（端末の日本語音声）</label>
+    <label class="row"><input type="checkbox" id="o-ex"> 例文も聞く（英語の例文→日本語訳）</label>
+    <label class="row"><input type="checkbox" id="o-rand"> ランダムな順番にする</label>
+    <label class="row">英語の声：
+      <select id="o-voice">
+        <option value="mio">ミオの声がある単語だけ</option>
+        <option value="all">ぜんぶの単語（その単語の担当の声）</option>
+      </select>
+    </label>
+    <label class="row">速さ：
+      <select id="o-rate">
+        <option value="0.8">ゆっくり</option>
+        <option value="1" selected>ふつう</option>
+        <option value="1.15">少し速い</option>
+      </select>
+    </label>
+    <label class="row">画面ロック・他アプリ中に日本語が出ないとき：
+      <select id="o-hidden">
+        <option value="skip">日本語を飛ばして英語だけ続ける</option>
+        <option value="stop">そこで止める（続きから再開できる）</option>
+      </select>
+    </label>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>ロック中・他アプリに切り替えたときについて</summary>
+      <p class="note">
+        英語（ミオなどの音声ファイル）は、再生中なら画面ロックや他アプリでも続くように作っています。
+        日本語は、端末に入っている読み上げ（ブラウザ標準）を使うため、iPhoneではロック中や他アプリ中に止まることがあります。
+        止まったときは、上の設定のとおり「日本語を飛ばして英語だけ続ける」か「止める」かになり、画面に理由が出ます。
+        日本語の音声ファイルは作っていません。画面を開き直すと、日本語もまた聞こえます。
+      </p>
+      <p class="note" id="vinfo"></p>
+    </details>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var BASE = new URL('../audio/', location.href).href;
+  var SP = { mio: 'mio', denim: 'girlB', teal: 'girlC', brown: 'brown', sora: 'sora' };
+  var LV = { all: 'ぜんぶ', chu: '中学', high: '高校', native: 'ネイティブ' };
+  var KEY = 'vocabListen.state';
+  var $ = function (id) { return document.getElementById(id); };
+
+  var data = null, clips = null, genres = [], all = [];
+  var cfg = { lv: 'all', g: [], ja: true, ex: false, rand: false, voice: 'mio', rate: '1', hidden: 'skip', seed: 1, cur: null };
+  var queue = [], idx = 0, running = false, token = 0, jaBlocked = false, skipped = 0, jaFail = 0;
+  var audio = new Audio();
+  audio.setAttribute('playsinline', ''); audio.preload = 'auto';
+
+  // ---- 保存 ----
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} }
+  function load() { try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) for (var k in s) cfg[k] = s[k]; } catch (e) {} }
+
+  // ---- 無音（再生を保つため、日本語の読み上げ中に流す）----
+  var silenceUrl = (function () {
+    var n = 8000, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+    function s(o, t) { for (var i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); }
+    s(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); s(8, 'WAVE'); s(12, 'fmt '); v.setUint32(16, 16, true);
+    v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 16000, true);
+    v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, 'data'); v.setUint32(40, n * 2, true);
+    return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+  })();
+
+  // ---- 日本語の声（端末の ja-JP のみ。英語の声に置き換えない）----
+  function jaVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    var vs = speechSynthesis.getVoices() || [];
+    var ja = vs.filter(function (v) { return /^ja([-_]|$)/i.test(v.lang); });
+    if (!ja.length) return null;
+    var pref = ja.filter(function (v) { return /kyoko|otoya|o-ren|hattori|haruka|ichiro|sayaka|nanami|keita|siri/i.test(v.name); });
+    return (pref[0] || ja[0]);
+  }
+  if ('speechSynthesis' in window) { speechSynthesis.onvoiceschanged = function () { updInfo(); }; }
+  function updInfo() {
+    var v = jaVoice();
+    $('vinfo').textContent = v ? ('この端末の日本語音声：' + v.name) : 'この端末では日本語の読み上げ音声が見つかりません。日本語の訳は流れません（英語の声に置き換えることはしません）。';
+  }
+
+  // ---- 1ステップを鳴らす ----
+  function wait(ms, tk) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function playEn(sp, text, tk) {
+    return new Promise(function (res) {
+      var f = clips && clips[sp + '|' + text];
+      if (!f) { skipped++; res(false); return; }
+      var done = false, wd;
+      function fin(ok) { if (done) return; done = true; clearTimeout(wd); audio.onended = audio.onerror = null; res(ok); }
+      audio.loop = false;
+      audio.onended = function () { fin(true); };
+      audio.onerror = function () { skipped++; fin(false); };
+      audio.src = BASE + f;
+      audio.playbackRate = parseFloat(cfg.rate) || 1;
+      if ('preservesPitch' in audio) audio.preservesPitch = true;
+      wd = setTimeout(function () { skipped++; fin(false); }, 20000);
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () { skipped++; fin(false); });
+    });
+  }
+  function playJa(text, tk) {
+    return new Promise(function (res) {
+      var v = jaVoice();
+      if (!v) { jaFail++; res('novoice'); return; }
+      if (document.hidden && jaBlocked) { res('blocked'); return; }
+      var done = false, started = false, w1, w2;
+      function fin(r) { if (done) return; done = true; clearTimeout(w1); clearTimeout(w2); audio.loop = false; res(r); }
+      // 読み上げの間も再生を保つ（無音をループ）
+      try { audio.onended = audio.onerror = null; audio.src = silenceUrl; audio.loop = true; audio.playbackRate = 1; var p = audio.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ja-JP'; u.voice = v; u.rate = Math.min(1.3, (parseFloat(cfg.rate) || 1) * 1.0);
+      u.onstart = function () { started = true; clearTimeout(w1); };
+      u.onend = function () { fin('ok'); };
+      u.onerror = function () { try { speechSynthesis.cancel(); } catch (e) {} fin(started ? 'ok' : 'fail'); };
+      try { speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { fin('fail'); return; }
+      // 2.5秒たっても始まらない＝この状態では読み上げが動いていない
+      w1 = setTimeout(function () { if (!started) { try { speechSynthesis.cancel(); } catch (e) {} fin('fail'); } }, 2500);
+      w2 = setTimeout(function () { try { speechSynthesis.cancel(); } catch (e) {} fin(started ? 'ok' : 'fail'); }, 4000 + text.length * 450);
+    });
+  }
+
+  // ---- 1語ぶん ----
+  async function playItem(it, tk) {
+    show(it);
+    var sp = SP[it.char] || 'mio';
+    var steps = [['en', sp, it.w]];
+    if (cfg.ja) steps.push(['ja', it.ja]);
+    if (cfg.ex) { steps.push(['en', sp, it.ex]); if (cfg.ja) steps.push(['ja', it.exJa]); }
+    for (var i = 0; i < steps.length; i++) {
+      if (tk !== token) return false;
+      var s = steps[i];
+      if (s[0] === 'en') { await playEn(s[1], s[2], tk); }
+      else {
+        var r = await playJa(s[1], tk);
+        if (tk !== token) return false;
+        if (r === 'fail' || r === 'blocked') {
+          if (document.hidden) {
+            jaBlocked = true; jaFail++;
+            if (cfg.hidden === 'stop') { pauseNow('画面ロック／他アプリ中は日本語の読み上げが止まるため、ここで止めました。画面に戻って「続きから」を押してください。'); return false; }
+            note('ロック中・他アプリ中：日本語は端末の制約で出ないため、英語だけ続けています。', true);
+          } else { jaFail++; note('日本語の読み上げが始まらなかったので、この訳は飛ばしました。', true); }
+        } else if (r === 'novoice') { note('この端末に日本語の音声が無いので、訳は流れません。', true); }
+      }
+      if (tk !== token) return false;
+      await wait(i < steps.length - 1 ? 350 : 700, tk);
+    }
+    return true;
+  }
+
+  async function loop(tk) {
+    while (running && tk === token && queue.length) {
+      var it = queue[idx];
+      cfg.cur = it.id; save();
+      var ok = await playItem(it, tk);
+      if (tk !== token) return;
+      if (!ok) return;
+      idx = (idx + 1) % queue.length;
+    }
+  }
+
+  // ---- 操作 ----
+  function startNow() {
+    if (!queue.length) { note('この条件に合う単語がありません。', true); return; }
+    running = true; token++;
+    $('play').textContent = '⏸ 一時停止';
+    ms('playing'); warn('');
+    // 端末の仕組み上、最初の再生はこの操作の中で始める
+    loop(token);
+  }
+  function pauseNow(msg) {
+    running = false; token++;
+    try { audio.pause(); audio.loop = false; } catch (e) {}
+    try { speechSynthesis.cancel(); } catch (e) {}
+    $('play').textContent = '▶ 続きから';
+    ms('paused'); if (msg) warn(msg);
+  }
+  function jump(d) {
+    if (!queue.length) return;
+    idx = (idx + d + queue.length) % queue.length;
+    cfg.cur = queue[idx].id; save();
+    if (running) { token++; try { audio.pause(); speechSynthesis.cancel(); } catch (e) {} loop(token); }
+    else show(queue[idx]);
+  }
+  $('play').onclick = function () { running ? pauseNow('') : startNow(); };
+  $('prev').onclick = function () { jump(-1); };
+  $('next').onclick = function () { jump(1); };
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) {
+      jaBlocked = false;
+      if (running) note('', false);
+    }
+  });
+
+  // ---- ロック画面・通知の操作 ----
+  function ms(state) { if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = state; } catch (e) {} } }
+  if ('mediaSession' in navigator) {
+    try {
+      navigator.mediaSession.setActionHandler('play', function () { if (!running) startNow(); });
+      navigator.mediaSession.setActionHandler('pause', function () { if (running) pauseNow(''); });
+      navigator.mediaSession.setActionHandler('nexttrack', function () { jump(1); });
+      navigator.mediaSession.setActionHandler('previoustrack', function () { jump(-1); });
+    } catch (e) {}
+  }
+
+  // ---- 表示 ----
+  function note(t, bad) { $('status').textContent = t || ''; $('status').style.color = bad ? '#b4232f' : ''; }
+  function warn(t) { var w = $('warn'); w.textContent = t || ''; w.style.display = t ? 'block' : 'none'; }
+  function gname(id) { for (var i = 0; i < genres.length; i++) if (genres[i].id === id) return genres[i].name; return ''; }
+  function show(it) {
+    $('t-en').textContent = it.w;
+    $('t-ja').textContent = cfg.ja ? it.ja : '';
+    $('t-ex').textContent = cfg.ex ? it.ex : '';
+    $('t-exja').textContent = cfg.ex && cfg.ja ? it.exJa : '';
+    $('b-lv').textContent = LV[it.lv] || it.lv;
+    $('b-g').textContent = gname(it.g);
+    $('b-n').textContent = (idx + 1) + ' / ' + queue.length;
+    $('bar').style.width = (queue.length ? ((idx + 1) / queue.length * 100) : 0) + '%';
+    if ('mediaSession' in navigator && window.MediaMetadata) {
+      try { navigator.mediaSession.metadata = new MediaMetadata({ title: it.w + '　' + it.ja, artist: '放課後えいご 聞き流し', album: gname(it.g) }); } catch (e) {}
+    }
+  }
+
+  // ---- 並べる ----
+  function rng(seed) { var s = seed >>> 0 || 1; return function () { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+  function build(keepCur) {
+    var list = all.filter(function (w) {
+      if (cfg.lv !== 'all' && w.lv !== cfg.lv) return false;
+      if (cfg.g.length && cfg.g.indexOf(w.g) < 0) return false;
+      if (cfg.voice === 'mio' && w.char !== 'mio') return false;
+      return true;
+    });
+    if (cfg.rand) { var r = rng(cfg.seed), a = list.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } list = a; }
+    queue = list;
+    idx = 0;
+    if (keepCur && cfg.cur) { for (var k = 0; k < queue.length; k++) if (queue[k].id === cfg.cur) { idx = k; break; } }
+    $('count').textContent = queue.length + ' 語が対象です' + (cfg.voice === 'mio' ? '（ミオの声がある単語だけ）' : '');
+    if (queue.length) show(queue[idx]); else { $('t-en').textContent = '対象の単語がありません'; $('t-ja').textContent = ''; $('t-ex').textContent = ''; $('t-exja').textContent = ''; $('b-n').textContent = '0 / 0'; $('bar').style.width = '0'; }
+  }
+  function changed() {
+    if (running) pauseNow('');
+    cfg.cur = null; cfg.seed = (Math.random() * 1e9) | 0 || 1; save(); build(false);
+  }
+
+  function drawGenres() {
+    var cnt = {};
+    all.forEach(function (w) {
+      if (cfg.lv !== 'all' && w.lv !== cfg.lv) return;
+      if (cfg.voice === 'mio' && w.char !== 'mio') return;
+      cnt[w.g] = (cnt[w.g] || 0) + 1;
+    });
+    var box = $('genres'); box.textContent = '';
+    genres.forEach(function (g) {
+      var b = document.createElement('button');
+      b.className = 'chip'; b.type = 'button';
+      b.setAttribute('aria-pressed', cfg.g.indexOf(g.id) >= 0 ? 'true' : 'false');
+      b.textContent = g.name + '（' + (cnt[g.id] || 0) + '）';
+      b.onclick = function () {
+        var i = cfg.g.indexOf(g.id);
+        if (i >= 0) cfg.g.splice(i, 1); else cfg.g.push(g.id);
+        drawGenres(); changed();
+      };
+      box.appendChild(b);
+    });
+  }
+
+  function init() {
+    load();
+    var lvSel = $('lv');
+    Object.keys(LV).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = LV[k]; lvSel.appendChild(o); });
+    lvSel.value = cfg.lv;
+    $('o-ja').checked = !!cfg.ja; $('o-ex').checked = !!cfg.ex; $('o-rand').checked = !!cfg.rand;
+    $('o-voice').value = cfg.voice; $('o-rate').value = cfg.rate; $('o-hidden').value = cfg.hidden;
+    lvSel.onchange = function () { cfg.lv = lvSel.value; drawGenres(); changed(); };
+    $('o-ja').onchange = function () { cfg.ja = $('o-ja').checked; save(); if (queue.length) show(queue[idx]); };
+    $('o-ex').onchange = function () { cfg.ex = $('o-ex').checked; save(); if (queue.length) show(queue[idx]); };
+    $('o-rand').onchange = function () { cfg.rand = $('o-rand').checked; changed(); };
+    $('o-voice').onchange = function () { cfg.voice = $('o-voice').value; drawGenres(); changed(); };
+    $('o-rate').onchange = function () { cfg.rate = $('o-rate').value; save(); };
+    $('o-hidden').onchange = function () { cfg.hidden = $('o-hidden').value; save(); };
+    updInfo();
+    drawGenres(); build(true);
+    if (cfg.cur) $('play').textContent = '▶ 続きから';
+  }
+
+  Promise.all([
+    fetch('../content/vocab-listen.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }),
+    fetch('../audio/clips.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
+  ]).then(function (a) {
+    data = a[0]; clips = a[1].clips || a[1]; genres = data.genres; all = data.words;
+    init();
+  }).catch(function () { $('t-en').textContent = '読み込めませんでした。ページを開き直してください。'; });
+})();
+</script>
+</body>
+</html>

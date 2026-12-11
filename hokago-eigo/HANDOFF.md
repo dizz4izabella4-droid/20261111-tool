@@ -79,3 +79,8 @@
 - 配役：あなた＝am_adam、ミオ＝af_bella 70％＋jf_alpha 30％、ソラ＝am_adam 70％＋af_heart 30％、ブラウン先生＝af_jessica。
 - 読みの手直しは `addons/voice-fix/`（直した内容は `content/voice-fixes.json`）。まだ手直しは入っていない。
 - 再生は `js/player.js` の `clips`（一つの audio 要素を使い回す。タップ中に無音を鳴らして iOS の再生許可を取る）。
+
+## 聞き流しモード（2026-12-12）
+- `addons/vocab-listen.html`：選んだレベル・ジャンルの単語を 英語（既存の録音）→日本語訳（端末の ja-JP 読み上げ）で続けて流す。日本語の録音は作っていない。
+- 語彙とジャンルは `content/vocab-listen.json`。語を足したら `python3 hokago-eigo/tools/build_vocab_listen.py` を再実行（ジャンルは日本語の意味と GENRE_WORDS で機械的に付く。直すときは GENRE_WORDS / FORCE に足す）。
+- 確認は `node hokago-eigo/tests/listen.cjs`（ヘッドレス）。iPhone 実機のロック中の挙動は未確認。

@@ -149,7 +149,7 @@
 <div class="wrap">
   <nav aria-label="追加レッスン"><a class="back-home" href="../#/">← 放課後えいごのホーム</a></nav>
   <p id="audio-status" role="status"></p>
-  <label class="auto-voice" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;margin:.2rem 0"><input type="checkbox" id="auto-voice-sw" checked> 自動で声を読む</label>
+  <label class="auto-voice" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;margin:.2rem 0"><input type="checkbox" id="auto-voice-sw" checked> 自動で声を読む・正解したらすぐ次へ</label>
   <header>
     <div class="brand">
       <span style="font-size:1.6rem;">✨</span>
@@ -367,6 +367,7 @@ function speak(parts, ch = "mio") {
 }
 // 自動で読む：最初に画面に触れてから（ブラウザの決まり）、スイッチがオンの間だけ
 let voiceOn = false;
+let deckToken = 0;   // やり直し・タブ切り替え後に、古い「次へ」を動かさないための印
 document.addEventListener("pointerdown", () => { voiceOn = true; }, { capture: true, once: true });
 const AUTO_KEY = "vocabQuest.autoVoice";
 let autoVoice = true;
@@ -420,7 +421,7 @@ function updatePartner(prefix, mood, text) {
 }
 let deck = [], qIdx = 0, answered = false;
 function startQuiz() {
-  deck = [...WORDS].sort(() => Math.random() - 0.5).slice(0, 10); qIdx = 0;
+  deckToken++; deck = [...WORDS].sort(() => Math.random() - 0.5).slice(0, 10); qIdx = 0;
   updatePartner("quiz", "idle", CASTS[state.cast].lines.start); showQuestion();
 }
 const _pre=new Set(); function preloadImg(u){ if(!u||_pre.has(u))return; _pre.add(u); const i=new Image(); i.decoding='async'; i.src=u; }
@@ -459,14 +460,18 @@ function checkAnswer(btn, isOk, item) {
     beep(240, 0.2, "triangle");
   }
   save();
-  autoSay(item.ex, item.char, 450);
+  if (isOk && autoVoice && qIdx < deck.length - 1) {
+    // 正解：少しだけ余韻を見せて、すぐ次の問題へ（次の問題の単語が自動で鳴る）
+    const at = qIdx, tk = deckToken;
+    setTimeout(() => { if (tk === deckToken && qIdx === at && answered && document.querySelector("[data-tab=quiz]").classList.contains("active")) { qIdx++; showQuestion(); } }, 1000);
+  } else autoSay(item.ex, item.char, 450);
   const exp = document.getElementById("quiz-explain"); exp.style.display = "block";
   exp.innerHTML = `<strong>${item.w}</strong> ＝ ${item.ja}<br><span style="color:var(--muted);">${item.ex}</span><br><small>${item.exJa}</small>`;
   if (qIdx < deck.length - 1) { document.getElementById("quiz-next-btn").style.display = "inline-block"; }
   else { document.getElementById("quiz-restart-btn").style.display = "inline-block"; document.getElementById("sensei-tip").textContent = TIPS[Math.floor(Math.random() * TIPS.length)]; }
 }
 document.getElementById("quiz-speak-btn").onclick = () => speak(deck[qIdx].w, deck[qIdx].char);
-document.getElementById("quiz-next-btn").onclick = () => { qIdx++; showQuestion(); };
+document.getElementById("quiz-next-btn").onclick = () => { deckToken++; qIdx++; showQuestion(); };
 document.getElementById("quiz-restart-btn").onclick = startQuiz;
 let cardIdx = 0;
 function renderCard() {

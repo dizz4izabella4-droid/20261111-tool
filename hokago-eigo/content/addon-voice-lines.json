@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 938,
+  "count": 2478,
   "lines": [
     {
       "speaker": "mio",
@@ -2423,6 +2423,6076 @@
       "source": "vocab-extra:high:example"
     },
     {
+      "speaker": "girlB",
+      "text": "abandon",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "They abandoned the old house.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "absorb",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Plants absorb water through their roots.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "abstract",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Love is an abstract idea.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "accompany",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "I will accompany you to the station.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "accurate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Is this map accurate?",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "achieve",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She achieved her goal at last.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "adequate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The room is adequate for two people.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "adjust",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Adjust the seat to fit you.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "admire",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "I admire her courage.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "admit",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "He admitted that he was wrong.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "adopt",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The school adopted a new system.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "advance",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Technology continues to advance.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "advantage",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Being tall is an advantage in basketball.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "affect",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Weather affects my mood.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "afford",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "I can't afford a new bike.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "agriculture",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Agriculture is important in this region.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "alter",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "We had to alter our plans.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "alternative",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Is there an alternative to this plan?",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "amount",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "A large amount of water was wasted.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "ancient",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "We visited an ancient temple.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "anxious",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "She felt anxious before the exam.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "apparent",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "It was apparent that he was lying.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "apply",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "I want to apply for the job.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "appreciate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "I appreciate your help.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "assign",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The teacher assigned a new task.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "assist",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Volunteers assist the elderly.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "associate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "I associate summer with watermelon.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "attach",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Please attach a photo to the form.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "attempt",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "He attempted to climb the wall.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "attract",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Bright flowers attract bees.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "average",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The average age of the team is sixteen.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "avoid",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Avoid the main road at noon.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "awkward",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "There was an awkward silence.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "bargain",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "This jacket was a real bargain.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "bound",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "You are bound to succeed.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "brief",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Please give a brief summary.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "budget",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "We have a small budget for the party.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "burden",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Don't be a burden to others.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "campaign",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "They started a campaign to save energy.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "capacity",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The hall has a capacity of 500.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "casual",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Wear casual clothes to the picnic.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "cease",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The rain ceased at noon.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "ceremony",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The graduation ceremony was moving.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "chief",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The chief reason is cost.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "cite",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "She cited a famous poem.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "civil",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Everyone has civil rights.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "clarify",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Could you clarify your point?",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "classify",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "We classify books by subject.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "clue",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The police found a clue.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "collapse",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The old bridge collapsed.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "colleague",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "My colleague helped me with the report.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "combine",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Combine the flour and eggs.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "commit",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "He committed himself to the team.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "community",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Our community holds a festival every year.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "compare",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Compare the two prices carefully.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "compete",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Many teams compete in the tournament.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "complain",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Customers complained about the noise.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "complex",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The rules of the game are complex.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "component",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Each component is made in a different country.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "compose",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "He composed a song for his mother.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "compound",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Water is a compound of hydrogen and oxygen.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "compromise",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "They reached a compromise.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "conceal",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "He tried to conceal his surprise.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "concept",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The concept is simple.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "concern",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "There is growing concern about pollution.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "condemn",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Leaders condemned the attack.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "confess",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "He confessed that he broke the vase.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "confident",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "I feel confident about the test.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "confront",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "We must confront the problem.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "conscious",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She was conscious of being watched.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "consent",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "You need your parents' consent.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "conserve",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "We should conserve water.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "considerable",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The storm caused considerable damage.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "consume",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Cars consume a lot of fuel.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "contact",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Please contact me by email.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "contemporary",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "I like contemporary art.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "content",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The content of the book is interesting.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "context",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "You can guess the meaning from the context.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "contrast",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "There is a sharp contrast between the two.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "controversial",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "It is a controversial topic.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "convenient",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The station is convenient for shopping.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "convention",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "It is a social convention to bow in Japan.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "convert",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Convert the file to PDF.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "cope",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "She copes well with stress.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "core",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Honesty is at the core of trust.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "corporate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "He works in a corporate office.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "correspond",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The two stories do not correspond.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "courage",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "It takes courage to speak up.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "crisis",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The country faces an economic crisis.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "criterion",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "What is the criterion for the prize?",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "crucial",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The next match is crucial.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "curious",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Children are curious about everything.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "currency",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "What is the currency of Canada?",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "custom",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "It is a local custom to remove your shoes.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "damage",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The storm damaged many houses.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "dare",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "I dare not tell him the truth.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "deadline",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The deadline is next Friday.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "debate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "We held a debate on school uniforms.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "decade",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Prices have risen in the last decade.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "declare",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The country declared independence.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "dedicate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "She dedicated her life to music.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "defeat",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Our team defeated the champions.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "defend",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Soldiers defend the border.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "delay",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The flight was delayed by two hours.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "deliberate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "It was a deliberate choice.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "delicate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Be careful with the delicate glass.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "deny",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "He will deny it to the end.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "depend",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "It depends on the weather.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "deposit",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "I made a deposit at the bank.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "depress",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Rainy days depress me.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "derive",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The word derives from Greek.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "descend",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The plane began to descend.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "deserve",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "You deserve a long rest.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "design",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She designed her own dress.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "desire",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "He has a strong desire to travel.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "despite",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Despite the rain, we went out.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "destination",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "We reached our destination at noon.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "destroy",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The fire destroyed the forest.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "detail",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Tell me every detail.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "detect",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The machine can detect smoke.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "device",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "This device measures temperature.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "devote",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "He devotes his time to volunteering.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "differ",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Opinions differ on this issue.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "dimension",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "What are the dimensions of the room?",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "disaster",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The village was hit by a disaster.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "discipline",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Practice requires discipline.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "disclose",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The company disclosed its profits.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "discourage",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Failure should not discourage you.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "discriminate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "It is wrong to discriminate against anyone.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "dispute",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "They settled the dispute peacefully.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "distant",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "A distant bell was ringing.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "distribute",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "They distributed food to the villagers.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "disturb",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Please don't disturb him.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "document",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Please sign this document.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "donate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "She donated her old books to the library.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "doubt",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "I doubt that he will come.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "draft",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "This is only a first draft.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "drastic",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The company took drastic action.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "dramatic",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "There was a dramatic change in the weather.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "dread",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "I dread going to the dentist.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "duty",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "It is your duty to vote.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "dynamic",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She is a dynamic leader.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "eager",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The students are eager to learn.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "earn",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "He earns money by teaching.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "economy",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The economy is growing slowly.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "edit",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She edits a school newspaper.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "effective",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "This is an effective way to learn words.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "elaborate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "They made an elaborate plan.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "elderly",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "We should respect elderly people.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "eliminate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "We must eliminate waste.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "embarrass",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "His joke embarrassed her.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "emotion",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "She could not hide her emotion.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "emphasis",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The school puts emphasis on reading.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "employ",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The factory employs 200 people.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "enable",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "This app enables you to learn offline.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "encourage",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Her teacher encouraged her to try.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "endure",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "I can't endure this heat.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "enormous",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "An enormous wave hit the shore.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "entire",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "I read the entire book in a day.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "entitle",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "This ticket entitles you to a free drink.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "envy",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "I envy your talent.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "equal",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "All people are equal.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "equip",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The room is equipped with a projector.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "error",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The report contains several errors.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "escape",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The prisoner escaped last night.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "essay",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "I wrote an essay about my dream.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "ethical",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "It is not ethical to lie.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "evidence",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "There is no evidence of damage.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "exact",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "What is the exact time?",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "exaggerate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Don't exaggerate the story.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "examine",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The doctor examined the patient.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "exclude",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The price excludes tax.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "execute",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The robot executed the command.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "exhaust",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The long walk exhausted me.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "exotic",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "We ate exotic fruit.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "expectation",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The movie met my expectations.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "expedition",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "They went on an expedition to the Arctic.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "expense",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Travel expenses are high.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "experiment",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "We did an experiment in science class.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "expert",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "She is an expert on birds.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "explicit",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "He gave explicit instructions.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "explore",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Let's explore the old town.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "export",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Japan exports cars to many countries.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "extend",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "They extended the deadline.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "extensive",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The report is based on extensive research.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "extreme",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The heat was extreme.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "fade",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The colors faded in the sun.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "failure",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Failure teaches us a lot.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "familiar",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Her face looks familiar.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "fatal",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "It was a fatal mistake.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "fault",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "It's not your fault.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "favor",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Can you do me a favor?",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "fierce",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "There was fierce competition.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "figure",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The figures show a rise in sales.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "financial",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "She is in financial trouble.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "flaw",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The plan has a serious flaw.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "focus",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Focus on one thing at a time.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "forecast",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The forecast says it will snow.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "formal",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Wear formal clothes to the ceremony.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "formula",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Use this formula to solve the problem.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "fortune",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "He made a fortune in business.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "foundation",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "A good foundation is important.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "fragile",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "This box contains fragile glass.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "frequent",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Frequent rain delayed the harvest.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "frustrate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Slow internet frustrates me.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "function",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "What is the function of this button?",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "furthermore",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "It is cheap; furthermore, it is tasty.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "gather",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "People gathered in the square.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "gender",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The form asks for your age and gender.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "genuine",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Is this a genuine diamond?",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "glance",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "She glanced at her watch.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "glimpse",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "I caught a glimpse of the singer.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "govern",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The king governed the country wisely.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "gradual",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "There was a gradual change in the climate.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "grant",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The school granted her a scholarship.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "grateful",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "I'm grateful for your advice.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "guideline",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Follow the safety guidelines.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "habitat",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Forests are the habitat of many animals.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "handle",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Can you handle this problem?",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "harmony",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "They live in harmony with nature.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "harvest",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The rice harvest was good this year.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "hazard",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Ice on the road is a hazard.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "heritage",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "This temple is part of our heritage.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "hostile",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The crowd was hostile.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "humble",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "He is humble despite his fame.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "hypothesis",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The experiment supports our hypothesis.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "ignore",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Don't ignore the warning signs.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "illusion",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The picture is an optical illusion.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "impact",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The news had a big impact on the market.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "impose",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Don't impose your opinion on others.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "impressive",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Her speech was very impressive.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "incentive",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Prizes are an incentive to work hard.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "incline",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "I'm inclined to agree with you.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "income",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "His income is higher than mine.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "increase",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The number of visitors increased.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "indeed",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "It was indeed a great game.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "independent",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "She wants to be independent.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "industry",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Tourism is a major industry here.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "infant",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The infant slept all day.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "infect",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The virus infected many people.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "inferior",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "This copy is inferior to the original.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "inform",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Please inform us of any changes.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "ingredient",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "What are the ingredients of this cake?",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "inhabit",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Many birds inhabit this island.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "injure",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "He injured his leg in the game.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "inquire",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "I called to inquire about the price.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "insight",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Her book offers deep insight.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "inspect",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The officer inspected our bags.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "install",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Install the app on your phone.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "instance",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "For instance, take this word.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "instant",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "I like instant noodles.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "instinct",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Animals follow their instinct.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "institution",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The school is a public institution.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "instruct",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She instructed us to wait here.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "insult",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "His words insulted her.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "intellectual",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "He enjoys intellectual games.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "intense",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The pain was intense.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "interfere",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Don't interfere in their business.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "intermediate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "I'm in the intermediate class.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "internal",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The company has an internal problem.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "interval",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Trains come at ten-minute intervals.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "intimate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "They are intimate friends.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "invade",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The army invaded the country.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "invent",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Who invented the telephone?",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "invest",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "He invested money in a new company.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "investigate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Police are investigating the case.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "involve",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The job involves a lot of travel.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "irritate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The noise irritates me.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "issue",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "It is an important social issue.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "jealous",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She was jealous of her sister.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "journal",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "I keep a journal every day.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "judge",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Don't judge a book by its cover.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "junior",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "He is a junior member of the team.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "justice",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The people wanted justice.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "keen",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "She is keen on music.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "kindergarten",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "My brother goes to kindergarten.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "knowledge",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Knowledge is power.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "label",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Read the label on the bottle.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "labor",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The work requires hard labor.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "landscape",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The landscape is beautiful in autumn.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "launch",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "They launched a new product.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "layer",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The cake has three layers.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "lecture",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "I attended a lecture on history.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "legal",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "It is legal to drive at eighteen.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "legend",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "There is a legend about this lake.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "liberty",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The statue stands for liberty.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "license",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "He got his driver's license.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "likely",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "It is likely to rain tonight.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "limit",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "There is a limit to my patience.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "link",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "There is a link between sleep and health.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "literal",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "This is a literal translation.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "literature",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "I study English literature.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "locate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Can you locate the station on the map?",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "logic",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "There is no logic in his argument.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "loyal",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Dogs are loyal to their owners.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "luxury",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "A hot bath is a luxury.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "magnificent",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "We saw a magnificent view.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "mass",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "A mass of people gathered.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "master",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "It takes years to master the violin.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "mature",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "She is mature for her age.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "meanwhile",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Meanwhile, the rain stopped.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "mechanical",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "There is a mechanical problem.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "medical",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "She wants a medical career.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "medium",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "I'd like a medium coffee.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "melt",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The snow melted in the sun.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "mental",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Sleep is important for mental health.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "merchant",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The merchant sold silk.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "mercy",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The judge showed mercy.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "merely",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "It was merely a joke.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "migrate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Birds migrate south in winter.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "military",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "He served in the military.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "mineral",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Milk is rich in minerals.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "miserable",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "I felt miserable in the cold.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "mission",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Their mission is to help children.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "moderate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Moderate exercise is good for you.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "moral",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "It's a moral issue.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "motion",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The motion of the ship made me sick.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "mutual",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "We have a mutual friend.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "mystery",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The disappearance remains a mystery.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "narrow",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The street is narrow.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "nation",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The whole nation watched the game.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "native",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She is a native speaker of English.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "neutral",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The referee must stay neutral.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "nevertheless",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "It was raining; nevertheless, we went out.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "noble",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "He is a man of noble character.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "notion",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "I have no notion of what he means.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "notify",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "We will notify you of the result.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "numerous",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Numerous students attended the event.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "nutrition",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Good nutrition is important for children.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "obey",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Dogs obey their owners.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "object",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Some members objected to the plan.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "obligation",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "You have an obligation to tell the truth.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "observe",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "We observed the stars all night.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "obvious",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The answer is obvious.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "occasion",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "It was a special occasion.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "offend",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "I hope I didn't offend you.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "operate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Can you operate this machine?",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "opinion",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "In my opinion, it is too expensive.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "opponent",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Our opponent was very strong.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "opportunity",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is a great opportunity.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "orbit",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The satellite is in orbit.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "ordinary",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "It was an ordinary day.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "organize",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "They organized a school festival.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "orient",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The course is oriented toward beginners.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "outstanding",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "She is an outstanding player.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "overall",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The overall result was good.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "overseas",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "He is studying overseas.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "pace",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Walk at your own pace.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "panic",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "People ran out in a panic.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "parallel",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The two roads run parallel.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "partial",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The result was only a partial success.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "passion",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "She has a passion for music.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "patient",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Be patient and wait.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "pattern",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The dress has a flower pattern.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "peculiar",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "There was a peculiar smell.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "penalty",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The penalty for speeding is heavy.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "perform",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The band performed three songs.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "period",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The sale lasts for a short period.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "permit",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Photos are not permitted here.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "personal",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is a personal matter.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "perspective",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Try to see it from a different perspective.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "pessimistic",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Don't be so pessimistic.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "philosophy",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "He studies Greek philosophy.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "pillar",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The roof is held up by pillars.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "pity",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "It's a pity that you can't come.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "plenty",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "We have plenty of time.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "poverty",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The charity fights poverty.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "precise",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "I need a precise measurement.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "prejudice",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "We must fight prejudice.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "presence",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Your presence is required.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "preserve",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Salt preserves food.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "pressure",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "He works well under pressure.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "prevent",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Washing hands prevents illness.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "pride",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She takes pride in her work.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "privacy",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Respect other people's privacy.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "privilege",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Education is a privilege.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "procedure",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Follow the procedure carefully.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "proceed",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Please proceed to gate five.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "profit",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The shop made a small profit.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "progress",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "You are making good progress.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "project",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "We worked on a science project.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "prominent",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "He is a prominent scientist.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "proof",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "I have no proof.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "property",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The land is private property.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "proportion",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "A large proportion of students walk to school.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "proposal",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The committee accepted the proposal.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "prospect",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The prospects for the team are good.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "protest",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Students protested against the rule.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "provide",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The hotel provides breakfast.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "psychology",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She is studying psychology.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "publish",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The book was published last year.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "purchase",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "He purchased a new laptop.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "pursue",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "She pursued her dream of becoming a singer.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "qualify",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She qualified for the final.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "quality",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The quality of this cloth is high.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "quantity",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "We bought a large quantity of rice.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "quote",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "He quoted a line from the book.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "random",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Choose a random number.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "range",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The shop sells a wide range of goods.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "rapid",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "There has been rapid growth.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "rare",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "It is rare to see snow here.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "rate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The birth rate is falling.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "ratio",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The ratio of boys to girls is even.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "rational",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's make a rational decision.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "reasonable",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The price is reasonable.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "rebel",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Teenagers sometimes rebel against rules.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "recent",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "I read a recent news story.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "recipe",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "This recipe is easy to follow.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "reckless",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "It was reckless to drive so fast.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "record",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She broke the world record.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "recruit",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The club is recruiting new members.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "reference",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "You can use a dictionary for reference.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "reform",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The school made major reforms.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "refuse",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She refused to answer.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "region",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "This region is famous for apples.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "register",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Please register online.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "regulate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The law regulates the use of drones.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "reinforce",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The wall was reinforced with steel.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "release",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The band released a new album.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "reliable",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "He is a reliable friend.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "relief",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "What a relief!",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "religion",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Religion plays a role in many cultures.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "remarkable",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "She made remarkable progress.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "remedy",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Rest is the best remedy.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "remote",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "They live in a remote village.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "render",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The news rendered him speechless.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "repair",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "I need to repair my bike.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "replace",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Replace the old battery.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "reputation",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The restaurant has a good reputation.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "rescue",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Firefighters rescued the child.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "research",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "She does research on whales.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "reserve",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "I reserved a table for two.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "residence",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "This is his official residence.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "resign",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The manager resigned yesterday.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "resolution",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "My New Year's resolution is to read more.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "respect",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "I respect my teacher.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "restore",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "They restored the old castle.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "retain",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "He retained his title.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "retire",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "My father will retire next year.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "revenue",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The city's revenue is growing.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "reverse",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The driver reversed the car.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "review",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Let's review today's lesson.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "revolution",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The Industrial Revolution changed society.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "reward",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "He got a reward for his hard work.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "rhythm",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "I like the rhythm of this song.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "risk",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "There is a risk of fire.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "role",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "She played a key role in the team.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "routine",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Exercise is part of my daily routine.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "ruin",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The rain ruined our picnic.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "sacrifice",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "He made many sacrifices for his family.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "satisfy",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The meal satisfied everyone.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "scale",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "It is a project on a large scale.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "scatter",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The wind scattered the leaves.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "scenario",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Imagine the worst scenario.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "scheme",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "They have a scheme to save energy.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "scope",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is beyond the scope of the lesson.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "seek",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Many people seek happiness.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "select",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Select one answer from the list.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "senior",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "He is a senior student.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "sentence",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Write a sentence using this word.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "separate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Separate the garbage by type.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "sequence",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Put the pictures in sequence.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "series",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "I watch a TV series every week.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "severe",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The severe cold killed the plants.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "shallow",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The river is shallow here.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "shift",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She works the night shift.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "shortage",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "There is a shortage of water.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "sibling",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Do you have any siblings?",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "sigh",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "She sighed with relief.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "signal",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Wait for my signal.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "silent",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The room was silent.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "simulate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The program simulates flying a plane.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "site",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "This is the site of the old castle.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "situation",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The situation is getting worse.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "skeleton",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The museum has a dinosaur skeleton.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "skeptical",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "I'm skeptical about the news.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "slight",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "There is a slight difference.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "slope",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "We skied down the slope.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "solid",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Ice is solid water.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "solitary",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "He led a solitary life.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "somewhat",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "I felt somewhat nervous.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "sophisticated",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She has sophisticated taste.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "sour",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "This lemon is very sour.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "span",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "A rabbit has a short life span.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "spare",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Do you have a spare pen?",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "spark",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "A spark started the fire.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "species",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Many species are in danger.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "spectator",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Thousands of spectators watched the game.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "speculate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "People speculate about the cause.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "sphere",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The Earth is almost a sphere.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "spiritual",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The trip was a spiritual experience.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "split",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's split the bill.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "spoil",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Don't spoil the surprise.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "sponsor",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "A local company sponsors the team.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "spread",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The news spread quickly.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "staff",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The hotel staff were very kind.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "standard",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The school has high standards.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "status",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Check the status of your order.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "steady",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "She made steady progress.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "steep",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The hill is very steep.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "stimulate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Music can stimulate the brain.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "strategy",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "We need a new strategy.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "stress",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Too much stress is bad for you.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "strict",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Our teacher is strict but fair.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "strive",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "We strive to improve every day.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "subject",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "What is your favorite subject?",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "subsequent",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Subsequent events proved him right.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "substitute",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Use honey as a substitute for sugar.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "suburb",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "They live in a quiet suburb.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "succeed",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "He succeeded in passing the exam.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "suffer",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Many people suffer from hunger.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "suit",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "That color suits you.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "summit",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "We reached the summit at noon.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "superior",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "This model is superior to the old one.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "supervise",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "A teacher supervised the experiment.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "supplement",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Take a vitamin supplement.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "suppose",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "I suppose you are right.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "suppress",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She suppressed a laugh.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "surface",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The surface of the lake was calm.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "surplus",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "We have a surplus of apples.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "surrender",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The soldiers surrendered.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "surround",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Mountains surround the town.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "survey",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "A survey shows that most students like music.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "suspect",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "I suspect he is hiding something.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "suspend",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The game was suspended because of rain.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "swallow",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "It hurts when I swallow.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "sway",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The trees swayed in the wind.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "sympathy",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "I have great sympathy for them.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "tackle",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Let's tackle the problem together.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "talent",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She has a talent for drawing.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "tax",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Prices include tax.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "technique",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "He learned a new painting technique.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "temper",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "He has a quick temper.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "tendency",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She has a tendency to be late.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "term",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "What does this term mean?",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "terrible",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "I had a terrible dream.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "territory",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "This is the territory of the tribe.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "text",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Read the text carefully.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "texture",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "I like the texture of this cloth.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "theme",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The theme of the festival is peace.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "thorough",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "He made a thorough check.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "threat",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Pollution is a threat to health.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "threshold",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "She stood at the threshold.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "tolerate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "I can't tolerate rude behavior.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "trace",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "There was no trace of him.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "trade",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Japan has a lot of trade with Asia.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "trail",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "We followed the trail up the hill.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "trait",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Honesty is her best trait.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "transfer",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "You have to transfer at Tokyo.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "transition",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The transition to spring is slow this year.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "translate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Can you translate this into English?",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "transmit",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Mosquitoes transmit the disease.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "transparent",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The glass is transparent.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "trap",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The mouse fell into a trap.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "treat",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Treat others with respect.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "tremendous",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "We had a tremendous time.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "tribe",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The tribe lives deep in the forest.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "trigger",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Dust can trigger allergies.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "triumph",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The concert was a triumph.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "tutor",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "She works as a math tutor.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "typical",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "It was a typical summer day.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "unify",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The leader unified the country.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "unite",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The team united to win the game.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "universal",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Music is a universal language.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "unusual",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "It is unusual to see snow here.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "upset",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She was upset about the news.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "urban",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Urban life is busy.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "urge",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Doctors urge people to exercise.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "usage",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "This is a common usage of the word.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "vacant",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Is this seat vacant?",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "vain",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "We tried in vain to open the door.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "value",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Health has more value than money.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "variety",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The shop sells a variety of fruits.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "vehicle",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Cars and buses are vehicles.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "venture",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "It was a risky venture.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "verbal",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "They made a verbal agreement.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "version",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "This is the latest version of the app.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "via",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "We flew to Paris via London.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "victim",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The victims of the flood needed help.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "view",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The view from the hill is great.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "violate",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "He violated the traffic law.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "virtual",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "We took a virtual tour of the museum.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "virtue",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Patience is a virtue.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "visible",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The mountain is visible from here.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "vision",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "She has a clear vision for the future.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "visual",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Visual aids help students learn.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "vivid",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "I have vivid memories of the trip.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "vocabulary",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Reading builds your vocabulary.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "vote",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Everyone can vote at eighteen.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "wage",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The wage is low.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "warn",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The sign warns of danger.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "weaken",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The storm weakened the bridge.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "wealth",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Health is more important than wealth.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "weapon",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The soldier carried a weapon.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "welfare",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The city cares about the welfare of the elderly.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "wherever",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sit wherever you like.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "whisper",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "She whispered a secret to me.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "wilderness",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "They camped in the wilderness.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "willing",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "I am willing to help.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "witness",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "A witness saw the accident.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "wonder",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "I wonder what time it is.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "workforce",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The company has a young workforce.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "worship",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "People worship at the temple.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "worthwhile",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "It was a worthwhile trip.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "wound",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The wound healed slowly.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "yearn",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She yearns for her hometown.",
+      "source": "vocab-extra:high:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "zone",
+      "source": "vocab-extra:high:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "This is a no-parking zone.",
+      "source": "vocab-extra:high:example"
+    },
+    {
       "speaker": "brown",
       "text": "ubiquitous",
       "source": "vocab-extra:native:word"
@@ -2964,12 +9034,12 @@
     },
     {
       "speaker": "girlB",
-      "text": "perspective",
+      "text": "outlook",
       "source": "vocab-extra:native:word"
     },
     {
       "speaker": "girlB",
-      "text": "Try to see it from her perspective.",
+      "text": "Her outlook on life is very positive.",
       "source": "vocab-extra:native:example"
     },
     {
@@ -3144,12 +9214,12 @@
     },
     {
       "speaker": "brown",
-      "text": "insight",
+      "text": "foresight",
       "source": "vocab-extra:native:word"
     },
     {
       "speaker": "brown",
-      "text": "The book gave me a new insight.",
+      "text": "His foresight saved the company.",
       "source": "vocab-extra:native:example"
     },
     {
@@ -4040,6 +10110,1636 @@
     {
       "speaker": "mio",
       "text": "Hey, what's up?",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "abrupt",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The conversation came to an abrupt end.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "acute",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "There is an acute shortage of water.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "adamant",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "She was adamant about her decision.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "affluent",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "They live in an affluent neighborhood.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "amiable",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "He is an amiable man.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "anecdote",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "He told a funny anecdote about his dog.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "apathy",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Voter apathy is a serious problem.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "arduous",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "It was an arduous journey.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "articulate",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "She is an articulate speaker.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "astute",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "He is an astute businessman.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "audacious",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "It was an audacious plan.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "austere",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "They lived an austere life.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "benevolent",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "A benevolent donor paid for the school.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "bland",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The soup was rather bland.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "bleak",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The future looks bleak.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "boisterous",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The boisterous crowd cheered.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "brevity",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Brevity is the soul of wit.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "callous",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "It was a callous remark.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "cautious",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Be cautious when crossing the road.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "cherish",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "I cherish these memories.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "cohesive",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The team is a cohesive group.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "compassion",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She showed great compassion for the poor.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "complacent",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Don't become complacent after one win.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "condescending",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Her condescending tone annoyed me.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "conspicuous",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The red car was conspicuous.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "contemplate",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "He contemplated moving abroad.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "contentious",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "It is a contentious subject.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "convoluted",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The plot was too convoluted.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "cynical",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "He is cynical about politics.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "debilitating",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She suffers from a debilitating illness.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "decorum",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Please behave with decorum.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "deference",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "He spoke with deference to the elders.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "delineate",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The report delineates the main issues.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "demeanor",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "He has a calm demeanor.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "despondent",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "She felt despondent after the loss.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "detrimental",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Smoking is detrimental to your health.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "diligent",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "She is a diligent student.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "discreet",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Please be discreet about this.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "disparity",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "There is a disparity in income.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "dissent",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "There was little dissent in the group.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "diverge",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Our opinions began to diverge.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "dubious",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "I am dubious about his story.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "eccentric",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "He is an eccentric artist.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "elicit",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The joke elicited a laugh.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "eloquence",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Her eloquence moved the audience.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "emulate",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Children emulate their parents.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "enigma",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "He remains an enigma to us.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "enthrall",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The story enthralled the children.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "equitable",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "We need an equitable solution.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "erratic",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "His behavior has been erratic lately.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "esteem",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "She is held in high esteem.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "exemplary",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Her behavior was exemplary.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "exhilarating",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The roller coaster was exhilarating.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "expedient",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "It was expedient to leave early.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "facade",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "His smile was only a facade.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "fastidious",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "He is fastidious about cleanliness.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "feasible",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Is the plan feasible?",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "fervent",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She is a fervent supporter of the team.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "flamboyant",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "He wore a flamboyant jacket.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "fleeting",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "It was a fleeting moment of joy.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "frugal",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "She lives a frugal life.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "futile",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "It is futile to argue with him.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "gregarious",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "She is a gregarious person.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "gullible",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "He is too gullible.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "haphazard",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The work was done in a haphazard way.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "haughty",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The haughty manager ignored us.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "hypocrite",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Don't be a hypocrite.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "idiosyncrasy",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Everyone has an idiosyncrasy.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "immaculate",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Her room was immaculate.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "impartial",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "A judge must be impartial.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "impeccable",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "Her English is impeccable.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "impetus",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The prize gave new impetus to the project.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "impromptu",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "She gave an impromptu speech.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "inadvertent",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "It was an inadvertent mistake.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "incessant",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The incessant rain ruined our trip.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "incongruous",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The modern sign looked incongruous on the old building.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "indigenous",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Kangaroos are indigenous to Australia.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "indifferent",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "He seemed indifferent to the news.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "indulge",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "I indulged in a slice of cake.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "inept",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "He is inept at cooking.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "infamous",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The street is infamous for crime.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "ingenious",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "It was an ingenious solution.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "innocuous",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "It seemed an innocuous question.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "insatiable",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "She has an insatiable curiosity.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "insolent",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The boy was insolent to his teacher.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "intrepid",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The intrepid explorer crossed the desert.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "intricate",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The watch has an intricate design.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "introspective",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "She is quiet and introspective.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "inundate",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "We were inundated with calls.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "irrelevant",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "That comment is irrelevant.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "irreverent",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "His irreverent jokes made us laugh.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "jovial",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "He is a jovial old man.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "lackluster",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "It was a lackluster performance.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "lament",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She lamented the loss of her pet.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "languid",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "We spent a languid afternoon by the pool.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "lenient",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The teacher was lenient with us.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "lethargic",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "I feel lethargic in hot weather.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "lucid",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She gave a lucid explanation.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "lucrative",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "It was a lucrative business.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "malicious",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "He spread malicious rumors.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "meager",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "They lived on a meager income.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "mediocre",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The food was mediocre.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "melancholy",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "There was a hint of melancholy in the song.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "mercurial",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "He has a mercurial temper.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "modest",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "She is modest about her success.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "monotonous",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The work was monotonous.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "nostalgic",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The song made me nostalgic.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "notorious",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The area is notorious for traffic jams.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "oblivious",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "He was oblivious to the danger.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "obscure",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "He is an obscure poet.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "obstinate",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The obstinate boy refused to listen.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "opulent",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "They stayed in an opulent hotel.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "ostentatious",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The house is ostentatious.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "pensive",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She looked pensive.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "pervasive",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The smell was pervasive.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "pessimism",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "His pessimism is hard to bear.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "placid",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The lake was placid.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "plausible",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "His excuse sounded plausible.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "poignant",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "It was a poignant farewell.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "precarious",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The cup was in a precarious position.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "prodigy",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The young pianist is a prodigy.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "prolific",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She is a prolific writer.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "prudent",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "It is prudent to save money.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "quaint",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "We stayed in a quaint village.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "rebuke",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The teacher rebuked him for being late.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "reclusive",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The author lived a reclusive life.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "reminiscent",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The smell is reminiscent of my childhood.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "reprimand",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The boss reprimanded him.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "reticent",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "He is reticent about his past.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "reverence",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "They bowed with reverence.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "rigorous",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The test was rigorous.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "robust",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "She has a robust constitution.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "sanguine",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "He is sanguine about the future.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "scrupulous",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "He is scrupulous about details.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "serene",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The lake looked serene at dawn.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "shrewd",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "She made a shrewd decision.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "skeptic",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "He is a skeptic by nature.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "solemn",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The ceremony was solemn.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "sporadic",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "There were sporadic showers.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "stoic",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "He remained stoic in pain.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "stringent",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The rules are stringent.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "succinct",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "Please be succinct.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "superficial",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "His knowledge is superficial.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "superfluous",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Delete superfluous words.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "susceptible",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "Children are susceptible to colds.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "tenacious",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She is a tenacious fighter.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "tentative",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "We made a tentative plan.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "tranquil",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "The village is tranquil.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "treacherous",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The road was icy and treacherous.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "turbulent",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "It was a turbulent time in history.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "unanimous",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The vote was unanimous.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "unprecedented",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "It was an unprecedented event.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "vehement",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "He gave a vehement denial.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "venerable",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "The venerable temple is a thousand years old.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "verbose",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "His writing is verbose.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "versatile",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "She is a versatile actor.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "vindicate",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "The evidence vindicated him.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "vivacious",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She is a vivacious girl.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "volatile",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "The market is volatile.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "mio",
+      "text": "wary",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "mio",
+      "text": "Be wary of strangers.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlB",
+      "text": "whimsical",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlB",
+      "text": "It was a whimsical idea.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "girlC",
+      "text": "wistful",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "girlC",
+      "text": "She gave a wistful smile.",
+      "source": "vocab-extra:native:example"
+    },
+    {
+      "speaker": "brown",
+      "text": "zealous",
+      "source": "vocab-extra:native:word"
+    },
+    {
+      "speaker": "brown",
+      "text": "He is a zealous fan.",
       "source": "vocab-extra:native:example"
     },
     {

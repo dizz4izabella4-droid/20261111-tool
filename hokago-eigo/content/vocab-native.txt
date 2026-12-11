@@ -54,7 +54,7 @@ paradox|名詞|逆説・矛盾|It is a paradox that more choices make us unhappy
 irony|名詞|皮肉|The irony is that he missed his own party.|皮肉なことに、彼は自分のパーティーに行きそびれた。
 skepticism|名詞|疑いの気持ち|Her story was met with skepticism.|彼女の話は疑いの目で受け止められた。
 integrity|名詞|誠実さ|He is a man of great integrity.|彼はとても誠実な人だ。
-perspective|名詞|見方・視点|Try to see it from her perspective.|彼女の視点から見てみて。
+outlook|名詞|見通し・ものの見方|Her outlook on life is very positive.|彼女の人生観はとても前向きだ。
 bias|名詞|偏見・かたより|The article shows a strong bias.|その記事は強いかたよりを示している。
 ambition|名詞|大きな野心|Her ambition is to become a doctor.|彼女の大きな望みは医者になることだ。
 momentum|名詞|勢い|The team is gaining momentum.|チームは勢いに乗っている。
@@ -72,7 +72,7 @@ benchmark|名詞|基準|This score is our benchmark.|このスコアが私たち
 catalyst|名詞|きっかけ・触媒|The speech was a catalyst for change.|そのスピーチが変化のきっかけになった。
 consensus|名詞|合意|The group reached a consensus.|グループは合意に達した。
 hurdle|名詞|障害・難関|The exam is the last hurdle.|その試験が最後の難関だ。
-insight|名詞|洞察|The book gave me a new insight.|その本は私に新しい洞察を与えてくれた。
+foresight|名詞|先見の明|His foresight saved the company.|彼の先見の明が会社を救った。
 milestone|名詞|節目・画期的な出来事|Graduation is a major milestone.|卒業は大きな節目だ。
 setback|名詞|つまずき|We had a small setback, but we kept going.|小さなつまずきはあったが、私たちは進み続けた。
 standpoint|名詞|立場・観点|From a safety standpoint, it is a bad idea.|安全の観点から言えば、それはよくない考えだ。
@@ -162,3 +162,167 @@ for the time being|熟語|さしあたり|We'll stay here for the time being.|�
 in a nutshell|熟語|ひとことで言えば|In a nutshell, we won.|ひとことで言えば、私たちが勝った。
 no big deal|熟語|たいしたことない|Don't worry, it's no big deal.|心配しないで、たいしたことないよ。
 what's up|熟語|調子はどう・どうしたの|Hey, what's up?|やあ、調子はどう？
+
+abrupt|形容詞|突然の・ぶっきらぼうな|The conversation came to an abrupt end.|会話は突然終わった。
+acute|形容詞|鋭い・深刻な|There is an acute shortage of water.|深刻な水不足がある。
+adamant|形容詞|頑として譲らない|She was adamant about her decision.|彼女は自分の決断を頑として譲らなかった。
+affluent|形容詞|裕福な|They live in an affluent neighborhood.|彼らは裕福な地域に住んでいる。
+amiable|形容詞|愛想のよい|He is an amiable man.|彼は感じのよい人だ。
+anecdote|名詞|ちょっとした逸話|He told a funny anecdote about his dog.|彼は犬についておかしな逸話を話した。
+apathy|名詞|無関心|Voter apathy is a serious problem.|有権者の無関心は深刻な問題だ。
+arduous|形容詞|骨の折れる|It was an arduous journey.|それは骨の折れる旅だった。
+articulate|形容詞|はっきり表現できる|She is an articulate speaker.|彼女は話し方が明快だ。
+astute|形容詞|抜け目のない|He is an astute businessman.|彼は鋭い商売人だ。
+audacious|形容詞|大胆な|It was an audacious plan.|それは大胆な計画だった。
+austere|形容詞|質素な・厳しい|They lived an austere life.|彼らは質素な暮らしをしていた。
+benevolent|形容詞|慈悲深い|A benevolent donor paid for the school.|慈悲深い寄付者がその学校の費用を出した。
+bland|形容詞|味気ない|The soup was rather bland.|そのスープはかなり味気なかった。
+bleak|形容詞|荒涼とした・暗い|The future looks bleak.|未来は暗く見える。
+boisterous|形容詞|騒々しい|The boisterous crowd cheered.|騒がしい群衆が歓声を上げた。
+brevity|名詞|簡潔さ|Brevity is the soul of wit.|簡潔さは機知の神髄だ。
+callous|形容詞|冷淡な|It was a callous remark.|それは冷淡な発言だった。
+cautious|形容詞|用心深い|Be cautious when crossing the road.|道を渡るときは用心して。
+cherish|動詞|大切にする|I cherish these memories.|私はこの思い出を大切にしている。
+cohesive|形容詞|まとまりのある|The team is a cohesive group.|そのチームはまとまりのある集団だ。
+compassion|名詞|思いやり|She showed great compassion for the poor.|彼女は貧しい人々にとても思いやりを示した。
+complacent|形容詞|現状に満足している|Don't become complacent after one win.|1勝しただけで気を抜いてはいけない。
+condescending|形容詞|見下したような|Her condescending tone annoyed me.|彼女の見下した口調にむっとした。
+conspicuous|形容詞|目立つ|The red car was conspicuous.|その赤い車は目立っていた。
+contemplate|動詞|じっくり考える|He contemplated moving abroad.|彼は海外への引っ越しをじっくり考えた。
+contentious|形容詞|議論を招く|It is a contentious subject.|それは議論を呼びやすい話題だ。
+convoluted|形容詞|入り組んだ|The plot was too convoluted.|筋書きが込み入りすぎていた。
+cynical|形容詞|冷笑的な|He is cynical about politics.|彼は政治に冷めた見方をしている。
+debilitating|形容詞|衰弱させる|She suffers from a debilitating illness.|彼女は体を弱らせる病気に苦しんでいる。
+decorum|名詞|礼儀作法|Please behave with decorum.|礼儀正しくふるまってください。
+deference|名詞|敬意|He spoke with deference to the elders.|彼は年長者に敬意を払って話した。
+delineate|動詞|はっきり描く・説明する|The report delineates the main issues.|その報告書は主な問題を明確に述べている。
+demeanor|名詞|態度・物腰|He has a calm demeanor.|彼は落ち着いた物腰だ。
+despondent|形容詞|落胆した|She felt despondent after the loss.|彼女は負けて落胆した。
+detrimental|形容詞|有害な|Smoking is detrimental to your health.|喫煙は健康に有害だ。
+diligent|形容詞|勤勉な|She is a diligent student.|彼女は勤勉な生徒だ。
+discreet|形容詞|慎重な・口の堅い|Please be discreet about this.|このことは内密にしてください。
+disparity|名詞|格差|There is a disparity in income.|収入に格差がある。
+dissent|名詞 / 動詞|異議|There was little dissent in the group.|グループ内に異論はほとんどなかった。
+diverge|動詞|分かれる|Our opinions began to diverge.|私たちの意見は分かれ始めた。
+dubious|形容詞|疑わしい|I am dubious about his story.|彼の話は疑わしいと思う。
+eccentric|形容詞|風変わりな|He is an eccentric artist.|彼は風変わりな芸術家だ。
+elicit|動詞|引き出す|The joke elicited a laugh.|その冗談は笑いを引き出した。
+eloquence|名詞|雄弁|Her eloquence moved the audience.|彼女の雄弁が聴衆を感動させた。
+emulate|動詞|見習う|Children emulate their parents.|子どもは親をまねる。
+enigma|名詞|謎めいた人・物|He remains an enigma to us.|彼は私たちにとって謎のままだ。
+enthrall|動詞|魅了する|The story enthralled the children.|その物語は子どもたちを夢中にさせた。
+equitable|形容詞|公平な|We need an equitable solution.|公平な解決策が必要だ。
+erratic|形容詞|不規則な|His behavior has been erratic lately.|最近の彼の行動は気まぐれだ。
+esteem|名詞|尊敬|She is held in high esteem.|彼女は深く尊敬されている。
+exemplary|形容詞|模範的な|Her behavior was exemplary.|彼女の行動は模範的だった。
+exhilarating|形容詞|ワクワクさせる|The roller coaster was exhilarating.|そのジェットコースターは爽快だった。
+expedient|形容詞|好都合な|It was expedient to leave early.|早く出るのが得策だった。
+facade|名詞|見せかけ|His smile was only a facade.|彼の笑顔は見せかけにすぎなかった。
+fastidious|形容詞|細かいことにうるさい|He is fastidious about cleanliness.|彼は清潔さにうるさい。
+feasible|形容詞|実行可能な|Is the plan feasible?|その計画は実行できる？
+fervent|形容詞|熱烈な|She is a fervent supporter of the team.|彼女はチームの熱烈なファンだ。
+flamboyant|形容詞|派手な|He wore a flamboyant jacket.|彼は派手なジャケットを着ていた。
+fleeting|形容詞|つかの間の|It was a fleeting moment of joy.|それはつかの間の喜びだった。
+frugal|形容詞|倹約的な|She lives a frugal life.|彼女は質素に暮らしている。
+futile|形容詞|むだな|It is futile to argue with him.|彼と議論してもむだだ。
+gregarious|形容詞|社交的な|She is a gregarious person.|彼女は人づきあいの好きな人だ。
+gullible|形容詞|だまされやすい|He is too gullible.|彼はだまされやすすぎる。
+haphazard|形容詞|行き当たりばったりの|The work was done in a haphazard way.|その作業は行き当たりばったりに行われた。
+haughty|形容詞|傲慢な|The haughty manager ignored us.|傲慢な部長は私たちを無視した。
+hypocrite|名詞|偽善者|Don't be a hypocrite.|偽善者になるな。
+idiosyncrasy|名詞|その人独特の癖|Everyone has an idiosyncrasy.|誰にでも独特の癖がある。
+immaculate|形容詞|しみひとつない|Her room was immaculate.|彼女の部屋はちりひとつなかった。
+impartial|形容詞|公平な|A judge must be impartial.|裁判官は公平でなければならない。
+impeccable|形容詞|非の打ちどころのない|Her English is impeccable.|彼女の英語は完璧だ。
+impetus|名詞|推進力|The prize gave new impetus to the project.|その賞は計画に新たな弾みをつけた。
+impromptu|形容詞|即興の|She gave an impromptu speech.|彼女は即興でスピーチをした。
+inadvertent|形容詞|うっかりした|It was an inadvertent mistake.|それはうっかりしたミスだった。
+incessant|形容詞|絶え間ない|The incessant rain ruined our trip.|絶え間ない雨が旅行を台なしにした。
+incongruous|形容詞|ちぐはぐな|The modern sign looked incongruous on the old building.|現代的な看板は古い建物にそぐわなかった。
+indigenous|形容詞|土着の|Kangaroos are indigenous to Australia.|カンガルーはオーストラリア固有の動物だ。
+indifferent|形容詞|無関心な|He seemed indifferent to the news.|彼はその知らせに無関心なようだった。
+indulge|動詞|ふける|I indulged in a slice of cake.|私はケーキを1切れ思い切り楽しんだ。
+inept|形容詞|不器用な・下手な|He is inept at cooking.|彼は料理がまるで下手だ。
+infamous|形容詞|悪名高い|The street is infamous for crime.|その通りは犯罪で悪名高い。
+ingenious|形容詞|独創的な・巧妙な|It was an ingenious solution.|それは巧妙な解決策だった。
+innocuous|形容詞|害のない|It seemed an innocuous question.|それは無害な質問に思えた。
+insatiable|形容詞|飽くことのない|She has an insatiable curiosity.|彼女は飽くことのない好奇心を持っている。
+insolent|形容詞|無礼な|The boy was insolent to his teacher.|その少年は先生に無礼だった。
+intrepid|形容詞|恐れを知らない|The intrepid explorer crossed the desert.|恐れを知らない探検家は砂漠を横断した。
+intricate|形容詞|複雑で精巧な|The watch has an intricate design.|その時計は精巧な造りだ。
+introspective|形容詞|内省的な|She is quiet and introspective.|彼女は物静かで内省的だ。
+inundate|動詞|殺到する・水浸しにする|We were inundated with calls.|私たちには電話が殺到した。
+irrelevant|形容詞|無関係な|That comment is irrelevant.|そのコメントは的外れだ。
+irreverent|形容詞|不敬な・不遜な|His irreverent jokes made us laugh.|彼の不遜な冗談に私たちは笑った。
+jovial|形容詞|陽気な|He is a jovial old man.|彼は陽気な老人だ。
+lackluster|形容詞|さえない|It was a lackluster performance.|さえない演技だった。
+lament|動詞|嘆く|She lamented the loss of her pet.|彼女はペットを失って嘆いた。
+languid|形容詞|だるそうな|We spent a languid afternoon by the pool.|私たちはプールのそばでだらりと午後を過ごした。
+lenient|形容詞|寛大な|The teacher was lenient with us.|先生は私たちに寛大だった。
+lethargic|形容詞|ぼんやりと無気力な|I feel lethargic in hot weather.|暑いと体がだるい。
+lucid|形容詞|明快な|She gave a lucid explanation.|彼女は明快な説明をした。
+lucrative|形容詞|もうかる|It was a lucrative business.|それはもうかる商売だった。
+malicious|形容詞|悪意のある|He spread malicious rumors.|彼は悪意のあるうわさを流した。
+meager|形容詞|乏しい|They lived on a meager income.|彼らはわずかな収入で暮らしていた。
+mediocre|形容詞|平凡な|The food was mediocre.|料理は平凡だった。
+melancholy|名詞 / 形容詞|物悲しさ|There was a hint of melancholy in the song.|その歌にはどこか物悲しさがあった。
+mercurial|形容詞|気分の変わりやすい|He has a mercurial temper.|彼は気分がころころ変わる。
+modest|形容詞|控えめな|She is modest about her success.|彼女は自分の成功について控えめだ。
+monotonous|形容詞|単調な|The work was monotonous.|その仕事は単調だった。
+nostalgic|形容詞|懐かしい|The song made me nostalgic.|その曲を聞いて懐かしくなった。
+notorious|形容詞|悪名高い|The area is notorious for traffic jams.|その地域は渋滞で悪名高い。
+oblivious|形容詞|気づかない|He was oblivious to the danger.|彼は危険にまったく気づいていなかった。
+obscure|形容詞|無名の・あいまいな|He is an obscure poet.|彼は無名の詩人だ。
+obstinate|形容詞|頑固な|The obstinate boy refused to listen.|その頑固な少年は聞こうとしなかった。
+opulent|形容詞|豪華な|They stayed in an opulent hotel.|彼らは豪華なホテルに泊まった。
+ostentatious|形容詞|見せびらかしの|The house is ostentatious.|その家は見せびらかすように豪華だ。
+pensive|形容詞|物思いにふける|She looked pensive.|彼女は物思いにふけっているようだった。
+pervasive|形容詞|行き渡った|The smell was pervasive.|においがあたり一面に広がっていた。
+pessimism|名詞|悲観|His pessimism is hard to bear.|彼の悲観的な態度は耐えがたい。
+placid|形容詞|穏やかな|The lake was placid.|湖は静かで穏やかだった。
+plausible|形容詞|もっともらしい|His excuse sounded plausible.|彼の言い訳はもっともらしく聞こえた。
+poignant|形容詞|胸を打つ|It was a poignant farewell.|それは胸を打つお別れだった。
+precarious|形容詞|不安定な|The cup was in a precarious position.|カップは今にも落ちそうな位置にあった。
+prodigy|名詞|神童|The young pianist is a prodigy.|その若いピアニストは神童だ。
+prolific|形容詞|多作の|She is a prolific writer.|彼女は多作の作家だ。
+prudent|形容詞|賢明な|It is prudent to save money.|お金を貯めるのは賢明だ。
+quaint|形容詞|古風で趣のある|We stayed in a quaint village.|私たちは趣のある村に泊まった。
+rebuke|動詞 / 名詞|叱る|The teacher rebuked him for being late.|先生は遅刻したことで彼を叱った。
+reclusive|形容詞|引きこもった|The author lived a reclusive life.|その作家は世間から離れて暮らした。
+reminiscent|形容詞|思い出させる|The smell is reminiscent of my childhood.|そのにおいは子ども時代を思い出させる。
+reprimand|動詞|厳しく叱る|The boss reprimanded him.|上司は彼を叱責した。
+reticent|形容詞|口数の少ない|He is reticent about his past.|彼は過去について多くを語らない。
+reverence|名詞|畏敬の念|They bowed with reverence.|彼らは畏敬の念をもって頭を下げた。
+rigorous|形容詞|厳密な|The test was rigorous.|その試験は厳しかった。
+robust|形容詞|頑丈な|She has a robust constitution.|彼女は丈夫な体質だ。
+sanguine|形容詞|楽観的な|He is sanguine about the future.|彼は将来を楽観している。
+scrupulous|形容詞|良心的な|He is scrupulous about details.|彼は細部に細心の注意を払う。
+serene|形容詞|穏やかな|The lake looked serene at dawn.|湖は夜明けに穏やかに見えた。
+shrewd|形容詞|賢い・抜け目のない|She made a shrewd decision.|彼女は賢明な判断をした。
+skeptic|名詞|疑い深い人|He is a skeptic by nature.|彼は生まれつき疑い深い。
+solemn|形容詞|厳粛な|The ceremony was solemn.|式は厳粛だった。
+sporadic|形容詞|ときどき起こる|There were sporadic showers.|ときどきにわか雨があった。
+stoic|形容詞|平然とした|He remained stoic in pain.|彼は痛みにも平然としていた。
+stringent|形容詞|厳しい|The rules are stringent.|規則は厳しい。
+succinct|形容詞|簡潔な|Please be succinct.|簡潔にお願いします。
+superficial|形容詞|表面的な|His knowledge is superficial.|彼の知識は表面的だ。
+superfluous|形容詞|余計な|Delete superfluous words.|余計な言葉を削って。
+susceptible|形容詞|影響を受けやすい|Children are susceptible to colds.|子どもは風邪をひきやすい。
+tenacious|形容詞|粘り強い|She is a tenacious fighter.|彼女は粘り強い闘士だ。
+tentative|形容詞|仮の|We made a tentative plan.|私たちは仮の計画を立てた。
+tranquil|形容詞|静かな|The village is tranquil.|その村は静かで穏やかだ。
+treacherous|形容詞|危険な・裏切りの|The road was icy and treacherous.|道は凍って危険だった。
+turbulent|形容詞|荒れた|It was a turbulent time in history.|それは歴史の激動期だった。
+unanimous|形容詞|全員一致の|The vote was unanimous.|投票は全会一致だった。
+unprecedented|形容詞|前例のない|It was an unprecedented event.|それは前例のない出来事だった。
+vehement|形容詞|激しい|He gave a vehement denial.|彼は激しく否定した。
+venerable|形容詞|尊い|The venerable temple is a thousand years old.|その由緒ある寺は千年の歴史がある。
+verbose|形容詞|くどい|His writing is verbose.|彼の文章はくどい。
+versatile|形容詞|多才な|She is a versatile actor.|彼女は多才な俳優だ。
+vindicate|動詞|潔白を証明する|The evidence vindicated him.|その証拠が彼の潔白を証明した。
+vivacious|形容詞|活発な|She is a vivacious girl.|彼女は元気いっぱいの少女だ。
+volatile|形容詞|不安定な|The market is volatile.|市場は不安定だ。
+wary|形容詞|用心深い|Be wary of strangers.|知らない人には用心して。
+whimsical|形容詞|気まぐれな|It was a whimsical idea.|それは気まぐれな思いつきだった。
+wistful|形容詞|物欲しげな・切ない|She gave a wistful smile.|彼女は切なげにほほえんだ。
+zealous|形容詞|熱心な|He is a zealous fan.|彼は熱狂的なファンだ。

@@ -1776,6 +1776,5469 @@
      "ex": "The farm yields plenty of rice.",
      "exJa": "その農場はたくさんの米がとれる。",
      "char": "mio"
+    },
+    {
+     "id": "h198",
+     "w": "abandon",
+     "pos": "動詞",
+     "ja": "見捨てる・あきらめる",
+     "ex": "They abandoned the old house.",
+     "exJa": "彼らは古い家を見捨てた。",
+     "char": "denim"
+    },
+    {
+     "id": "h199",
+     "w": "absorb",
+     "pos": "動詞",
+     "ja": "吸収する",
+     "ex": "Plants absorb water through their roots.",
+     "exJa": "植物は根から水を吸収する。",
+     "char": "teal"
+    },
+    {
+     "id": "h200",
+     "w": "abstract",
+     "pos": "形容詞",
+     "ja": "抽象的な",
+     "ex": "Love is an abstract idea.",
+     "exJa": "愛は抽象的な概念だ。",
+     "char": "brown"
+    },
+    {
+     "id": "h201",
+     "w": "accompany",
+     "pos": "動詞",
+     "ja": "同行する・伴う",
+     "ex": "I will accompany you to the station.",
+     "exJa": "駅までご一緒します。",
+     "char": "mio"
+    },
+    {
+     "id": "h202",
+     "w": "accurate",
+     "pos": "形容詞",
+     "ja": "正確な",
+     "ex": "Is this map accurate?",
+     "exJa": "この地図は正確ですか？",
+     "char": "denim"
+    },
+    {
+     "id": "h203",
+     "w": "achieve",
+     "pos": "動詞",
+     "ja": "達成する",
+     "ex": "She achieved her goal at last.",
+     "exJa": "彼女はついに目標を達成した。",
+     "char": "teal"
+    },
+    {
+     "id": "h204",
+     "w": "adequate",
+     "pos": "形容詞",
+     "ja": "十分な・適切な",
+     "ex": "The room is adequate for two people.",
+     "exJa": "その部屋は2人には十分だ。",
+     "char": "brown"
+    },
+    {
+     "id": "h205",
+     "w": "adjust",
+     "pos": "動詞",
+     "ja": "調整する",
+     "ex": "Adjust the seat to fit you.",
+     "exJa": "座席を体に合わせて調整して。",
+     "char": "mio"
+    },
+    {
+     "id": "h206",
+     "w": "admire",
+     "pos": "動詞",
+     "ja": "感心する・尊敬する",
+     "ex": "I admire her courage.",
+     "exJa": "私は彼女の勇気を尊敬している。",
+     "char": "denim"
+    },
+    {
+     "id": "h207",
+     "w": "admit",
+     "pos": "動詞",
+     "ja": "認める",
+     "ex": "He admitted that he was wrong.",
+     "exJa": "彼は自分が間違っていたと認めた。",
+     "char": "teal"
+    },
+    {
+     "id": "h208",
+     "w": "adopt",
+     "pos": "動詞",
+     "ja": "採用する・養子にする",
+     "ex": "The school adopted a new system.",
+     "exJa": "学校は新しい制度を採用した。",
+     "char": "brown"
+    },
+    {
+     "id": "h209",
+     "w": "advance",
+     "pos": "動詞 / 名詞",
+     "ja": "進む・前進",
+     "ex": "Technology continues to advance.",
+     "exJa": "技術は進歩し続けている。",
+     "char": "mio"
+    },
+    {
+     "id": "h210",
+     "w": "advantage",
+     "pos": "名詞",
+     "ja": "利点",
+     "ex": "Being tall is an advantage in basketball.",
+     "exJa": "背が高いことはバスケットボールで有利だ。",
+     "char": "denim"
+    },
+    {
+     "id": "h211",
+     "w": "affect",
+     "pos": "動詞",
+     "ja": "影響を与える",
+     "ex": "Weather affects my mood.",
+     "exJa": "天気は私の気分に影響する。",
+     "char": "teal"
+    },
+    {
+     "id": "h212",
+     "w": "afford",
+     "pos": "動詞",
+     "ja": "余裕がある",
+     "ex": "I can't afford a new bike.",
+     "exJa": "新しい自転車を買う余裕はない。",
+     "char": "brown"
+    },
+    {
+     "id": "h213",
+     "w": "agriculture",
+     "pos": "名詞",
+     "ja": "農業",
+     "ex": "Agriculture is important in this region.",
+     "exJa": "この地域では農業が重要だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h214",
+     "w": "alter",
+     "pos": "動詞",
+     "ja": "変える",
+     "ex": "We had to alter our plans.",
+     "exJa": "私たちは計画を変えなければならなかった。",
+     "char": "denim"
+    },
+    {
+     "id": "h215",
+     "w": "alternative",
+     "pos": "名詞 / 形容詞",
+     "ja": "代わりの選択肢",
+     "ex": "Is there an alternative to this plan?",
+     "exJa": "この計画の代わりになる案はある？",
+     "char": "teal"
+    },
+    {
+     "id": "h216",
+     "w": "amount",
+     "pos": "名詞",
+     "ja": "量",
+     "ex": "A large amount of water was wasted.",
+     "exJa": "大量の水が無駄になった。",
+     "char": "brown"
+    },
+    {
+     "id": "h217",
+     "w": "ancient",
+     "pos": "形容詞",
+     "ja": "古代の",
+     "ex": "We visited an ancient temple.",
+     "exJa": "私たちは古代の寺を訪れた。",
+     "char": "mio"
+    },
+    {
+     "id": "h218",
+     "w": "anxious",
+     "pos": "形容詞",
+     "ja": "心配している・切望している",
+     "ex": "She felt anxious before the exam.",
+     "exJa": "彼女は試験の前に不安だった。",
+     "char": "denim"
+    },
+    {
+     "id": "h219",
+     "w": "apparent",
+     "pos": "形容詞",
+     "ja": "明らかな・見かけの",
+     "ex": "It was apparent that he was lying.",
+     "exJa": "彼がうそをついているのは明らかだった。",
+     "char": "teal"
+    },
+    {
+     "id": "h220",
+     "w": "apply",
+     "pos": "動詞",
+     "ja": "申し込む・当てはまる",
+     "ex": "I want to apply for the job.",
+     "exJa": "その仕事に応募したい。",
+     "char": "brown"
+    },
+    {
+     "id": "h221",
+     "w": "appreciate",
+     "pos": "動詞",
+     "ja": "感謝する・ありがたく思う",
+     "ex": "I appreciate your help.",
+     "exJa": "手伝ってくれてありがとう。",
+     "char": "mio"
+    },
+    {
+     "id": "h222",
+     "w": "assign",
+     "pos": "動詞",
+     "ja": "割り当てる",
+     "ex": "The teacher assigned a new task.",
+     "exJa": "先生は新しい課題を割り当てた。",
+     "char": "denim"
+    },
+    {
+     "id": "h223",
+     "w": "assist",
+     "pos": "動詞",
+     "ja": "手伝う",
+     "ex": "Volunteers assist the elderly.",
+     "exJa": "ボランティアはお年寄りを手伝う。",
+     "char": "teal"
+    },
+    {
+     "id": "h224",
+     "w": "associate",
+     "pos": "動詞",
+     "ja": "結びつけて考える",
+     "ex": "I associate summer with watermelon.",
+     "exJa": "私は夏というとスイカを連想する。",
+     "char": "brown"
+    },
+    {
+     "id": "h225",
+     "w": "attach",
+     "pos": "動詞",
+     "ja": "取りつける・添付する",
+     "ex": "Please attach a photo to the form.",
+     "exJa": "用紙に写真を貼ってください。",
+     "char": "mio"
+    },
+    {
+     "id": "h226",
+     "w": "attempt",
+     "pos": "動詞 / 名詞",
+     "ja": "試みる",
+     "ex": "He attempted to climb the wall.",
+     "exJa": "彼はその壁を登ろうと試みた。",
+     "char": "denim"
+    },
+    {
+     "id": "h227",
+     "w": "attract",
+     "pos": "動詞",
+     "ja": "引きつける",
+     "ex": "Bright flowers attract bees.",
+     "exJa": "明るい色の花はハチを引きつける。",
+     "char": "teal"
+    },
+    {
+     "id": "h228",
+     "w": "average",
+     "pos": "名詞 / 形容詞",
+     "ja": "平均・平均的な",
+     "ex": "The average age of the team is sixteen.",
+     "exJa": "そのチームの平均年齢は16歳だ。",
+     "char": "brown"
+    },
+    {
+     "id": "h229",
+     "w": "avoid",
+     "pos": "動詞",
+     "ja": "避ける",
+     "ex": "Avoid the main road at noon.",
+     "exJa": "昼どきは大通りを避けて。",
+     "char": "mio"
+    },
+    {
+     "id": "h230",
+     "w": "awkward",
+     "pos": "形容詞",
+     "ja": "ぎこちない・気まずい",
+     "ex": "There was an awkward silence.",
+     "exJa": "気まずい沈黙があった。",
+     "char": "denim"
+    },
+    {
+     "id": "h231",
+     "w": "bargain",
+     "pos": "名詞",
+     "ja": "お買い得品",
+     "ex": "This jacket was a real bargain.",
+     "exJa": "このジャケットは本当にお買い得だった。",
+     "char": "teal"
+    },
+    {
+     "id": "h232",
+     "w": "bound",
+     "pos": "形容詞",
+     "ja": "きっと〜する",
+     "ex": "You are bound to succeed.",
+     "exJa": "あなたはきっと成功する。",
+     "char": "brown"
+    },
+    {
+     "id": "h233",
+     "w": "brief",
+     "pos": "形容詞",
+     "ja": "短い",
+     "ex": "Please give a brief summary.",
+     "exJa": "簡単な要約をお願いします。",
+     "char": "mio"
+    },
+    {
+     "id": "h234",
+     "w": "budget",
+     "pos": "名詞",
+     "ja": "予算",
+     "ex": "We have a small budget for the party.",
+     "exJa": "パーティーの予算は少ない。",
+     "char": "denim"
+    },
+    {
+     "id": "h235",
+     "w": "burden",
+     "pos": "名詞",
+     "ja": "重荷・負担",
+     "ex": "Don't be a burden to others.",
+     "exJa": "人の負担になってはいけない。",
+     "char": "teal"
+    },
+    {
+     "id": "h236",
+     "w": "campaign",
+     "pos": "名詞",
+     "ja": "運動・キャンペーン",
+     "ex": "They started a campaign to save energy.",
+     "exJa": "彼らは省エネ運動を始めた。",
+     "char": "brown"
+    },
+    {
+     "id": "h237",
+     "w": "capacity",
+     "pos": "名詞",
+     "ja": "収容力・能力",
+     "ex": "The hall has a capacity of 500.",
+     "exJa": "そのホールの収容人数は500人だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h238",
+     "w": "casual",
+     "pos": "形容詞",
+     "ja": "くだけた・何気ない",
+     "ex": "Wear casual clothes to the picnic.",
+     "exJa": "ピクニックには普段着で来て。",
+     "char": "denim"
+    },
+    {
+     "id": "h239",
+     "w": "cease",
+     "pos": "動詞",
+     "ja": "やめる・終わる",
+     "ex": "The rain ceased at noon.",
+     "exJa": "雨は正午にやんだ。",
+     "char": "teal"
+    },
+    {
+     "id": "h240",
+     "w": "ceremony",
+     "pos": "名詞",
+     "ja": "式典",
+     "ex": "The graduation ceremony was moving.",
+     "exJa": "卒業式は感動的だった。",
+     "char": "brown"
+    },
+    {
+     "id": "h241",
+     "w": "chief",
+     "pos": "形容詞 / 名詞",
+     "ja": "主な・長",
+     "ex": "The chief reason is cost.",
+     "exJa": "主な理由は費用だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h242",
+     "w": "cite",
+     "pos": "動詞",
+     "ja": "引用する",
+     "ex": "She cited a famous poem.",
+     "exJa": "彼女は有名な詩を引用した。",
+     "char": "denim"
+    },
+    {
+     "id": "h243",
+     "w": "civil",
+     "pos": "形容詞",
+     "ja": "市民の・礼儀正しい",
+     "ex": "Everyone has civil rights.",
+     "exJa": "誰もが市民としての権利を持つ。",
+     "char": "teal"
+    },
+    {
+     "id": "h244",
+     "w": "clarify",
+     "pos": "動詞",
+     "ja": "はっきりさせる",
+     "ex": "Could you clarify your point?",
+     "exJa": "言いたいことをはっきりさせてもらえますか？",
+     "char": "brown"
+    },
+    {
+     "id": "h245",
+     "w": "classify",
+     "pos": "動詞",
+     "ja": "分類する",
+     "ex": "We classify books by subject.",
+     "exJa": "私たちは本を主題別に分類する。",
+     "char": "mio"
+    },
+    {
+     "id": "h246",
+     "w": "clue",
+     "pos": "名詞",
+     "ja": "手がかり",
+     "ex": "The police found a clue.",
+     "exJa": "警察は手がかりを見つけた。",
+     "char": "denim"
+    },
+    {
+     "id": "h247",
+     "w": "collapse",
+     "pos": "動詞",
+     "ja": "崩れる・倒れる",
+     "ex": "The old bridge collapsed.",
+     "exJa": "古い橋が崩れ落ちた。",
+     "char": "teal"
+    },
+    {
+     "id": "h248",
+     "w": "colleague",
+     "pos": "名詞",
+     "ja": "同僚",
+     "ex": "My colleague helped me with the report.",
+     "exJa": "同僚がレポートを手伝ってくれた。",
+     "char": "brown"
+    },
+    {
+     "id": "h249",
+     "w": "combine",
+     "pos": "動詞",
+     "ja": "組み合わせる",
+     "ex": "Combine the flour and eggs.",
+     "exJa": "小麦粉と卵を混ぜ合わせて。",
+     "char": "mio"
+    },
+    {
+     "id": "h250",
+     "w": "commit",
+     "pos": "動詞",
+     "ja": "犯す・約束する",
+     "ex": "He committed himself to the team.",
+     "exJa": "彼はチームに身をささげると誓った。",
+     "char": "denim"
+    },
+    {
+     "id": "h251",
+     "w": "community",
+     "pos": "名詞",
+     "ja": "地域社会",
+     "ex": "Our community holds a festival every year.",
+     "exJa": "私たちの地域では毎年祭りがある。",
+     "char": "teal"
+    },
+    {
+     "id": "h252",
+     "w": "compare",
+     "pos": "動詞",
+     "ja": "比べる",
+     "ex": "Compare the two prices carefully.",
+     "exJa": "2つの値段を注意深く比べて。",
+     "char": "brown"
+    },
+    {
+     "id": "h253",
+     "w": "compete",
+     "pos": "動詞",
+     "ja": "競争する",
+     "ex": "Many teams compete in the tournament.",
+     "exJa": "大会では多くのチームが競い合う。",
+     "char": "mio"
+    },
+    {
+     "id": "h254",
+     "w": "complain",
+     "pos": "動詞",
+     "ja": "不満を言う",
+     "ex": "Customers complained about the noise.",
+     "exJa": "客は騒音に苦情を言った。",
+     "char": "denim"
+    },
+    {
+     "id": "h255",
+     "w": "complex",
+     "pos": "形容詞",
+     "ja": "複雑な",
+     "ex": "The rules of the game are complex.",
+     "exJa": "そのゲームのルールは複雑だ。",
+     "char": "teal"
+    },
+    {
+     "id": "h256",
+     "w": "component",
+     "pos": "名詞",
+     "ja": "構成要素・部品",
+     "ex": "Each component is made in a different country.",
+     "exJa": "それぞれの部品は別の国で作られている。",
+     "char": "brown"
+    },
+    {
+     "id": "h257",
+     "w": "compose",
+     "pos": "動詞",
+     "ja": "作曲する・構成する",
+     "ex": "He composed a song for his mother.",
+     "exJa": "彼は母のために曲を作った。",
+     "char": "mio"
+    },
+    {
+     "id": "h258",
+     "w": "compound",
+     "pos": "名詞",
+     "ja": "化合物・合成物",
+     "ex": "Water is a compound of hydrogen and oxygen.",
+     "exJa": "水は水素と酸素の化合物だ。",
+     "char": "denim"
+    },
+    {
+     "id": "h259",
+     "w": "compromise",
+     "pos": "名詞 / 動詞",
+     "ja": "妥協",
+     "ex": "They reached a compromise.",
+     "exJa": "彼らは妥協点に達した。",
+     "char": "teal"
+    },
+    {
+     "id": "h260",
+     "w": "conceal",
+     "pos": "動詞",
+     "ja": "隠す",
+     "ex": "He tried to conceal his surprise.",
+     "exJa": "彼は驚きを隠そうとした。",
+     "char": "brown"
+    },
+    {
+     "id": "h261",
+     "w": "concept",
+     "pos": "名詞",
+     "ja": "概念",
+     "ex": "The concept is simple.",
+     "exJa": "その概念は単純だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h262",
+     "w": "concern",
+     "pos": "名詞 / 動詞",
+     "ja": "心配・関わる",
+     "ex": "There is growing concern about pollution.",
+     "exJa": "汚染への懸念が高まっている。",
+     "char": "denim"
+    },
+    {
+     "id": "h263",
+     "w": "condemn",
+     "pos": "動詞",
+     "ja": "非難する",
+     "ex": "Leaders condemned the attack.",
+     "exJa": "指導者たちはその攻撃を非難した。",
+     "char": "teal"
+    },
+    {
+     "id": "h264",
+     "w": "confess",
+     "pos": "動詞",
+     "ja": "白状する",
+     "ex": "He confessed that he broke the vase.",
+     "exJa": "彼は花びんを割ったと白状した。",
+     "char": "brown"
+    },
+    {
+     "id": "h265",
+     "w": "confident",
+     "pos": "形容詞",
+     "ja": "自信のある",
+     "ex": "I feel confident about the test.",
+     "exJa": "テストに自信がある。",
+     "char": "mio"
+    },
+    {
+     "id": "h266",
+     "w": "confront",
+     "pos": "動詞",
+     "ja": "立ち向かう",
+     "ex": "We must confront the problem.",
+     "exJa": "私たちはその問題に立ち向かわねばならない。",
+     "char": "denim"
+    },
+    {
+     "id": "h267",
+     "w": "conscious",
+     "pos": "形容詞",
+     "ja": "意識して・気づいて",
+     "ex": "She was conscious of being watched.",
+     "exJa": "彼女は見られていることを意識していた。",
+     "char": "teal"
+    },
+    {
+     "id": "h268",
+     "w": "consent",
+     "pos": "名詞 / 動詞",
+     "ja": "同意",
+     "ex": "You need your parents' consent.",
+     "exJa": "保護者の同意が必要だ。",
+     "char": "brown"
+    },
+    {
+     "id": "h269",
+     "w": "conserve",
+     "pos": "動詞",
+     "ja": "節約する・保存する",
+     "ex": "We should conserve water.",
+     "exJa": "私たちは水を節約すべきだ。",
+     "char": "mio"
+    },
+    {
+     "id": "h270",
+     "w": "considerable",
+     "pos": "形容詞",
+     "ja": "かなりの",
+     "ex": "The storm caused considerable damage.",
+     "exJa": "嵐はかなりの被害をもたらした。",
+     "char": "denim"
+    },
+    {
+     "id": "h271",
+     "w": "consume",
+     "pos": "動詞",
+     "ja": "消費する",
+     "ex": "Cars consume a lot of fuel.",
+     "exJa": "車は多くの燃料を消費する。",
+     "char": "teal"
+    },
+    {
+     "id": "h272",
+     "w": "contact",
+     "pos": "名詞 / 動詞",
+     "ja": "連絡・連絡する",
+     "ex": "Please contact me by email.",
+     "exJa": "メールで連絡してください。",
+     "char": "brown"
+    },
+    {
+     "id": "h273",
+     "w": "contemporary",
+     "pos": "形容詞",
+     "ja": "現代の・同時代の",
+     "ex": "I like contemporary art.",
+     "exJa": "私は現代美術が好きだ。",
+     "char": "mio"
+    },
+    {
+     "id": "h274",
+     "w": "content",
+     "pos": "名詞",
+     "ja": "中身・内容",
+     "ex": "The content of the book is interesting.",
+     "exJa": "その本の内容はおもしろい。",
+     "char": "denim"
+    },
+    {
+     "id": "h275",
+     "w": "context",
+     "pos": "名詞",
+     "ja": "文脈・状況",
+     "ex": "You can guess the meaning from the context.",
+     "exJa": "文脈から意味が推測できる。",
+     "char": "teal"
+    },
+    {
+     "id": "h276",
+     "w": "contrast",
+     "pos": "名詞",
+     "ja": "対比",
+     "ex": "There is a sharp contrast between the two.",
+     "exJa": "その2つには、はっきりした違いがある。",
+     "char": "brown"
+    },
+    {
+     "id": "h277",
+     "w": "controversial",
+     "pos": "形容詞",
+     "ja": "議論を呼ぶ",
+     "ex": "It is a controversial topic.",
+     "exJa": "それは議論を呼ぶ話題だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h278",
+     "w": "convenient",
+     "pos": "形容詞",
+     "ja": "便利な",
+     "ex": "The station is convenient for shopping.",
+     "exJa": "その駅は買い物に便利だ。",
+     "char": "denim"
+    },
+    {
+     "id": "h279",
+     "w": "convention",
+     "pos": "名詞",
+     "ja": "慣習・大会",
+     "ex": "It is a social convention to bow in Japan.",
+     "exJa": "日本では頭を下げるのが社会の慣習だ。",
+     "char": "teal"
+    },
+    {
+     "id": "h280",
+     "w": "convert",
+     "pos": "動詞",
+     "ja": "変換する",
+     "ex": "Convert the file to PDF.",
+     "exJa": "そのファイルをPDFに変換して。",
+     "char": "brown"
+    },
+    {
+     "id": "h281",
+     "w": "cope",
+     "pos": "動詞",
+     "ja": "うまく対処する",
+     "ex": "She copes well with stress.",
+     "exJa": "彼女はストレスにうまく対処する。",
+     "char": "mio"
+    },
+    {
+     "id": "h282",
+     "w": "core",
+     "pos": "名詞",
+     "ja": "中心・核",
+     "ex": "Honesty is at the core of trust.",
+     "exJa": "正直さは信頼の核心だ。",
+     "char": "denim"
+    },
+    {
+     "id": "h283",
+     "w": "corporate",
+     "pos": "形容詞",
+     "ja": "企業の",
+     "ex": "He works in a corporate office.",
+     "exJa": "彼は企業のオフィスで働いている。",
+     "char": "teal"
+    },
+    {
+     "id": "h284",
+     "w": "correspond",
+     "pos": "動詞",
+     "ja": "一致する・文通する",
+     "ex": "The two stories do not correspond.",
+     "exJa": "その2つの話は一致しない。",
+     "char": "brown"
+    },
+    {
+     "id": "h285",
+     "w": "courage",
+     "pos": "名詞",
+     "ja": "勇気",
+     "ex": "It takes courage to speak up.",
+     "exJa": "声をあげるには勇気が要る。",
+     "char": "mio"
+    },
+    {
+     "id": "h286",
+     "w": "crisis",
+     "pos": "名詞",
+     "ja": "危機",
+     "ex": "The country faces an economic crisis.",
+     "exJa": "その国は経済危機に直面している。",
+     "char": "denim"
+    },
+    {
+     "id": "h287",
+     "w": "criterion",
+     "pos": "名詞",
+     "ja": "基準",
+     "ex": "What is the criterion for the prize?",
+     "exJa": "その賞の基準は何ですか？",
+     "char": "teal"
+    },
+    {
+     "id": "h288",
+     "w": "crucial",
+     "pos": "形容詞",
+     "ja": "決定的に重要な",
+     "ex": "The next match is crucial.",
+     "exJa": "次の試合は決定的に重要だ。",
+     "char": "brown"
+    },
+    {
+     "id": "h289",
+     "w": "curious",
+     "pos": "形容詞",
+     "ja": "好奇心の強い",
+     "ex": "Children are curious about everything.",
+     "exJa": "子どもは何にでも好奇心を持つ。",
+     "char": "mio"
+    },
+    {
+     "id": "h290",
+     "w": "currency",
+     "pos": "名詞",
+     "ja": "通貨",
+     "ex": "What is the currency of Canada?",
+     "exJa": "カナダの通貨は何ですか？",
+     "char": "denim"
+    },
+    {
+     "id": "h291",
+     "w": "custom",
+     "pos": "名詞",
+     "ja": "習慣",
+     "ex": "It is a local custom to remove your shoes.",
+     "exJa": "靴を脱ぐのはこの地方の習慣だ。",
+     "char": "teal"
+    },
+    {
+     "id": "h292",
+     "w": "damage",
+     "pos": "名詞 / 動詞",
+     "ja": "損害・傷つける",
+     "ex": "The storm damaged many houses.",
+     "exJa": "嵐で多くの家が被害を受けた。",
+     "char": "brown"
+    },
+    {
+     "id": "h293",
+     "w": "dare",
+     "pos": "動詞",
+     "ja": "あえて〜する",
+     "ex": "I dare not tell him the truth.",
+     "exJa": "彼に本当のことを言う勇気はない。",
+     "char": "mio"
+    },
+    {
+     "id": "h294",
+     "w": "deadline",
+     "pos": "名詞",
+     "ja": "締め切り",
+     "ex": "The deadline is next Friday.",
+     "exJa": "締め切りは来週の金曜日だ。",
+     "char": "denim"
+    },
+    {
+     "id": "h295",
+     "w": "debate",
+     "pos": "名詞 / 動詞",
+     "ja": "議論・討論する",
+     "ex": "We held a debate on school uniforms.",
+     "exJa": "私たちは制服について討論をした。",
+     "char": "teal"
+    },
+    {
+     "id": "h296",
+     "w": "decade",
+     "pos": "名詞",
+     "ja": "10年間",
+     "ex": "Prices have risen in the last decade.",
+     "exJa": "この10年で物価が上がった。",
+     "char": "brown"
+    },
+    {
+     "id": "h297",
+     "w": "declare",
+     "pos": "動詞",
+     "ja": "宣言する",
+     "ex": "The country declared independence.",
+     "exJa": "その国は独立を宣言した。",
+     "char": "mio"
+    },
+    {
+     "id": "h298",
+     "w": "dedicate",
+     "pos": "動詞",
+     "ja": "ささげる",
+     "ex": "She dedicated her life to music.",
+     "exJa": "彼女は人生を音楽にささげた。",
+     "char": "denim"
+    },
+    {
+     "id": "h299",
+     "w": "defeat",
+     "pos": "動詞 / 名詞",
+     "ja": "負かす・敗北",
+     "ex": "Our team defeated the champions.",
+     "exJa": "私たちのチームは王者を破った。",
+     "char": "teal"
+    },
+    {
+     "id": "h300",
+     "w": "defend",
+     "pos": "動詞",
+     "ja": "守る",
+     "ex": "Soldiers defend the border.",
+     "exJa": "兵士は国境を守る。",
+     "char": "brown"
+    },
+    {
+     "id": "h301",
+     "w": "delay",
+     "pos": "名詞 / 動詞",
+     "ja": "遅れ・遅らせる",
+     "ex": "The flight was delayed by two hours.",
+     "exJa": "飛行機は2時間遅れた。",
+     "char": "mio"
+    },
+    {
+     "id": "h302",
+     "w": "deliberate",
+     "pos": "形容詞",
+     "ja": "わざとの・慎重な",
+     "ex": "It was a deliberate choice.",
+     "exJa": "それは意図的な選択だった。",
+     "char": "denim"
+    },
+    {
+     "id": "h303",
+     "w": "delicate",
+     "pos": "形容詞",
+     "ja": "繊細な",
+     "ex": "Be careful with the delicate glass.",
+     "exJa": "繊細なガラスに気をつけて。",
+     "char": "teal"
+    },
+    {
+     "id": "h304",
+     "w": "deny",
+     "pos": "動詞",
+     "ja": "否定する",
+     "ex": "He will deny it to the end.",
+     "exJa": "彼は最後までそれを否定するだろう。",
+     "char": "brown"
+    },
+    {
+     "id": "h305",
+     "w": "depend",
+     "pos": "動詞",
+     "ja": "頼る・次第である",
+     "ex": "It depends on the weather.",
+     "exJa": "それは天気次第だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h306",
+     "w": "deposit",
+     "pos": "名詞 / 動詞",
+     "ja": "預金・預ける",
+     "ex": "I made a deposit at the bank.",
+     "exJa": "銀行に預金をした。",
+     "char": "denim"
+    },
+    {
+     "id": "h307",
+     "w": "depress",
+     "pos": "動詞",
+     "ja": "落ち込ませる",
+     "ex": "Rainy days depress me.",
+     "exJa": "雨の日は気分が沈む。",
+     "char": "teal"
+    },
+    {
+     "id": "h308",
+     "w": "derive",
+     "pos": "動詞",
+     "ja": "由来する・得る",
+     "ex": "The word derives from Greek.",
+     "exJa": "その語はギリシャ語に由来する。",
+     "char": "brown"
+    },
+    {
+     "id": "h309",
+     "w": "descend",
+     "pos": "動詞",
+     "ja": "下る",
+     "ex": "The plane began to descend.",
+     "exJa": "飛行機は降下し始めた。",
+     "char": "mio"
+    },
+    {
+     "id": "h310",
+     "w": "deserve",
+     "pos": "動詞",
+     "ja": "値する",
+     "ex": "You deserve a long rest.",
+     "exJa": "あなたは長い休みをとるに値する。",
+     "char": "denim"
+    },
+    {
+     "id": "h311",
+     "w": "design",
+     "pos": "名詞 / 動詞",
+     "ja": "設計・デザイン",
+     "ex": "She designed her own dress.",
+     "exJa": "彼女は自分のドレスをデザインした。",
+     "char": "teal"
+    },
+    {
+     "id": "h312",
+     "w": "desire",
+     "pos": "名詞 / 動詞",
+     "ja": "望み",
+     "ex": "He has a strong desire to travel.",
+     "exJa": "彼には旅に出たい強い願いがある。",
+     "char": "brown"
+    },
+    {
+     "id": "h313",
+     "w": "despite",
+     "pos": "前置詞",
+     "ja": "〜にもかかわらず",
+     "ex": "Despite the rain, we went out.",
+     "exJa": "雨にもかかわらず、私たちは出かけた。",
+     "char": "mio"
+    },
+    {
+     "id": "h314",
+     "w": "destination",
+     "pos": "名詞",
+     "ja": "目的地",
+     "ex": "We reached our destination at noon.",
+     "exJa": "私たちは正午に目的地に着いた。",
+     "char": "denim"
+    },
+    {
+     "id": "h315",
+     "w": "destroy",
+     "pos": "動詞",
+     "ja": "破壊する",
+     "ex": "The fire destroyed the forest.",
+     "exJa": "火事で森が焼失した。",
+     "char": "teal"
+    },
+    {
+     "id": "h316",
+     "w": "detail",
+     "pos": "名詞",
+     "ja": "細部",
+     "ex": "Tell me every detail.",
+     "exJa": "細かいことまで全部教えて。",
+     "char": "brown"
+    },
+    {
+     "id": "h317",
+     "w": "detect",
+     "pos": "動詞",
+     "ja": "見つけ出す",
+     "ex": "The machine can detect smoke.",
+     "exJa": "その機械は煙を感知できる。",
+     "char": "mio"
+    },
+    {
+     "id": "h318",
+     "w": "device",
+     "pos": "名詞",
+     "ja": "装置",
+     "ex": "This device measures temperature.",
+     "exJa": "この装置は温度を測る。",
+     "char": "denim"
+    },
+    {
+     "id": "h319",
+     "w": "devote",
+     "pos": "動詞",
+     "ja": "ささげる",
+     "ex": "He devotes his time to volunteering.",
+     "exJa": "彼は時間をボランティアにささげている。",
+     "char": "teal"
+    },
+    {
+     "id": "h320",
+     "w": "differ",
+     "pos": "動詞",
+     "ja": "異なる",
+     "ex": "Opinions differ on this issue.",
+     "exJa": "この問題については意見が分かれている。",
+     "char": "brown"
+    },
+    {
+     "id": "h321",
+     "w": "dimension",
+     "pos": "名詞",
+     "ja": "寸法・次元",
+     "ex": "What are the dimensions of the room?",
+     "exJa": "その部屋の寸法はどれくらい？",
+     "char": "mio"
+    },
+    {
+     "id": "h322",
+     "w": "disaster",
+     "pos": "名詞",
+     "ja": "災害",
+     "ex": "The village was hit by a disaster.",
+     "exJa": "その村は災害に襲われた。",
+     "char": "denim"
+    },
+    {
+     "id": "h323",
+     "w": "discipline",
+     "pos": "名詞",
+     "ja": "規律・訓練",
+     "ex": "Practice requires discipline.",
+     "exJa": "練習には自制心が必要だ。",
+     "char": "teal"
+    },
+    {
+     "id": "h324",
+     "w": "disclose",
+     "pos": "動詞",
+     "ja": "明らかにする",
+     "ex": "The company disclosed its profits.",
+     "exJa": "その会社は利益を公表した。",
+     "char": "brown"
+    },
+    {
+     "id": "h325",
+     "w": "discourage",
+     "pos": "動詞",
+     "ja": "やる気をそぐ",
+     "ex": "Failure should not discourage you.",
+     "exJa": "失敗でくじけてはいけない。",
+     "char": "mio"
+    },
+    {
+     "id": "h326",
+     "w": "discriminate",
+     "pos": "動詞",
+     "ja": "差別する・区別する",
+     "ex": "It is wrong to discriminate against anyone.",
+     "exJa": "誰かを差別するのは間違っている。",
+     "char": "denim"
+    },
+    {
+     "id": "h327",
+     "w": "dispute",
+     "pos": "名詞",
+     "ja": "論争",
+     "ex": "They settled the dispute peacefully.",
+     "exJa": "彼らは論争を平和的に解決した。",
+     "char": "teal"
+    },
+    {
+     "id": "h328",
+     "w": "distant",
+     "pos": "形容詞",
+     "ja": "遠い",
+     "ex": "A distant bell was ringing.",
+     "exJa": "遠くで鐘が鳴っていた。",
+     "char": "brown"
+    },
+    {
+     "id": "h329",
+     "w": "distribute",
+     "pos": "動詞",
+     "ja": "配る",
+     "ex": "They distributed food to the villagers.",
+     "exJa": "彼らは村人に食べ物を配った。",
+     "char": "mio"
+    },
+    {
+     "id": "h330",
+     "w": "disturb",
+     "pos": "動詞",
+     "ja": "じゃまする",
+     "ex": "Please don't disturb him.",
+     "exJa": "彼のじゃまをしないで。",
+     "char": "denim"
+    },
+    {
+     "id": "h331",
+     "w": "document",
+     "pos": "名詞",
+     "ja": "書類",
+     "ex": "Please sign this document.",
+     "exJa": "この書類に署名してください。",
+     "char": "teal"
+    },
+    {
+     "id": "h332",
+     "w": "donate",
+     "pos": "動詞",
+     "ja": "寄付する",
+     "ex": "She donated her old books to the library.",
+     "exJa": "彼女は古い本を図書館に寄付した。",
+     "char": "brown"
+    },
+    {
+     "id": "h333",
+     "w": "doubt",
+     "pos": "名詞 / 動詞",
+     "ja": "疑い",
+     "ex": "I doubt that he will come.",
+     "exJa": "彼が来るとは思えない。",
+     "char": "mio"
+    },
+    {
+     "id": "h334",
+     "w": "draft",
+     "pos": "名詞",
+     "ja": "下書き",
+     "ex": "This is only a first draft.",
+     "exJa": "これはまだ最初の下書きだ。",
+     "char": "denim"
+    },
+    {
+     "id": "h335",
+     "w": "drastic",
+     "pos": "形容詞",
+     "ja": "思い切った",
+     "ex": "The company took drastic action.",
+     "exJa": "その会社は思い切った手を打った。",
+     "char": "teal"
+    },
+    {
+     "id": "h336",
+     "w": "dramatic",
+     "pos": "形容詞",
+     "ja": "劇的な",
+     "ex": "There was a dramatic change in the weather.",
+     "exJa": "天気が劇的に変わった。",
+     "char": "brown"
+    },
+    {
+     "id": "h337",
+     "w": "dread",
+     "pos": "動詞 / 名詞",
+     "ja": "ひどく恐れる",
+     "ex": "I dread going to the dentist.",
+     "exJa": "歯医者に行くのが怖くてたまらない。",
+     "char": "mio"
+    },
+    {
+     "id": "h338",
+     "w": "duty",
+     "pos": "名詞",
+     "ja": "義務",
+     "ex": "It is your duty to vote.",
+     "exJa": "投票するのはあなたの義務だ。",
+     "char": "denim"
+    },
+    {
+     "id": "h339",
+     "w": "dynamic",
+     "pos": "形容詞",
+     "ja": "活動的な・動的な",
+     "ex": "She is a dynamic leader.",
+     "exJa": "彼女は活力のある指導者だ。",
+     "char": "teal"
+    },
+    {
+     "id": "h340",
+     "w": "eager",
+     "pos": "形容詞",
+     "ja": "熱心な",
+     "ex": "The students are eager to learn.",
+     "exJa": "生徒たちは学ぶ意欲にあふれている。",
+     "char": "brown"
+    },
+    {
+     "id": "h341",
+     "w": "earn",
+     "pos": "動詞",
+     "ja": "稼ぐ",
+     "ex": "He earns money by teaching.",
+     "exJa": "彼は教えて収入を得ている。",
+     "char": "mio"
+    },
+    {
+     "id": "h342",
+     "w": "economy",
+     "pos": "名詞",
+     "ja": "経済",
+     "ex": "The economy is growing slowly.",
+     "exJa": "経済はゆっくりと成長している。",
+     "char": "denim"
+    },
+    {
+     "id": "h343",
+     "w": "edit",
+     "pos": "動詞",
+     "ja": "編集する",
+     "ex": "She edits a school newspaper.",
+     "exJa": "彼女は学校新聞の編集をしている。",
+     "char": "teal"
+    },
+    {
+     "id": "h344",
+     "w": "effective",
+     "pos": "形容詞",
+     "ja": "効果的な",
+     "ex": "This is an effective way to learn words.",
+     "exJa": "これは単語を覚える効果的な方法だ。",
+     "char": "brown"
+    },
+    {
+     "id": "h345",
+     "w": "elaborate",
+     "pos": "形容詞",
+     "ja": "手の込んだ",
+     "ex": "They made an elaborate plan.",
+     "exJa": "彼らは手の込んだ計画を立てた。",
+     "char": "mio"
+    },
+    {
+     "id": "h346",
+     "w": "elderly",
+     "pos": "形容詞",
+     "ja": "年配の",
+     "ex": "We should respect elderly people.",
+     "exJa": "お年寄りを敬うべきだ。",
+     "char": "denim"
+    },
+    {
+     "id": "h347",
+     "w": "eliminate",
+     "pos": "動詞",
+     "ja": "取り除く",
+     "ex": "We must eliminate waste.",
+     "exJa": "無駄をなくさなければならない。",
+     "char": "teal"
+    },
+    {
+     "id": "h348",
+     "w": "embarrass",
+     "pos": "動詞",
+     "ja": "恥ずかしい思いをさせる",
+     "ex": "His joke embarrassed her.",
+     "exJa": "彼の冗談で彼女は恥ずかしい思いをした。",
+     "char": "brown"
+    },
+    {
+     "id": "h349",
+     "w": "emotion",
+     "pos": "名詞",
+     "ja": "感情",
+     "ex": "She could not hide her emotion.",
+     "exJa": "彼女は感情を隠せなかった。",
+     "char": "mio"
+    },
+    {
+     "id": "h350",
+     "w": "emphasis",
+     "pos": "名詞",
+     "ja": "強調",
+     "ex": "The school puts emphasis on reading.",
+     "exJa": "その学校は読書に力を入れている。",
+     "char": "denim"
+    },
+    {
+     "id": "h351",
+     "w": "employ",
+     "pos": "動詞",
+     "ja": "雇う・使う",
+     "ex": "The factory employs 200 people.",
+     "exJa": "その工場は200人を雇っている。",
+     "char": "teal"
+    },
+    {
+     "id": "h352",
+     "w": "enable",
+     "pos": "動詞",
+     "ja": "可能にする",
+     "ex": "This app enables you to learn offline.",
+     "exJa": "このアプリのおかげでオフラインでも学べる。",
+     "char": "brown"
+    },
+    {
+     "id": "h353",
+     "w": "encourage",
+     "pos": "動詞",
+     "ja": "励ます",
+     "ex": "Her teacher encouraged her to try.",
+     "exJa": "先生は彼女に挑戦するよう励ました。",
+     "char": "mio"
+    },
+    {
+     "id": "h354",
+     "w": "endure",
+     "pos": "動詞",
+     "ja": "耐える",
+     "ex": "I can't endure this heat.",
+     "exJa": "この暑さには耐えられない。",
+     "char": "denim"
+    },
+    {
+     "id": "h355",
+     "w": "enormous",
+     "pos": "形容詞",
+     "ja": "巨大な",
+     "ex": "An enormous wave hit the shore.",
+     "exJa": "巨大な波が岸に打ち寄せた。",
+     "char": "teal"
+    },
+    {
+     "id": "h356",
+     "w": "entire",
+     "pos": "形容詞",
+     "ja": "全体の",
+     "ex": "I read the entire book in a day.",
+     "exJa": "その本を1日で全部読んだ。",
+     "char": "brown"
+    },
+    {
+     "id": "h357",
+     "w": "entitle",
+     "pos": "動詞",
+     "ja": "資格を与える・題をつける",
+     "ex": "This ticket entitles you to a free drink.",
+     "exJa": "このチケットで飲み物が無料になる。",
+     "char": "mio"
+    },
+    {
+     "id": "h358",
+     "w": "envy",
+     "pos": "名詞 / 動詞",
+     "ja": "うらやむ",
+     "ex": "I envy your talent.",
+     "exJa": "あなたの才能がうらやましい。",
+     "char": "denim"
+    },
+    {
+     "id": "h359",
+     "w": "equal",
+     "pos": "形容詞",
+     "ja": "等しい",
+     "ex": "All people are equal.",
+     "exJa": "すべての人は平等だ。",
+     "char": "teal"
+    },
+    {
+     "id": "h360",
+     "w": "equip",
+     "pos": "動詞",
+     "ja": "備え付ける",
+     "ex": "The room is equipped with a projector.",
+     "exJa": "その部屋にはプロジェクターが備わっている。",
+     "char": "brown"
+    },
+    {
+     "id": "h361",
+     "w": "error",
+     "pos": "名詞",
+     "ja": "誤り",
+     "ex": "The report contains several errors.",
+     "exJa": "その報告書にはいくつか誤りがある。",
+     "char": "mio"
+    },
+    {
+     "id": "h362",
+     "w": "escape",
+     "pos": "動詞",
+     "ja": "逃げる",
+     "ex": "The prisoner escaped last night.",
+     "exJa": "囚人は昨夜逃げた。",
+     "char": "denim"
+    },
+    {
+     "id": "h363",
+     "w": "essay",
+     "pos": "名詞",
+     "ja": "作文・小論文",
+     "ex": "I wrote an essay about my dream.",
+     "exJa": "私は夢について作文を書いた。",
+     "char": "teal"
+    },
+    {
+     "id": "h364",
+     "w": "ethical",
+     "pos": "形容詞",
+     "ja": "倫理的な",
+     "ex": "It is not ethical to lie.",
+     "exJa": "うそをつくのは倫理にかなわない。",
+     "char": "brown"
+    },
+    {
+     "id": "h365",
+     "w": "evidence",
+     "pos": "名詞",
+     "ja": "証拠",
+     "ex": "There is no evidence of damage.",
+     "exJa": "被害を示す証拠はない。",
+     "char": "mio"
+    },
+    {
+     "id": "h366",
+     "w": "exact",
+     "pos": "形容詞",
+     "ja": "正確な",
+     "ex": "What is the exact time?",
+     "exJa": "正確な時刻は何時？",
+     "char": "denim"
+    },
+    {
+     "id": "h367",
+     "w": "exaggerate",
+     "pos": "動詞",
+     "ja": "大げさに言う",
+     "ex": "Don't exaggerate the story.",
+     "exJa": "話を大げさにしないで。",
+     "char": "teal"
+    },
+    {
+     "id": "h368",
+     "w": "examine",
+     "pos": "動詞",
+     "ja": "調べる",
+     "ex": "The doctor examined the patient.",
+     "exJa": "医者は患者を診察した。",
+     "char": "brown"
+    },
+    {
+     "id": "h369",
+     "w": "exclude",
+     "pos": "動詞",
+     "ja": "除く",
+     "ex": "The price excludes tax.",
+     "exJa": "その値段には税が含まれていない。",
+     "char": "mio"
+    },
+    {
+     "id": "h370",
+     "w": "execute",
+     "pos": "動詞",
+     "ja": "実行する",
+     "ex": "The robot executed the command.",
+     "exJa": "ロボットはその命令を実行した。",
+     "char": "denim"
+    },
+    {
+     "id": "h371",
+     "w": "exhaust",
+     "pos": "動詞",
+     "ja": "疲れ果てさせる",
+     "ex": "The long walk exhausted me.",
+     "exJa": "長い道のりで私は疲れ果てた。",
+     "char": "teal"
+    },
+    {
+     "id": "h372",
+     "w": "exotic",
+     "pos": "形容詞",
+     "ja": "異国風の",
+     "ex": "We ate exotic fruit.",
+     "exJa": "私たちは異国の果物を食べた。",
+     "char": "brown"
+    },
+    {
+     "id": "h373",
+     "w": "expectation",
+     "pos": "名詞",
+     "ja": "期待",
+     "ex": "The movie met my expectations.",
+     "exJa": "その映画は期待どおりだった。",
+     "char": "mio"
+    },
+    {
+     "id": "h374",
+     "w": "expedition",
+     "pos": "名詞",
+     "ja": "探検",
+     "ex": "They went on an expedition to the Arctic.",
+     "exJa": "彼らは北極への探検に出かけた。",
+     "char": "denim"
+    },
+    {
+     "id": "h375",
+     "w": "expense",
+     "pos": "名詞",
+     "ja": "費用",
+     "ex": "Travel expenses are high.",
+     "exJa": "旅費は高い。",
+     "char": "teal"
+    },
+    {
+     "id": "h376",
+     "w": "experiment",
+     "pos": "名詞",
+     "ja": "実験",
+     "ex": "We did an experiment in science class.",
+     "exJa": "理科の授業で実験をした。",
+     "char": "brown"
+    },
+    {
+     "id": "h377",
+     "w": "expert",
+     "pos": "名詞",
+     "ja": "専門家",
+     "ex": "She is an expert on birds.",
+     "exJa": "彼女は鳥の専門家だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h378",
+     "w": "explicit",
+     "pos": "形容詞",
+     "ja": "はっきりした",
+     "ex": "He gave explicit instructions.",
+     "exJa": "彼は明確な指示を出した。",
+     "char": "denim"
+    },
+    {
+     "id": "h379",
+     "w": "explore",
+     "pos": "動詞",
+     "ja": "探検する・探る",
+     "ex": "Let's explore the old town.",
+     "exJa": "旧市街を歩いて探検しよう。",
+     "char": "teal"
+    },
+    {
+     "id": "h380",
+     "w": "export",
+     "pos": "動詞 / 名詞",
+     "ja": "輸出する",
+     "ex": "Japan exports cars to many countries.",
+     "exJa": "日本は多くの国へ車を輸出している。",
+     "char": "brown"
+    },
+    {
+     "id": "h381",
+     "w": "extend",
+     "pos": "動詞",
+     "ja": "延ばす・広げる",
+     "ex": "They extended the deadline.",
+     "exJa": "彼らは締め切りを延ばした。",
+     "char": "mio"
+    },
+    {
+     "id": "h382",
+     "w": "extensive",
+     "pos": "形容詞",
+     "ja": "広範囲の",
+     "ex": "The report is based on extensive research.",
+     "exJa": "その報告書は広範な調査に基づいている。",
+     "char": "denim"
+    },
+    {
+     "id": "h383",
+     "w": "extreme",
+     "pos": "形容詞",
+     "ja": "極端な",
+     "ex": "The heat was extreme.",
+     "exJa": "暑さは極端だった。",
+     "char": "teal"
+    },
+    {
+     "id": "h384",
+     "w": "fade",
+     "pos": "動詞",
+     "ja": "薄れる・色あせる",
+     "ex": "The colors faded in the sun.",
+     "exJa": "色は日光で色あせた。",
+     "char": "brown"
+    },
+    {
+     "id": "h385",
+     "w": "failure",
+     "pos": "名詞",
+     "ja": "失敗",
+     "ex": "Failure teaches us a lot.",
+     "exJa": "失敗は多くのことを教えてくれる。",
+     "char": "mio"
+    },
+    {
+     "id": "h386",
+     "w": "familiar",
+     "pos": "形容詞",
+     "ja": "よく知っている",
+     "ex": "Her face looks familiar.",
+     "exJa": "彼女の顔には見覚えがある。",
+     "char": "denim"
+    },
+    {
+     "id": "h387",
+     "w": "fatal",
+     "pos": "形容詞",
+     "ja": "致命的な",
+     "ex": "It was a fatal mistake.",
+     "exJa": "それは致命的な間違いだった。",
+     "char": "teal"
+    },
+    {
+     "id": "h388",
+     "w": "fault",
+     "pos": "名詞",
+     "ja": "責任・欠点",
+     "ex": "It's not your fault.",
+     "exJa": "あなたのせいじゃないよ。",
+     "char": "brown"
+    },
+    {
+     "id": "h389",
+     "w": "favor",
+     "pos": "名詞",
+     "ja": "親切な行為",
+     "ex": "Can you do me a favor?",
+     "exJa": "ひとつお願いしてもいい？",
+     "char": "mio"
+    },
+    {
+     "id": "h390",
+     "w": "fierce",
+     "pos": "形容詞",
+     "ja": "激しい",
+     "ex": "There was fierce competition.",
+     "exJa": "激しい競争があった。",
+     "char": "denim"
+    },
+    {
+     "id": "h391",
+     "w": "figure",
+     "pos": "名詞",
+     "ja": "数字・人物",
+     "ex": "The figures show a rise in sales.",
+     "exJa": "数字は売り上げの増加を示している。",
+     "char": "teal"
+    },
+    {
+     "id": "h392",
+     "w": "financial",
+     "pos": "形容詞",
+     "ja": "財政の・金銭の",
+     "ex": "She is in financial trouble.",
+     "exJa": "彼女は金銭的に困っている。",
+     "char": "brown"
+    },
+    {
+     "id": "h393",
+     "w": "flaw",
+     "pos": "名詞",
+     "ja": "欠陥",
+     "ex": "The plan has a serious flaw.",
+     "exJa": "その計画には重大な欠陥がある。",
+     "char": "mio"
+    },
+    {
+     "id": "h394",
+     "w": "focus",
+     "pos": "動詞 / 名詞",
+     "ja": "焦点を合わせる",
+     "ex": "Focus on one thing at a time.",
+     "exJa": "一度にひとつのことに集中して。",
+     "char": "denim"
+    },
+    {
+     "id": "h395",
+     "w": "forecast",
+     "pos": "名詞 / 動詞",
+     "ja": "予報",
+     "ex": "The forecast says it will snow.",
+     "exJa": "予報では雪が降るそうだ。",
+     "char": "teal"
+    },
+    {
+     "id": "h396",
+     "w": "formal",
+     "pos": "形容詞",
+     "ja": "正式な",
+     "ex": "Wear formal clothes to the ceremony.",
+     "exJa": "式典には正装で行って。",
+     "char": "brown"
+    },
+    {
+     "id": "h397",
+     "w": "formula",
+     "pos": "名詞",
+     "ja": "公式・方式",
+     "ex": "Use this formula to solve the problem.",
+     "exJa": "この公式を使って問題を解いて。",
+     "char": "mio"
+    },
+    {
+     "id": "h398",
+     "w": "fortune",
+     "pos": "名詞",
+     "ja": "財産・運",
+     "ex": "He made a fortune in business.",
+     "exJa": "彼は事業で財産を築いた。",
+     "char": "denim"
+    },
+    {
+     "id": "h399",
+     "w": "foundation",
+     "pos": "名詞",
+     "ja": "土台・財団",
+     "ex": "A good foundation is important.",
+     "exJa": "しっかりした土台が大切だ。",
+     "char": "teal"
+    },
+    {
+     "id": "h400",
+     "w": "fragile",
+     "pos": "形容詞",
+     "ja": "壊れやすい",
+     "ex": "This box contains fragile glass.",
+     "exJa": "この箱には割れやすいガラスが入っている。",
+     "char": "brown"
+    },
+    {
+     "id": "h401",
+     "w": "frequent",
+     "pos": "形容詞",
+     "ja": "頻繁な",
+     "ex": "Frequent rain delayed the harvest.",
+     "exJa": "雨が頻繁に降って収穫が遅れた。",
+     "char": "mio"
+    },
+    {
+     "id": "h402",
+     "w": "frustrate",
+     "pos": "動詞",
+     "ja": "いらだたせる",
+     "ex": "Slow internet frustrates me.",
+     "exJa": "遅いインターネットにはいらいらする。",
+     "char": "denim"
+    },
+    {
+     "id": "h403",
+     "w": "function",
+     "pos": "名詞",
+     "ja": "機能・働き",
+     "ex": "What is the function of this button?",
+     "exJa": "このボタンの機能は何？",
+     "char": "teal"
+    },
+    {
+     "id": "h404",
+     "w": "furthermore",
+     "pos": "副詞",
+     "ja": "さらに",
+     "ex": "It is cheap; furthermore, it is tasty.",
+     "exJa": "それは安いし、さらにおいしい。",
+     "char": "brown"
+    },
+    {
+     "id": "h405",
+     "w": "gather",
+     "pos": "動詞",
+     "ja": "集まる・集める",
+     "ex": "People gathered in the square.",
+     "exJa": "人々が広場に集まった。",
+     "char": "mio"
+    },
+    {
+     "id": "h406",
+     "w": "gender",
+     "pos": "名詞",
+     "ja": "性別",
+     "ex": "The form asks for your age and gender.",
+     "exJa": "その用紙は年齢と性別を尋ねている。",
+     "char": "denim"
+    },
+    {
+     "id": "h407",
+     "w": "genuine",
+     "pos": "形容詞",
+     "ja": "本物の",
+     "ex": "Is this a genuine diamond?",
+     "exJa": "これは本物のダイヤモンド？",
+     "char": "teal"
+    },
+    {
+     "id": "h408",
+     "w": "glance",
+     "pos": "動詞 / 名詞",
+     "ja": "ちらりと見る",
+     "ex": "She glanced at her watch.",
+     "exJa": "彼女は腕時計をちらりと見た。",
+     "char": "brown"
+    },
+    {
+     "id": "h409",
+     "w": "glimpse",
+     "pos": "名詞",
+     "ja": "ちらっと見えること",
+     "ex": "I caught a glimpse of the singer.",
+     "exJa": "その歌手をちらっと見かけた。",
+     "char": "mio"
+    },
+    {
+     "id": "h410",
+     "w": "govern",
+     "pos": "動詞",
+     "ja": "統治する",
+     "ex": "The king governed the country wisely.",
+     "exJa": "王は賢く国を治めた。",
+     "char": "denim"
+    },
+    {
+     "id": "h411",
+     "w": "gradual",
+     "pos": "形容詞",
+     "ja": "徐々の",
+     "ex": "There was a gradual change in the climate.",
+     "exJa": "気候に徐々に変化があった。",
+     "char": "teal"
+    },
+    {
+     "id": "h412",
+     "w": "grant",
+     "pos": "動詞",
+     "ja": "与える",
+     "ex": "The school granted her a scholarship.",
+     "exJa": "学校は彼女に奨学金を与えた。",
+     "char": "brown"
+    },
+    {
+     "id": "h413",
+     "w": "grateful",
+     "pos": "形容詞",
+     "ja": "感謝している",
+     "ex": "I'm grateful for your advice.",
+     "exJa": "助言に感謝しています。",
+     "char": "mio"
+    },
+    {
+     "id": "h414",
+     "w": "guideline",
+     "pos": "名詞",
+     "ja": "指針",
+     "ex": "Follow the safety guidelines.",
+     "exJa": "安全の指針に従ってください。",
+     "char": "denim"
+    },
+    {
+     "id": "h415",
+     "w": "habitat",
+     "pos": "名詞",
+     "ja": "生息地",
+     "ex": "Forests are the habitat of many animals.",
+     "exJa": "森は多くの動物の生息地だ。",
+     "char": "teal"
+    },
+    {
+     "id": "h416",
+     "w": "handle",
+     "pos": "動詞",
+     "ja": "扱う",
+     "ex": "Can you handle this problem?",
+     "exJa": "この問題を扱えますか？",
+     "char": "brown"
+    },
+    {
+     "id": "h417",
+     "w": "harmony",
+     "pos": "名詞",
+     "ja": "調和",
+     "ex": "They live in harmony with nature.",
+     "exJa": "彼らは自然と調和して暮らしている。",
+     "char": "mio"
+    },
+    {
+     "id": "h418",
+     "w": "harvest",
+     "pos": "名詞",
+     "ja": "収穫",
+     "ex": "The rice harvest was good this year.",
+     "exJa": "今年は米の収穫がよかった。",
+     "char": "denim"
+    },
+    {
+     "id": "h419",
+     "w": "hazard",
+     "pos": "名詞",
+     "ja": "危険",
+     "ex": "Ice on the road is a hazard.",
+     "exJa": "道路の氷は危険だ。",
+     "char": "teal"
+    },
+    {
+     "id": "h420",
+     "w": "heritage",
+     "pos": "名詞",
+     "ja": "遺産",
+     "ex": "This temple is part of our heritage.",
+     "exJa": "この寺は私たちの遺産の一部だ。",
+     "char": "brown"
+    },
+    {
+     "id": "h421",
+     "w": "hostile",
+     "pos": "形容詞",
+     "ja": "敵意のある",
+     "ex": "The crowd was hostile.",
+     "exJa": "群衆は敵意をむき出しにしていた。",
+     "char": "mio"
+    },
+    {
+     "id": "h422",
+     "w": "humble",
+     "pos": "形容詞",
+     "ja": "謙虚な",
+     "ex": "He is humble despite his fame.",
+     "exJa": "彼は有名なのに謙虚だ。",
+     "char": "denim"
+    },
+    {
+     "id": "h423",
+     "w": "hypothesis",
+     "pos": "名詞",
+     "ja": "仮説",
+     "ex": "The experiment supports our hypothesis.",
+     "exJa": "その実験は私たちの仮説を裏づけている。",
+     "char": "teal"
+    },
+    {
+     "id": "h424",
+     "w": "ignore",
+     "pos": "動詞",
+     "ja": "無視する",
+     "ex": "Don't ignore the warning signs.",
+     "exJa": "警告のサインを無視してはいけない。",
+     "char": "brown"
+    },
+    {
+     "id": "h425",
+     "w": "illusion",
+     "pos": "名詞",
+     "ja": "錯覚・幻想",
+     "ex": "The picture is an optical illusion.",
+     "exJa": "その絵は目の錯覚を利用している。",
+     "char": "mio"
+    },
+    {
+     "id": "h426",
+     "w": "impact",
+     "pos": "名詞",
+     "ja": "影響・衝撃",
+     "ex": "The news had a big impact on the market.",
+     "exJa": "そのニュースは市場に大きな影響を与えた。",
+     "char": "denim"
+    },
+    {
+     "id": "h427",
+     "w": "impose",
+     "pos": "動詞",
+     "ja": "課す・押しつける",
+     "ex": "Don't impose your opinion on others.",
+     "exJa": "自分の意見を人に押しつけてはいけない。",
+     "char": "teal"
+    },
+    {
+     "id": "h428",
+     "w": "impressive",
+     "pos": "形容詞",
+     "ja": "印象的な",
+     "ex": "Her speech was very impressive.",
+     "exJa": "彼女のスピーチはとても印象的だった。",
+     "char": "brown"
+    },
+    {
+     "id": "h429",
+     "w": "incentive",
+     "pos": "名詞",
+     "ja": "やる気を起こさせるもの",
+     "ex": "Prizes are an incentive to work hard.",
+     "exJa": "賞品はがんばる励みになる。",
+     "char": "mio"
+    },
+    {
+     "id": "h430",
+     "w": "incline",
+     "pos": "動詞",
+     "ja": "傾く・傾向がある",
+     "ex": "I'm inclined to agree with you.",
+     "exJa": "あなたに賛成したい気持ちだ。",
+     "char": "denim"
+    },
+    {
+     "id": "h431",
+     "w": "income",
+     "pos": "名詞",
+     "ja": "収入",
+     "ex": "His income is higher than mine.",
+     "exJa": "彼の収入は私より多い。",
+     "char": "teal"
+    },
+    {
+     "id": "h432",
+     "w": "increase",
+     "pos": "動詞 / 名詞",
+     "ja": "増える・増加",
+     "ex": "The number of visitors increased.",
+     "exJa": "訪問者の数が増えた。",
+     "char": "brown"
+    },
+    {
+     "id": "h433",
+     "w": "indeed",
+     "pos": "副詞",
+     "ja": "実際に・本当に",
+     "ex": "It was indeed a great game.",
+     "exJa": "それは本当にすばらしい試合だった。",
+     "char": "mio"
+    },
+    {
+     "id": "h434",
+     "w": "independent",
+     "pos": "形容詞",
+     "ja": "独立した",
+     "ex": "She wants to be independent.",
+     "exJa": "彼女は自立したいと思っている。",
+     "char": "denim"
+    },
+    {
+     "id": "h435",
+     "w": "industry",
+     "pos": "名詞",
+     "ja": "産業",
+     "ex": "Tourism is a major industry here.",
+     "exJa": "ここでは観光が主要な産業だ。",
+     "char": "teal"
+    },
+    {
+     "id": "h436",
+     "w": "infant",
+     "pos": "名詞",
+     "ja": "乳児",
+     "ex": "The infant slept all day.",
+     "exJa": "その赤ちゃんは一日中眠っていた。",
+     "char": "brown"
+    },
+    {
+     "id": "h437",
+     "w": "infect",
+     "pos": "動詞",
+     "ja": "感染させる",
+     "ex": "The virus infected many people.",
+     "exJa": "そのウイルスは多くの人に感染した。",
+     "char": "mio"
+    },
+    {
+     "id": "h438",
+     "w": "inferior",
+     "pos": "形容詞",
+     "ja": "劣った",
+     "ex": "This copy is inferior to the original.",
+     "exJa": "このコピーは原作より劣っている。",
+     "char": "denim"
+    },
+    {
+     "id": "h439",
+     "w": "inform",
+     "pos": "動詞",
+     "ja": "知らせる",
+     "ex": "Please inform us of any changes.",
+     "exJa": "変更があれば知らせてください。",
+     "char": "teal"
+    },
+    {
+     "id": "h440",
+     "w": "ingredient",
+     "pos": "名詞",
+     "ja": "材料",
+     "ex": "What are the ingredients of this cake?",
+     "exJa": "このケーキの材料は何？",
+     "char": "brown"
+    },
+    {
+     "id": "h441",
+     "w": "inhabit",
+     "pos": "動詞",
+     "ja": "住んでいる",
+     "ex": "Many birds inhabit this island.",
+     "exJa": "この島には多くの鳥が住んでいる。",
+     "char": "mio"
+    },
+    {
+     "id": "h442",
+     "w": "injure",
+     "pos": "動詞",
+     "ja": "傷つける",
+     "ex": "He injured his leg in the game.",
+     "exJa": "彼は試合で脚をけがした。",
+     "char": "denim"
+    },
+    {
+     "id": "h443",
+     "w": "inquire",
+     "pos": "動詞",
+     "ja": "尋ねる",
+     "ex": "I called to inquire about the price.",
+     "exJa": "値段を尋ねるために電話した。",
+     "char": "teal"
+    },
+    {
+     "id": "h444",
+     "w": "insight",
+     "pos": "名詞",
+     "ja": "洞察力",
+     "ex": "Her book offers deep insight.",
+     "exJa": "彼女の本は深い洞察を与える。",
+     "char": "brown"
+    },
+    {
+     "id": "h445",
+     "w": "inspect",
+     "pos": "動詞",
+     "ja": "検査する",
+     "ex": "The officer inspected our bags.",
+     "exJa": "係官は私たちのかばんを検査した。",
+     "char": "mio"
+    },
+    {
+     "id": "h446",
+     "w": "install",
+     "pos": "動詞",
+     "ja": "設置する",
+     "ex": "Install the app on your phone.",
+     "exJa": "アプリをスマホに入れて。",
+     "char": "denim"
+    },
+    {
+     "id": "h447",
+     "w": "instance",
+     "pos": "名詞",
+     "ja": "例",
+     "ex": "For instance, take this word.",
+     "exJa": "たとえば、この単語を見てください。",
+     "char": "teal"
+    },
+    {
+     "id": "h448",
+     "w": "instant",
+     "pos": "形容詞",
+     "ja": "即座の",
+     "ex": "I like instant noodles.",
+     "exJa": "私はインスタントラーメンが好きだ。",
+     "char": "brown"
+    },
+    {
+     "id": "h449",
+     "w": "instinct",
+     "pos": "名詞",
+     "ja": "本能",
+     "ex": "Animals follow their instinct.",
+     "exJa": "動物は本能に従う。",
+     "char": "mio"
+    },
+    {
+     "id": "h450",
+     "w": "institution",
+     "pos": "名詞",
+     "ja": "機関・施設",
+     "ex": "The school is a public institution.",
+     "exJa": "その学校は公共の機関だ。",
+     "char": "denim"
+    },
+    {
+     "id": "h451",
+     "w": "instruct",
+     "pos": "動詞",
+     "ja": "指示する・教える",
+     "ex": "She instructed us to wait here.",
+     "exJa": "彼女は私たちにここで待つよう指示した。",
+     "char": "teal"
+    },
+    {
+     "id": "h452",
+     "w": "insult",
+     "pos": "動詞 / 名詞",
+     "ja": "侮辱する",
+     "ex": "His words insulted her.",
+     "exJa": "彼の言葉は彼女を侮辱した。",
+     "char": "brown"
+    },
+    {
+     "id": "h453",
+     "w": "intellectual",
+     "pos": "形容詞",
+     "ja": "知的な",
+     "ex": "He enjoys intellectual games.",
+     "exJa": "彼は知的なゲームを楽しむ。",
+     "char": "mio"
+    },
+    {
+     "id": "h454",
+     "w": "intense",
+     "pos": "形容詞",
+     "ja": "強烈な",
+     "ex": "The pain was intense.",
+     "exJa": "痛みは激しかった。",
+     "char": "denim"
+    },
+    {
+     "id": "h455",
+     "w": "interfere",
+     "pos": "動詞",
+     "ja": "じゃまする・干渉する",
+     "ex": "Don't interfere in their business.",
+     "exJa": "彼らのことに口出ししないで。",
+     "char": "teal"
+    },
+    {
+     "id": "h456",
+     "w": "intermediate",
+     "pos": "形容詞",
+     "ja": "中級の",
+     "ex": "I'm in the intermediate class.",
+     "exJa": "私は中級クラスにいる。",
+     "char": "brown"
+    },
+    {
+     "id": "h457",
+     "w": "internal",
+     "pos": "形容詞",
+     "ja": "内部の",
+     "ex": "The company has an internal problem.",
+     "exJa": "その会社には内部の問題がある。",
+     "char": "mio"
+    },
+    {
+     "id": "h458",
+     "w": "interval",
+     "pos": "名詞",
+     "ja": "間隔",
+     "ex": "Trains come at ten-minute intervals.",
+     "exJa": "電車は10分おきに来る。",
+     "char": "denim"
+    },
+    {
+     "id": "h459",
+     "w": "intimate",
+     "pos": "形容詞",
+     "ja": "親密な",
+     "ex": "They are intimate friends.",
+     "exJa": "彼らは親しい友人だ。",
+     "char": "teal"
+    },
+    {
+     "id": "h460",
+     "w": "invade",
+     "pos": "動詞",
+     "ja": "侵略する",
+     "ex": "The army invaded the country.",
+     "exJa": "軍隊がその国に侵攻した。",
+     "char": "brown"
+    },
+    {
+     "id": "h461",
+     "w": "invent",
+     "pos": "動詞",
+     "ja": "発明する",
+     "ex": "Who invented the telephone?",
+     "exJa": "電話を発明したのは誰？",
+     "char": "mio"
+    },
+    {
+     "id": "h462",
+     "w": "invest",
+     "pos": "動詞",
+     "ja": "投資する",
+     "ex": "He invested money in a new company.",
+     "exJa": "彼は新しい会社にお金を投資した。",
+     "char": "denim"
+    },
+    {
+     "id": "h463",
+     "w": "investigate",
+     "pos": "動詞",
+     "ja": "調査する",
+     "ex": "Police are investigating the case.",
+     "exJa": "警察はその事件を捜査している。",
+     "char": "teal"
+    },
+    {
+     "id": "h464",
+     "w": "involve",
+     "pos": "動詞",
+     "ja": "巻き込む・含む",
+     "ex": "The job involves a lot of travel.",
+     "exJa": "その仕事は出張が多い。",
+     "char": "brown"
+    },
+    {
+     "id": "h465",
+     "w": "irritate",
+     "pos": "動詞",
+     "ja": "いらいらさせる",
+     "ex": "The noise irritates me.",
+     "exJa": "その音にはいらいらする。",
+     "char": "mio"
+    },
+    {
+     "id": "h466",
+     "w": "issue",
+     "pos": "名詞",
+     "ja": "問題・発行",
+     "ex": "It is an important social issue.",
+     "exJa": "それは重要な社会問題だ。",
+     "char": "denim"
+    },
+    {
+     "id": "h467",
+     "w": "jealous",
+     "pos": "形容詞",
+     "ja": "嫉妬深い",
+     "ex": "She was jealous of her sister.",
+     "exJa": "彼女は妹をうらやんでいた。",
+     "char": "teal"
+    },
+    {
+     "id": "h468",
+     "w": "journal",
+     "pos": "名詞",
+     "ja": "日誌・専門誌",
+     "ex": "I keep a journal every day.",
+     "exJa": "私は毎日日誌をつけている。",
+     "char": "brown"
+    },
+    {
+     "id": "h469",
+     "w": "judge",
+     "pos": "動詞 / 名詞",
+     "ja": "判断する・裁判官",
+     "ex": "Don't judge a book by its cover.",
+     "exJa": "見かけで中身を判断してはいけない。",
+     "char": "mio"
+    },
+    {
+     "id": "h470",
+     "w": "junior",
+     "pos": "形容詞 / 名詞",
+     "ja": "年下の・後輩",
+     "ex": "He is a junior member of the team.",
+     "exJa": "彼はチームの若手だ。",
+     "char": "denim"
+    },
+    {
+     "id": "h471",
+     "w": "justice",
+     "pos": "名詞",
+     "ja": "正義",
+     "ex": "The people wanted justice.",
+     "exJa": "人々は正義を求めた。",
+     "char": "teal"
+    },
+    {
+     "id": "h472",
+     "w": "keen",
+     "pos": "形容詞",
+     "ja": "熱心な・鋭い",
+     "ex": "She is keen on music.",
+     "exJa": "彼女は音楽に熱中している。",
+     "char": "brown"
+    },
+    {
+     "id": "h473",
+     "w": "kindergarten",
+     "pos": "名詞",
+     "ja": "幼稚園",
+     "ex": "My brother goes to kindergarten.",
+     "exJa": "弟は幼稚園に通っている。",
+     "char": "mio"
+    },
+    {
+     "id": "h474",
+     "w": "knowledge",
+     "pos": "名詞",
+     "ja": "知識",
+     "ex": "Knowledge is power.",
+     "exJa": "知識は力なり。",
+     "char": "denim"
+    },
+    {
+     "id": "h475",
+     "w": "label",
+     "pos": "名詞 / 動詞",
+     "ja": "ラベル",
+     "ex": "Read the label on the bottle.",
+     "exJa": "びんのラベルを読んで。",
+     "char": "teal"
+    },
+    {
+     "id": "h476",
+     "w": "labor",
+     "pos": "名詞",
+     "ja": "労働",
+     "ex": "The work requires hard labor.",
+     "exJa": "その仕事は重労働だ。",
+     "char": "brown"
+    },
+    {
+     "id": "h477",
+     "w": "landscape",
+     "pos": "名詞",
+     "ja": "風景",
+     "ex": "The landscape is beautiful in autumn.",
+     "exJa": "秋になると風景が美しい。",
+     "char": "mio"
+    },
+    {
+     "id": "h478",
+     "w": "launch",
+     "pos": "動詞",
+     "ja": "発射する・始める",
+     "ex": "They launched a new product.",
+     "exJa": "彼らは新製品を発売した。",
+     "char": "denim"
+    },
+    {
+     "id": "h479",
+     "w": "layer",
+     "pos": "名詞",
+     "ja": "層",
+     "ex": "The cake has three layers.",
+     "exJa": "そのケーキは3層になっている。",
+     "char": "teal"
+    },
+    {
+     "id": "h480",
+     "w": "lecture",
+     "pos": "名詞",
+     "ja": "講義",
+     "ex": "I attended a lecture on history.",
+     "exJa": "私は歴史の講義に出た。",
+     "char": "brown"
+    },
+    {
+     "id": "h481",
+     "w": "legal",
+     "pos": "形容詞",
+     "ja": "合法の",
+     "ex": "It is legal to drive at eighteen.",
+     "exJa": "18歳で運転するのは合法だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h482",
+     "w": "legend",
+     "pos": "名詞",
+     "ja": "伝説",
+     "ex": "There is a legend about this lake.",
+     "exJa": "この湖には伝説がある。",
+     "char": "denim"
+    },
+    {
+     "id": "h483",
+     "w": "liberty",
+     "pos": "名詞",
+     "ja": "自由",
+     "ex": "The statue stands for liberty.",
+     "exJa": "その像は自由を象徴している。",
+     "char": "teal"
+    },
+    {
+     "id": "h484",
+     "w": "license",
+     "pos": "名詞",
+     "ja": "免許",
+     "ex": "He got his driver's license.",
+     "exJa": "彼は運転免許を取った。",
+     "char": "brown"
+    },
+    {
+     "id": "h485",
+     "w": "likely",
+     "pos": "形容詞",
+     "ja": "ありそうな",
+     "ex": "It is likely to rain tonight.",
+     "exJa": "今夜は雨が降りそうだ。",
+     "char": "mio"
+    },
+    {
+     "id": "h486",
+     "w": "limit",
+     "pos": "名詞 / 動詞",
+     "ja": "限界・制限する",
+     "ex": "There is a limit to my patience.",
+     "exJa": "私の我慢にも限度がある。",
+     "char": "denim"
+    },
+    {
+     "id": "h487",
+     "w": "link",
+     "pos": "名詞 / 動詞",
+     "ja": "つながり",
+     "ex": "There is a link between sleep and health.",
+     "exJa": "睡眠と健康には関係がある。",
+     "char": "teal"
+    },
+    {
+     "id": "h488",
+     "w": "literal",
+     "pos": "形容詞",
+     "ja": "文字どおりの",
+     "ex": "This is a literal translation.",
+     "exJa": "これは直訳だ。",
+     "char": "brown"
+    },
+    {
+     "id": "h489",
+     "w": "literature",
+     "pos": "名詞",
+     "ja": "文学",
+     "ex": "I study English literature.",
+     "exJa": "私は英文学を学んでいる。",
+     "char": "mio"
+    },
+    {
+     "id": "h490",
+     "w": "locate",
+     "pos": "動詞",
+     "ja": "位置を突き止める",
+     "ex": "Can you locate the station on the map?",
+     "exJa": "地図で駅の場所が分かる？",
+     "char": "denim"
+    },
+    {
+     "id": "h491",
+     "w": "logic",
+     "pos": "名詞",
+     "ja": "論理",
+     "ex": "There is no logic in his argument.",
+     "exJa": "彼の主張には筋が通っていない。",
+     "char": "teal"
+    },
+    {
+     "id": "h492",
+     "w": "loyal",
+     "pos": "形容詞",
+     "ja": "忠実な",
+     "ex": "Dogs are loyal to their owners.",
+     "exJa": "犬は飼い主に忠実だ。",
+     "char": "brown"
+    },
+    {
+     "id": "h493",
+     "w": "luxury",
+     "pos": "名詞",
+     "ja": "ぜいたく",
+     "ex": "A hot bath is a luxury.",
+     "exJa": "熱いお風呂はぜいたくだ。",
+     "char": "mio"
+    },
+    {
+     "id": "h494",
+     "w": "magnificent",
+     "pos": "形容詞",
+     "ja": "壮大な",
+     "ex": "We saw a magnificent view.",
+     "exJa": "私たちは壮大な景色を見た。",
+     "char": "denim"
+    },
+    {
+     "id": "h495",
+     "w": "mass",
+     "pos": "名詞",
+     "ja": "大量・かたまり",
+     "ex": "A mass of people gathered.",
+     "exJa": "大勢の人が集まった。",
+     "char": "teal"
+    },
+    {
+     "id": "h496",
+     "w": "master",
+     "pos": "動詞 / 名詞",
+     "ja": "習得する・達人",
+     "ex": "It takes years to master the violin.",
+     "exJa": "バイオリンをものにするには何年もかかる。",
+     "char": "brown"
+    },
+    {
+     "id": "h497",
+     "w": "mature",
+     "pos": "形容詞",
+     "ja": "成熟した",
+     "ex": "She is mature for her age.",
+     "exJa": "彼女は年のわりに大人びている。",
+     "char": "mio"
+    },
+    {
+     "id": "h498",
+     "w": "meanwhile",
+     "pos": "副詞",
+     "ja": "その間に",
+     "ex": "Meanwhile, the rain stopped.",
+     "exJa": "その間に、雨はやんだ。",
+     "char": "denim"
+    },
+    {
+     "id": "h499",
+     "w": "mechanical",
+     "pos": "形容詞",
+     "ja": "機械の",
+     "ex": "There is a mechanical problem.",
+     "exJa": "機械の故障がある。",
+     "char": "teal"
+    },
+    {
+     "id": "h500",
+     "w": "medical",
+     "pos": "形容詞",
+     "ja": "医療の",
+     "ex": "She wants a medical career.",
+     "exJa": "彼女は医療の仕事に就きたい。",
+     "char": "brown"
+    },
+    {
+     "id": "h501",
+     "w": "medium",
+     "pos": "形容詞 / 名詞",
+     "ja": "中くらいの・媒体",
+     "ex": "I'd like a medium coffee.",
+     "exJa": "コーヒーのMサイズをください。",
+     "char": "mio"
+    },
+    {
+     "id": "h502",
+     "w": "melt",
+     "pos": "動詞",
+     "ja": "溶ける",
+     "ex": "The snow melted in the sun.",
+     "exJa": "雪は日なたで溶けた。",
+     "char": "denim"
+    },
+    {
+     "id": "h503",
+     "w": "mental",
+     "pos": "形容詞",
+     "ja": "心の・精神の",
+     "ex": "Sleep is important for mental health.",
+     "exJa": "睡眠は心の健康に大切だ。",
+     "char": "teal"
+    },
+    {
+     "id": "h504",
+     "w": "merchant",
+     "pos": "名詞",
+     "ja": "商人",
+     "ex": "The merchant sold silk.",
+     "exJa": "その商人は絹を売っていた。",
+     "char": "brown"
+    },
+    {
+     "id": "h505",
+     "w": "mercy",
+     "pos": "名詞",
+     "ja": "慈悲",
+     "ex": "The judge showed mercy.",
+     "exJa": "裁判官は慈悲を示した。",
+     "char": "mio"
+    },
+    {
+     "id": "h506",
+     "w": "merely",
+     "pos": "副詞",
+     "ja": "単に",
+     "ex": "It was merely a joke.",
+     "exJa": "それは単なる冗談だった。",
+     "char": "denim"
+    },
+    {
+     "id": "h507",
+     "w": "migrate",
+     "pos": "動詞",
+     "ja": "移動する",
+     "ex": "Birds migrate south in winter.",
+     "exJa": "鳥は冬になると南へ渡る。",
+     "char": "teal"
+    },
+    {
+     "id": "h508",
+     "w": "military",
+     "pos": "形容詞",
+     "ja": "軍の",
+     "ex": "He served in the military.",
+     "exJa": "彼は軍隊に勤めた。",
+     "char": "brown"
+    },
+    {
+     "id": "h509",
+     "w": "mineral",
+     "pos": "名詞",
+     "ja": "ミネラル・鉱物",
+     "ex": "Milk is rich in minerals.",
+     "exJa": "牛乳はミネラルが豊富だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h510",
+     "w": "miserable",
+     "pos": "形容詞",
+     "ja": "みじめな",
+     "ex": "I felt miserable in the cold.",
+     "exJa": "寒さの中でみじめな気分だった。",
+     "char": "denim"
+    },
+    {
+     "id": "h511",
+     "w": "mission",
+     "pos": "名詞",
+     "ja": "使命・任務",
+     "ex": "Their mission is to help children.",
+     "exJa": "彼らの使命は子どもを助けることだ。",
+     "char": "teal"
+    },
+    {
+     "id": "h512",
+     "w": "moderate",
+     "pos": "形容詞",
+     "ja": "適度な",
+     "ex": "Moderate exercise is good for you.",
+     "exJa": "適度な運動は体によい。",
+     "char": "brown"
+    },
+    {
+     "id": "h513",
+     "w": "moral",
+     "pos": "形容詞 / 名詞",
+     "ja": "道徳的な",
+     "ex": "It's a moral issue.",
+     "exJa": "それは道徳上の問題だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h514",
+     "w": "motion",
+     "pos": "名詞",
+     "ja": "動き",
+     "ex": "The motion of the ship made me sick.",
+     "exJa": "船の揺れで気分が悪くなった。",
+     "char": "denim"
+    },
+    {
+     "id": "h515",
+     "w": "mutual",
+     "pos": "形容詞",
+     "ja": "お互いの",
+     "ex": "We have a mutual friend.",
+     "exJa": "私たちには共通の友人がいる。",
+     "char": "teal"
+    },
+    {
+     "id": "h516",
+     "w": "mystery",
+     "pos": "名詞",
+     "ja": "謎",
+     "ex": "The disappearance remains a mystery.",
+     "exJa": "その失踪は謎のままだ。",
+     "char": "brown"
+    },
+    {
+     "id": "h517",
+     "w": "narrow",
+     "pos": "形容詞",
+     "ja": "狭い",
+     "ex": "The street is narrow.",
+     "exJa": "その道は狭い。",
+     "char": "mio"
+    },
+    {
+     "id": "h518",
+     "w": "nation",
+     "pos": "名詞",
+     "ja": "国家・国民",
+     "ex": "The whole nation watched the game.",
+     "exJa": "国中がその試合を見た。",
+     "char": "denim"
+    },
+    {
+     "id": "h519",
+     "w": "native",
+     "pos": "形容詞",
+     "ja": "生まれの・原産の",
+     "ex": "She is a native speaker of English.",
+     "exJa": "彼女は英語を母語とする人だ。",
+     "char": "teal"
+    },
+    {
+     "id": "h520",
+     "w": "neutral",
+     "pos": "形容詞",
+     "ja": "中立の",
+     "ex": "The referee must stay neutral.",
+     "exJa": "審判は中立でなければならない。",
+     "char": "brown"
+    },
+    {
+     "id": "h521",
+     "w": "nevertheless",
+     "pos": "副詞",
+     "ja": "それでも",
+     "ex": "It was raining; nevertheless, we went out.",
+     "exJa": "雨だったが、それでも私たちは出かけた。",
+     "char": "mio"
+    },
+    {
+     "id": "h522",
+     "w": "noble",
+     "pos": "形容詞",
+     "ja": "高貴な",
+     "ex": "He is a man of noble character.",
+     "exJa": "彼は気高い人柄だ。",
+     "char": "denim"
+    },
+    {
+     "id": "h523",
+     "w": "notion",
+     "pos": "名詞",
+     "ja": "考え・観念",
+     "ex": "I have no notion of what he means.",
+     "exJa": "彼が何を言いたいのかさっぱり分からない。",
+     "char": "teal"
+    },
+    {
+     "id": "h524",
+     "w": "notify",
+     "pos": "動詞",
+     "ja": "通知する",
+     "ex": "We will notify you of the result.",
+     "exJa": "結果はお知らせします。",
+     "char": "brown"
+    },
+    {
+     "id": "h525",
+     "w": "numerous",
+     "pos": "形容詞",
+     "ja": "たくさんの",
+     "ex": "Numerous students attended the event.",
+     "exJa": "多くの生徒が行事に参加した。",
+     "char": "mio"
+    },
+    {
+     "id": "h526",
+     "w": "nutrition",
+     "pos": "名詞",
+     "ja": "栄養",
+     "ex": "Good nutrition is important for children.",
+     "exJa": "子どもには良い栄養が大切だ。",
+     "char": "denim"
+    },
+    {
+     "id": "h527",
+     "w": "obey",
+     "pos": "動詞",
+     "ja": "従う",
+     "ex": "Dogs obey their owners.",
+     "exJa": "犬は飼い主に従う。",
+     "char": "teal"
+    },
+    {
+     "id": "h528",
+     "w": "object",
+     "pos": "名詞 / 動詞",
+     "ja": "物・反対する",
+     "ex": "Some members objected to the plan.",
+     "exJa": "その計画に反対する部員もいた。",
+     "char": "brown"
+    },
+    {
+     "id": "h529",
+     "w": "obligation",
+     "pos": "名詞",
+     "ja": "義務",
+     "ex": "You have an obligation to tell the truth.",
+     "exJa": "あなたは真実を話す義務がある。",
+     "char": "mio"
+    },
+    {
+     "id": "h530",
+     "w": "observe",
+     "pos": "動詞",
+     "ja": "観察する・守る",
+     "ex": "We observed the stars all night.",
+     "exJa": "私たちは一晩中星を観察した。",
+     "char": "denim"
+    },
+    {
+     "id": "h531",
+     "w": "obvious",
+     "pos": "形容詞",
+     "ja": "明らかな",
+     "ex": "The answer is obvious.",
+     "exJa": "答えは明らかだ。",
+     "char": "teal"
+    },
+    {
+     "id": "h532",
+     "w": "occasion",
+     "pos": "名詞",
+     "ja": "場合・機会",
+     "ex": "It was a special occasion.",
+     "exJa": "それは特別な機会だった。",
+     "char": "brown"
+    },
+    {
+     "id": "h533",
+     "w": "offend",
+     "pos": "動詞",
+     "ja": "気分を害する",
+     "ex": "I hope I didn't offend you.",
+     "exJa": "気を悪くさせていなければいいのですが。",
+     "char": "mio"
+    },
+    {
+     "id": "h534",
+     "w": "operate",
+     "pos": "動詞",
+     "ja": "操作する・手術する",
+     "ex": "Can you operate this machine?",
+     "exJa": "この機械を操作できますか？",
+     "char": "denim"
+    },
+    {
+     "id": "h535",
+     "w": "opinion",
+     "pos": "名詞",
+     "ja": "意見",
+     "ex": "In my opinion, it is too expensive.",
+     "exJa": "私の意見では、それは高すぎる。",
+     "char": "teal"
+    },
+    {
+     "id": "h536",
+     "w": "opponent",
+     "pos": "名詞",
+     "ja": "相手・対戦相手",
+     "ex": "Our opponent was very strong.",
+     "exJa": "私たちの相手はとても強かった。",
+     "char": "brown"
+    },
+    {
+     "id": "h537",
+     "w": "opportunity",
+     "pos": "名詞",
+     "ja": "機会",
+     "ex": "This is a great opportunity.",
+     "exJa": "これはすばらしい機会だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h538",
+     "w": "orbit",
+     "pos": "名詞",
+     "ja": "軌道",
+     "ex": "The satellite is in orbit.",
+     "exJa": "その衛星は軌道上にある。",
+     "char": "denim"
+    },
+    {
+     "id": "h539",
+     "w": "ordinary",
+     "pos": "形容詞",
+     "ja": "ふつうの",
+     "ex": "It was an ordinary day.",
+     "exJa": "それは普通の一日だった。",
+     "char": "teal"
+    },
+    {
+     "id": "h540",
+     "w": "organize",
+     "pos": "動詞",
+     "ja": "整理する・準備する",
+     "ex": "They organized a school festival.",
+     "exJa": "彼らは文化祭を企画した。",
+     "char": "brown"
+    },
+    {
+     "id": "h541",
+     "w": "orient",
+     "pos": "動詞",
+     "ja": "向ける",
+     "ex": "The course is oriented toward beginners.",
+     "exJa": "その講座は初心者向けだ。",
+     "char": "mio"
+    },
+    {
+     "id": "h542",
+     "w": "outstanding",
+     "pos": "形容詞",
+     "ja": "傑出した",
+     "ex": "She is an outstanding player.",
+     "exJa": "彼女は傑出した選手だ。",
+     "char": "denim"
+    },
+    {
+     "id": "h543",
+     "w": "overall",
+     "pos": "形容詞 / 副詞",
+     "ja": "全体の",
+     "ex": "The overall result was good.",
+     "exJa": "全体の結果はよかった。",
+     "char": "teal"
+    },
+    {
+     "id": "h544",
+     "w": "overseas",
+     "pos": "副詞 / 形容詞",
+     "ja": "海外へ",
+     "ex": "He is studying overseas.",
+     "exJa": "彼は海外で勉強している。",
+     "char": "brown"
+    },
+    {
+     "id": "h545",
+     "w": "pace",
+     "pos": "名詞",
+     "ja": "ペース",
+     "ex": "Walk at your own pace.",
+     "exJa": "自分のペースで歩いて。",
+     "char": "mio"
+    },
+    {
+     "id": "h546",
+     "w": "panic",
+     "pos": "名詞",
+     "ja": "パニック",
+     "ex": "People ran out in a panic.",
+     "exJa": "人々はパニックになって走り出した。",
+     "char": "denim"
+    },
+    {
+     "id": "h547",
+     "w": "parallel",
+     "pos": "形容詞",
+     "ja": "平行な",
+     "ex": "The two roads run parallel.",
+     "exJa": "その2本の道は平行に走っている。",
+     "char": "teal"
+    },
+    {
+     "id": "h548",
+     "w": "partial",
+     "pos": "形容詞",
+     "ja": "部分的な",
+     "ex": "The result was only a partial success.",
+     "exJa": "結果は部分的な成功にとどまった。",
+     "char": "brown"
+    },
+    {
+     "id": "h549",
+     "w": "passion",
+     "pos": "名詞",
+     "ja": "情熱",
+     "ex": "She has a passion for music.",
+     "exJa": "彼女は音楽への情熱がある。",
+     "char": "mio"
+    },
+    {
+     "id": "h550",
+     "w": "patient",
+     "pos": "形容詞 / 名詞",
+     "ja": "辛抱強い・患者",
+     "ex": "Be patient and wait.",
+     "exJa": "辛抱強く待って。",
+     "char": "denim"
+    },
+    {
+     "id": "h551",
+     "w": "pattern",
+     "pos": "名詞",
+     "ja": "模様・型",
+     "ex": "The dress has a flower pattern.",
+     "exJa": "そのドレスには花柄がついている。",
+     "char": "teal"
+    },
+    {
+     "id": "h552",
+     "w": "peculiar",
+     "pos": "形容詞",
+     "ja": "変わった",
+     "ex": "There was a peculiar smell.",
+     "exJa": "変わったにおいがした。",
+     "char": "brown"
+    },
+    {
+     "id": "h553",
+     "w": "penalty",
+     "pos": "名詞",
+     "ja": "罰・ペナルティー",
+     "ex": "The penalty for speeding is heavy.",
+     "exJa": "スピード違反の罰は重い。",
+     "char": "mio"
+    },
+    {
+     "id": "h554",
+     "w": "perform",
+     "pos": "動詞",
+     "ja": "演じる・行う",
+     "ex": "The band performed three songs.",
+     "exJa": "バンドは3曲を演奏した。",
+     "char": "denim"
+    },
+    {
+     "id": "h555",
+     "w": "period",
+     "pos": "名詞",
+     "ja": "期間",
+     "ex": "The sale lasts for a short period.",
+     "exJa": "セールは短い期間だけだ。",
+     "char": "teal"
+    },
+    {
+     "id": "h556",
+     "w": "permit",
+     "pos": "動詞 / 名詞",
+     "ja": "許可する",
+     "ex": "Photos are not permitted here.",
+     "exJa": "ここでは写真撮影は許可されていない。",
+     "char": "brown"
+    },
+    {
+     "id": "h557",
+     "w": "personal",
+     "pos": "形容詞",
+     "ja": "個人的な",
+     "ex": "This is a personal matter.",
+     "exJa": "これは個人的な問題だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h558",
+     "w": "perspective",
+     "pos": "名詞",
+     "ja": "見方",
+     "ex": "Try to see it from a different perspective.",
+     "exJa": "違った見方で見てみて。",
+     "char": "denim"
+    },
+    {
+     "id": "h559",
+     "w": "pessimistic",
+     "pos": "形容詞",
+     "ja": "悲観的な",
+     "ex": "Don't be so pessimistic.",
+     "exJa": "そんなに悲観的にならないで。",
+     "char": "teal"
+    },
+    {
+     "id": "h560",
+     "w": "philosophy",
+     "pos": "名詞",
+     "ja": "哲学",
+     "ex": "He studies Greek philosophy.",
+     "exJa": "彼はギリシャ哲学を学んでいる。",
+     "char": "brown"
+    },
+    {
+     "id": "h561",
+     "w": "pillar",
+     "pos": "名詞",
+     "ja": "柱",
+     "ex": "The roof is held up by pillars.",
+     "exJa": "屋根は柱で支えられている。",
+     "char": "mio"
+    },
+    {
+     "id": "h562",
+     "w": "pity",
+     "pos": "名詞",
+     "ja": "同情・残念なこと",
+     "ex": "It's a pity that you can't come.",
+     "exJa": "来られないのは残念だ。",
+     "char": "denim"
+    },
+    {
+     "id": "h563",
+     "w": "plenty",
+     "pos": "名詞",
+     "ja": "たくさん",
+     "ex": "We have plenty of time.",
+     "exJa": "時間はたっぷりある。",
+     "char": "teal"
+    },
+    {
+     "id": "h564",
+     "w": "poverty",
+     "pos": "名詞",
+     "ja": "貧困",
+     "ex": "The charity fights poverty.",
+     "exJa": "その慈善団体は貧困と闘っている。",
+     "char": "brown"
+    },
+    {
+     "id": "h565",
+     "w": "precise",
+     "pos": "形容詞",
+     "ja": "正確な",
+     "ex": "I need a precise measurement.",
+     "exJa": "正確な寸法が必要だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h566",
+     "w": "prejudice",
+     "pos": "名詞",
+     "ja": "偏見",
+     "ex": "We must fight prejudice.",
+     "exJa": "私たちは偏見と闘わなければならない。",
+     "char": "denim"
+    },
+    {
+     "id": "h567",
+     "w": "presence",
+     "pos": "名詞",
+     "ja": "存在・出席",
+     "ex": "Your presence is required.",
+     "exJa": "あなたの出席が必要です。",
+     "char": "teal"
+    },
+    {
+     "id": "h568",
+     "w": "preserve",
+     "pos": "動詞",
+     "ja": "保存する",
+     "ex": "Salt preserves food.",
+     "exJa": "塩は食べ物を保存する。",
+     "char": "brown"
+    },
+    {
+     "id": "h569",
+     "w": "pressure",
+     "pos": "名詞",
+     "ja": "圧力",
+     "ex": "He works well under pressure.",
+     "exJa": "彼はプレッシャーの中でもうまく働く。",
+     "char": "mio"
+    },
+    {
+     "id": "h570",
+     "w": "prevent",
+     "pos": "動詞",
+     "ja": "防ぐ",
+     "ex": "Washing hands prevents illness.",
+     "exJa": "手を洗うと病気を防げる。",
+     "char": "denim"
+    },
+    {
+     "id": "h571",
+     "w": "pride",
+     "pos": "名詞",
+     "ja": "誇り",
+     "ex": "She takes pride in her work.",
+     "exJa": "彼女は自分の仕事に誇りを持っている。",
+     "char": "teal"
+    },
+    {
+     "id": "h572",
+     "w": "privacy",
+     "pos": "名詞",
+     "ja": "プライバシー",
+     "ex": "Respect other people's privacy.",
+     "exJa": "他人のプライバシーを尊重して。",
+     "char": "brown"
+    },
+    {
+     "id": "h573",
+     "w": "privilege",
+     "pos": "名詞",
+     "ja": "特権",
+     "ex": "Education is a privilege.",
+     "exJa": "教育を受けられることは恵まれたことだ。",
+     "char": "mio"
+    },
+    {
+     "id": "h574",
+     "w": "procedure",
+     "pos": "名詞",
+     "ja": "手順",
+     "ex": "Follow the procedure carefully.",
+     "exJa": "手順に注意深く従って。",
+     "char": "denim"
+    },
+    {
+     "id": "h575",
+     "w": "proceed",
+     "pos": "動詞",
+     "ja": "進む",
+     "ex": "Please proceed to gate five.",
+     "exJa": "5番ゲートへお進みください。",
+     "char": "teal"
+    },
+    {
+     "id": "h576",
+     "w": "profit",
+     "pos": "名詞",
+     "ja": "利益",
+     "ex": "The shop made a small profit.",
+     "exJa": "その店はわずかな利益を出した。",
+     "char": "brown"
+    },
+    {
+     "id": "h577",
+     "w": "progress",
+     "pos": "名詞",
+     "ja": "進歩",
+     "ex": "You are making good progress.",
+     "exJa": "あなたはよく進歩している。",
+     "char": "mio"
+    },
+    {
+     "id": "h578",
+     "w": "project",
+     "pos": "名詞",
+     "ja": "計画・課題",
+     "ex": "We worked on a science project.",
+     "exJa": "私たちは理科の課題に取り組んだ。",
+     "char": "denim"
+    },
+    {
+     "id": "h579",
+     "w": "prominent",
+     "pos": "形容詞",
+     "ja": "目立つ・著名な",
+     "ex": "He is a prominent scientist.",
+     "exJa": "彼は著名な科学者だ。",
+     "char": "teal"
+    },
+    {
+     "id": "h580",
+     "w": "proof",
+     "pos": "名詞",
+     "ja": "証拠",
+     "ex": "I have no proof.",
+     "exJa": "私には証拠がない。",
+     "char": "brown"
+    },
+    {
+     "id": "h581",
+     "w": "property",
+     "pos": "名詞",
+     "ja": "財産・特性",
+     "ex": "The land is private property.",
+     "exJa": "その土地は私有財産だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h582",
+     "w": "proportion",
+     "pos": "名詞",
+     "ja": "割合",
+     "ex": "A large proportion of students walk to school.",
+     "exJa": "多くの生徒が徒歩で通学している。",
+     "char": "denim"
+    },
+    {
+     "id": "h583",
+     "w": "proposal",
+     "pos": "名詞",
+     "ja": "提案",
+     "ex": "The committee accepted the proposal.",
+     "exJa": "委員会はその提案を受け入れた。",
+     "char": "teal"
+    },
+    {
+     "id": "h584",
+     "w": "prospect",
+     "pos": "名詞",
+     "ja": "見込み",
+     "ex": "The prospects for the team are good.",
+     "exJa": "そのチームの見通しは明るい。",
+     "char": "brown"
+    },
+    {
+     "id": "h585",
+     "w": "protest",
+     "pos": "名詞 / 動詞",
+     "ja": "抗議",
+     "ex": "Students protested against the rule.",
+     "exJa": "生徒たちはその規則に抗議した。",
+     "char": "mio"
+    },
+    {
+     "id": "h586",
+     "w": "provide",
+     "pos": "動詞",
+     "ja": "提供する",
+     "ex": "The hotel provides breakfast.",
+     "exJa": "そのホテルは朝食を提供している。",
+     "char": "denim"
+    },
+    {
+     "id": "h587",
+     "w": "psychology",
+     "pos": "名詞",
+     "ja": "心理学",
+     "ex": "She is studying psychology.",
+     "exJa": "彼女は心理学を学んでいる。",
+     "char": "teal"
+    },
+    {
+     "id": "h588",
+     "w": "publish",
+     "pos": "動詞",
+     "ja": "出版する",
+     "ex": "The book was published last year.",
+     "exJa": "その本は昨年出版された。",
+     "char": "brown"
+    },
+    {
+     "id": "h589",
+     "w": "purchase",
+     "pos": "動詞 / 名詞",
+     "ja": "購入する",
+     "ex": "He purchased a new laptop.",
+     "exJa": "彼は新しいノートパソコンを購入した。",
+     "char": "mio"
+    },
+    {
+     "id": "h590",
+     "w": "pursue",
+     "pos": "動詞",
+     "ja": "追求する",
+     "ex": "She pursued her dream of becoming a singer.",
+     "exJa": "彼女は歌手になる夢を追った。",
+     "char": "denim"
+    },
+    {
+     "id": "h591",
+     "w": "qualify",
+     "pos": "動詞",
+     "ja": "資格を得る",
+     "ex": "She qualified for the final.",
+     "exJa": "彼女は決勝への出場資格を得た。",
+     "char": "teal"
+    },
+    {
+     "id": "h592",
+     "w": "quality",
+     "pos": "名詞",
+     "ja": "質",
+     "ex": "The quality of this cloth is high.",
+     "exJa": "この布は質が高い。",
+     "char": "brown"
+    },
+    {
+     "id": "h593",
+     "w": "quantity",
+     "pos": "名詞",
+     "ja": "量",
+     "ex": "We bought a large quantity of rice.",
+     "exJa": "私たちは大量の米を買った。",
+     "char": "mio"
+    },
+    {
+     "id": "h594",
+     "w": "quote",
+     "pos": "動詞",
+     "ja": "引用する",
+     "ex": "He quoted a line from the book.",
+     "exJa": "彼はその本の一節を引用した。",
+     "char": "denim"
+    },
+    {
+     "id": "h595",
+     "w": "random",
+     "pos": "形容詞",
+     "ja": "無作為の",
+     "ex": "Choose a random number.",
+     "exJa": "無作為に数字を選んで。",
+     "char": "teal"
+    },
+    {
+     "id": "h596",
+     "w": "range",
+     "pos": "名詞",
+     "ja": "範囲",
+     "ex": "The shop sells a wide range of goods.",
+     "exJa": "その店は幅広い品物を扱っている。",
+     "char": "brown"
+    },
+    {
+     "id": "h597",
+     "w": "rapid",
+     "pos": "形容詞",
+     "ja": "急速な",
+     "ex": "There has been rapid growth.",
+     "exJa": "急速な成長があった。",
+     "char": "mio"
+    },
+    {
+     "id": "h598",
+     "w": "rare",
+     "pos": "形容詞",
+     "ja": "まれな",
+     "ex": "It is rare to see snow here.",
+     "exJa": "ここで雪を見るのはまれだ。",
+     "char": "denim"
+    },
+    {
+     "id": "h599",
+     "w": "rate",
+     "pos": "名詞",
+     "ja": "割合・率",
+     "ex": "The birth rate is falling.",
+     "exJa": "出生率は下がっている。",
+     "char": "teal"
+    },
+    {
+     "id": "h600",
+     "w": "ratio",
+     "pos": "名詞",
+     "ja": "比率",
+     "ex": "The ratio of boys to girls is even.",
+     "exJa": "男女の比率は同じだ。",
+     "char": "brown"
+    },
+    {
+     "id": "h601",
+     "w": "rational",
+     "pos": "形容詞",
+     "ja": "理性的な",
+     "ex": "Let's make a rational decision.",
+     "exJa": "理性的に決めよう。",
+     "char": "mio"
+    },
+    {
+     "id": "h602",
+     "w": "reasonable",
+     "pos": "形容詞",
+     "ja": "道理にかなった・手ごろな",
+     "ex": "The price is reasonable.",
+     "exJa": "その値段は手ごろだ。",
+     "char": "denim"
+    },
+    {
+     "id": "h603",
+     "w": "rebel",
+     "pos": "動詞",
+     "ja": "反抗する",
+     "ex": "Teenagers sometimes rebel against rules.",
+     "exJa": "10代はときどき規則に反発する。",
+     "char": "teal"
+    },
+    {
+     "id": "h604",
+     "w": "recent",
+     "pos": "形容詞",
+     "ja": "最近の",
+     "ex": "I read a recent news story.",
+     "exJa": "私は最近のニュースを読んだ。",
+     "char": "brown"
+    },
+    {
+     "id": "h605",
+     "w": "recipe",
+     "pos": "名詞",
+     "ja": "レシピ",
+     "ex": "This recipe is easy to follow.",
+     "exJa": "このレシピは作りやすい。",
+     "char": "mio"
+    },
+    {
+     "id": "h606",
+     "w": "reckless",
+     "pos": "形容詞",
+     "ja": "無謀な",
+     "ex": "It was reckless to drive so fast.",
+     "exJa": "あんなに飛ばすのは無謀だった。",
+     "char": "denim"
+    },
+    {
+     "id": "h607",
+     "w": "record",
+     "pos": "名詞 / 動詞",
+     "ja": "記録",
+     "ex": "She broke the world record.",
+     "exJa": "彼女は世界記録を破った。",
+     "char": "teal"
+    },
+    {
+     "id": "h608",
+     "w": "recruit",
+     "pos": "動詞",
+     "ja": "募集する",
+     "ex": "The club is recruiting new members.",
+     "exJa": "そのクラブは新入部員を募集している。",
+     "char": "brown"
+    },
+    {
+     "id": "h609",
+     "w": "reference",
+     "pos": "名詞",
+     "ja": "参考・言及",
+     "ex": "You can use a dictionary for reference.",
+     "exJa": "参考のために辞書を使ってもいい。",
+     "char": "mio"
+    },
+    {
+     "id": "h610",
+     "w": "reform",
+     "pos": "名詞 / 動詞",
+     "ja": "改革",
+     "ex": "The school made major reforms.",
+     "exJa": "学校は大きな改革を行った。",
+     "char": "denim"
+    },
+    {
+     "id": "h611",
+     "w": "refuse",
+     "pos": "動詞",
+     "ja": "断る",
+     "ex": "She refused to answer.",
+     "exJa": "彼女は答えるのを拒んだ。",
+     "char": "teal"
+    },
+    {
+     "id": "h612",
+     "w": "region",
+     "pos": "名詞",
+     "ja": "地域",
+     "ex": "This region is famous for apples.",
+     "exJa": "この地域はりんごで有名だ。",
+     "char": "brown"
+    },
+    {
+     "id": "h613",
+     "w": "register",
+     "pos": "動詞",
+     "ja": "登録する",
+     "ex": "Please register online.",
+     "exJa": "オンラインで登録してください。",
+     "char": "mio"
+    },
+    {
+     "id": "h614",
+     "w": "regulate",
+     "pos": "動詞",
+     "ja": "規制する",
+     "ex": "The law regulates the use of drones.",
+     "exJa": "法律がドローンの使用を規制している。",
+     "char": "denim"
+    },
+    {
+     "id": "h615",
+     "w": "reinforce",
+     "pos": "動詞",
+     "ja": "強化する",
+     "ex": "The wall was reinforced with steel.",
+     "exJa": "その壁は鋼鉄で補強された。",
+     "char": "teal"
+    },
+    {
+     "id": "h616",
+     "w": "release",
+     "pos": "動詞",
+     "ja": "公開する・放す",
+     "ex": "The band released a new album.",
+     "exJa": "そのバンドは新しいアルバムを出した。",
+     "char": "brown"
+    },
+    {
+     "id": "h617",
+     "w": "reliable",
+     "pos": "形容詞",
+     "ja": "信頼できる",
+     "ex": "He is a reliable friend.",
+     "exJa": "彼は頼りになる友人だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h618",
+     "w": "relief",
+     "pos": "名詞",
+     "ja": "安心・救済",
+     "ex": "What a relief!",
+     "exJa": "ああ、ほっとした！",
+     "char": "denim"
+    },
+    {
+     "id": "h619",
+     "w": "religion",
+     "pos": "名詞",
+     "ja": "宗教",
+     "ex": "Religion plays a role in many cultures.",
+     "exJa": "宗教は多くの文化で役割を果たしている。",
+     "char": "teal"
+    },
+    {
+     "id": "h620",
+     "w": "remarkable",
+     "pos": "形容詞",
+     "ja": "注目すべき",
+     "ex": "She made remarkable progress.",
+     "exJa": "彼女は目覚ましい進歩をとげた。",
+     "char": "brown"
+    },
+    {
+     "id": "h621",
+     "w": "remedy",
+     "pos": "名詞",
+     "ja": "治療法・対策",
+     "ex": "Rest is the best remedy.",
+     "exJa": "休むのが一番の薬だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h622",
+     "w": "remote",
+     "pos": "形容詞",
+     "ja": "遠く離れた",
+     "ex": "They live in a remote village.",
+     "exJa": "彼らは人里離れた村に住んでいる。",
+     "char": "denim"
+    },
+    {
+     "id": "h623",
+     "w": "render",
+     "pos": "動詞",
+     "ja": "〜にする",
+     "ex": "The news rendered him speechless.",
+     "exJa": "その知らせに彼は言葉を失った。",
+     "char": "teal"
+    },
+    {
+     "id": "h624",
+     "w": "repair",
+     "pos": "動詞",
+     "ja": "修理する",
+     "ex": "I need to repair my bike.",
+     "exJa": "自転車を修理しなければ。",
+     "char": "brown"
+    },
+    {
+     "id": "h625",
+     "w": "replace",
+     "pos": "動詞",
+     "ja": "取り替える",
+     "ex": "Replace the old battery.",
+     "exJa": "古い電池を交換して。",
+     "char": "mio"
+    },
+    {
+     "id": "h626",
+     "w": "reputation",
+     "pos": "名詞",
+     "ja": "評判",
+     "ex": "The restaurant has a good reputation.",
+     "exJa": "そのレストランは評判がいい。",
+     "char": "denim"
+    },
+    {
+     "id": "h627",
+     "w": "rescue",
+     "pos": "動詞",
+     "ja": "救助する",
+     "ex": "Firefighters rescued the child.",
+     "exJa": "消防士がその子を救助した。",
+     "char": "teal"
+    },
+    {
+     "id": "h628",
+     "w": "research",
+     "pos": "名詞",
+     "ja": "研究",
+     "ex": "She does research on whales.",
+     "exJa": "彼女はクジラの研究をしている。",
+     "char": "brown"
+    },
+    {
+     "id": "h629",
+     "w": "reserve",
+     "pos": "動詞",
+     "ja": "予約する",
+     "ex": "I reserved a table for two.",
+     "exJa": "2人用の席を予約した。",
+     "char": "mio"
+    },
+    {
+     "id": "h630",
+     "w": "residence",
+     "pos": "名詞",
+     "ja": "住居",
+     "ex": "This is his official residence.",
+     "exJa": "ここが彼の公邸だ。",
+     "char": "denim"
+    },
+    {
+     "id": "h631",
+     "w": "resign",
+     "pos": "動詞",
+     "ja": "辞める",
+     "ex": "The manager resigned yesterday.",
+     "exJa": "部長は昨日辞職した。",
+     "char": "teal"
+    },
+    {
+     "id": "h632",
+     "w": "resolution",
+     "pos": "名詞",
+     "ja": "決意・決議",
+     "ex": "My New Year's resolution is to read more.",
+     "exJa": "私の新年の決意はもっと読書をすることだ。",
+     "char": "brown"
+    },
+    {
+     "id": "h633",
+     "w": "respect",
+     "pos": "動詞 / 名詞",
+     "ja": "尊敬する",
+     "ex": "I respect my teacher.",
+     "exJa": "私は先生を尊敬している。",
+     "char": "mio"
+    },
+    {
+     "id": "h634",
+     "w": "restore",
+     "pos": "動詞",
+     "ja": "回復させる",
+     "ex": "They restored the old castle.",
+     "exJa": "彼らは古い城を修復した。",
+     "char": "denim"
+    },
+    {
+     "id": "h635",
+     "w": "retain",
+     "pos": "動詞",
+     "ja": "保つ",
+     "ex": "He retained his title.",
+     "exJa": "彼はタイトルを守った。",
+     "char": "teal"
+    },
+    {
+     "id": "h636",
+     "w": "retire",
+     "pos": "動詞",
+     "ja": "引退する",
+     "ex": "My father will retire next year.",
+     "exJa": "父は来年退職する。",
+     "char": "brown"
+    },
+    {
+     "id": "h637",
+     "w": "revenue",
+     "pos": "名詞",
+     "ja": "収入・歳入",
+     "ex": "The city's revenue is growing.",
+     "exJa": "市の収入は増えている。",
+     "char": "mio"
+    },
+    {
+     "id": "h638",
+     "w": "reverse",
+     "pos": "動詞",
+     "ja": "逆にする",
+     "ex": "The driver reversed the car.",
+     "exJa": "運転手は車をバックさせた。",
+     "char": "denim"
+    },
+    {
+     "id": "h639",
+     "w": "review",
+     "pos": "名詞 / 動詞",
+     "ja": "復習・批評",
+     "ex": "Let's review today's lesson.",
+     "exJa": "今日の授業を復習しよう。",
+     "char": "teal"
+    },
+    {
+     "id": "h640",
+     "w": "revolution",
+     "pos": "名詞",
+     "ja": "革命",
+     "ex": "The Industrial Revolution changed society.",
+     "exJa": "産業革命は社会を変えた。",
+     "char": "brown"
+    },
+    {
+     "id": "h641",
+     "w": "reward",
+     "pos": "名詞",
+     "ja": "ほうび",
+     "ex": "He got a reward for his hard work.",
+     "exJa": "彼はがんばったごほうびをもらった。",
+     "char": "mio"
+    },
+    {
+     "id": "h642",
+     "w": "rhythm",
+     "pos": "名詞",
+     "ja": "リズム",
+     "ex": "I like the rhythm of this song.",
+     "exJa": "この曲のリズムが好きだ。",
+     "char": "denim"
+    },
+    {
+     "id": "h643",
+     "w": "risk",
+     "pos": "名詞",
+     "ja": "危険",
+     "ex": "There is a risk of fire.",
+     "exJa": "火事の危険がある。",
+     "char": "teal"
+    },
+    {
+     "id": "h644",
+     "w": "role",
+     "pos": "名詞",
+     "ja": "役割",
+     "ex": "She played a key role in the team.",
+     "exJa": "彼女はチームで重要な役割を果たした。",
+     "char": "brown"
+    },
+    {
+     "id": "h645",
+     "w": "routine",
+     "pos": "名詞",
+     "ja": "日課",
+     "ex": "Exercise is part of my daily routine.",
+     "exJa": "運動は私の日課の一部だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h646",
+     "w": "ruin",
+     "pos": "動詞",
+     "ja": "台なしにする",
+     "ex": "The rain ruined our picnic.",
+     "exJa": "雨でピクニックが台なしになった。",
+     "char": "denim"
+    },
+    {
+     "id": "h647",
+     "w": "sacrifice",
+     "pos": "名詞 / 動詞",
+     "ja": "犠牲",
+     "ex": "He made many sacrifices for his family.",
+     "exJa": "彼は家族のために多くを犠牲にした。",
+     "char": "teal"
+    },
+    {
+     "id": "h648",
+     "w": "satisfy",
+     "pos": "動詞",
+     "ja": "満足させる",
+     "ex": "The meal satisfied everyone.",
+     "exJa": "その食事はみんなを満足させた。",
+     "char": "brown"
+    },
+    {
+     "id": "h649",
+     "w": "scale",
+     "pos": "名詞",
+     "ja": "規模・目盛り",
+     "ex": "It is a project on a large scale.",
+     "exJa": "それは大規模な計画だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h650",
+     "w": "scatter",
+     "pos": "動詞",
+     "ja": "まき散らす",
+     "ex": "The wind scattered the leaves.",
+     "exJa": "風が葉をまき散らした。",
+     "char": "denim"
+    },
+    {
+     "id": "h651",
+     "w": "scenario",
+     "pos": "名詞",
+     "ja": "筋書き・想定",
+     "ex": "Imagine the worst scenario.",
+     "exJa": "最悪の場合を想像してみて。",
+     "char": "teal"
+    },
+    {
+     "id": "h652",
+     "w": "scheme",
+     "pos": "名詞",
+     "ja": "計画・たくらみ",
+     "ex": "They have a scheme to save energy.",
+     "exJa": "彼らは省エネの計画を持っている。",
+     "char": "brown"
+    },
+    {
+     "id": "h653",
+     "w": "scope",
+     "pos": "名詞",
+     "ja": "範囲",
+     "ex": "This is beyond the scope of the lesson.",
+     "exJa": "これは授業の範囲を超えている。",
+     "char": "mio"
+    },
+    {
+     "id": "h654",
+     "w": "seek",
+     "pos": "動詞",
+     "ja": "探し求める",
+     "ex": "Many people seek happiness.",
+     "exJa": "多くの人が幸せを求めている。",
+     "char": "denim"
+    },
+    {
+     "id": "h655",
+     "w": "select",
+     "pos": "動詞",
+     "ja": "選ぶ",
+     "ex": "Select one answer from the list.",
+     "exJa": "リストから答えを1つ選んでください。",
+     "char": "teal"
+    },
+    {
+     "id": "h656",
+     "w": "senior",
+     "pos": "形容詞 / 名詞",
+     "ja": "年上の・先輩",
+     "ex": "He is a senior student.",
+     "exJa": "彼は上級生だ。",
+     "char": "brown"
+    },
+    {
+     "id": "h657",
+     "w": "sentence",
+     "pos": "名詞 / 動詞",
+     "ja": "文・判決",
+     "ex": "Write a sentence using this word.",
+     "exJa": "この単語を使って文を書いて。",
+     "char": "mio"
+    },
+    {
+     "id": "h658",
+     "w": "separate",
+     "pos": "動詞 / 形容詞",
+     "ja": "分ける・別々の",
+     "ex": "Separate the garbage by type.",
+     "exJa": "ごみを種類別に分けて。",
+     "char": "denim"
+    },
+    {
+     "id": "h659",
+     "w": "sequence",
+     "pos": "名詞",
+     "ja": "順序",
+     "ex": "Put the pictures in sequence.",
+     "exJa": "絵を順番に並べて。",
+     "char": "teal"
+    },
+    {
+     "id": "h660",
+     "w": "series",
+     "pos": "名詞",
+     "ja": "連続・シリーズ",
+     "ex": "I watch a TV series every week.",
+     "exJa": "毎週テレビのシリーズものを見る。",
+     "char": "brown"
+    },
+    {
+     "id": "h661",
+     "w": "severe",
+     "pos": "形容詞",
+     "ja": "厳しい・深刻な",
+     "ex": "The severe cold killed the plants.",
+     "exJa": "厳しい寒さで植物が枯れた。",
+     "char": "mio"
+    },
+    {
+     "id": "h662",
+     "w": "shallow",
+     "pos": "形容詞",
+     "ja": "浅い",
+     "ex": "The river is shallow here.",
+     "exJa": "ここは川が浅い。",
+     "char": "denim"
+    },
+    {
+     "id": "h663",
+     "w": "shift",
+     "pos": "名詞 / 動詞",
+     "ja": "移す・交代",
+     "ex": "She works the night shift.",
+     "exJa": "彼女は夜勤をしている。",
+     "char": "teal"
+    },
+    {
+     "id": "h664",
+     "w": "shortage",
+     "pos": "名詞",
+     "ja": "不足",
+     "ex": "There is a shortage of water.",
+     "exJa": "水不足だ。",
+     "char": "brown"
+    },
+    {
+     "id": "h665",
+     "w": "sibling",
+     "pos": "名詞",
+     "ja": "きょうだい",
+     "ex": "Do you have any siblings?",
+     "exJa": "きょうだいはいますか？",
+     "char": "mio"
+    },
+    {
+     "id": "h666",
+     "w": "sigh",
+     "pos": "動詞 / 名詞",
+     "ja": "ため息をつく",
+     "ex": "She sighed with relief.",
+     "exJa": "彼女はほっとしてため息をついた。",
+     "char": "denim"
+    },
+    {
+     "id": "h667",
+     "w": "signal",
+     "pos": "名詞",
+     "ja": "合図",
+     "ex": "Wait for my signal.",
+     "exJa": "私の合図を待って。",
+     "char": "teal"
+    },
+    {
+     "id": "h668",
+     "w": "silent",
+     "pos": "形容詞",
+     "ja": "静かな",
+     "ex": "The room was silent.",
+     "exJa": "部屋はしんとしていた。",
+     "char": "brown"
+    },
+    {
+     "id": "h669",
+     "w": "simulate",
+     "pos": "動詞",
+     "ja": "模擬する",
+     "ex": "The program simulates flying a plane.",
+     "exJa": "そのプログラムは飛行機の操縦を模擬する。",
+     "char": "mio"
+    },
+    {
+     "id": "h670",
+     "w": "site",
+     "pos": "名詞",
+     "ja": "場所・現場",
+     "ex": "This is the site of the old castle.",
+     "exJa": "ここが古い城の跡地だ。",
+     "char": "denim"
+    },
+    {
+     "id": "h671",
+     "w": "situation",
+     "pos": "名詞",
+     "ja": "状況",
+     "ex": "The situation is getting worse.",
+     "exJa": "状況は悪くなっている。",
+     "char": "teal"
+    },
+    {
+     "id": "h672",
+     "w": "skeleton",
+     "pos": "名詞",
+     "ja": "骨格",
+     "ex": "The museum has a dinosaur skeleton.",
+     "exJa": "その博物館には恐竜の骨格がある。",
+     "char": "brown"
+    },
+    {
+     "id": "h673",
+     "w": "skeptical",
+     "pos": "形容詞",
+     "ja": "疑い深い",
+     "ex": "I'm skeptical about the news.",
+     "exJa": "そのニュースには懐疑的だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h674",
+     "w": "slight",
+     "pos": "形容詞",
+     "ja": "わずかな",
+     "ex": "There is a slight difference.",
+     "exJa": "わずかな違いがある。",
+     "char": "denim"
+    },
+    {
+     "id": "h675",
+     "w": "slope",
+     "pos": "名詞",
+     "ja": "斜面",
+     "ex": "We skied down the slope.",
+     "exJa": "私たちは斜面を滑り降りた。",
+     "char": "teal"
+    },
+    {
+     "id": "h676",
+     "w": "solid",
+     "pos": "形容詞",
+     "ja": "固体の・堅実な",
+     "ex": "Ice is solid water.",
+     "exJa": "氷は固体の水だ。",
+     "char": "brown"
+    },
+    {
+     "id": "h677",
+     "w": "solitary",
+     "pos": "形容詞",
+     "ja": "ひとりきりの",
+     "ex": "He led a solitary life.",
+     "exJa": "彼は孤独な生活を送った。",
+     "char": "mio"
+    },
+    {
+     "id": "h678",
+     "w": "somewhat",
+     "pos": "副詞",
+     "ja": "いくぶん",
+     "ex": "I felt somewhat nervous.",
+     "exJa": "少し緊張していた。",
+     "char": "denim"
+    },
+    {
+     "id": "h679",
+     "w": "sophisticated",
+     "pos": "形容詞",
+     "ja": "洗練された",
+     "ex": "She has sophisticated taste.",
+     "exJa": "彼女は洗練された趣味を持っている。",
+     "char": "teal"
+    },
+    {
+     "id": "h680",
+     "w": "sour",
+     "pos": "形容詞",
+     "ja": "すっぱい",
+     "ex": "This lemon is very sour.",
+     "exJa": "このレモンはとてもすっぱい。",
+     "char": "brown"
+    },
+    {
+     "id": "h681",
+     "w": "span",
+     "pos": "名詞",
+     "ja": "期間・幅",
+     "ex": "A rabbit has a short life span.",
+     "exJa": "ウサギは寿命が短い。",
+     "char": "mio"
+    },
+    {
+     "id": "h682",
+     "w": "spare",
+     "pos": "形容詞",
+     "ja": "予備の・余分の",
+     "ex": "Do you have a spare pen?",
+     "exJa": "予備のペンはある？",
+     "char": "denim"
+    },
+    {
+     "id": "h683",
+     "w": "spark",
+     "pos": "名詞",
+     "ja": "火花",
+     "ex": "A spark started the fire.",
+     "exJa": "火花が火事の原因になった。",
+     "char": "teal"
+    },
+    {
+     "id": "h684",
+     "w": "species",
+     "pos": "名詞",
+     "ja": "種",
+     "ex": "Many species are in danger.",
+     "exJa": "多くの種が危機にある。",
+     "char": "brown"
+    },
+    {
+     "id": "h685",
+     "w": "spectator",
+     "pos": "名詞",
+     "ja": "観客",
+     "ex": "Thousands of spectators watched the game.",
+     "exJa": "何千人もの観客が試合を見た。",
+     "char": "mio"
+    },
+    {
+     "id": "h686",
+     "w": "speculate",
+     "pos": "動詞",
+     "ja": "推測する",
+     "ex": "People speculate about the cause.",
+     "exJa": "人々は原因について推測している。",
+     "char": "denim"
+    },
+    {
+     "id": "h687",
+     "w": "sphere",
+     "pos": "名詞",
+     "ja": "球・領域",
+     "ex": "The Earth is almost a sphere.",
+     "exJa": "地球はほぼ球形だ。",
+     "char": "teal"
+    },
+    {
+     "id": "h688",
+     "w": "spiritual",
+     "pos": "形容詞",
+     "ja": "精神的な",
+     "ex": "The trip was a spiritual experience.",
+     "exJa": "その旅は精神的な体験だった。",
+     "char": "brown"
+    },
+    {
+     "id": "h689",
+     "w": "split",
+     "pos": "動詞",
+     "ja": "分ける・割れる",
+     "ex": "Let's split the bill.",
+     "exJa": "割り勘にしよう。",
+     "char": "mio"
+    },
+    {
+     "id": "h690",
+     "w": "spoil",
+     "pos": "動詞",
+     "ja": "台なしにする",
+     "ex": "Don't spoil the surprise.",
+     "exJa": "サプライズを台なしにしないで。",
+     "char": "denim"
+    },
+    {
+     "id": "h691",
+     "w": "sponsor",
+     "pos": "名詞 / 動詞",
+     "ja": "スポンサー",
+     "ex": "A local company sponsors the team.",
+     "exJa": "地元の会社がそのチームを後援している。",
+     "char": "teal"
+    },
+    {
+     "id": "h692",
+     "w": "spread",
+     "pos": "動詞",
+     "ja": "広がる",
+     "ex": "The news spread quickly.",
+     "exJa": "そのニュースはあっという間に広まった。",
+     "char": "brown"
+    },
+    {
+     "id": "h693",
+     "w": "staff",
+     "pos": "名詞",
+     "ja": "職員",
+     "ex": "The hotel staff were very kind.",
+     "exJa": "ホテルの従業員はとても親切だった。",
+     "char": "mio"
+    },
+    {
+     "id": "h694",
+     "w": "standard",
+     "pos": "名詞",
+     "ja": "基準",
+     "ex": "The school has high standards.",
+     "exJa": "その学校は高い水準を持っている。",
+     "char": "denim"
+    },
+    {
+     "id": "h695",
+     "w": "status",
+     "pos": "名詞",
+     "ja": "地位・状況",
+     "ex": "Check the status of your order.",
+     "exJa": "注文の状況を確認してください。",
+     "char": "teal"
+    },
+    {
+     "id": "h696",
+     "w": "steady",
+     "pos": "形容詞",
+     "ja": "着実な",
+     "ex": "She made steady progress.",
+     "exJa": "彼女は着実に進歩した。",
+     "char": "brown"
+    },
+    {
+     "id": "h697",
+     "w": "steep",
+     "pos": "形容詞",
+     "ja": "険しい",
+     "ex": "The hill is very steep.",
+     "exJa": "その丘はとても急だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h698",
+     "w": "stimulate",
+     "pos": "動詞",
+     "ja": "刺激する",
+     "ex": "Music can stimulate the brain.",
+     "exJa": "音楽は脳を刺激する。",
+     "char": "denim"
+    },
+    {
+     "id": "h699",
+     "w": "strategy",
+     "pos": "名詞",
+     "ja": "戦略",
+     "ex": "We need a new strategy.",
+     "exJa": "私たちには新しい戦略が必要だ。",
+     "char": "teal"
+    },
+    {
+     "id": "h700",
+     "w": "stress",
+     "pos": "名詞 / 動詞",
+     "ja": "ストレス・強調する",
+     "ex": "Too much stress is bad for you.",
+     "exJa": "ストレスのかけすぎは体に悪い。",
+     "char": "brown"
+    },
+    {
+     "id": "h701",
+     "w": "strict",
+     "pos": "形容詞",
+     "ja": "厳しい",
+     "ex": "Our teacher is strict but fair.",
+     "exJa": "先生は厳しいが公平だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h702",
+     "w": "strive",
+     "pos": "動詞",
+     "ja": "努力する",
+     "ex": "We strive to improve every day.",
+     "exJa": "私たちは毎日向上しようと努力している。",
+     "char": "denim"
+    },
+    {
+     "id": "h703",
+     "w": "subject",
+     "pos": "名詞",
+     "ja": "主題・科目",
+     "ex": "What is your favorite subject?",
+     "exJa": "好きな科目は何？",
+     "char": "teal"
+    },
+    {
+     "id": "h704",
+     "w": "subsequent",
+     "pos": "形容詞",
+     "ja": "その後の",
+     "ex": "Subsequent events proved him right.",
+     "exJa": "その後の出来事が彼の正しさを証明した。",
+     "char": "brown"
+    },
+    {
+     "id": "h705",
+     "w": "substitute",
+     "pos": "名詞 / 動詞",
+     "ja": "代わりの人・物",
+     "ex": "Use honey as a substitute for sugar.",
+     "exJa": "砂糖の代わりにはちみつを使って。",
+     "char": "mio"
+    },
+    {
+     "id": "h706",
+     "w": "suburb",
+     "pos": "名詞",
+     "ja": "郊外",
+     "ex": "They live in a quiet suburb.",
+     "exJa": "彼らは静かな郊外に住んでいる。",
+     "char": "denim"
+    },
+    {
+     "id": "h707",
+     "w": "succeed",
+     "pos": "動詞",
+     "ja": "成功する",
+     "ex": "He succeeded in passing the exam.",
+     "exJa": "彼は試験に合格することに成功した。",
+     "char": "teal"
+    },
+    {
+     "id": "h708",
+     "w": "suffer",
+     "pos": "動詞",
+     "ja": "苦しむ",
+     "ex": "Many people suffer from hunger.",
+     "exJa": "多くの人が飢えに苦しんでいる。",
+     "char": "brown"
+    },
+    {
+     "id": "h709",
+     "w": "suit",
+     "pos": "動詞",
+     "ja": "似合う・都合がよい",
+     "ex": "That color suits you.",
+     "exJa": "その色はあなたに似合う。",
+     "char": "mio"
+    },
+    {
+     "id": "h710",
+     "w": "summit",
+     "pos": "名詞",
+     "ja": "頂上・首脳会談",
+     "ex": "We reached the summit at noon.",
+     "exJa": "私たちは正午に山頂に着いた。",
+     "char": "denim"
+    },
+    {
+     "id": "h711",
+     "w": "superior",
+     "pos": "形容詞",
+     "ja": "優れた",
+     "ex": "This model is superior to the old one.",
+     "exJa": "このモデルは古いものより優れている。",
+     "char": "teal"
+    },
+    {
+     "id": "h712",
+     "w": "supervise",
+     "pos": "動詞",
+     "ja": "監督する",
+     "ex": "A teacher supervised the experiment.",
+     "exJa": "先生が実験を監督した。",
+     "char": "brown"
+    },
+    {
+     "id": "h713",
+     "w": "supplement",
+     "pos": "名詞",
+     "ja": "補足・サプリメント",
+     "ex": "Take a vitamin supplement.",
+     "exJa": "ビタミンのサプリメントを飲んで。",
+     "char": "mio"
+    },
+    {
+     "id": "h714",
+     "w": "suppose",
+     "pos": "動詞",
+     "ja": "思う・仮定する",
+     "ex": "I suppose you are right.",
+     "exJa": "あなたの言うとおりだと思う。",
+     "char": "denim"
+    },
+    {
+     "id": "h715",
+     "w": "suppress",
+     "pos": "動詞",
+     "ja": "抑える",
+     "ex": "She suppressed a laugh.",
+     "exJa": "彼女は笑いをこらえた。",
+     "char": "teal"
+    },
+    {
+     "id": "h716",
+     "w": "surface",
+     "pos": "名詞",
+     "ja": "表面",
+     "ex": "The surface of the lake was calm.",
+     "exJa": "湖の表面は静かだった。",
+     "char": "brown"
+    },
+    {
+     "id": "h717",
+     "w": "surplus",
+     "pos": "名詞",
+     "ja": "余り",
+     "ex": "We have a surplus of apples.",
+     "exJa": "りんごが余っている。",
+     "char": "mio"
+    },
+    {
+     "id": "h718",
+     "w": "surrender",
+     "pos": "動詞",
+     "ja": "降伏する",
+     "ex": "The soldiers surrendered.",
+     "exJa": "兵士たちは降伏した。",
+     "char": "denim"
+    },
+    {
+     "id": "h719",
+     "w": "surround",
+     "pos": "動詞",
+     "ja": "取り囲む",
+     "ex": "Mountains surround the town.",
+     "exJa": "山々が町を取り囲んでいる。",
+     "char": "teal"
+    },
+    {
+     "id": "h720",
+     "w": "survey",
+     "pos": "名詞",
+     "ja": "調査",
+     "ex": "A survey shows that most students like music.",
+     "exJa": "調査によると、ほとんどの生徒が音楽を好きだ。",
+     "char": "brown"
+    },
+    {
+     "id": "h721",
+     "w": "suspect",
+     "pos": "動詞",
+     "ja": "疑う",
+     "ex": "I suspect he is hiding something.",
+     "exJa": "彼は何かを隠していると思う。",
+     "char": "mio"
+    },
+    {
+     "id": "h722",
+     "w": "suspend",
+     "pos": "動詞",
+     "ja": "一時中止する",
+     "ex": "The game was suspended because of rain.",
+     "exJa": "試合は雨で一時中断された。",
+     "char": "denim"
+    },
+    {
+     "id": "h723",
+     "w": "swallow",
+     "pos": "動詞",
+     "ja": "飲み込む",
+     "ex": "It hurts when I swallow.",
+     "exJa": "飲み込むと痛い。",
+     "char": "teal"
+    },
+    {
+     "id": "h724",
+     "w": "sway",
+     "pos": "動詞",
+     "ja": "揺れる",
+     "ex": "The trees swayed in the wind.",
+     "exJa": "木々が風に揺れた。",
+     "char": "brown"
+    },
+    {
+     "id": "h725",
+     "w": "sympathy",
+     "pos": "名詞",
+     "ja": "同情",
+     "ex": "I have great sympathy for them.",
+     "exJa": "彼らにとても同情している。",
+     "char": "mio"
+    },
+    {
+     "id": "h726",
+     "w": "tackle",
+     "pos": "動詞",
+     "ja": "取り組む",
+     "ex": "Let's tackle the problem together.",
+     "exJa": "その問題に一緒に取り組もう。",
+     "char": "denim"
+    },
+    {
+     "id": "h727",
+     "w": "talent",
+     "pos": "名詞",
+     "ja": "才能",
+     "ex": "She has a talent for drawing.",
+     "exJa": "彼女には絵の才能がある。",
+     "char": "teal"
+    },
+    {
+     "id": "h728",
+     "w": "tax",
+     "pos": "名詞",
+     "ja": "税金",
+     "ex": "Prices include tax.",
+     "exJa": "値段は税込みだ。",
+     "char": "brown"
+    },
+    {
+     "id": "h729",
+     "w": "technique",
+     "pos": "名詞",
+     "ja": "技術",
+     "ex": "He learned a new painting technique.",
+     "exJa": "彼は新しい絵の技法を学んだ。",
+     "char": "mio"
+    },
+    {
+     "id": "h730",
+     "w": "temper",
+     "pos": "名詞",
+     "ja": "気性",
+     "ex": "He has a quick temper.",
+     "exJa": "彼は短気だ。",
+     "char": "denim"
+    },
+    {
+     "id": "h731",
+     "w": "tendency",
+     "pos": "名詞",
+     "ja": "傾向",
+     "ex": "She has a tendency to be late.",
+     "exJa": "彼女は遅刻しがちだ。",
+     "char": "teal"
+    },
+    {
+     "id": "h732",
+     "w": "term",
+     "pos": "名詞",
+     "ja": "用語・期間",
+     "ex": "What does this term mean?",
+     "exJa": "この用語はどういう意味？",
+     "char": "brown"
+    },
+    {
+     "id": "h733",
+     "w": "terrible",
+     "pos": "形容詞",
+     "ja": "ひどい",
+     "ex": "I had a terrible dream.",
+     "exJa": "ひどい夢を見た。",
+     "char": "mio"
+    },
+    {
+     "id": "h734",
+     "w": "territory",
+     "pos": "名詞",
+     "ja": "領土",
+     "ex": "This is the territory of the tribe.",
+     "exJa": "ここはその部族の領地だ。",
+     "char": "denim"
+    },
+    {
+     "id": "h735",
+     "w": "text",
+     "pos": "名詞",
+     "ja": "本文",
+     "ex": "Read the text carefully.",
+     "exJa": "本文を注意深く読んで。",
+     "char": "teal"
+    },
+    {
+     "id": "h736",
+     "w": "texture",
+     "pos": "名詞",
+     "ja": "手ざわり・質感",
+     "ex": "I like the texture of this cloth.",
+     "exJa": "この布の手ざわりが好きだ。",
+     "char": "brown"
+    },
+    {
+     "id": "h737",
+     "w": "theme",
+     "pos": "名詞",
+     "ja": "テーマ",
+     "ex": "The theme of the festival is peace.",
+     "exJa": "その祭りのテーマは平和だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h738",
+     "w": "thorough",
+     "pos": "形容詞",
+     "ja": "徹底的な",
+     "ex": "He made a thorough check.",
+     "exJa": "彼は徹底的に確認した。",
+     "char": "denim"
+    },
+    {
+     "id": "h739",
+     "w": "threat",
+     "pos": "名詞",
+     "ja": "脅威",
+     "ex": "Pollution is a threat to health.",
+     "exJa": "汚染は健康への脅威だ。",
+     "char": "teal"
+    },
+    {
+     "id": "h740",
+     "w": "threshold",
+     "pos": "名詞",
+     "ja": "入口・限界",
+     "ex": "She stood at the threshold.",
+     "exJa": "彼女は入口に立っていた。",
+     "char": "brown"
+    },
+    {
+     "id": "h741",
+     "w": "tolerate",
+     "pos": "動詞",
+     "ja": "我慢する・許容する",
+     "ex": "I can't tolerate rude behavior.",
+     "exJa": "無礼な態度は我慢できない。",
+     "char": "mio"
+    },
+    {
+     "id": "h742",
+     "w": "trace",
+     "pos": "名詞 / 動詞",
+     "ja": "跡・たどる",
+     "ex": "There was no trace of him.",
+     "exJa": "彼の跡形もなかった。",
+     "char": "denim"
+    },
+    {
+     "id": "h743",
+     "w": "trade",
+     "pos": "名詞",
+     "ja": "貿易・取引",
+     "ex": "Japan has a lot of trade with Asia.",
+     "exJa": "日本はアジアと多くの貿易をしている。",
+     "char": "teal"
+    },
+    {
+     "id": "h744",
+     "w": "trail",
+     "pos": "名詞",
+     "ja": "小道・跡",
+     "ex": "We followed the trail up the hill.",
+     "exJa": "私たちは丘へ続く小道をたどった。",
+     "char": "brown"
+    },
+    {
+     "id": "h745",
+     "w": "trait",
+     "pos": "名詞",
+     "ja": "特性",
+     "ex": "Honesty is her best trait.",
+     "exJa": "正直さが彼女の最大の長所だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h746",
+     "w": "transfer",
+     "pos": "動詞",
+     "ja": "移す・乗り換える",
+     "ex": "You have to transfer at Tokyo.",
+     "exJa": "東京で乗り換えなければならない。",
+     "char": "denim"
+    },
+    {
+     "id": "h747",
+     "w": "transition",
+     "pos": "名詞",
+     "ja": "移り変わり",
+     "ex": "The transition to spring is slow this year.",
+     "exJa": "今年は春への移り変わりがゆっくりだ。",
+     "char": "teal"
+    },
+    {
+     "id": "h748",
+     "w": "translate",
+     "pos": "動詞",
+     "ja": "翻訳する",
+     "ex": "Can you translate this into English?",
+     "exJa": "これを英語に訳せる？",
+     "char": "brown"
+    },
+    {
+     "id": "h749",
+     "w": "transmit",
+     "pos": "動詞",
+     "ja": "伝える",
+     "ex": "Mosquitoes transmit the disease.",
+     "exJa": "蚊がその病気を媒介する。",
+     "char": "mio"
+    },
+    {
+     "id": "h750",
+     "w": "transparent",
+     "pos": "形容詞",
+     "ja": "透明な",
+     "ex": "The glass is transparent.",
+     "exJa": "そのガラスは透明だ。",
+     "char": "denim"
+    },
+    {
+     "id": "h751",
+     "w": "trap",
+     "pos": "名詞 / 動詞",
+     "ja": "わな",
+     "ex": "The mouse fell into a trap.",
+     "exJa": "ネズミがわなにかかった。",
+     "char": "teal"
+    },
+    {
+     "id": "h752",
+     "w": "treat",
+     "pos": "動詞",
+     "ja": "扱う・治療する",
+     "ex": "Treat others with respect.",
+     "exJa": "人を敬意をもって扱って。",
+     "char": "brown"
+    },
+    {
+     "id": "h753",
+     "w": "tremendous",
+     "pos": "形容詞",
+     "ja": "ものすごい",
+     "ex": "We had a tremendous time.",
+     "exJa": "私たちはものすごく楽しい時間を過ごした。",
+     "char": "mio"
+    },
+    {
+     "id": "h754",
+     "w": "tribe",
+     "pos": "名詞",
+     "ja": "部族",
+     "ex": "The tribe lives deep in the forest.",
+     "exJa": "その部族は森の奥深くに住んでいる。",
+     "char": "denim"
+    },
+    {
+     "id": "h755",
+     "w": "trigger",
+     "pos": "動詞",
+     "ja": "引き起こす",
+     "ex": "Dust can trigger allergies.",
+     "exJa": "ほこりはアレルギーを引き起こすことがある。",
+     "char": "teal"
+    },
+    {
+     "id": "h756",
+     "w": "triumph",
+     "pos": "名詞",
+     "ja": "大成功",
+     "ex": "The concert was a triumph.",
+     "exJa": "そのコンサートは大成功だった。",
+     "char": "brown"
+    },
+    {
+     "id": "h757",
+     "w": "tutor",
+     "pos": "名詞",
+     "ja": "家庭教師",
+     "ex": "She works as a math tutor.",
+     "exJa": "彼女は数学の家庭教師をしている。",
+     "char": "mio"
+    },
+    {
+     "id": "h758",
+     "w": "typical",
+     "pos": "形容詞",
+     "ja": "典型的な",
+     "ex": "It was a typical summer day.",
+     "exJa": "典型的な夏の日だった。",
+     "char": "denim"
+    },
+    {
+     "id": "h759",
+     "w": "unify",
+     "pos": "動詞",
+     "ja": "統一する",
+     "ex": "The leader unified the country.",
+     "exJa": "指導者は国を統一した。",
+     "char": "teal"
+    },
+    {
+     "id": "h760",
+     "w": "unite",
+     "pos": "動詞",
+     "ja": "団結する",
+     "ex": "The team united to win the game.",
+     "exJa": "チームは団結して試合に勝った。",
+     "char": "brown"
+    },
+    {
+     "id": "h761",
+     "w": "universal",
+     "pos": "形容詞",
+     "ja": "普遍的な",
+     "ex": "Music is a universal language.",
+     "exJa": "音楽は世界共通の言語だ。",
+     "char": "mio"
+    },
+    {
+     "id": "h762",
+     "w": "unusual",
+     "pos": "形容詞",
+     "ja": "変わった",
+     "ex": "It is unusual to see snow here.",
+     "exJa": "ここで雪が降るのは珍しい。",
+     "char": "denim"
+    },
+    {
+     "id": "h763",
+     "w": "upset",
+     "pos": "形容詞 / 動詞",
+     "ja": "動揺した",
+     "ex": "She was upset about the news.",
+     "exJa": "彼女はその知らせに動揺した。",
+     "char": "teal"
+    },
+    {
+     "id": "h764",
+     "w": "urban",
+     "pos": "形容詞",
+     "ja": "都市の",
+     "ex": "Urban life is busy.",
+     "exJa": "都会の暮らしは忙しい。",
+     "char": "brown"
+    },
+    {
+     "id": "h765",
+     "w": "urge",
+     "pos": "動詞",
+     "ja": "強く促す",
+     "ex": "Doctors urge people to exercise.",
+     "exJa": "医者は運動をするよう強く勧めている。",
+     "char": "mio"
+    },
+    {
+     "id": "h766",
+     "w": "usage",
+     "pos": "名詞",
+     "ja": "使い方",
+     "ex": "This is a common usage of the word.",
+     "exJa": "これはその語の一般的な使い方だ。",
+     "char": "denim"
+    },
+    {
+     "id": "h767",
+     "w": "vacant",
+     "pos": "形容詞",
+     "ja": "空いている",
+     "ex": "Is this seat vacant?",
+     "exJa": "この席は空いていますか？",
+     "char": "teal"
+    },
+    {
+     "id": "h768",
+     "w": "vain",
+     "pos": "形容詞",
+     "ja": "むだな・うぬぼれた",
+     "ex": "We tried in vain to open the door.",
+     "exJa": "私たちはドアを開けようとしたがむだだった。",
+     "char": "brown"
+    },
+    {
+     "id": "h769",
+     "w": "value",
+     "pos": "名詞 / 動詞",
+     "ja": "価値",
+     "ex": "Health has more value than money.",
+     "exJa": "健康はお金より価値がある。",
+     "char": "mio"
+    },
+    {
+     "id": "h770",
+     "w": "variety",
+     "pos": "名詞",
+     "ja": "種類・多様性",
+     "ex": "The shop sells a variety of fruits.",
+     "exJa": "その店は様々な果物を売っている。",
+     "char": "denim"
+    },
+    {
+     "id": "h771",
+     "w": "vehicle",
+     "pos": "名詞",
+     "ja": "乗り物",
+     "ex": "Cars and buses are vehicles.",
+     "exJa": "車やバスは乗り物だ。",
+     "char": "teal"
+    },
+    {
+     "id": "h772",
+     "w": "venture",
+     "pos": "名詞",
+     "ja": "冒険的な事業",
+     "ex": "It was a risky venture.",
+     "exJa": "それは危険を伴う事業だった。",
+     "char": "brown"
+    },
+    {
+     "id": "h773",
+     "w": "verbal",
+     "pos": "形容詞",
+     "ja": "言葉の",
+     "ex": "They made a verbal agreement.",
+     "exJa": "彼らは口頭で合意した。",
+     "char": "mio"
+    },
+    {
+     "id": "h774",
+     "w": "version",
+     "pos": "名詞",
+     "ja": "版",
+     "ex": "This is the latest version of the app.",
+     "exJa": "これはそのアプリの最新版だ。",
+     "char": "denim"
+    },
+    {
+     "id": "h775",
+     "w": "via",
+     "pos": "前置詞",
+     "ja": "〜経由で",
+     "ex": "We flew to Paris via London.",
+     "exJa": "私たちはロンドン経由でパリへ飛んだ。",
+     "char": "teal"
+    },
+    {
+     "id": "h776",
+     "w": "victim",
+     "pos": "名詞",
+     "ja": "被害者",
+     "ex": "The victims of the flood needed help.",
+     "exJa": "洪水の被害者は助けを必要としていた。",
+     "char": "brown"
+    },
+    {
+     "id": "h777",
+     "w": "view",
+     "pos": "名詞",
+     "ja": "眺め・見解",
+     "ex": "The view from the hill is great.",
+     "exJa": "丘からの眺めはすばらしい。",
+     "char": "mio"
+    },
+    {
+     "id": "h778",
+     "w": "violate",
+     "pos": "動詞",
+     "ja": "違反する",
+     "ex": "He violated the traffic law.",
+     "exJa": "彼は交通法規に違反した。",
+     "char": "denim"
+    },
+    {
+     "id": "h779",
+     "w": "virtual",
+     "pos": "形容詞",
+     "ja": "仮想の",
+     "ex": "We took a virtual tour of the museum.",
+     "exJa": "私たちは博物館のバーチャルツアーをした。",
+     "char": "teal"
+    },
+    {
+     "id": "h780",
+     "w": "virtue",
+     "pos": "名詞",
+     "ja": "美徳",
+     "ex": "Patience is a virtue.",
+     "exJa": "忍耐は美徳だ。",
+     "char": "brown"
+    },
+    {
+     "id": "h781",
+     "w": "visible",
+     "pos": "形容詞",
+     "ja": "目に見える",
+     "ex": "The mountain is visible from here.",
+     "exJa": "ここから山が見える。",
+     "char": "mio"
+    },
+    {
+     "id": "h782",
+     "w": "vision",
+     "pos": "名詞",
+     "ja": "視力・展望",
+     "ex": "She has a clear vision for the future.",
+     "exJa": "彼女は将来への明確な展望を持っている。",
+     "char": "denim"
+    },
+    {
+     "id": "h783",
+     "w": "visual",
+     "pos": "形容詞",
+     "ja": "視覚の",
+     "ex": "Visual aids help students learn.",
+     "exJa": "視覚教材は生徒の学習に役立つ。",
+     "char": "teal"
+    },
+    {
+     "id": "h784",
+     "w": "vivid",
+     "pos": "形容詞",
+     "ja": "鮮やかな",
+     "ex": "I have vivid memories of the trip.",
+     "exJa": "その旅の鮮やかな思い出がある。",
+     "char": "brown"
+    },
+    {
+     "id": "h785",
+     "w": "vocabulary",
+     "pos": "名詞",
+     "ja": "語彙",
+     "ex": "Reading builds your vocabulary.",
+     "exJa": "読書は語彙を増やす。",
+     "char": "mio"
+    },
+    {
+     "id": "h786",
+     "w": "vote",
+     "pos": "名詞 / 動詞",
+     "ja": "投票",
+     "ex": "Everyone can vote at eighteen.",
+     "exJa": "18歳になれば誰でも投票できる。",
+     "char": "denim"
+    },
+    {
+     "id": "h787",
+     "w": "wage",
+     "pos": "名詞",
+     "ja": "賃金",
+     "ex": "The wage is low.",
+     "exJa": "賃金が低い。",
+     "char": "teal"
+    },
+    {
+     "id": "h788",
+     "w": "warn",
+     "pos": "動詞",
+     "ja": "警告する",
+     "ex": "The sign warns of danger.",
+     "exJa": "その標識は危険を警告している。",
+     "char": "brown"
+    },
+    {
+     "id": "h789",
+     "w": "weaken",
+     "pos": "動詞",
+     "ja": "弱める",
+     "ex": "The storm weakened the bridge.",
+     "exJa": "嵐が橋を弱らせた。",
+     "char": "mio"
+    },
+    {
+     "id": "h790",
+     "w": "wealth",
+     "pos": "名詞",
+     "ja": "富",
+     "ex": "Health is more important than wealth.",
+     "exJa": "健康は富より大切だ。",
+     "char": "denim"
+    },
+    {
+     "id": "h791",
+     "w": "weapon",
+     "pos": "名詞",
+     "ja": "武器",
+     "ex": "The soldier carried a weapon.",
+     "exJa": "兵士は武器を持っていた。",
+     "char": "teal"
+    },
+    {
+     "id": "h792",
+     "w": "welfare",
+     "pos": "名詞",
+     "ja": "福祉",
+     "ex": "The city cares about the welfare of the elderly.",
+     "exJa": "その市はお年寄りの福祉に力を入れている。",
+     "char": "brown"
+    },
+    {
+     "id": "h793",
+     "w": "wherever",
+     "pos": "接続詞",
+     "ja": "どこでも",
+     "ex": "Sit wherever you like.",
+     "exJa": "好きなところに座って。",
+     "char": "mio"
+    },
+    {
+     "id": "h794",
+     "w": "whisper",
+     "pos": "動詞",
+     "ja": "ささやく",
+     "ex": "She whispered a secret to me.",
+     "exJa": "彼女は私に秘密をささやいた。",
+     "char": "denim"
+    },
+    {
+     "id": "h795",
+     "w": "wilderness",
+     "pos": "名詞",
+     "ja": "荒野",
+     "ex": "They camped in the wilderness.",
+     "exJa": "彼らは荒野でキャンプをした。",
+     "char": "teal"
+    },
+    {
+     "id": "h796",
+     "w": "willing",
+     "pos": "形容詞",
+     "ja": "喜んでする",
+     "ex": "I am willing to help.",
+     "exJa": "喜んでお手伝いします。",
+     "char": "brown"
+    },
+    {
+     "id": "h797",
+     "w": "witness",
+     "pos": "名詞",
+     "ja": "目撃者",
+     "ex": "A witness saw the accident.",
+     "exJa": "目撃者がその事故を見ていた。",
+     "char": "mio"
+    },
+    {
+     "id": "h798",
+     "w": "wonder",
+     "pos": "動詞",
+     "ja": "不思議に思う",
+     "ex": "I wonder what time it is.",
+     "exJa": "いま何時なのかなと思う。",
+     "char": "denim"
+    },
+    {
+     "id": "h799",
+     "w": "workforce",
+     "pos": "名詞",
+     "ja": "労働力",
+     "ex": "The company has a young workforce.",
+     "exJa": "その会社は若い労働力を持っている。",
+     "char": "teal"
+    },
+    {
+     "id": "h800",
+     "w": "worship",
+     "pos": "動詞",
+     "ja": "崇拝する",
+     "ex": "People worship at the temple.",
+     "exJa": "人々は寺で礼拝する。",
+     "char": "brown"
+    },
+    {
+     "id": "h801",
+     "w": "worthwhile",
+     "pos": "形容詞",
+     "ja": "価値のある",
+     "ex": "It was a worthwhile trip.",
+     "exJa": "それは行く価値のある旅だった。",
+     "char": "mio"
+    },
+    {
+     "id": "h802",
+     "w": "wound",
+     "pos": "名詞",
+     "ja": "傷",
+     "ex": "The wound healed slowly.",
+     "exJa": "傷はゆっくり治った。",
+     "char": "denim"
+    },
+    {
+     "id": "h803",
+     "w": "yearn",
+     "pos": "動詞",
+     "ja": "切望する",
+     "ex": "She yearns for her hometown.",
+     "exJa": "彼女は故郷を恋しく思っている。",
+     "char": "teal"
+    },
+    {
+     "id": "h804",
+     "w": "zone",
+     "pos": "名詞",
+     "ja": "地域・区域",
+     "ex": "This is a no-parking zone.",
+     "exJa": "ここは駐車禁止区域だ。",
+     "char": "brown"
     }
    ]
   },
@@ -2271,11 +7734,11 @@
     },
     {
      "id": "n055",
-     "w": "perspective",
+     "w": "outlook",
      "pos": "名詞",
-     "ja": "見方・視点",
-     "ex": "Try to see it from her perspective.",
-     "exJa": "彼女の視点から見てみて。",
+     "ja": "見通し・ものの見方",
+     "ex": "Her outlook on life is very positive.",
+     "exJa": "彼女の人生観はとても前向きだ。",
      "char": "denim"
     },
     {
@@ -2433,11 +7896,11 @@
     },
     {
      "id": "n073",
-     "w": "insight",
+     "w": "foresight",
      "pos": "名詞",
-     "ja": "洞察",
-     "ex": "The book gave me a new insight.",
-     "exJa": "その本は私に新しい洞察を与えてくれた。",
+     "ja": "先見の明",
+     "ex": "His foresight saved the company.",
+     "exJa": "彼の先見の明が会社を救った。",
      "char": "brown"
     },
     {
@@ -3240,6 +8703,1473 @@
      "ex": "Hey, what's up?",
      "exJa": "やあ、調子はどう？",
      "char": "mio"
+    },
+    {
+     "id": "n163",
+     "w": "abrupt",
+     "pos": "形容詞",
+     "ja": "突然の・ぶっきらぼうな",
+     "ex": "The conversation came to an abrupt end.",
+     "exJa": "会話は突然終わった。",
+     "char": "denim"
+    },
+    {
+     "id": "n164",
+     "w": "acute",
+     "pos": "形容詞",
+     "ja": "鋭い・深刻な",
+     "ex": "There is an acute shortage of water.",
+     "exJa": "深刻な水不足がある。",
+     "char": "teal"
+    },
+    {
+     "id": "n165",
+     "w": "adamant",
+     "pos": "形容詞",
+     "ja": "頑として譲らない",
+     "ex": "She was adamant about her decision.",
+     "exJa": "彼女は自分の決断を頑として譲らなかった。",
+     "char": "brown"
+    },
+    {
+     "id": "n166",
+     "w": "affluent",
+     "pos": "形容詞",
+     "ja": "裕福な",
+     "ex": "They live in an affluent neighborhood.",
+     "exJa": "彼らは裕福な地域に住んでいる。",
+     "char": "mio"
+    },
+    {
+     "id": "n167",
+     "w": "amiable",
+     "pos": "形容詞",
+     "ja": "愛想のよい",
+     "ex": "He is an amiable man.",
+     "exJa": "彼は感じのよい人だ。",
+     "char": "denim"
+    },
+    {
+     "id": "n168",
+     "w": "anecdote",
+     "pos": "名詞",
+     "ja": "ちょっとした逸話",
+     "ex": "He told a funny anecdote about his dog.",
+     "exJa": "彼は犬についておかしな逸話を話した。",
+     "char": "teal"
+    },
+    {
+     "id": "n169",
+     "w": "apathy",
+     "pos": "名詞",
+     "ja": "無関心",
+     "ex": "Voter apathy is a serious problem.",
+     "exJa": "有権者の無関心は深刻な問題だ。",
+     "char": "brown"
+    },
+    {
+     "id": "n170",
+     "w": "arduous",
+     "pos": "形容詞",
+     "ja": "骨の折れる",
+     "ex": "It was an arduous journey.",
+     "exJa": "それは骨の折れる旅だった。",
+     "char": "mio"
+    },
+    {
+     "id": "n171",
+     "w": "articulate",
+     "pos": "形容詞",
+     "ja": "はっきり表現できる",
+     "ex": "She is an articulate speaker.",
+     "exJa": "彼女は話し方が明快だ。",
+     "char": "denim"
+    },
+    {
+     "id": "n172",
+     "w": "astute",
+     "pos": "形容詞",
+     "ja": "抜け目のない",
+     "ex": "He is an astute businessman.",
+     "exJa": "彼は鋭い商売人だ。",
+     "char": "teal"
+    },
+    {
+     "id": "n173",
+     "w": "audacious",
+     "pos": "形容詞",
+     "ja": "大胆な",
+     "ex": "It was an audacious plan.",
+     "exJa": "それは大胆な計画だった。",
+     "char": "brown"
+    },
+    {
+     "id": "n174",
+     "w": "austere",
+     "pos": "形容詞",
+     "ja": "質素な・厳しい",
+     "ex": "They lived an austere life.",
+     "exJa": "彼らは質素な暮らしをしていた。",
+     "char": "mio"
+    },
+    {
+     "id": "n175",
+     "w": "benevolent",
+     "pos": "形容詞",
+     "ja": "慈悲深い",
+     "ex": "A benevolent donor paid for the school.",
+     "exJa": "慈悲深い寄付者がその学校の費用を出した。",
+     "char": "denim"
+    },
+    {
+     "id": "n176",
+     "w": "bland",
+     "pos": "形容詞",
+     "ja": "味気ない",
+     "ex": "The soup was rather bland.",
+     "exJa": "そのスープはかなり味気なかった。",
+     "char": "teal"
+    },
+    {
+     "id": "n177",
+     "w": "bleak",
+     "pos": "形容詞",
+     "ja": "荒涼とした・暗い",
+     "ex": "The future looks bleak.",
+     "exJa": "未来は暗く見える。",
+     "char": "brown"
+    },
+    {
+     "id": "n178",
+     "w": "boisterous",
+     "pos": "形容詞",
+     "ja": "騒々しい",
+     "ex": "The boisterous crowd cheered.",
+     "exJa": "騒がしい群衆が歓声を上げた。",
+     "char": "mio"
+    },
+    {
+     "id": "n179",
+     "w": "brevity",
+     "pos": "名詞",
+     "ja": "簡潔さ",
+     "ex": "Brevity is the soul of wit.",
+     "exJa": "簡潔さは機知の神髄だ。",
+     "char": "denim"
+    },
+    {
+     "id": "n180",
+     "w": "callous",
+     "pos": "形容詞",
+     "ja": "冷淡な",
+     "ex": "It was a callous remark.",
+     "exJa": "それは冷淡な発言だった。",
+     "char": "teal"
+    },
+    {
+     "id": "n181",
+     "w": "cautious",
+     "pos": "形容詞",
+     "ja": "用心深い",
+     "ex": "Be cautious when crossing the road.",
+     "exJa": "道を渡るときは用心して。",
+     "char": "brown"
+    },
+    {
+     "id": "n182",
+     "w": "cherish",
+     "pos": "動詞",
+     "ja": "大切にする",
+     "ex": "I cherish these memories.",
+     "exJa": "私はこの思い出を大切にしている。",
+     "char": "mio"
+    },
+    {
+     "id": "n183",
+     "w": "cohesive",
+     "pos": "形容詞",
+     "ja": "まとまりのある",
+     "ex": "The team is a cohesive group.",
+     "exJa": "そのチームはまとまりのある集団だ。",
+     "char": "denim"
+    },
+    {
+     "id": "n184",
+     "w": "compassion",
+     "pos": "名詞",
+     "ja": "思いやり",
+     "ex": "She showed great compassion for the poor.",
+     "exJa": "彼女は貧しい人々にとても思いやりを示した。",
+     "char": "teal"
+    },
+    {
+     "id": "n185",
+     "w": "complacent",
+     "pos": "形容詞",
+     "ja": "現状に満足している",
+     "ex": "Don't become complacent after one win.",
+     "exJa": "1勝しただけで気を抜いてはいけない。",
+     "char": "brown"
+    },
+    {
+     "id": "n186",
+     "w": "condescending",
+     "pos": "形容詞",
+     "ja": "見下したような",
+     "ex": "Her condescending tone annoyed me.",
+     "exJa": "彼女の見下した口調にむっとした。",
+     "char": "mio"
+    },
+    {
+     "id": "n187",
+     "w": "conspicuous",
+     "pos": "形容詞",
+     "ja": "目立つ",
+     "ex": "The red car was conspicuous.",
+     "exJa": "その赤い車は目立っていた。",
+     "char": "denim"
+    },
+    {
+     "id": "n188",
+     "w": "contemplate",
+     "pos": "動詞",
+     "ja": "じっくり考える",
+     "ex": "He contemplated moving abroad.",
+     "exJa": "彼は海外への引っ越しをじっくり考えた。",
+     "char": "teal"
+    },
+    {
+     "id": "n189",
+     "w": "contentious",
+     "pos": "形容詞",
+     "ja": "議論を招く",
+     "ex": "It is a contentious subject.",
+     "exJa": "それは議論を呼びやすい話題だ。",
+     "char": "brown"
+    },
+    {
+     "id": "n190",
+     "w": "convoluted",
+     "pos": "形容詞",
+     "ja": "入り組んだ",
+     "ex": "The plot was too convoluted.",
+     "exJa": "筋書きが込み入りすぎていた。",
+     "char": "mio"
+    },
+    {
+     "id": "n191",
+     "w": "cynical",
+     "pos": "形容詞",
+     "ja": "冷笑的な",
+     "ex": "He is cynical about politics.",
+     "exJa": "彼は政治に冷めた見方をしている。",
+     "char": "denim"
+    },
+    {
+     "id": "n192",
+     "w": "debilitating",
+     "pos": "形容詞",
+     "ja": "衰弱させる",
+     "ex": "She suffers from a debilitating illness.",
+     "exJa": "彼女は体を弱らせる病気に苦しんでいる。",
+     "char": "teal"
+    },
+    {
+     "id": "n193",
+     "w": "decorum",
+     "pos": "名詞",
+     "ja": "礼儀作法",
+     "ex": "Please behave with decorum.",
+     "exJa": "礼儀正しくふるまってください。",
+     "char": "brown"
+    },
+    {
+     "id": "n194",
+     "w": "deference",
+     "pos": "名詞",
+     "ja": "敬意",
+     "ex": "He spoke with deference to the elders.",
+     "exJa": "彼は年長者に敬意を払って話した。",
+     "char": "mio"
+    },
+    {
+     "id": "n195",
+     "w": "delineate",
+     "pos": "動詞",
+     "ja": "はっきり描く・説明する",
+     "ex": "The report delineates the main issues.",
+     "exJa": "その報告書は主な問題を明確に述べている。",
+     "char": "denim"
+    },
+    {
+     "id": "n196",
+     "w": "demeanor",
+     "pos": "名詞",
+     "ja": "態度・物腰",
+     "ex": "He has a calm demeanor.",
+     "exJa": "彼は落ち着いた物腰だ。",
+     "char": "teal"
+    },
+    {
+     "id": "n197",
+     "w": "despondent",
+     "pos": "形容詞",
+     "ja": "落胆した",
+     "ex": "She felt despondent after the loss.",
+     "exJa": "彼女は負けて落胆した。",
+     "char": "brown"
+    },
+    {
+     "id": "n198",
+     "w": "detrimental",
+     "pos": "形容詞",
+     "ja": "有害な",
+     "ex": "Smoking is detrimental to your health.",
+     "exJa": "喫煙は健康に有害だ。",
+     "char": "mio"
+    },
+    {
+     "id": "n199",
+     "w": "diligent",
+     "pos": "形容詞",
+     "ja": "勤勉な",
+     "ex": "She is a diligent student.",
+     "exJa": "彼女は勤勉な生徒だ。",
+     "char": "denim"
+    },
+    {
+     "id": "n200",
+     "w": "discreet",
+     "pos": "形容詞",
+     "ja": "慎重な・口の堅い",
+     "ex": "Please be discreet about this.",
+     "exJa": "このことは内密にしてください。",
+     "char": "teal"
+    },
+    {
+     "id": "n201",
+     "w": "disparity",
+     "pos": "名詞",
+     "ja": "格差",
+     "ex": "There is a disparity in income.",
+     "exJa": "収入に格差がある。",
+     "char": "brown"
+    },
+    {
+     "id": "n202",
+     "w": "dissent",
+     "pos": "名詞 / 動詞",
+     "ja": "異議",
+     "ex": "There was little dissent in the group.",
+     "exJa": "グループ内に異論はほとんどなかった。",
+     "char": "mio"
+    },
+    {
+     "id": "n203",
+     "w": "diverge",
+     "pos": "動詞",
+     "ja": "分かれる",
+     "ex": "Our opinions began to diverge.",
+     "exJa": "私たちの意見は分かれ始めた。",
+     "char": "denim"
+    },
+    {
+     "id": "n204",
+     "w": "dubious",
+     "pos": "形容詞",
+     "ja": "疑わしい",
+     "ex": "I am dubious about his story.",
+     "exJa": "彼の話は疑わしいと思う。",
+     "char": "teal"
+    },
+    {
+     "id": "n205",
+     "w": "eccentric",
+     "pos": "形容詞",
+     "ja": "風変わりな",
+     "ex": "He is an eccentric artist.",
+     "exJa": "彼は風変わりな芸術家だ。",
+     "char": "brown"
+    },
+    {
+     "id": "n206",
+     "w": "elicit",
+     "pos": "動詞",
+     "ja": "引き出す",
+     "ex": "The joke elicited a laugh.",
+     "exJa": "その冗談は笑いを引き出した。",
+     "char": "mio"
+    },
+    {
+     "id": "n207",
+     "w": "eloquence",
+     "pos": "名詞",
+     "ja": "雄弁",
+     "ex": "Her eloquence moved the audience.",
+     "exJa": "彼女の雄弁が聴衆を感動させた。",
+     "char": "denim"
+    },
+    {
+     "id": "n208",
+     "w": "emulate",
+     "pos": "動詞",
+     "ja": "見習う",
+     "ex": "Children emulate their parents.",
+     "exJa": "子どもは親をまねる。",
+     "char": "teal"
+    },
+    {
+     "id": "n209",
+     "w": "enigma",
+     "pos": "名詞",
+     "ja": "謎めいた人・物",
+     "ex": "He remains an enigma to us.",
+     "exJa": "彼は私たちにとって謎のままだ。",
+     "char": "brown"
+    },
+    {
+     "id": "n210",
+     "w": "enthrall",
+     "pos": "動詞",
+     "ja": "魅了する",
+     "ex": "The story enthralled the children.",
+     "exJa": "その物語は子どもたちを夢中にさせた。",
+     "char": "mio"
+    },
+    {
+     "id": "n211",
+     "w": "equitable",
+     "pos": "形容詞",
+     "ja": "公平な",
+     "ex": "We need an equitable solution.",
+     "exJa": "公平な解決策が必要だ。",
+     "char": "denim"
+    },
+    {
+     "id": "n212",
+     "w": "erratic",
+     "pos": "形容詞",
+     "ja": "不規則な",
+     "ex": "His behavior has been erratic lately.",
+     "exJa": "最近の彼の行動は気まぐれだ。",
+     "char": "teal"
+    },
+    {
+     "id": "n213",
+     "w": "esteem",
+     "pos": "名詞",
+     "ja": "尊敬",
+     "ex": "She is held in high esteem.",
+     "exJa": "彼女は深く尊敬されている。",
+     "char": "brown"
+    },
+    {
+     "id": "n214",
+     "w": "exemplary",
+     "pos": "形容詞",
+     "ja": "模範的な",
+     "ex": "Her behavior was exemplary.",
+     "exJa": "彼女の行動は模範的だった。",
+     "char": "mio"
+    },
+    {
+     "id": "n215",
+     "w": "exhilarating",
+     "pos": "形容詞",
+     "ja": "ワクワクさせる",
+     "ex": "The roller coaster was exhilarating.",
+     "exJa": "そのジェットコースターは爽快だった。",
+     "char": "denim"
+    },
+    {
+     "id": "n216",
+     "w": "expedient",
+     "pos": "形容詞",
+     "ja": "好都合な",
+     "ex": "It was expedient to leave early.",
+     "exJa": "早く出るのが得策だった。",
+     "char": "teal"
+    },
+    {
+     "id": "n217",
+     "w": "facade",
+     "pos": "名詞",
+     "ja": "見せかけ",
+     "ex": "His smile was only a facade.",
+     "exJa": "彼の笑顔は見せかけにすぎなかった。",
+     "char": "brown"
+    },
+    {
+     "id": "n218",
+     "w": "fastidious",
+     "pos": "形容詞",
+     "ja": "細かいことにうるさい",
+     "ex": "He is fastidious about cleanliness.",
+     "exJa": "彼は清潔さにうるさい。",
+     "char": "mio"
+    },
+    {
+     "id": "n219",
+     "w": "feasible",
+     "pos": "形容詞",
+     "ja": "実行可能な",
+     "ex": "Is the plan feasible?",
+     "exJa": "その計画は実行できる？",
+     "char": "denim"
+    },
+    {
+     "id": "n220",
+     "w": "fervent",
+     "pos": "形容詞",
+     "ja": "熱烈な",
+     "ex": "She is a fervent supporter of the team.",
+     "exJa": "彼女はチームの熱烈なファンだ。",
+     "char": "teal"
+    },
+    {
+     "id": "n221",
+     "w": "flamboyant",
+     "pos": "形容詞",
+     "ja": "派手な",
+     "ex": "He wore a flamboyant jacket.",
+     "exJa": "彼は派手なジャケットを着ていた。",
+     "char": "brown"
+    },
+    {
+     "id": "n222",
+     "w": "fleeting",
+     "pos": "形容詞",
+     "ja": "つかの間の",
+     "ex": "It was a fleeting moment of joy.",
+     "exJa": "それはつかの間の喜びだった。",
+     "char": "mio"
+    },
+    {
+     "id": "n223",
+     "w": "frugal",
+     "pos": "形容詞",
+     "ja": "倹約的な",
+     "ex": "She lives a frugal life.",
+     "exJa": "彼女は質素に暮らしている。",
+     "char": "denim"
+    },
+    {
+     "id": "n224",
+     "w": "futile",
+     "pos": "形容詞",
+     "ja": "むだな",
+     "ex": "It is futile to argue with him.",
+     "exJa": "彼と議論してもむだだ。",
+     "char": "teal"
+    },
+    {
+     "id": "n225",
+     "w": "gregarious",
+     "pos": "形容詞",
+     "ja": "社交的な",
+     "ex": "She is a gregarious person.",
+     "exJa": "彼女は人づきあいの好きな人だ。",
+     "char": "brown"
+    },
+    {
+     "id": "n226",
+     "w": "gullible",
+     "pos": "形容詞",
+     "ja": "だまされやすい",
+     "ex": "He is too gullible.",
+     "exJa": "彼はだまされやすすぎる。",
+     "char": "mio"
+    },
+    {
+     "id": "n227",
+     "w": "haphazard",
+     "pos": "形容詞",
+     "ja": "行き当たりばったりの",
+     "ex": "The work was done in a haphazard way.",
+     "exJa": "その作業は行き当たりばったりに行われた。",
+     "char": "denim"
+    },
+    {
+     "id": "n228",
+     "w": "haughty",
+     "pos": "形容詞",
+     "ja": "傲慢な",
+     "ex": "The haughty manager ignored us.",
+     "exJa": "傲慢な部長は私たちを無視した。",
+     "char": "teal"
+    },
+    {
+     "id": "n229",
+     "w": "hypocrite",
+     "pos": "名詞",
+     "ja": "偽善者",
+     "ex": "Don't be a hypocrite.",
+     "exJa": "偽善者になるな。",
+     "char": "brown"
+    },
+    {
+     "id": "n230",
+     "w": "idiosyncrasy",
+     "pos": "名詞",
+     "ja": "その人独特の癖",
+     "ex": "Everyone has an idiosyncrasy.",
+     "exJa": "誰にでも独特の癖がある。",
+     "char": "mio"
+    },
+    {
+     "id": "n231",
+     "w": "immaculate",
+     "pos": "形容詞",
+     "ja": "しみひとつない",
+     "ex": "Her room was immaculate.",
+     "exJa": "彼女の部屋はちりひとつなかった。",
+     "char": "denim"
+    },
+    {
+     "id": "n232",
+     "w": "impartial",
+     "pos": "形容詞",
+     "ja": "公平な",
+     "ex": "A judge must be impartial.",
+     "exJa": "裁判官は公平でなければならない。",
+     "char": "teal"
+    },
+    {
+     "id": "n233",
+     "w": "impeccable",
+     "pos": "形容詞",
+     "ja": "非の打ちどころのない",
+     "ex": "Her English is impeccable.",
+     "exJa": "彼女の英語は完璧だ。",
+     "char": "brown"
+    },
+    {
+     "id": "n234",
+     "w": "impetus",
+     "pos": "名詞",
+     "ja": "推進力",
+     "ex": "The prize gave new impetus to the project.",
+     "exJa": "その賞は計画に新たな弾みをつけた。",
+     "char": "mio"
+    },
+    {
+     "id": "n235",
+     "w": "impromptu",
+     "pos": "形容詞",
+     "ja": "即興の",
+     "ex": "She gave an impromptu speech.",
+     "exJa": "彼女は即興でスピーチをした。",
+     "char": "denim"
+    },
+    {
+     "id": "n236",
+     "w": "inadvertent",
+     "pos": "形容詞",
+     "ja": "うっかりした",
+     "ex": "It was an inadvertent mistake.",
+     "exJa": "それはうっかりしたミスだった。",
+     "char": "teal"
+    },
+    {
+     "id": "n237",
+     "w": "incessant",
+     "pos": "形容詞",
+     "ja": "絶え間ない",
+     "ex": "The incessant rain ruined our trip.",
+     "exJa": "絶え間ない雨が旅行を台なしにした。",
+     "char": "brown"
+    },
+    {
+     "id": "n238",
+     "w": "incongruous",
+     "pos": "形容詞",
+     "ja": "ちぐはぐな",
+     "ex": "The modern sign looked incongruous on the old building.",
+     "exJa": "現代的な看板は古い建物にそぐわなかった。",
+     "char": "mio"
+    },
+    {
+     "id": "n239",
+     "w": "indigenous",
+     "pos": "形容詞",
+     "ja": "土着の",
+     "ex": "Kangaroos are indigenous to Australia.",
+     "exJa": "カンガルーはオーストラリア固有の動物だ。",
+     "char": "denim"
+    },
+    {
+     "id": "n240",
+     "w": "indifferent",
+     "pos": "形容詞",
+     "ja": "無関心な",
+     "ex": "He seemed indifferent to the news.",
+     "exJa": "彼はその知らせに無関心なようだった。",
+     "char": "teal"
+    },
+    {
+     "id": "n241",
+     "w": "indulge",
+     "pos": "動詞",
+     "ja": "ふける",
+     "ex": "I indulged in a slice of cake.",
+     "exJa": "私はケーキを1切れ思い切り楽しんだ。",
+     "char": "brown"
+    },
+    {
+     "id": "n242",
+     "w": "inept",
+     "pos": "形容詞",
+     "ja": "不器用な・下手な",
+     "ex": "He is inept at cooking.",
+     "exJa": "彼は料理がまるで下手だ。",
+     "char": "mio"
+    },
+    {
+     "id": "n243",
+     "w": "infamous",
+     "pos": "形容詞",
+     "ja": "悪名高い",
+     "ex": "The street is infamous for crime.",
+     "exJa": "その通りは犯罪で悪名高い。",
+     "char": "denim"
+    },
+    {
+     "id": "n244",
+     "w": "ingenious",
+     "pos": "形容詞",
+     "ja": "独創的な・巧妙な",
+     "ex": "It was an ingenious solution.",
+     "exJa": "それは巧妙な解決策だった。",
+     "char": "teal"
+    },
+    {
+     "id": "n245",
+     "w": "innocuous",
+     "pos": "形容詞",
+     "ja": "害のない",
+     "ex": "It seemed an innocuous question.",
+     "exJa": "それは無害な質問に思えた。",
+     "char": "brown"
+    },
+    {
+     "id": "n246",
+     "w": "insatiable",
+     "pos": "形容詞",
+     "ja": "飽くことのない",
+     "ex": "She has an insatiable curiosity.",
+     "exJa": "彼女は飽くことのない好奇心を持っている。",
+     "char": "mio"
+    },
+    {
+     "id": "n247",
+     "w": "insolent",
+     "pos": "形容詞",
+     "ja": "無礼な",
+     "ex": "The boy was insolent to his teacher.",
+     "exJa": "その少年は先生に無礼だった。",
+     "char": "denim"
+    },
+    {
+     "id": "n248",
+     "w": "intrepid",
+     "pos": "形容詞",
+     "ja": "恐れを知らない",
+     "ex": "The intrepid explorer crossed the desert.",
+     "exJa": "恐れを知らない探検家は砂漠を横断した。",
+     "char": "teal"
+    },
+    {
+     "id": "n249",
+     "w": "intricate",
+     "pos": "形容詞",
+     "ja": "複雑で精巧な",
+     "ex": "The watch has an intricate design.",
+     "exJa": "その時計は精巧な造りだ。",
+     "char": "brown"
+    },
+    {
+     "id": "n250",
+     "w": "introspective",
+     "pos": "形容詞",
+     "ja": "内省的な",
+     "ex": "She is quiet and introspective.",
+     "exJa": "彼女は物静かで内省的だ。",
+     "char": "mio"
+    },
+    {
+     "id": "n251",
+     "w": "inundate",
+     "pos": "動詞",
+     "ja": "殺到する・水浸しにする",
+     "ex": "We were inundated with calls.",
+     "exJa": "私たちには電話が殺到した。",
+     "char": "denim"
+    },
+    {
+     "id": "n252",
+     "w": "irrelevant",
+     "pos": "形容詞",
+     "ja": "無関係な",
+     "ex": "That comment is irrelevant.",
+     "exJa": "そのコメントは的外れだ。",
+     "char": "teal"
+    },
+    {
+     "id": "n253",
+     "w": "irreverent",
+     "pos": "形容詞",
+     "ja": "不敬な・不遜な",
+     "ex": "His irreverent jokes made us laugh.",
+     "exJa": "彼の不遜な冗談に私たちは笑った。",
+     "char": "brown"
+    },
+    {
+     "id": "n254",
+     "w": "jovial",
+     "pos": "形容詞",
+     "ja": "陽気な",
+     "ex": "He is a jovial old man.",
+     "exJa": "彼は陽気な老人だ。",
+     "char": "mio"
+    },
+    {
+     "id": "n255",
+     "w": "lackluster",
+     "pos": "形容詞",
+     "ja": "さえない",
+     "ex": "It was a lackluster performance.",
+     "exJa": "さえない演技だった。",
+     "char": "denim"
+    },
+    {
+     "id": "n256",
+     "w": "lament",
+     "pos": "動詞",
+     "ja": "嘆く",
+     "ex": "She lamented the loss of her pet.",
+     "exJa": "彼女はペットを失って嘆いた。",
+     "char": "teal"
+    },
+    {
+     "id": "n257",
+     "w": "languid",
+     "pos": "形容詞",
+     "ja": "だるそうな",
+     "ex": "We spent a languid afternoon by the pool.",
+     "exJa": "私たちはプールのそばでだらりと午後を過ごした。",
+     "char": "brown"
+    },
+    {
+     "id": "n258",
+     "w": "lenient",
+     "pos": "形容詞",
+     "ja": "寛大な",
+     "ex": "The teacher was lenient with us.",
+     "exJa": "先生は私たちに寛大だった。",
+     "char": "mio"
+    },
+    {
+     "id": "n259",
+     "w": "lethargic",
+     "pos": "形容詞",
+     "ja": "ぼんやりと無気力な",
+     "ex": "I feel lethargic in hot weather.",
+     "exJa": "暑いと体がだるい。",
+     "char": "denim"
+    },
+    {
+     "id": "n260",
+     "w": "lucid",
+     "pos": "形容詞",
+     "ja": "明快な",
+     "ex": "She gave a lucid explanation.",
+     "exJa": "彼女は明快な説明をした。",
+     "char": "teal"
+    },
+    {
+     "id": "n261",
+     "w": "lucrative",
+     "pos": "形容詞",
+     "ja": "もうかる",
+     "ex": "It was a lucrative business.",
+     "exJa": "それはもうかる商売だった。",
+     "char": "brown"
+    },
+    {
+     "id": "n262",
+     "w": "malicious",
+     "pos": "形容詞",
+     "ja": "悪意のある",
+     "ex": "He spread malicious rumors.",
+     "exJa": "彼は悪意のあるうわさを流した。",
+     "char": "mio"
+    },
+    {
+     "id": "n263",
+     "w": "meager",
+     "pos": "形容詞",
+     "ja": "乏しい",
+     "ex": "They lived on a meager income.",
+     "exJa": "彼らはわずかな収入で暮らしていた。",
+     "char": "denim"
+    },
+    {
+     "id": "n264",
+     "w": "mediocre",
+     "pos": "形容詞",
+     "ja": "平凡な",
+     "ex": "The food was mediocre.",
+     "exJa": "料理は平凡だった。",
+     "char": "teal"
+    },
+    {
+     "id": "n265",
+     "w": "melancholy",
+     "pos": "名詞 / 形容詞",
+     "ja": "物悲しさ",
+     "ex": "There was a hint of melancholy in the song.",
+     "exJa": "その歌にはどこか物悲しさがあった。",
+     "char": "brown"
+    },
+    {
+     "id": "n266",
+     "w": "mercurial",
+     "pos": "形容詞",
+     "ja": "気分の変わりやすい",
+     "ex": "He has a mercurial temper.",
+     "exJa": "彼は気分がころころ変わる。",
+     "char": "mio"
+    },
+    {
+     "id": "n267",
+     "w": "modest",
+     "pos": "形容詞",
+     "ja": "控えめな",
+     "ex": "She is modest about her success.",
+     "exJa": "彼女は自分の成功について控えめだ。",
+     "char": "denim"
+    },
+    {
+     "id": "n268",
+     "w": "monotonous",
+     "pos": "形容詞",
+     "ja": "単調な",
+     "ex": "The work was monotonous.",
+     "exJa": "その仕事は単調だった。",
+     "char": "teal"
+    },
+    {
+     "id": "n269",
+     "w": "nostalgic",
+     "pos": "形容詞",
+     "ja": "懐かしい",
+     "ex": "The song made me nostalgic.",
+     "exJa": "その曲を聞いて懐かしくなった。",
+     "char": "brown"
+    },
+    {
+     "id": "n270",
+     "w": "notorious",
+     "pos": "形容詞",
+     "ja": "悪名高い",
+     "ex": "The area is notorious for traffic jams.",
+     "exJa": "その地域は渋滞で悪名高い。",
+     "char": "mio"
+    },
+    {
+     "id": "n271",
+     "w": "oblivious",
+     "pos": "形容詞",
+     "ja": "気づかない",
+     "ex": "He was oblivious to the danger.",
+     "exJa": "彼は危険にまったく気づいていなかった。",
+     "char": "denim"
+    },
+    {
+     "id": "n272",
+     "w": "obscure",
+     "pos": "形容詞",
+     "ja": "無名の・あいまいな",
+     "ex": "He is an obscure poet.",
+     "exJa": "彼は無名の詩人だ。",
+     "char": "teal"
+    },
+    {
+     "id": "n273",
+     "w": "obstinate",
+     "pos": "形容詞",
+     "ja": "頑固な",
+     "ex": "The obstinate boy refused to listen.",
+     "exJa": "その頑固な少年は聞こうとしなかった。",
+     "char": "brown"
+    },
+    {
+     "id": "n274",
+     "w": "opulent",
+     "pos": "形容詞",
+     "ja": "豪華な",
+     "ex": "They stayed in an opulent hotel.",
+     "exJa": "彼らは豪華なホテルに泊まった。",
+     "char": "mio"
+    },
+    {
+     "id": "n275",
+     "w": "ostentatious",
+     "pos": "形容詞",
+     "ja": "見せびらかしの",
+     "ex": "The house is ostentatious.",
+     "exJa": "その家は見せびらかすように豪華だ。",
+     "char": "denim"
+    },
+    {
+     "id": "n276",
+     "w": "pensive",
+     "pos": "形容詞",
+     "ja": "物思いにふける",
+     "ex": "She looked pensive.",
+     "exJa": "彼女は物思いにふけっているようだった。",
+     "char": "teal"
+    },
+    {
+     "id": "n277",
+     "w": "pervasive",
+     "pos": "形容詞",
+     "ja": "行き渡った",
+     "ex": "The smell was pervasive.",
+     "exJa": "においがあたり一面に広がっていた。",
+     "char": "brown"
+    },
+    {
+     "id": "n278",
+     "w": "pessimism",
+     "pos": "名詞",
+     "ja": "悲観",
+     "ex": "His pessimism is hard to bear.",
+     "exJa": "彼の悲観的な態度は耐えがたい。",
+     "char": "mio"
+    },
+    {
+     "id": "n279",
+     "w": "placid",
+     "pos": "形容詞",
+     "ja": "穏やかな",
+     "ex": "The lake was placid.",
+     "exJa": "湖は静かで穏やかだった。",
+     "char": "denim"
+    },
+    {
+     "id": "n280",
+     "w": "plausible",
+     "pos": "形容詞",
+     "ja": "もっともらしい",
+     "ex": "His excuse sounded plausible.",
+     "exJa": "彼の言い訳はもっともらしく聞こえた。",
+     "char": "teal"
+    },
+    {
+     "id": "n281",
+     "w": "poignant",
+     "pos": "形容詞",
+     "ja": "胸を打つ",
+     "ex": "It was a poignant farewell.",
+     "exJa": "それは胸を打つお別れだった。",
+     "char": "brown"
+    },
+    {
+     "id": "n282",
+     "w": "precarious",
+     "pos": "形容詞",
+     "ja": "不安定な",
+     "ex": "The cup was in a precarious position.",
+     "exJa": "カップは今にも落ちそうな位置にあった。",
+     "char": "mio"
+    },
+    {
+     "id": "n283",
+     "w": "prodigy",
+     "pos": "名詞",
+     "ja": "神童",
+     "ex": "The young pianist is a prodigy.",
+     "exJa": "その若いピアニストは神童だ。",
+     "char": "denim"
+    },
+    {
+     "id": "n284",
+     "w": "prolific",
+     "pos": "形容詞",
+     "ja": "多作の",
+     "ex": "She is a prolific writer.",
+     "exJa": "彼女は多作の作家だ。",
+     "char": "teal"
+    },
+    {
+     "id": "n285",
+     "w": "prudent",
+     "pos": "形容詞",
+     "ja": "賢明な",
+     "ex": "It is prudent to save money.",
+     "exJa": "お金を貯めるのは賢明だ。",
+     "char": "brown"
+    },
+    {
+     "id": "n286",
+     "w": "quaint",
+     "pos": "形容詞",
+     "ja": "古風で趣のある",
+     "ex": "We stayed in a quaint village.",
+     "exJa": "私たちは趣のある村に泊まった。",
+     "char": "mio"
+    },
+    {
+     "id": "n287",
+     "w": "rebuke",
+     "pos": "動詞 / 名詞",
+     "ja": "叱る",
+     "ex": "The teacher rebuked him for being late.",
+     "exJa": "先生は遅刻したことで彼を叱った。",
+     "char": "denim"
+    },
+    {
+     "id": "n288",
+     "w": "reclusive",
+     "pos": "形容詞",
+     "ja": "引きこもった",
+     "ex": "The author lived a reclusive life.",
+     "exJa": "その作家は世間から離れて暮らした。",
+     "char": "teal"
+    },
+    {
+     "id": "n289",
+     "w": "reminiscent",
+     "pos": "形容詞",
+     "ja": "思い出させる",
+     "ex": "The smell is reminiscent of my childhood.",
+     "exJa": "そのにおいは子ども時代を思い出させる。",
+     "char": "brown"
+    },
+    {
+     "id": "n290",
+     "w": "reprimand",
+     "pos": "動詞",
+     "ja": "厳しく叱る",
+     "ex": "The boss reprimanded him.",
+     "exJa": "上司は彼を叱責した。",
+     "char": "mio"
+    },
+    {
+     "id": "n291",
+     "w": "reticent",
+     "pos": "形容詞",
+     "ja": "口数の少ない",
+     "ex": "He is reticent about his past.",
+     "exJa": "彼は過去について多くを語らない。",
+     "char": "denim"
+    },
+    {
+     "id": "n292",
+     "w": "reverence",
+     "pos": "名詞",
+     "ja": "畏敬の念",
+     "ex": "They bowed with reverence.",
+     "exJa": "彼らは畏敬の念をもって頭を下げた。",
+     "char": "teal"
+    },
+    {
+     "id": "n293",
+     "w": "rigorous",
+     "pos": "形容詞",
+     "ja": "厳密な",
+     "ex": "The test was rigorous.",
+     "exJa": "その試験は厳しかった。",
+     "char": "brown"
+    },
+    {
+     "id": "n294",
+     "w": "robust",
+     "pos": "形容詞",
+     "ja": "頑丈な",
+     "ex": "She has a robust constitution.",
+     "exJa": "彼女は丈夫な体質だ。",
+     "char": "mio"
+    },
+    {
+     "id": "n295",
+     "w": "sanguine",
+     "pos": "形容詞",
+     "ja": "楽観的な",
+     "ex": "He is sanguine about the future.",
+     "exJa": "彼は将来を楽観している。",
+     "char": "denim"
+    },
+    {
+     "id": "n296",
+     "w": "scrupulous",
+     "pos": "形容詞",
+     "ja": "良心的な",
+     "ex": "He is scrupulous about details.",
+     "exJa": "彼は細部に細心の注意を払う。",
+     "char": "teal"
+    },
+    {
+     "id": "n297",
+     "w": "serene",
+     "pos": "形容詞",
+     "ja": "穏やかな",
+     "ex": "The lake looked serene at dawn.",
+     "exJa": "湖は夜明けに穏やかに見えた。",
+     "char": "brown"
+    },
+    {
+     "id": "n298",
+     "w": "shrewd",
+     "pos": "形容詞",
+     "ja": "賢い・抜け目のない",
+     "ex": "She made a shrewd decision.",
+     "exJa": "彼女は賢明な判断をした。",
+     "char": "mio"
+    },
+    {
+     "id": "n299",
+     "w": "skeptic",
+     "pos": "名詞",
+     "ja": "疑い深い人",
+     "ex": "He is a skeptic by nature.",
+     "exJa": "彼は生まれつき疑い深い。",
+     "char": "denim"
+    },
+    {
+     "id": "n300",
+     "w": "solemn",
+     "pos": "形容詞",
+     "ja": "厳粛な",
+     "ex": "The ceremony was solemn.",
+     "exJa": "式は厳粛だった。",
+     "char": "teal"
+    },
+    {
+     "id": "n301",
+     "w": "sporadic",
+     "pos": "形容詞",
+     "ja": "ときどき起こる",
+     "ex": "There were sporadic showers.",
+     "exJa": "ときどきにわか雨があった。",
+     "char": "brown"
+    },
+    {
+     "id": "n302",
+     "w": "stoic",
+     "pos": "形容詞",
+     "ja": "平然とした",
+     "ex": "He remained stoic in pain.",
+     "exJa": "彼は痛みにも平然としていた。",
+     "char": "mio"
+    },
+    {
+     "id": "n303",
+     "w": "stringent",
+     "pos": "形容詞",
+     "ja": "厳しい",
+     "ex": "The rules are stringent.",
+     "exJa": "規則は厳しい。",
+     "char": "denim"
+    },
+    {
+     "id": "n304",
+     "w": "succinct",
+     "pos": "形容詞",
+     "ja": "簡潔な",
+     "ex": "Please be succinct.",
+     "exJa": "簡潔にお願いします。",
+     "char": "teal"
+    },
+    {
+     "id": "n305",
+     "w": "superficial",
+     "pos": "形容詞",
+     "ja": "表面的な",
+     "ex": "His knowledge is superficial.",
+     "exJa": "彼の知識は表面的だ。",
+     "char": "brown"
+    },
+    {
+     "id": "n306",
+     "w": "superfluous",
+     "pos": "形容詞",
+     "ja": "余計な",
+     "ex": "Delete superfluous words.",
+     "exJa": "余計な言葉を削って。",
+     "char": "mio"
+    },
+    {
+     "id": "n307",
+     "w": "susceptible",
+     "pos": "形容詞",
+     "ja": "影響を受けやすい",
+     "ex": "Children are susceptible to colds.",
+     "exJa": "子どもは風邪をひきやすい。",
+     "char": "denim"
+    },
+    {
+     "id": "n308",
+     "w": "tenacious",
+     "pos": "形容詞",
+     "ja": "粘り強い",
+     "ex": "She is a tenacious fighter.",
+     "exJa": "彼女は粘り強い闘士だ。",
+     "char": "teal"
+    },
+    {
+     "id": "n309",
+     "w": "tentative",
+     "pos": "形容詞",
+     "ja": "仮の",
+     "ex": "We made a tentative plan.",
+     "exJa": "私たちは仮の計画を立てた。",
+     "char": "brown"
+    },
+    {
+     "id": "n310",
+     "w": "tranquil",
+     "pos": "形容詞",
+     "ja": "静かな",
+     "ex": "The village is tranquil.",
+     "exJa": "その村は静かで穏やかだ。",
+     "char": "mio"
+    },
+    {
+     "id": "n311",
+     "w": "treacherous",
+     "pos": "形容詞",
+     "ja": "危険な・裏切りの",
+     "ex": "The road was icy and treacherous.",
+     "exJa": "道は凍って危険だった。",
+     "char": "denim"
+    },
+    {
+     "id": "n312",
+     "w": "turbulent",
+     "pos": "形容詞",
+     "ja": "荒れた",
+     "ex": "It was a turbulent time in history.",
+     "exJa": "それは歴史の激動期だった。",
+     "char": "teal"
+    },
+    {
+     "id": "n313",
+     "w": "unanimous",
+     "pos": "形容詞",
+     "ja": "全員一致の",
+     "ex": "The vote was unanimous.",
+     "exJa": "投票は全会一致だった。",
+     "char": "brown"
+    },
+    {
+     "id": "n314",
+     "w": "unprecedented",
+     "pos": "形容詞",
+     "ja": "前例のない",
+     "ex": "It was an unprecedented event.",
+     "exJa": "それは前例のない出来事だった。",
+     "char": "mio"
+    },
+    {
+     "id": "n315",
+     "w": "vehement",
+     "pos": "形容詞",
+     "ja": "激しい",
+     "ex": "He gave a vehement denial.",
+     "exJa": "彼は激しく否定した。",
+     "char": "denim"
+    },
+    {
+     "id": "n316",
+     "w": "venerable",
+     "pos": "形容詞",
+     "ja": "尊い",
+     "ex": "The venerable temple is a thousand years old.",
+     "exJa": "その由緒ある寺は千年の歴史がある。",
+     "char": "teal"
+    },
+    {
+     "id": "n317",
+     "w": "verbose",
+     "pos": "形容詞",
+     "ja": "くどい",
+     "ex": "His writing is verbose.",
+     "exJa": "彼の文章はくどい。",
+     "char": "brown"
+    },
+    {
+     "id": "n318",
+     "w": "versatile",
+     "pos": "形容詞",
+     "ja": "多才な",
+     "ex": "She is a versatile actor.",
+     "exJa": "彼女は多才な俳優だ。",
+     "char": "mio"
+    },
+    {
+     "id": "n319",
+     "w": "vindicate",
+     "pos": "動詞",
+     "ja": "潔白を証明する",
+     "ex": "The evidence vindicated him.",
+     "exJa": "その証拠が彼の潔白を証明した。",
+     "char": "denim"
+    },
+    {
+     "id": "n320",
+     "w": "vivacious",
+     "pos": "形容詞",
+     "ja": "活発な",
+     "ex": "She is a vivacious girl.",
+     "exJa": "彼女は元気いっぱいの少女だ。",
+     "char": "teal"
+    },
+    {
+     "id": "n321",
+     "w": "volatile",
+     "pos": "形容詞",
+     "ja": "不安定な",
+     "ex": "The market is volatile.",
+     "exJa": "市場は不安定だ。",
+     "char": "brown"
+    },
+    {
+     "id": "n322",
+     "w": "wary",
+     "pos": "形容詞",
+     "ja": "用心深い",
+     "ex": "Be wary of strangers.",
+     "exJa": "知らない人には用心して。",
+     "char": "mio"
+    },
+    {
+     "id": "n323",
+     "w": "whimsical",
+     "pos": "形容詞",
+     "ja": "気まぐれな",
+     "ex": "It was a whimsical idea.",
+     "exJa": "それは気まぐれな思いつきだった。",
+     "char": "denim"
+    },
+    {
+     "id": "n324",
+     "w": "wistful",
+     "pos": "形容詞",
+     "ja": "物欲しげな・切ない",
+     "ex": "She gave a wistful smile.",
+     "exJa": "彼女は切なげにほほえんだ。",
+     "char": "teal"
+    },
+    {
+     "id": "n325",
+     "w": "zealous",
+     "pos": "形容詞",
+     "ja": "熱心な",
+     "ex": "He is a zealous fan.",
+     "exJa": "彼は熱狂的なファンだ。",
+     "char": "brown"
     }
    ]
   }

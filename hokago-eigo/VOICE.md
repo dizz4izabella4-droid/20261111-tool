@@ -26,7 +26,7 @@
 
 未使用の候補（`RESERVED`）：adultF1 ＝ af_heart、adultF2 ＝ af_bella。
 
-現在は 1386 文（mio 475、girlB 222、girlC 220、you 216、brown 196、sora 57）。
+現在は 5410 文（mio 1479、girlB 1228、girlC 1228、brown 1202、you 216、sora 57）。単語クエストの語彙（高校2047語・ネイティブ325語）の声を含む。
 
 ## 3. 準備（1回だけ）
 

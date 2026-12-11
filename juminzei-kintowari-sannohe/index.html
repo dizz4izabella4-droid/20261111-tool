@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三戸町・令和8年度 均等割の非課税ライン 教材</title>
+<style>
+:root{--ink:#1b1b1b;--sub:#555;--bg:#fff;--line:#222;--soft:#f3f3f3;--acc:#0b5cad;--err:#8a1c1c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+header{position:sticky;top:0;background:#fff;border-bottom:2px solid var(--line);padding:6px 10px;display:flex;gap:8px;align-items:center;z-index:2}
+header h1{font-size:15px;margin:0;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pg{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;flex:0 0 auto}
+main{max-width:680px;margin:0 auto;padding:12px}
+section[hidden]{display:none}
+h2{font-size:20px;margin:6px 0 10px}
+h3{font-size:16px;margin:12px 0 6px}
+button,select,input{font:inherit}
+button{min-height:44px;min-width:44px;padding:6px 12px;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{background:var(--line);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible,h2:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.t{background:var(--soft);border-left:6px solid var(--line);padding:8px 10px;border-radius:6px;margin:8px 0}
+.lb{display:inline-block;font-size:12px;font-weight:700;padding:0 6px;border:2px solid var(--line);border-radius:4px;margin-right:6px;background:#fff}
+.flow{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0 4px;font-size:13px;font-weight:700}
+.flow span{padding:2px 8px;border:2px solid #999;border-radius:12px;color:var(--sub)}
+.flow span.on{border-color:var(--line);color:var(--ink);background:var(--soft)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border:2px solid var(--line);border-radius:8px;margin:6px 0;flex-wrap:wrap}
+.row>span:first-child{flex:1 1 9em;min-width:0}
+.row.lock{border:2px dashed #888;color:var(--sub)}
+.row .fx{font-size:12px;font-weight:700;border:1px solid #888;border-radius:4px;padding:0 4px}
+.row[data-step].wait{opacity:.25}
+.v{font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tag{font-size:12px;font-weight:700;min-width:5.5em;text-align:right}
+.fl{animation:fl .6s}
+@keyframes fl{0%{transform:translateY(-6px);outline:4px solid var(--acc)}100%{transform:none;outline:0}}
+.res{font-size:18px;font-weight:700;padding:10px;border-radius:8px;margin:8px 0;text-align:center;min-height:1em}
+.res:empty{display:none}
+.ok{border:4px solid var(--line)}
+.ng{border:4px double var(--line);background:repeating-linear-gradient(45deg,#fff,#fff 6px,#eee 6px,#eee 12px)}
+.na{border:2px dotted var(--line)}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.btns button{flex:1 1 auto}
+.pred{border:2px solid var(--line);border-radius:8px;padding:8px;margin:8px 0}
+.pred p{margin:0 0 4px;font-weight:700}
+.pv{margin:4px 0 0;font-size:14px}
+.sc{position:relative;height:70px;margin:30px 8px 40px;border-bottom:3px solid var(--line)}
+.sc .ln,.sc .mk{position:absolute;bottom:0;transition:left .5s}
+.sc .ln{top:0;border-left:3px dashed var(--line)}
+.sc .ln span{position:absolute;top:-26px;left:0;transform:translateX(-50%);font-size:12px;font-weight:700;white-space:nowrap;background:#fff;padding:0 2px}
+.sc .mk{height:44px;border-left:5px solid var(--acc)}
+.sc .mk[hidden]{display:none}
+.sc .mk span{position:absolute;top:50px;left:0;transform:translateX(-50%);font-size:12px;white-space:nowrap;background:#fff;padding:0 2px;color:var(--acc);font-weight:700}
+.sc .tk{position:absolute;top:74px;font-size:11px;color:var(--sub)}
+.zw{border:2px solid var(--acc);border-radius:8px;padding:6px;margin:8px 0}
+.zw p{margin:0 0 4px;font-size:13px;font-weight:700}
+.zg{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px;font-size:10px;text-align:center;font-variant-numeric:tabular-nums}
+.zg div{border:1px solid #999;padding:2px 0;overflow:hidden}
+.zg .zl{border:2px dashed var(--line);font-weight:700}
+.zg .zm{background:var(--acc);color:#fff;font-weight:700}
+.ppl{display:flex;gap:4px;min-height:40px;align-items:flex-end;flex-wrap:wrap}
+.ppl svg{width:28px;height:36px;transition:transform .4s}
+.card-err{border:3px solid var(--err);border-radius:8px;padding:8px 10px;margin:12px 0;background:repeating-linear-gradient(135deg,#fff,#fff 8px,#fbeaea 8px,#fbeaea 16px)}
+.card-err h3{color:var(--err);margin-top:0}
+.card-err .lb{border-color:var(--err);color:var(--err)}
+.cmp{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:4px;font-size:13px}
+.cmp div{padding:6px 4px;border:1px solid #999;overflow-wrap:anywhere}
+.cmp .h{font-weight:700;background:var(--soft)}
+.cmp .d{border:3px solid var(--line);font-weight:700}
+.cmp .e{color:var(--sub)}
+nav{display:flex;justify-content:space-between;gap:8px;margin:16px 0 40px}
+nav button{flex:1 1 0}
+details{border:2px solid var(--line);border-radius:8px;padding:8px;margin:8px 0}
+summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+small,.note{color:var(--sub);font-size:13px}
+a{color:var(--acc);overflow-wrap:anywhere}
+ul{padding-left:1.2em}
+li{margin:4px 0}
+dl{margin:8px 0}
+dt{font-weight:700;margin-top:6px}
+dd{margin:0 0 4px 1em}
+label{display:block;margin-top:8px;font-weight:700;font-size:14px}
+input[type=range]{width:100%;height:44px}
+input[type=number]{width:100%;min-height:44px;padding:8px;border:2px solid var(--line);border-radius:8px}
+.pend{border:2px dotted var(--line);padding:4px 8px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+body.rm *{transition:none!important;animation:none!important}
+</style>
+</head>
+<body>
+<header>
+<h1>三戸町・令和8年度 均等割の線【教材】</h1>
+<span id="pg">1/8</span>
+</header>
+<main>
+
+<section id="s0" aria-labelledby="h0">
+<h2 id="h0">はじめに</h2>
+<p><b>令和8年度</b>の住民税は、<b>令和7年1月〜12月</b>の所得で決まります。</p>
+<h3>この教材で使う言葉は3つです</h3>
+<dl>
+<dt>均等割(きんとうわり)</dt>
+<dd>住民税のうち、所得の多い少ないに関係なく、決まった額がかかる部分です。</dd>
+<dt>所得(しょとく)</dt>
+<dd>収入(もらったお金)から、決まった額を引いた後の金額です。収入と所得は同じではありません。</dd>
+<dt>線(せん)</dt>
+<dd>「所得がこの金額以下なら均等割がかからない」という境目の金額です。線以下のとき、この教材では<b>「基準内」</b>と表示します。線を超えたときは<b>「超過」</b>と表示します。</dd>
+</dl>
+<p>この教材は<b>しくみを学ぶためのもの</b>です。<b>あなたの税額を判定するツールではありません。</b></p>
+<p class="note">数字はすべて架空です。どの画面も「実演を見る」→「予想する」→「1つだけ変える」の順に進みます。画面の移動は下の「次へ」ボタン、またはキーボードの←→でできます。</p>
+<details id="set0"><summary>設定(動きを減らす)</summary>
+<p class="note">端末の「視差効果を減らす」設定がオンのときは、自動で動きを減らします。ここで切り替えることもできます。</p>
+<button id="rmb" type="button" aria-pressed="false">動きを減らす</button>
+</details>
+</section>
+
+<section id="s1" hidden aria-labelledby="h1s">
+<h2 id="h1s">① 1人暮らし・線ちょうど</h2>
+<div class="flow" aria-hidden="true"><span data-f="1">実演</span><span data-f="2">予想</span><span data-f="3">1つ変える</span></div>
+<p class="t"><span class="lb">講師</span>給与収入1,030,000円から650,000円を引くと、所得は380,000円です。1人暮らしの線も380,000円です。<b>「以下」には同じ額も入る</b>ので、基準内になります。</p>
+<button id="d1" type="button">実演を見る(1/4)</button>
+<div class="row" data-step="1"><span>給与収入</span><span class="v" id="a1">-</span><span class="tag" id="a1t"></span></div>
+<div class="row" data-step="2"><span>所得(給与収入 − 650,000円)</span><span class="v" id="b1">-</span><span class="tag" id="b1t"></span></div>
+<div class="row lock" data-step="3"><span>線(1人暮らし)</span><span class="v">380,000円</span><span class="fx">固定</span></div>
+<div class="row" data-step="4"><span>線との差</span><span class="v" id="c1">-</span><span class="tag" id="c1t"></span></div>
+<p class="vh" id="sc1d">図:左端が0円、右端が760,000円の目盛りに、線と所得の位置を示します。</p>
+<div class="sc" id="sc1" aria-hidden="true"></div>
+<div class="zw" aria-hidden="true"><p>拡大窓:線のまわり±5円</p><div class="zg" id="zw1"></div></div>
+<p class="vh" id="zw1d"></p>
+<div class="pred" role="group" aria-labelledby="pq1"><p id="pq1">予想:給与収入が1円増えて1,030,001円になったら?</p>
+<div class="btns"><button type="button" data-p1="ok">基準内のまま</button><button type="button" data-p1="ng">超過になる</button></div>
+<p class="pv" id="pv1" aria-live="polite"></p></div>
+<div class="res" id="r1" aria-live="polite"></div>
+<p><b>変えるのは1つだけ:</b>給与収入</p>
+<div class="btns" role="group" aria-label="給与収入を選ぶ"><button type="button" data-x1="1029999">1,029,999円にする</button><button type="button" data-x1="1030000">1,030,000円にする</button><button type="button" data-x1="1030001">1,030,001円にする</button></div>
+</section>
+
+<section id="s2" hidden aria-labelledby="h2s">
+<h2 id="h2s">② 収入と所得はちがう</h2>
+<div class="flow" aria-hidden="true"><span data-f="1">実演</span><span data-f="2">予想</span><span data-f="3">1つ変える</span></div>
+<p class="t"><span class="lb">講師</span>給与は、まず<b>650,000円の門</b>を通ります。門を通った後の金額(所得)を線と比べます。</p>
+<button id="d2" type="button">実演を見る(1/3)</button>
+<div class="row" data-step="1"><span>給与収入</span><span class="v" id="a2">-</span><span class="tag" id="a2t"></span></div>
+<div class="row lock" data-step="2"><span>門(給与所得控除)</span><span class="v">−650,000円</span><span class="fx">固定</span></div>
+<div class="row" data-step="3"><span>所得</span><span class="v" id="b2">-</span><span class="tag" id="b2t"></span></div>
+<div class="row lock"><span>線(1人暮らし)</span><span class="v">380,000円</span><span class="fx">固定</span></div>
+<p class="vh">図:左端が0円、右端が1,300,000円の目盛りに、線と所得の位置を示します。対象外のときは所得の印を出しません。</p>
+<div class="sc" id="sc2" aria-hidden="true"></div>
+<div class="pred" role="group" aria-labelledby="pq2"><p id="pq2">予想:給与収入が650,000円のとき、所得はいくら?</p>
+<div class="btns"><button type="button" data-p2="0">0円</button><button type="button" data-p2="650000">650,000円</button></div>
+<p class="pv" id="pv2" aria-live="polite"></p></div>
+<div class="res" id="r2" aria-live="polite"></div>
+<p><b>変えるのは1つだけ:</b>給与収入</p>
+<label for="i2r">スライダー(1,000円刻み)</label><input id="i2r" type="range" min="0" max="1899000" step="1000" value="1030000">
+<label for="i2n">数字で入力(1円単位)</label><input id="i2n" type="number" min="0" max="2500000" step="1" value="1030000" inputmode="numeric">
+<p class="note">給与収入が651,000円未満のとき、所得は0円です。この教材で計算できる給与収入は0〜1,899,999円です。1,900,000円以上は「対象外」と表示します。</p>
+</section>
+
+<section id="s3" hidden aria-labelledby="h3s">
+<h2 id="h3s">③ 人数がふえると線が動く</h2>
+<div class="flow" aria-hidden="true"><span data-f="1">実演</span><span data-f="2">予想</span><span data-f="3">1つ変える</span></div>
+<p class="t"><span class="lb">講師</span>所得820,000円は、1人暮らしの線(380,000円)を<b>超えます</b>。配偶者を1人数えると線が828,000円に上がり、<b>基準内</b>になります。</p>
+<button id="d3" type="button">実演を見る(1人追加する)</button>
+<div class="row lock"><span>本人の所得</span><span class="v">820,000円</span><span class="fx">固定</span></div>
+<p class="vh" id="pp3d"></p>
+<div class="ppl" id="pp3" aria-hidden="true"></div>
+<div class="row"><span>280,000円 ×(本人+<span id="n3">0</span>人)</span><span class="v" id="x3">-</span><span class="tag" id="x3t"></span></div>
+<div class="row lock"><span>いつも足す額</span><span class="v">+100,000円</span><span class="fx">固定</span></div>
+<div class="row"><span>数える人が1人以上なら足す額</span><span class="v" id="y3">-</span><span class="tag" id="y3t"></span></div>
+<div class="row"><span>線</span><span class="v" id="l3">-</span><span class="tag" id="l3t"></span></div>
+<p class="vh">図:左端が0円、右端が1,200,000円の目盛りに、線と本人の所得の位置を示します。</p>
+<div class="sc" id="sc3" aria-hidden="true"></div>
+<div class="pred" role="group" aria-labelledby="pq3"><p id="pq3">予想:2人数えると、線はいくら?</p>
+<div class="btns"><button type="button" data-p3="1108000">1,108,000円</button><button type="button" data-p3="1276000">1,276,000円</button></div>
+<p class="pv" id="pv3" aria-live="polite"></p></div>
+<div class="res" id="r3" aria-live="polite"></div>
+<p><b>変えるのは1つだけ:</b>数える人数</p>
+<div class="btns" role="group" aria-label="数える人数"><button type="button" data-n="0">0人(線380,000円)</button><button type="button" data-n="1">1人(線828,000円)</button><button type="button" data-n="2">2人(線1,108,000円)</button></div>
+</section>
+
+<section id="s4" hidden aria-labelledby="h4s">
+<h2 id="h4s">④ だれを数える?</h2>
+<div class="flow" aria-hidden="true"><span data-f="1">実演</span><span data-f="2">予想</span><span data-f="3">1つ変える</span></div>
+<p class="t"><span class="lb">講師</span>本人の所得は820,000円のまま固定です。家族を1人数えるかどうかで、結果が逆になります。まず配偶者の例を見ます。</p>
+<button id="d4" type="button">実演を見る(配偶者の例)</button>
+<div class="btns" role="group" aria-label="例を選ぶ" id="pk4"><button type="button" data-k="0">配偶者の給与</button><button type="button" data-k="1">20歳の子の所得</button></div>
+<div class="row lock"><span>本人の所得</span><span class="v">820,000円</span><span class="fx">固定</span></div>
+<div class="row"><span id="k4">-</span><span class="v" id="c4">-</span><span class="tag" id="c4t"></span></div>
+<div class="row"><span>数える?</span><span class="v" id="q4">-</span><span class="tag" id="q4t"></span></div>
+<p id="w4" class="note" aria-live="polite"></p>
+<div class="row"><span>線</span><span class="v" id="l4">-</span><span class="tag" id="l4t"></span></div>
+<div class="pred" role="group" aria-labelledby="pq4"><p id="pq4">予想:配偶者の所得が580,001円になったら、数える?</p>
+<div class="btns"><button type="button" data-p4="1">数える</button><button type="button" data-p4="0">数えない</button></div>
+<p class="pv" id="pv4" aria-live="polite"></p></div>
+<div class="res" id="r4" aria-live="polite"></div>
+<p><b>変えるのは1つだけ:</b></p>
+<div class="btns" role="group" aria-label="条件を選ぶ" id="op4"><button type="button" id="o4a" data-s="0">-</button><button type="button" id="o4b" data-s="1">-</button></div>
+<div class="row lock"><span>社会保険の扶養</span><span class="v">別の制度・この判定では見ない</span></div>
+<div class="row lock"><span>別居の家族・生計を一にするか</span><span class="v">本教材では判定しない</span></div>
+<p class="note">年齢などは令和7年12月31日の時点で見ます。</p>
+<div class="card-err" role="note" aria-labelledby="e4h">
+<h3 id="e4h"><span class="lb">誤り例</span>15歳の子を数え忘れる</h3>
+<p>16歳未満の子(所得0円)は扶養控除の対象ではありませんが、<b>この線の人数には入ります</b>。外してしまうと、線が実際より低く見えます。</p>
+<div class="row"><span>誤り:数えない</span><span class="v">線380,000円 → 超過に見える</span></div>
+<div class="row"><span>正しい:1人数える</span><span class="v">線828,000円 → 基準内</span></div>
+</div>
+</section>
+
+<section id="s5" hidden aria-labelledby="h5s">
+<h2 id="h5s">⑤ 年金と年齢</h2>
+<div class="flow" aria-hidden="true"><span data-f="1">実演</span><span data-f="2">予想</span><span data-f="3">1つ変える</span></div>
+<p class="t"><span class="lb">講師</span>同じ年金1,480,000円でも、<b>65歳以上なら門は1,100,000円</b>なので、所得は380,000円で基準内です。65歳未満は別の式になり、所得は835,000円で超過です。</p>
+<button id="d5" type="button">実演を見る(1/3)</button>
+<div class="row lock"><span>公的年金の収入</span><span class="v">1,480,000円</span><span class="fx">固定</span></div>
+<div class="row" data-step="1"><span>計算1</span><span class="v" id="f5a">-</span><span class="tag" id="f5at"></span></div>
+<div class="row" data-step="2"><span>計算2</span><span class="v" id="f5b">-</span><span class="tag" id="f5bt"></span></div>
+<div class="row" data-step="3"><span>所得</span><span class="v" id="b5">-</span><span class="tag" id="b5t"></span></div>
+<div class="row lock"><span>線(1人暮らし)</span><span class="v">380,000円</span><span class="fx">固定</span></div>
+<p class="vh">図:左端が0円、右端が1,000,000円の目盛りに、線と所得の位置を示します。</p>
+<div class="sc" id="sc5" aria-hidden="true"></div>
+<div class="pred" role="group" aria-labelledby="pq5"><p id="pq5">予想:65歳未満にすると結果は?</p>
+<div class="btns"><button type="button" data-p5="ok">基準内のまま</button><button type="button" data-p5="ng">超過になる</button></div>
+<p class="pv" id="pv5" aria-live="polite"></p></div>
+<div class="res" id="r5" aria-live="polite"></div>
+<p><b>変えるのは1つだけ:</b>年齢</p>
+<div class="btns" role="group" aria-label="令和7年12月31日の年齢"><button type="button" data-a="1">令和7年12月31日に65歳以上</button><button type="button" data-a="0">令和7年12月31日に65歳未満</button></div>
+<p class="note">65歳以上=昭和36年1月1日以前に生まれた人。</p>
+<p class="note">65歳未満で年金収入が600,000円以下のとき、所得は0円です。</p>
+<details><summary>もう一歩:65歳未満の1円の境目</summary>
+<p>計算は3行です。1行目:収入×0.75 → 2行目:1円未満を切り捨てる → 3行目:275,000円を引く。</p>
+<h3>配偶者1人(線828,000円)</h3>
+<div class="btns" id="q5b"><button type="button" data-x="1470666" data-l="828000">1,470,666円</button><button type="button" data-x="1470667" data-l="828000">1,470,667円</button><button type="button" data-x="1470668" data-l="828000">1,470,668円</button></div>
+<h3>2人数える(線1,108,000円)</h3>
+<div class="btns" id="q5c"><button type="button" data-x="1843999" data-l="1108000">1,843,999円</button><button type="button" data-x="1844000" data-l="1108000">1,844,000円</button><button type="button" data-x="1844001" data-l="1108000">1,844,001円</button><button type="button" data-x="1844002" data-l="1108000">1,844,002円</button></div>
+<div class="row"><span>1行目:収入×0.75</span><span class="v" id="g5a">-</span></div>
+<div class="row"><span>2行目:1円未満を切り捨てる</span><span class="v" id="g5b">-</span></div>
+<div class="row"><span>3行目:−275,000円(所得)</span><span class="v" id="g5c">-</span></div>
+<div class="res" id="r5b" aria-live="polite"></div>
+<p class="note">切り捨てがあるので、ちがう収入でも同じ所得になることがあります(例:1,844,000円と1,844,001円は、どちらも所得1,108,000円)。</p>
+</details>
+</section>
+
+<section id="s6" hidden aria-labelledby="h6s">
+<h2 id="h6s">⑥ 1つだけ変えて比べる</h2>
+<div class="flow" aria-hidden="true"><span data-f="2">予想</span><span data-f="3">1つ変える</span></div>
+<p class="t"><span class="lb">講師</span>本人の条件は何も変わりません。配偶者の給与が<b>1円</b>増えると、数える人数が減って線が下がり、超過になります。</p>
+<div class="pred" role="group" aria-labelledby="pq6"><p id="pq6">予想:配偶者の給与が1,230,001円になると、本人の結果は?</p>
+<div class="btns"><button type="button" data-p6="ok">基準内のまま</button><button type="button" data-p6="ng">超過になる</button></div>
+<p class="pv" id="pv6" aria-live="polite"></p></div>
+<p class="vh" id="cp6s" aria-live="polite"></p>
+<div class="cmp" id="cp6" aria-hidden="true"></div>
+<p><b>変えるのは1つだけ:</b></p>
+<button id="tg6" type="button">配偶者の給与を1,230,001円にする</button>
+<p class="note">太い枠で「変わった」と書いてある行が、変わった項目です。「固定」と書いてある行は、前と同じです。</p>
+</section>
+
+<section id="s7" hidden aria-labelledby="h7s">
+<h2 id="h7s">⑦ 根拠と、この教材で扱わないこと</h2>
+<details open><summary>確定した式(三戸町・令和8年度)</summary>
+<p>合計所得金額 ≦ 280,000円×(本人+数える人数)+100,000円(数える人が1人以上なら、さらに+168,000円)→ 本教材では「基準内」と表示</p>
+<p class="note">線:0人=380,000円/1人=828,000円/2人=1,108,000円/3人=1,388,000円</p>
+<p class="note">給与:収入651,000円未満は0円。651,000〜1,899,999円は「収入−650,000円」。<br>年金(65歳以上=昭和36年1月1日以前に生まれた人・収入3,300,000円未満):「収入−1,100,000円」(0円より下にはならない)。<br>年金(65歳未満):収入600,000円以下は0円。1,300,000円未満は「収入−600,000円」。1,300,000〜4,099,999円は「収入×0.75(1円未満切り捨て)−275,000円」。<br>どれも、ほかの所得がない場合です。</p>
+</details>
+<details><summary>出典(一次資料・15件)</summary>
+<p class="note">リンク先はインターネットにつながっているときだけ開けます。教材の画面は通信なしで動きます。</p>
+<ul>
+<li><a href="https://www.town.sannohe.aomori.jp/section/reiki_int/reiki_honbun/c059RG00000134.html">三戸町町税条例(第13条第2項)</a></li>
+<li><a href="https://www.town.sannohe.aomori.jp/material/files/group/13/524kaikaigiroku.pdf">第524回三戸町議会定例会 会議録PDF(印刷80〜81ページ/PDF84〜85枚・報告第4号:3月31日の専決処分を承認した記録。均等割の式の根拠ではありません)</a></li>
+<li><a href="https://www.town.sannohe.aomori.jp/soshiki/zeimu/3/967.html">三戸町 個人町民税・県民税の概要(3. 課税されない人)</a></li>
+<li><a href="https://www.town.sannohe.aomori.jp/soshiki/zeimu/3/choumineizeiseikaisei/5780.html">三戸町 令和8年度税制改正</a></li>
+<li><a href="https://laws.e-gov.go.jp/api/2/law_data/325AC0000000226?elm=Article_292">地方税法 第292条</a></li>
+<li><a href="https://laws.e-gov.go.jp/api/2/law_data/325AC0000000226?elm=Article_295">地方税法 第295条</a></li>
+<li><a href="https://laws.e-gov.go.jp/api/2/law_data/325AC0000000226?elm=Article_314_2">地方税法 第314条の2</a></li>
+<li><a href="https://laws.e-gov.go.jp/api/2/law_data/325CO0000000245?elm=Article_47_3">地方税法施行令 第47条の3</a></li>
+<li><a href="https://laws.e-gov.go.jp/law/329M50000002023">地方税法施行規則</a></li>
+<li><a href="https://www.soumu.go.jp/main_content/001002521.pdf">総務省 令和7年度改正の概要</a></li>
+<li><a href="https://www.soumu.go.jp/main_content/001004707.pdf">総務省 改正通知</a></li>
+<li><a href="https://www.nta.go.jp/publication/pamph/gensen/nencho2025/pdf/205.pdf#page=1">国税庁 合計所得金額の計算(令和7年分・1ページ)</a></li>
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/03/order2/3-2_07.htm">国税庁 確定申告の手引き 手順2(Step3・年金の1円未満切り捨て)</a></li>
+<li><a href="https://www.nta.go.jp/taxes/tetsuzuki/shinsei/annai/gensen/pdf/2025bun_09.pdf">国税庁 令和7年分 公的年金等の受給者の扶養親族等申告書(年齢の判定日)</a></li>
+<li><a href="https://www.mhlw.go.jp/web/t_doc?dataId=82051000&amp;dataType=0">厚生労働省 生活保護法による保護の基準(級地)</a></li>
+</ul>
+</details>
+<details><summary>この教材で扱わないこと・差があること</summary><ul>
+<li>級地によって線がちがいます。ほかの自治体の値は、ここでは扱いません。</li>
+<li>年度によってちがいます。令和7年度以前(=令和6年分以前の所得)は、給与の門が550,000円、扶養の所得要件が480,000円でした。</li>
+<li>判定しないもの:障害者・未成年者・寡婦・ひとり親の非課税、生活扶助、所得割の非課税、給与と年金の両方がある場合、ほかの所得がある場合、別居の家族・生計を一にするか、社会保険の扶養(別の制度)、事業専従者(青色・白色とも)、所得580,000円を超える子に関するほかの控除</li>
+<li>迷ったときは、三戸町の税務担当にご確認ください。</li></ul></details>
+</section>
+
+<nav><button id="pv" type="button">← 前へ</button><button id="nx" type="button">次へ →</button></nav>
+</main>
+<script>
+'use strict';
+/* ===== 2A:共通部分(DOM参照・表示ヘルパー・講師実演・章遷移・減速制御) ===== */
+const $=i=>document.getElementById(i);
+const $$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const f=n=>n.toLocaleString('ja-JP')+'円';
+const S=$$('main>section');
+let cur=0;
+
+/* ---- 減速制御(端末設定を読み込み後も監視・手動切替も可) ---- */
+const mq=matchMedia('(prefers-reduced-motion: reduce)');
+let rmU=null;
+const rmOn=()=>rmU===null?mq.matches:rmU;
+function setRM(){
+  const v=rmOn(),b=$('rmb');
+  document.body.classList.toggle('rm',v);
+  b.setAttribute('aria-pressed',String(v));
+}
+$('rmb').addEventListener('click',()=>{rmU=!rmOn();setRM()});
+const onMq=()=>{rmU=null;setRM()};
+if(mq.addEventListener)mq.addEventListener('change',onMq);else if(mq.addListener)mq.addListener(onMq);
+
+/* ---- 表示ヘルパー ---- */
+function fl(e){if(rmOn()||!e)return;e.classList.remove('fl');void e.offsetWidth;e.classList.add('fl')}
+function put(id,v){
+  const e=$(id);if(!e)return false;
+  const o=e.textContent,c=o!=='-'&&o!==''&&o!==v;
+  e.textContent=v;
+  const t=$(id+'t');if(t)t.textContent=c?'変わった':'';
+  if(c)fl(e);
+  return c;
+}
+function clr(id){const e=$(id);if(e)e.textContent='-';const t=$(id+'t');if(t)t.textContent=''}
+function res(id,txt,cls){const e=$(id);if(!e)return;e.textContent=txt||'';e.className='res'+(cls?' '+cls:'')}
+function press(nodes,on){nodes.forEach(b=>b.setAttribute('aria-pressed',String(!!on(b))))}
+function sc(id,max,i,l,lab){
+  const e=$(id);if(!e)return;
+  if(!e.firstChild)e.innerHTML='<div class="ln"><span></span></div><div class="mk"><span>所得</span></div><span class="tk" style="left:0">0</span><span class="tk" style="right:0">'+f(max)+'</span>';
+  const p=v=>Math.min(100,Math.max(0,v/max*100))+'%';
+  e.querySelector('.ln').style.left=p(l);
+  e.querySelector('.ln span').textContent=lab+' '+f(l);
+  const m=e.querySelector('.mk');
+  if(i===null){m.hidden=true}else{m.hidden=false;m.style.left=p(i)}
+}
+
+/* ---- 流れ表示(実演→予想→1つ変える) ---- */
+function setF(n,k){
+  $$('.flow [data-f]',S[n]).forEach(s=>{
+    const on=+s.dataset.f===k;s.classList.toggle('on',on);
+    if(on)s.setAttribute('aria-current','step');else s.removeAttribute('aria-current');
+  });
+}
+
+/* ---- 講師実演(段階表示・最後はリセット) ---- */
+const DM={};
+function demo(n,max,label,onStep){
+  DM[n]={s:0,max:max,label:label,on:onStep||function(){}};
+  $('d'+n).addEventListener('click',()=>stepDemo(n));
+  paintDemo(n);
+}
+function stepDemo(n){
+  const d=DM[n];if(!d)return;
+  d.s=d.s>=d.max?0:d.s+1;
+  paintDemo(n);d.on(d.s);
+}
+function demoReset(n){const d=DM[n];if(!d)return;d.s=0;paintDemo(n);d.on(0)}
+function paintDemo(n){
+  const d=DM[n],b=$('d'+n);
+  $$('[data-step]',S[n]).forEach(r=>r.classList.toggle('wait',+r.dataset.step>d.s));
+  if(d.s>=d.max){b.textContent='もう一度見る(リセット)';setF(n,2)}
+  else{b.textContent=d.max>1?'実演を見る('+(d.s+1)+'/'+d.max+')':d.label;setF(n,1)}
+}
+
+/* ---- 予想ボタン(押した答えを記録し、結果は2Bで判定) ---- */
+function pred(n,attr,judge){
+  const bs=$$('[data-'+attr+']',S[n]);
+  bs.forEach(b=>b.addEventListener('click',()=>{
+    press(bs,x=>x===b);
+    $('pv'+n).textContent=judge(b.dataset[attr.replace(/-(\w)/g,(m,c)=>c.toUpperCase())]);
+    setF(n,3);
+  }));
+}
+
+/* ---- 章遷移・キーボード ---- */
+function go(i){
+  cur=Math.max(0,Math.min(S.length-1,i));
+  S.forEach((s,j)=>{s.hidden=j!==cur});
+  $('pg').textContent=(cur+1)+'/'+S.length;
+  $('pv').disabled=cur===0;
+  $('nx').disabled=cur===S.length-1;
+  const h=S[cur].querySelector('h2');
+  if(h){h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true})}catch(e){h.focus()}}
+  window.scrollTo({top:0,behavior:rmOn()?'auto':'smooth'});
+}
+$('pv').addEventListener('click',()=>go(cur-1));
+$('nx').addEventListener('click',()=>go(cur+1));
+addEventListener('keydown',e=>{
+  const a=document.activeElement;
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  if(a&&(/INPUT|SELECT|TEXTAREA/.test(a.tagName)||a.isContentEditable))return;
+  if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}
+  else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}
+});
+/* ===== ここまで2A。2Bへ続く(scriptはまだ閉じない) ===== */
+/* ===== 2B前半:計算関数と画面s1・s2・s3 ===== */
+/* ---- 計算(監査Aの確定値) ---- */
+const W=x=>(x<0||x>1899999)?null:(x<651000?0:x-650000);
+const P=(x,o)=>{
+  if(x<0)return null;
+  if(o)return x>=3300000?null:Math.max(0,x-1100000);
+  if(x>=4100000)return null;
+  if(x<=600000)return 0;
+  if(x<1300000)return x-600000;
+  return Math.floor(x*3/4)-275000;
+};
+const L=n=>280000*(n+1)+100000+(n>0?168000:0);
+const J=(i,l)=>i===null?['本教材の対象外(範囲外の入力)','na']
+  :(i<=l?['基準内(線以下)','ok']:['超過(線を超える)','ng']);
+window.KT={W,P,L,J};
+
+/* ---- s1:1人暮らし・線ちょうど ---- */
+const L1=380000;let x1=1030000;
+function zw1(i){
+  let h='';
+  for(let k=-5;k<=5;k++){
+    const v=L1+k,c=v===i?'zm':(k===0?'zl':'');
+    h+='<div class="'+c+'">'+(k>0?'+'+k:k)+'</div>';
+  }
+  $('zw1').innerHTML=h;
+  const d=i-L1;
+  $('zw1d').textContent='拡大窓:所得は線より'+(d===0?'差0円でちょうど同じです。':(d<0?(-d)+'円少ないです。':d+'円多いです。'));
+}
+function u1(){
+  const i=W(x1),d=i-L1;
+  put('a1',f(x1));put('b1',f(i));
+  put('c1',d===0?'同額(0円)':d<0?'線より'+f(-d)+'少ない':'線より'+f(d)+'多い');
+  sc('sc1',760000,i,L1,'線');zw1(i);
+  const r=J(i,L1);res('r1',r[0],r[1]);
+  press($$('[data-x1]',S[1]),b=>+b.dataset.x1===x1);
+}
+function i1(){
+  demo(1,4,'実演を見る',()=>{});
+  pred(1,'p1',v=>v==='ng'
+    ?'正解です。所得が380,001円になり、線を1円超えます。'
+    :'ちがいます。所得が380,001円になり、線を1円超えるので超過です。');
+  $$('[data-x1]',S[1]).forEach(b=>b.addEventListener('click',()=>{x1=+b.dataset.x1;u1();setF(1,3)}));
+}
+
+/* ---- s2:収入と所得 ---- */
+const i2r=$('i2r'),i2n=$('i2n');
+function u2(v){
+  const x=Math.round(Number(v));
+  if(v===''||!isFinite(x))return;
+  const i=W(x);
+  put('a2',f(x));put('b2',i===null?'対象外':f(i));
+  sc('sc2',1300000,i,380000,'線');
+  const r=J(i,380000);res('r2',r[0],r[1]);
+}
+function i2(){
+  demo(2,3,'実演を見る',()=>{});
+  pred(2,'p2',v=>v==='0'
+    ?'正解です。651,000円未満なので所得は0円です。'
+    :'ちがいます。651,000円未満なので所得は0円です。');
+  i2r.addEventListener('input',()=>{i2n.value=i2r.value;u2(i2r.value);setF(2,3)});
+  i2n.addEventListener('input',()=>{
+    const v=i2n.value;if(v==='')return;
+    const x=Math.round(Number(v));if(!isFinite(x))return;
+    i2r.value=String(Math.min(1899000,Math.max(0,Math.round(x/1000)*1000)));
+    u2(v);setF(2,3);
+  });
+}
+
+/* ---- s3:人数と線 ---- */
+const MAN='<svg viewBox="0 0 28 36" aria-hidden="true" focusable="false"><circle cx="14" cy="8" r="6" fill="none" stroke="#222" stroke-width="2"/><path d="M3 35v-9a11 11 0 0 1 22 0v9z" fill="none" stroke="#222" stroke-width="2"/></svg>';
+let n3=0;
+function u3(){
+  const l=L(n3);
+  $('n3').textContent=String(n3);
+  $('pp3').innerHTML='<b style="font-size:12px">本人</b>'+MAN+(n3?'<b style="font-size:12px">+数える人</b>'+MAN.repeat(n3):'');
+  $('pp3d').textContent='本人と、数える人'+n3+'人です。';
+  put('x3',f(280000*(n3+1)));
+  put('y3',n3?'+168,000円':'0円(数える人なし)');
+  put('l3',f(l));
+  sc('sc3',1200000,820000,l,'線');
+  const r=J(820000,l);res('r3',r[0],r[1]);
+  press($$('[data-n]',S[3]),b=>+b.dataset.n===n3);
+}
+function i3(){
+  demo(3,1,'実演を見る(1人追加する)',s=>{n3=s?1:0;u3()});
+  pred(3,'p3',v=>v==='1108000'
+    ?'正解です。280,000円×3+100,000円+168,000円=1,108,000円です。'
+    :'ちがいます。280,000円×3+100,000円+168,000円=1,108,000円です。');
+  $$('[data-n]',S[3]).forEach(b=>b.addEventListener('click',()=>{n3=+b.dataset.n;u3();setF(3,3)}));
+}
+/* ===== ここまで2B前半。2B後半へ続く ===== */
+/* ===== 2B後半1:画面s4・s5 ===== */
+/* ---- s4:だれを数える? ---- */
+const PR=[
+ ['配偶者の給与',['1,230,000円(所得580,000円)',1,'所得580,000円以下なので数えます。'],['1,230,001円(所得580,001円)',0,'所得580,000円を超えるので数えません。']],
+ ['20歳の子の所得',['580,000円',1,'所得580,000円以下なので数えます。'],['580,001円',0,'所得580,000円を超えるので数えません。']]
+];
+let k4=0,s4=0;
+function u4(){
+  const c=PR[k4][1+s4],l=L(c[1]);
+  $('k4').textContent=PR[k4][0];
+  put('c4',c[0]);
+  put('q4',c[1]?'数える(1人)':'数えない(0人)');
+  $('w4').textContent=c[2];
+  put('l4',f(l));
+  const r=J(820000,l);res('r4',r[0],r[1]);
+  $('o4a').textContent=PR[k4][1][0]+'にする';
+  $('o4b').textContent=PR[k4][2][0]+'にする';
+  press($$('#pk4 [data-k]'),b=>+b.dataset.k===k4);
+  press($$('#op4 [data-s]'),b=>+b.dataset.s===s4);
+}
+function r4(){['c4','q4','l4'].forEach(clr);$('w4').textContent='';res('r4','','')}
+function i4(){
+  demo(4,1,'実演を見る(配偶者の例)',s=>{k4=0;s4=0;r4();if(s)u4()});
+  pred(4,'p4',v=>v==='0'
+    ?'正解です。所得580,000円を超えるので数えません。線は380,000円に下がります。'
+    :'ちがいます。所得580,000円を超えるので数えません。線は380,000円に下がります。');
+  $$('#pk4 [data-k]').forEach(b=>b.addEventListener('click',()=>{k4=+b.dataset.k;s4=0;r4();u4()}));
+  $$('#op4 [data-s]').forEach(b=>b.addEventListener('click',()=>{s4=+b.dataset.s;u4();setF(4,3)}));
+  $('o4a').textContent=PR[0][1][0]+'にする';$('o4b').textContent=PR[0][2][0]+'にする';
+}
+
+/* ---- s5:年金と年齢 ---- */
+const X5=1480000;let a5=1;
+function u5(){
+  const i=P(X5,a5);
+  if(a5){
+    put('f5a',f(X5)+' − 1,100,000円');
+    put('f5b','0円より下にはならない');
+  }else{
+    const m=Math.floor(X5*3/4);
+    put('f5a',f(X5)+' × 0.75 = '+f(m));
+    put('f5b',f(m)+' − 275,000円');
+  }
+  put('b5',f(i));
+  sc('sc5',1000000,i,380000,'線');
+  const r=J(i,380000);res('r5',r[0],r[1]);
+  press($$('[data-a]',S[5]),b=>+b.dataset.a===a5);
+}
+function g5(b){
+  const x=+b.dataset.x,l=+b.dataset.l,q=x*3/4,m=Math.floor(q),i=P(x,0);
+  $('g5a').textContent=q.toLocaleString('ja-JP',{maximumFractionDigits:2})+'円';
+  $('g5b').textContent=f(m);
+  $('g5c').textContent=f(i);
+  const r=J(i,l);res('r5b',r[0]+':所得'+f(i)+'/線'+f(l),r[1]);
+  press($$('#q5b button,#q5c button'),c=>c===b);
+}
+function i5(){
+  demo(5,3,'実演を見る',()=>{});
+  pred(5,'p5',v=>v==='ng'
+    ?'正解です。65歳未満は所得835,000円になり、線380,000円を超えます。'
+    :'ちがいます。65歳未満は所得835,000円になり、線380,000円を超えます。');
+  $$('[data-a]',S[5]).forEach(b=>b.addEventListener('click',()=>{a5=+b.dataset.a;u5();setF(5,3)}));
+  $$('#q5b button,#q5c button').forEach(b=>b.addEventListener('click',()=>g5(b)));
+}
+/* ===== ここまで2B後半1。2B後半2(s6・初期化・閉じタグ)へ続く ===== */
+/* ===== 2B後半2:画面s6・起動時の初期化・閉じタグ ===== */
+/* ---- s6:1つだけ変えて比べる ---- */
+const H6=['本人の給与','本人の所得','配偶者の給与','配偶者の所得','数える人数','線','結果'];
+const SELF6=1470000,SP6=1230000;
+let s6=0;
+function row6(sp){
+  const me=W(SELF6),si=W(sp),n=(si!==null&&si<=580000)?1:0,l=L(n);
+  return[f(SELF6),f(me),f(sp),f(si),n+'人',f(l),J(me,l)[0]];
+}
+function u6(){
+  const a=row6(SP6),b=s6?row6(SP6+1):null;
+  let h='<div class="h">項目</div><div class="h">前</div><div class="h">後</div>';
+  H6.forEach((t,j)=>{
+    const d=!!b&&a[j]!==b[j];
+    h+='<div>'+(b?(d?'変わった ':'固定 '):'')+t+'</div>'
+      +'<div>'+a[j]+'</div>'
+      +'<div class="'+(b?(d?'d':''):'e')+'">'+(b?b[j]:'')+'</div>';
+  });
+  $('cp6').innerHTML=h;
+  $('cp6s').textContent=b
+    ?'配偶者の給与を1円増やして1,230,001円にすると、配偶者の所得が580,001円になり、数える人数が0人になって線が380,000円に下がるため、本人は超過になります。'
+    :'';
+  const t=$('tg6');
+  t.textContent=s6?'元に戻す(リセット)':'配偶者の給与を1,230,001円にする';
+}
+function i6(){
+  $('tg6').removeAttribute('aria-pressed');
+  pred(6,'p6',v=>v==='ng'
+    ?'正解です。配偶者を数えなくなり、線が380,000円に下がるので超過です。'
+    :'ちがいます。配偶者を数えなくなり、線が380,000円に下がるので超過です。');
+  $('tg6').addEventListener('click',()=>{s6=1-s6;u6();setF(6,s6?3:2)});
+}
+
+/* ---- 起動時の初期化(2Aの準備 → 各画面の登録 → 描画 → 移動) ---- */
+setRM();
+i1();i2();i3();i4();i5();i6();
+u1();u2(i2n.value);u3();u5();u6();
+setF(6,2);
+go(0);
+</script>
+</body>
+</html>

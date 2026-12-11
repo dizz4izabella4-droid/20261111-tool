@@ -361,7 +361,8 @@ function beep(freq, dur = 0.12, type = "sine") {
     osc.start(); osc.stop(ctx.currentTime + dur);
   } catch (e) {}
 }
-const VOICE_SP = { mio: 'mio', denim: 'girlB', teal: 'girlC', brown: 'brown', sora: 'sora' };
+// 単語・例文の声：アオイ（girlB）は日本語の声が元で英語の発音が苦手な設定なので、単語の収録には使わずミオの声で読む
+const VOICE_SP = { mio: 'mio', denim: 'mio', teal: 'girlC', brown: 'brown', sora: 'sora' };
 // 前もって作った声を優先し、無ければ端末の読み上げ。parts は1文または文の配列
 function speak(parts, ch = "mio") {
   const text = [].concat(parts).join(" ");

@@ -111,7 +111,7 @@
 (function () {
   'use strict';
   var BASE = new URL('../audio/', location.href).href;
-  var SP = { mio: 'mio', denim: 'girlB', teal: 'girlC', brown: 'brown', sora: 'sora' };
+  var SP = { mio: 'mio', denim: 'mio', teal: 'girlC', brown: 'brown', sora: 'sora' };
   var LV = { all: 'ぜんぶ', chu: '中学', high: '高校', native: 'ネイティブ' };
   var KEY = 'vocabListen.state';
   var $ = function (id) { return document.getElementById(id); };
@@ -299,7 +299,7 @@
     var list = all.filter(function (w) {
       if (cfg.lv !== 'all' && w.lv !== cfg.lv) return false;
       if (cfg.g.length && cfg.g.indexOf(w.g) < 0) return false;
-      if (cfg.voice === 'mio' && w.char !== 'mio') return false;
+      if (cfg.voice === 'mio' && SP[w.char] !== 'mio') return false;
       return true;
     });
     if (cfg.rand) { var r = rng(cfg.seed), a = list.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } list = a; }
@@ -318,7 +318,7 @@
     var cnt = {};
     all.forEach(function (w) {
       if (cfg.lv !== 'all' && w.lv !== cfg.lv) return;
-      if (cfg.voice === 'mio' && w.char !== 'mio') return;
+      if (cfg.voice === 'mio' && SP[w.char] !== 'mio') return;
       cnt[w.g] = (cnt[w.g] || 0) + 1;
     });
     var box = $('genres'); box.textContent = '';

@@ -28,14 +28,15 @@ def extract_lines():
     if os.path.isfile(vq_path):
         txt = open(vq_path, encoding='utf-8').read()
         for m in re.finditer(r'char:\s*"(\w+)".*?w:\s*"([^"]+)".*?ex:\s*"([^"]+)"', txt):
-            sp = {'mio': 'mio', 'denim': 'girlB', 'teal': 'girlC'}.get(m.group(1), 'mio')
+            # 単語・例文にアオイ(girlB)の声は使わない（英語の発音が苦手な設定）。denim の語はミオの声
+            sp = {'mio': 'mio', 'denim': 'mio', 'teal': 'girlC'}.get(m.group(1), 'mio')
             add(sp, m.group(2), 'vocab-quest:word')
             add(sp, m.group(3), 'vocab-quest:example')
 
     # 追加の単語（高校・ネイティブ）。content/vocab-extra.json は tools/build_vocab_extra.py が作る
     ve_path = os.path.join(ROOT, 'content', 'vocab-extra.json')
     if os.path.isfile(ve_path):
-        sp_map = {'mio': 'mio', 'denim': 'girlB', 'teal': 'girlC', 'brown': 'brown', 'sora': 'sora'}
+        sp_map = {'mio': 'mio', 'denim': 'mio', 'teal': 'girlC', 'brown': 'brown', 'sora': 'sora'}  # denim(アオイ)の語はミオの声
         for lv in json.load(open(ve_path, encoding='utf-8')).get('levels', []):
             for w in lv.get('words', []):
                 sp = sp_map.get(w['char'], 'mio')

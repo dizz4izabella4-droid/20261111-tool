@@ -1,0 +1,199 @@
+# 高校レベルの単語。1行1語：英単語|品詞|日本語の意味|例文|例文の日本語訳
+# 追加するときは、末尾に1行足して tools/build_vocab_extra.py を実行する（手順は VOICE.md の「単語を足す」）。
+acquire|動詞|手に入れる・身につける|She acquired a new skill in college.|彼女は大学で新しい技能を身につけた。
+adapt|動詞|適応する|Animals adapt to cold weather.|動物は寒い気候に適応する。
+aggressive|形容詞|攻撃的な・積極的な|He made an aggressive move in the game.|彼は試合で攻撃的な動きをした。
+ambiguous|形容詞|あいまいな|The answer was ambiguous, so I asked again.|答えがあいまいだったので、もう一度たずねた。
+analyze|動詞|分析する|Scientists analyze the data carefully.|科学者はデータを注意深く分析する。
+anticipate|動詞|予想する・見越す|We anticipate heavy rain tomorrow.|明日は大雨になると予想している。
+appropriate|形容詞|ふさわしい|Is this dress appropriate for the party?|このドレスはパーティーにふさわしい？
+approach|名詞 / 動詞|取り組み方・近づく|We need a new approach to this problem.|この問題には新しい取り組み方が必要だ。
+arrange|動詞|手配する・並べる|I will arrange a meeting for Friday.|金曜日に会議を手配します。
+assume|動詞|思い込む・仮定する|Don't assume he knows the plan.|彼が計画を知っていると思い込まないで。
+attitude|名詞|態度|A positive attitude helps you learn.|前向きな態度は学びを助ける。
+authority|名詞|権威・当局|The local authority closed the road.|地元の当局がその道路を閉鎖した。
+available|形容詞|利用できる・空いている|Is this room available tonight?|今夜この部屋は空いていますか？
+aware|形容詞|気づいている|Are you aware of the risk?|そのリスクに気づいていますか？
+benefit|名詞 / 動詞|利益・恩恵|Exercise has many health benefits.|運動には健康上の利点がたくさんある。
+capable|形容詞|能力がある|She is capable of solving hard problems.|彼女は難しい問題を解く力がある。
+cause|名詞 / 動詞|原因・引き起こす|What caused the fire?|何が火事の原因だったの？
+challenge|名詞 / 動詞|難題・挑戦|Learning a language is a big challenge.|言語を学ぶことは大きな挑戦だ。
+circumstance|名詞|状況・事情|Under the circumstances, we must wait.|その状況では、待つしかない。
+claim|動詞 / 名詞|主張する|He claims that he saw a ghost.|彼は幽霊を見たと主張している。
+comprehensive|形容詞|包括的な|This book gives a comprehensive guide to Japan.|この本は日本について包括的に案内している。
+concentrate|動詞|集中する|I can't concentrate with this noise.|この騒音では集中できない。
+conclude|動詞|結論づける|We concluded that the plan was too risky.|その計画は危険すぎると結論づけた。
+concrete|形容詞|具体的な|Please give me a concrete example.|具体的な例を挙げてください。
+conduct|動詞|行う・指揮する|They conducted a survey of students.|彼らは学生の調査を行った。
+confirm|動詞|確認する|Please confirm your reservation by email.|メールで予約を確認してください。
+conflict|名詞|対立・衝突|The two countries are in conflict.|その2国は対立している。
+consequence|名詞|結果・影響|Every choice has a consequence.|どんな選択にも結果がある。
+consider|動詞|よく考える|I will consider your offer.|あなたの申し出を検討します。
+consist|動詞|成り立つ|The team consists of ten players.|そのチームは10人の選手でできている。
+constant|形容詞|絶え間ない|The constant noise kept me awake.|絶え間ない騒音で眠れなかった。
+construct|動詞|建設する・組み立てる|They will construct a new bridge.|彼らは新しい橋を建設する予定だ。
+contribute|動詞|貢献する・寄付する|Everyone contributed to the project.|全員がそのプロジェクトに貢献した。
+convince|動詞|納得させる|She convinced me to try again.|彼女は私にもう一度やってみるよう納得させた。
+cooperate|動詞|協力する|We must cooperate to finish on time.|時間内に終えるには協力しなければならない。
+critical|形容詞|重大な・批判的な|It is critical to arrive on time.|時間どおりに着くことが非常に重要だ。
+cultural|形容詞|文化の|The festival is a cultural event.|その祭りは文化的な行事だ。
+decline|動詞 / 名詞|断る・減少する|He declined the invitation politely.|彼は招待を丁寧に断った。
+define|動詞|定義する|How do you define happiness?|幸せをどう定義しますか？
+demonstrate|動詞|実演する・証明する|The teacher demonstrated the experiment.|先生はその実験を実演した。
+determine|動詞|決める・突き止める|We must determine the cause of the problem.|問題の原因を突き止めなければならない。
+distinguish|動詞|見分ける|Can you distinguish butter from margarine?|バターとマーガリンを見分けられる？
+diverse|形容詞|多様な|Our school has a diverse group of students.|私たちの学校には多様な生徒がいる。
+domestic|形容詞|国内の・家庭の|Domestic flights are cheaper.|国内線のほうが安い。
+dominate|動詞|支配する・優位に立つ|One company dominates the market.|1つの会社が市場を支配している。
+efficient|形容詞|効率的な|This machine is very efficient.|この機械はとても効率的だ。
+emerge|動詞|現れる・明らかになる|The sun emerged from behind the clouds.|太陽が雲の陰から現れた。
+emphasize|動詞|強調する|The teacher emphasized the importance of reading.|先生は読書の大切さを強調した。
+encounter|動詞 / 名詞|出会う・遭遇する|We encountered a bear on the trail.|私たちは山道でクマに出くわした。
+enhance|動詞|高める|Music can enhance your mood.|音楽は気分を高めてくれる。
+ensure|動詞|確実にする|Please ensure that the door is locked.|必ずドアに鍵がかかっているようにして。
+environment|名詞|環境|We must protect the environment.|私たちは環境を守らなければならない。
+essential|形容詞|不可欠な|Water is essential for life.|水は生命に不可欠だ。
+establish|動詞|設立する・確立する|The school was established in 1950.|その学校は1950年に設立された。
+estimate|動詞 / 名詞|見積もる|I estimate it will take two hours.|2時間かかると見積もっている。
+evaluate|動詞|評価する|Teachers evaluate students fairly.|先生は生徒を公平に評価する。
+evident|形容詞|明らかな|It was evident that she was tired.|彼女が疲れているのは明らかだった。
+evolve|動詞|進化する・発展する|Technology evolves very fast.|技術はとても速く進化する。
+exceed|動詞|上回る|The cost exceeded our budget.|費用は予算を超えた。
+exhibit|動詞 / 名詞|展示する|The museum exhibits ancient pottery.|その博物館は古代の陶器を展示している。
+expand|動詞|広げる・拡大する|The company plans to expand abroad.|その会社は海外に事業を広げる計画だ。
+expose|動詞|さらす・暴露する|Don't expose the film to light.|フィルムを光にさらさないで。
+facilitate|動詞|促進する・容易にする|Good tools facilitate learning.|よい道具は学習を助ける。
+factor|名詞|要因|Weather is an important factor in farming.|天気は農業の重要な要因だ。
+feature|名詞 / 動詞|特徴・呼び物|The phone has many useful features.|その電話には便利な機能がたくさんある。
+flexible|形容詞|柔軟な|My schedule is flexible this week.|今週の予定は融通がきく。
+fundamental|形容詞|基本的な|Reading is a fundamental skill.|読むことは基本的な技能だ。
+generate|動詞|生み出す|Solar panels generate electricity.|太陽光パネルは電気を生み出す。
+globalization|名詞|グローバル化|Globalization has changed our lives.|グローバル化は私たちの生活を変えた。
+guarantee|動詞 / 名詞|保証する|We guarantee fast delivery.|迅速な配達をお約束します。
+hesitate|動詞|ためらう|Don't hesitate to ask questions.|遠慮なく質問してください。
+identify|動詞|特定する|Police identified the thief quickly.|警察はすぐに犯人を特定した。
+illustrate|動詞|説明する・例を示す|Let me illustrate with an example.|例を挙げて説明させてください。
+immediate|形容詞|即座の|The medicine had an immediate effect.|その薬はすぐに効果があった。
+implement|動詞|実行する|The school will implement a new rule.|学校は新しい規則を実施する。
+imply|動詞|ほのめかす|His silence implied that he disagreed.|彼の沈黙は反対だということをほのめかしていた。
+incident|名詞|出来事・事件|There was a small incident at the station.|駅で小さな出来事があった。
+indicate|動詞|示す|The sign indicates the way to the exit.|その標識は出口への道を示している。
+individual|名詞 / 形容詞|個人・個々の|Each individual has a different opinion.|一人ひとり意見が違う。
+inevitable|形容詞|避けられない|Change is inevitable.|変化は避けられない。
+influence|名詞 / 動詞|影響|Friends have a strong influence on us.|友達は私たちに強い影響を与える。
+initial|形容詞|最初の|My initial plan was different.|私の最初の計画は違っていた。
+innovation|名詞|革新|Innovation drives economic growth.|革新は経済成長を推し進める。
+insist|動詞|言い張る・強く主張する|He insisted on paying for dinner.|彼は夕食代を払うと言って譲らなかった。
+inspire|動詞|やる気にさせる|Her speech inspired the whole class.|彼女のスピーチはクラス全員をやる気にさせた。
+integrate|動詞|統合する・溶け込む|It takes time to integrate into a new culture.|新しい文化に溶け込むには時間がかかる。
+intend|動詞|つもりである|I intend to study abroad.|私は留学するつもりだ。
+interpret|動詞|解釈する・通訳する|How do you interpret this poem?|この詩をどう解釈しますか？
+interrupt|動詞|さえぎる|Please don't interrupt me while I'm speaking.|話しているときにさえぎらないで。
+isolate|動詞|隔離する・孤立させる|Sick patients were isolated from others.|病気の患者は他の人から隔離された。
+justify|動詞|正当化する|Nothing can justify violence.|何ものも暴力を正当化できない。
+maintain|動詞|保つ・維持する|It is hard to maintain a healthy diet.|健康的な食事を保つのは難しい。
+major|形容詞|主要な|Tokyo is a major city.|東京は主要な都市だ。
+manufacture|動詞|製造する|The factory manufactures car parts.|その工場は自動車部品を製造している。
+maximum|名詞 / 形容詞|最大・最大の|The maximum speed here is 50 km/h.|ここの最高速度は時速50キロだ。
+mention|動詞|言及する|He didn't mention the price.|彼は値段のことには触れなかった。
+minimum|名詞 / 形容詞|最小・最低の|You need a minimum of three players.|最低3人の選手が必要だ。
+modify|動詞|修正する|We modified the plan a little.|私たちは計画を少し修正した。
+monitor|動詞 / 名詞|監視する・画面|Nurses monitor the patient day and night.|看護師は昼も夜も患者を見守っている。
+motivate|動詞|動機づける|Good grades motivate me to study.|よい成績は私を勉強へと駆り立てる。
+negotiate|動詞|交渉する|They negotiated a better price.|彼らはより良い値段を交渉した。
+neglect|動詞|おろそかにする|Don't neglect your health.|健康をおろそかにしてはいけない。
+objective|名詞 / 形容詞|目的・客観的な|The objective of the game is simple.|そのゲームの目的は単純だ。
+obstacle|名詞|障害|Fear is the biggest obstacle to success.|恐れは成功への最大の障害だ。
+obtain|動詞|入手する|You can obtain a ticket online.|チケットはオンラインで入手できる。
+occupy|動詞|占める・使う|The bed occupies half of the room.|ベッドが部屋の半分を占めている。
+occur|動詞|起こる|Accidents occur when people are careless.|不注意なときに事故は起こる。
+odd|形容詞|奇妙な|It is odd that he is late.|彼が遅れるなんて妙だ。
+oppose|動詞|反対する|Many people oppose the new law.|多くの人が新しい法律に反対している。
+option|名詞|選択肢|We have two options.|私たちには2つの選択肢がある。
+origin|名詞|起源|The origin of this word is Latin.|この単語の起源はラテン語だ。
+outcome|名詞|結果|We are happy with the outcome.|私たちは結果に満足している。
+overcome|動詞|乗り越える|She overcame her fear of speaking.|彼女は人前で話す恐怖を乗り越えた。
+participate|動詞|参加する|All students must participate in the event.|生徒は全員その行事に参加しなければならない。
+perceive|動詞|認識する・気づく|Dogs perceive sounds that we cannot hear.|犬は私たちに聞こえない音を感じ取る。
+permanent|形容詞|永久的な|This is not a permanent solution.|これは恒久的な解決策ではない。
+persuade|動詞|説得する|I persuaded my father to buy a guitar.|私は父を説得してギターを買ってもらった。
+phenomenon|名詞|現象|Rainbows are a natural phenomenon.|虹は自然現象だ。
+policy|名詞|方針・政策|The school has a strict policy on phones.|その学校は携帯電話に厳しい方針がある。
+possess|動詞|所有する|He possesses a rare coin.|彼は珍しい硬貨を持っている。
+potential|名詞 / 形容詞|可能性・潜在的な|She has great potential as a singer.|彼女には歌手としての大きな可能性がある。
+predict|動詞|予測する|No one can predict the future.|未来は誰にも予測できない。
+prefer|動詞|のほうを好む|I prefer tea to coffee.|私はコーヒーより紅茶が好きだ。
+previous|形容詞|前の|Please read the previous page.|前のページを読んでください。
+primary|形容詞|主な・初等の|Our primary goal is safety.|私たちの第一の目標は安全だ。
+principle|名詞|原則|I never break my principles.|私は自分の原則を破らない。
+priority|名詞|優先事項|Safety is our top priority.|安全が最優先事項だ。
+process|名詞 / 動詞|過程・処理する|Learning is a long process.|学ぶことは長い過程だ。
+profound|形容詞|深い・重大な|The book had a profound effect on me.|その本は私に深い影響を与えた。
+prohibit|動詞|禁止する|Smoking is prohibited in this building.|この建物内は禁煙だ。
+promote|動詞|促進する・昇進させる|The campaign promotes healthy eating.|そのキャンペーンは健康的な食事を広めている。
+properly|副詞|きちんと・適切に|Please wear your helmet properly.|ヘルメットをきちんとかぶってください。
+reaction|名詞|反応|What was his reaction to the news?|その知らせに対する彼の反応はどうだった？
+recall|動詞|思い出す|I can't recall her name.|彼女の名前が思い出せない。
+recognize|動詞|見分ける・認める|I didn't recognize you with short hair.|髪が短いと誰だか分からなかったよ。
+recover|動詞|回復する|He recovered quickly from the flu.|彼はインフルエンザからすぐに回復した。
+reduce|動詞|減らす|We should reduce plastic waste.|プラスチックごみを減らすべきだ。
+reflect|動詞|反映する・よく考える|The mirror reflects the light.|鏡は光を反射する。
+reject|動詞|断る・退ける|The company rejected my application.|その会社は私の応募を断った。
+relevant|形容詞|関連のある|Is this question relevant to the topic?|この質問は話題に関係がある？
+rely|動詞|頼る|You can rely on me.|私を頼ってくれていいよ。
+remain|動詞|とどまる・残る|Only three students remained in the room.|教室には生徒が3人だけ残った。
+represent|動詞|代表する・表す|The red line represents the border.|赤い線は国境を表している。
+require|動詞|必要とする|This job requires patience.|この仕事には忍耐が必要だ。
+resemble|動詞|似ている|She resembles her mother.|彼女は母親に似ている。
+resist|動詞|抵抗する・こらえる|I can't resist chocolate cake.|チョコレートケーキにはあらがえない。
+resolve|動詞|解決する・決意する|We resolved the problem quickly.|私たちはその問題をすぐに解決した。
+resource|名詞|資源|Water is a precious resource.|水は貴重な資源だ。
+respond|動詞|返事をする・反応する|He didn't respond to my message.|彼は私のメッセージに返事をしなかった。
+responsible|形容詞|責任のある|Who is responsible for this mistake?|この間違いの責任は誰にある？
+restrict|動詞|制限する|The law restricts the use of drones.|その法律はドローンの使用を制限している。
+reveal|動詞|明らかにする|The test revealed a serious problem.|検査で重大な問題が明らかになった。
+revise|動詞|見直す・改訂する|I need to revise my essay.|私は作文を見直す必要がある。
+rural|形容詞|いなかの|She grew up in a rural village.|彼女はいなかの村で育った。
+schedule|名詞 / 動詞|予定|My schedule is full this week.|今週は予定がいっぱいだ。
+scarce|形容詞|乏しい|Food was scarce during the winter.|冬の間、食べ物が乏しかった。
+section|名詞|部分・区画|Read the second section of the text.|文章の第2部分を読んでください。
+sensitive|形容詞|敏感な|My skin is sensitive to the sun.|私の肌は日光に敏感だ。
+significant|形容詞|重要な・かなりの|There was a significant change in temperature.|気温にかなりの変化があった。
+similar|形容詞|似ている|Our opinions are quite similar.|私たちの意見はかなり似ている。
+sincere|形容詞|誠実な|Please accept my sincere thanks.|心からの感謝をお受け取りください。
+source|名詞|源・出どころ|What is the source of this information?|この情報の出どころはどこ？
+specific|形容詞|具体的な・特定の|Be specific about what you need.|必要なことを具体的に言ってください。
+stable|形容詞|安定した|The table is not stable.|そのテーブルは安定していない。
+structure|名詞|構造|The structure of the building is strong.|その建物の構造は頑丈だ。
+submit|動詞|提出する|Submit your report by Monday.|レポートは月曜日までに提出してください。
+substance|名詞|物質・中身|This substance is harmful to the skin.|この物質は肌に有害だ。
+sufficient|形容詞|十分な|We have sufficient food for a week.|1週間分の十分な食料がある。
+suggest|動詞|提案する|I suggest we take a short break.|少し休憩しようと提案します。
+supply|名詞 / 動詞|供給・供給する|The shop supplies fresh vegetables.|その店は新鮮な野菜を供給している。
+survive|動詞|生き残る|Only a few plants survived the drought.|干ばつを生き延びた植物はわずかだった。
+sustain|動詞|支える・持続させる|We need food to sustain our bodies.|体を保つには食べ物が必要だ。
+symbol|名詞|象徴・記号|The dove is a symbol of peace.|ハトは平和の象徴だ。
+target|名詞 / 動詞|的・目標|Our target is one hundred members.|私たちの目標は会員100人だ。
+temporary|形容詞|一時的な|This is only a temporary job.|これはほんの一時的な仕事だ。
+tend|動詞|傾向がある|I tend to forget names.|私は名前を忘れがちだ。
+tension|名詞|緊張|There was tension in the room.|部屋には緊張が走っていた。
+theory|名詞|理論|He explained his theory to the class.|彼は自分の理論をクラスに説明した。
+tradition|名詞|伝統|It is a tradition to eat soba at New Year's.|年越しにそばを食べるのは伝統だ。
+transform|動詞|変える|The city has transformed completely.|その町はすっかり変わった。
+transport|名詞 / 動詞|輸送・運ぶ|Trucks transport goods across the country.|トラックは国中に品物を運ぶ。
+trend|名詞|傾向・流行|This is the latest fashion trend.|これは最新のファッションの流行だ。
+ultimate|形容詞|最終的な・究極の|Our ultimate goal is to win the cup.|私たちの最終目標は優勝することだ。
+undergo|動詞|経験する・受ける|He had to undergo surgery.|彼は手術を受けなければならなかった。
+unique|形容詞|唯一の・独特の|Every snowflake is unique.|雪の結晶はどれも唯一のものだ。
+urgent|形容詞|緊急の|I have an urgent message for you.|あなたに緊急の伝言があります。
+utilize|動詞|活用する|We utilize every part of the fish.|魚はどの部分も無駄なく使っている。
+valid|形容詞|有効な|Your ticket is valid for three days.|あなたのチケットは3日間有効だ。
+vary|動詞|異なる・変わる|Prices vary from store to store.|値段は店によって違う。
+vital|形容詞|極めて重要な|Sleep is vital for good health.|睡眠は健康に欠かせない。
+volume|名詞|量・音量|Please turn down the volume.|音量を下げてください。
+voluntary|形容詞|自発的な|Joining the club is voluntary.|クラブへの参加は自由意志だ。
+vulnerable|形容詞|傷つきやすい|Young animals are vulnerable to cold.|幼い動物は寒さに弱い。
+whereas|接続詞|一方で|I like winter, whereas my brother likes summer.|私は冬が好きだが、弟は夏が好きだ。
+widespread|形容詞|広まった|The idea became widespread quickly.|その考えはあっという間に広まった。
+withdraw|動詞|引き出す・撤退する|I need to withdraw some cash.|現金を少し引き出さなければ。
+yield|動詞 / 名詞|生み出す・譲る|The farm yields plenty of rice.|その農場はたくさんの米がとれる。

@@ -32,6 +32,16 @@ def extract_lines():
             add(sp, m.group(2), 'vocab-quest:word')
             add(sp, m.group(3), 'vocab-quest:example')
 
+    # 追加の単語（高校・ネイティブ）。content/vocab-extra.json は tools/build_vocab_extra.py が作る
+    ve_path = os.path.join(ROOT, 'content', 'vocab-extra.json')
+    if os.path.isfile(ve_path):
+        sp_map = {'mio': 'mio', 'denim': 'girlB', 'teal': 'girlC', 'brown': 'brown', 'sora': 'sora'}
+        for lv in json.load(open(ve_path, encoding='utf-8')).get('levels', []):
+            for w in lv.get('words', []):
+                sp = sp_map.get(w['char'], 'mio')
+                add(sp, w['w'], f"vocab-extra:{lv['id']}:word")
+                add(sp, w['ex'], f"vocab-extra:{lv['id']}:example")
+
     sb_path = os.path.join(ADDONS, 'sentence-builder.html')
     if os.path.isfile(sb_path):
         txt = open(sb_path, encoding='utf-8').read()

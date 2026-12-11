@@ -1,0 +1,164 @@
+# ネイティブレベルの単語・熟語・句動詞。1行1語：英語|品詞|日本語の意味|例文|例文の日本語訳
+# 追加するときは、末尾に1行足して tools/build_vocab_extra.py を実行する。
+ubiquitous|形容詞|どこにでもある|Smartphones are ubiquitous these days.|最近はスマートフォンがどこにでもある。
+ephemeral|形容詞|はかない・つかの間の|Cherry blossoms are beautiful but ephemeral.|桜は美しいがはかない。
+serendipity|名詞|思いがけない幸運な発見|Meeting her was pure serendipity.|彼女に会えたのは、まったくの偶然の幸運だった。
+nuance|名詞|微妙な違い|The word has a slightly different nuance in English.|その言葉は英語では少しニュアンスが違う。
+ambivalent|形容詞|相反する気持ちを持つ|I feel ambivalent about moving abroad.|海外に引っ越すことに複雑な気持ちだ。
+meticulous|形容詞|細部まで几帳面な|She is meticulous about her work.|彼女は仕事に細部までこだわる。
+resilient|形容詞|立ち直りが早い|Children are often more resilient than adults.|子どもは大人より立ち直りが早いことが多い。
+pragmatic|形容詞|現実的な|We need a pragmatic solution, not a perfect one.|完璧な解決策ではなく、現実的な解決策が必要だ。
+eloquent|形容詞|雄弁な|He gave an eloquent speech.|彼は雄弁なスピーチをした。
+candid|形容詞|率直な|Let me be candid with you.|率直に言わせてもらうよ。
+mundane|形容詞|ありふれた・退屈な|I'm tired of my mundane routine.|ありふれた日課にうんざりだ。
+tangible|形容詞|はっきり感じ取れる|There was a tangible sense of excitement.|はっきりと分かるワクワク感があった。
+elusive|形容詞|つかまえにくい|Success can be elusive.|成功はつかみにくいものだ。
+arbitrary|形容詞|恣意的な・気まぐれな|The rule seems completely arbitrary.|その規則はまったく恣意的に思える。
+obsolete|形容詞|時代遅れの|Floppy disks are obsolete now.|フロッピーディスクは今では時代遅れだ。
+redundant|形容詞|余分な・重複した|Delete any redundant words.|余計な言葉は削ってください。
+trivial|形容詞|ささいな|Don't worry about trivial mistakes.|ささいな間違いは気にしないで。
+inherent|形容詞|本来備わっている|Risk is inherent in any investment.|リスクはどんな投資にもつきものだ。
+subtle|形容詞|微妙な・さりげない|There is a subtle difference between the two.|その2つにはかすかな違いがある。
+blunt|形容詞|ぶっきらぼうな|He is blunt, but he is honest.|彼はぶっきらぼうだが正直だ。
+vague|形容詞|ぼんやりした|I have only a vague memory of that day.|その日のことはぼんやりとしか覚えていない。
+reluctant|形容詞|気が進まない|She was reluctant to speak in public.|彼女は人前で話すのに気が進まなかった。
+spontaneous|形容詞|自然に起きた・即興の|We took a spontaneous trip to the beach.|私たちは思いつきで海へ出かけた。
+thrive|動詞|栄える・すくすく育つ|Plants thrive in warm, wet weather.|植物は暖かく湿った天気でよく育つ。
+undermine|動詞|少しずつ弱らせる|Constant criticism can undermine confidence.|絶えず批判されると自信がむしばまれる。
+exacerbate|動詞|悪化させる|Stress can exacerbate the problem.|ストレスは問題を悪化させかねない。
+alleviate|動詞|和らげる|This medicine will alleviate the pain.|この薬は痛みを和らげる。
+mitigate|動詞|軽くする・緩和する|Trees help mitigate the heat in cities.|木々は都市の暑さを和らげる。
+scrutinize|動詞|詳しく調べる|Inspectors scrutinized every detail.|検査官は細部まで詳しく調べた。
+perpetuate|動詞|永続させる|Stories can perpetuate old stereotypes.|物語は古い固定観念を存続させることがある。
+foster|動詞|育む|Good teachers foster curiosity.|良い先生は好奇心を育てる。
+hinder|動詞|妨げる|Heavy snow hindered our progress.|大雪が私たちの前進を妨げた。
+endorse|動詞|支持する・推薦する|Several famous players endorse this brand.|何人もの有名選手がこのブランドを推薦している。
+reiterate|動詞|繰り返して言う|Let me reiterate the main point.|要点をもう一度言います。
+overlook|動詞|見落とす・大目に見る|I overlooked a small detail.|小さな点を見落としていた。
+dwell|動詞|くよくよ考える・住む|Don't dwell on your mistakes.|自分の失敗をくよくよ考えるな。
+procrastinate|動詞|先延ばしにする|I always procrastinate before exams.|試験の前はいつも先延ばしにしてしまう。
+reconcile|動詞|仲直りさせる・両立させる|They finally reconciled after a long fight.|長いけんかの末、彼らはついに仲直りした。
+rectify|動詞|正す|We will rectify the error immediately.|すぐにその誤りを正します。
+deteriorate|動詞|悪化する|His health deteriorated quickly.|彼の健康状態は急速に悪化した。
+fluctuate|動詞|上下に変動する|Prices fluctuate throughout the year.|価格は1年を通して上下する。
+juxtapose|動詞|並べて対比する|The photos juxtapose old and new Tokyo.|その写真は昔と今の東京を並べて対比している。
+confide|動詞|打ち明ける|She confided in her best friend.|彼女は親友に打ち明けた。
+dismiss|動詞|退ける・解散させる|He dismissed the idea as silly.|彼はその考えをばかげたものとして退けた。
+embrace|動詞|受け入れる・抱きしめる|We should embrace change.|変化を受け入れるべきだ。
+grasp|動詞|理解する・つかむ|I can't quite grasp the concept.|その概念がうまく理解できない。
+hamper|動詞|妨げる|Bad weather hampered the rescue.|悪天候が救助のじゃまをした。
+bestow|動詞|授ける|The king bestowed a medal on him.|王は彼に勲章を授けた。
+coincidence|名詞|偶然の一致|What a coincidence to meet you here!|ここで会うなんて、なんという偶然！
+dilemma|名詞|板ばさみ・ジレンマ|I'm in a dilemma about which to choose.|どちらを選ぶか板ばさみだ。
+paradox|名詞|逆説・矛盾|It is a paradox that more choices make us unhappy.|選択肢が増えると不幸になるのは逆説的だ。
+irony|名詞|皮肉|The irony is that he missed his own party.|皮肉なことに、彼は自分のパーティーに行きそびれた。
+skepticism|名詞|疑いの気持ち|Her story was met with skepticism.|彼女の話は疑いの目で受け止められた。
+integrity|名詞|誠実さ|He is a man of great integrity.|彼はとても誠実な人だ。
+perspective|名詞|見方・視点|Try to see it from her perspective.|彼女の視点から見てみて。
+bias|名詞|偏見・かたより|The article shows a strong bias.|その記事は強いかたよりを示している。
+ambition|名詞|大きな野心|Her ambition is to become a doctor.|彼女の大きな望みは医者になることだ。
+momentum|名詞|勢い|The team is gaining momentum.|チームは勢いに乗っている。
+leverage|名詞 / 動詞|てこ・強み、活用する|We can leverage our experience here.|私たちの経験をここで活かせる。
+hindsight|名詞|あと知恵|In hindsight, I should have asked for help.|今思えば、助けを求めるべきだった。
+gist|名詞|要点|I got the gist of what he said.|彼の言ったことの要点は分かった。
+drawback|名詞|欠点|The only drawback is the high price.|唯一の欠点は値段が高いことだ。
+loophole|名詞|抜け穴|The law has a loophole.|その法律には抜け穴がある。
+stereotype|名詞|固定観念|Don't believe in stereotypes.|固定観念を信じてはいけない。
+stigma|名詞|恥ずべき烙印・偏見|There is still a stigma about mental health.|心の健康についてはまだ偏見がある。
+epiphany|名詞|ひらめき・突然の悟り|I had an epiphany in the shower.|シャワー中にふとひらめいた。
+camaraderie|名詞|仲間意識|The team has a strong sense of camaraderie.|そのチームは強い仲間意識がある。
+adversity|名詞|逆境|She grew stronger through adversity.|彼女は逆境を通して強くなった。
+benchmark|名詞|基準|This score is our benchmark.|このスコアが私たちの基準だ。
+catalyst|名詞|きっかけ・触媒|The speech was a catalyst for change.|そのスピーチが変化のきっかけになった。
+consensus|名詞|合意|The group reached a consensus.|グループは合意に達した。
+hurdle|名詞|障害・難関|The exam is the last hurdle.|その試験が最後の難関だ。
+insight|名詞|洞察|The book gave me a new insight.|その本は私に新しい洞察を与えてくれた。
+milestone|名詞|節目・画期的な出来事|Graduation is a major milestone.|卒業は大きな節目だ。
+setback|名詞|つまずき|We had a small setback, but we kept going.|小さなつまずきはあったが、私たちは進み続けた。
+standpoint|名詞|立場・観点|From a safety standpoint, it is a bad idea.|安全の観点から言えば、それはよくない考えだ。
+break the ice|熟語|場をなごませる|A joke helped break the ice.|冗談で場がなごんだ。
+a piece of cake|熟語|朝飯前|The test was a piece of cake.|そのテストは朝飯前だった。
+once in a blue moon|熟語|めったにない|I eat fast food once in a blue moon.|ファストフードはめったに食べない。
+under the weather|熟語|体調が悪い|I'm feeling a bit under the weather.|少し体調がすぐれない。
+hit the books|熟語|猛勉強する|I have to hit the books tonight.|今夜は猛勉強しなければ。
+spill the beans|熟語|秘密をうっかりばらす|Who spilled the beans about the party?|パーティーのことを誰がばらしたの？
+bite the bullet|熟語|つらいことを覚悟してやる|I decided to bite the bullet and see the dentist.|覚悟を決めて歯医者に行くことにした。
+cost an arm and a leg|熟語|とても高い|That car costs an arm and a leg.|あの車はものすごく高い。
+let the cat out of the bag|熟語|うっかり秘密をもらす|He let the cat out of the bag about the gift.|彼はプレゼントのことをうっかりもらした。
+call it a day|熟語|今日はここまでにする|It's late, so let's call it a day.|遅いので、今日はここまでにしよう。
+beat around the bush|熟語|遠回しに言う|Stop beating around the bush and tell me.|遠回しに言わないで教えて。
+hit the nail on the head|熟語|的を射る|You hit the nail on the head.|まさにそのとおりだよ。
+the last straw|熟語|我慢の限界を超えるもの|Missing the bus was the last straw.|バスに乗り遅れたことで堪忍袋の緒が切れた。
+on the same page|熟語|認識が一致している|Let's make sure we're on the same page.|認識がそろっているか確認しよう。
+out of the blue|熟語|突然・不意に|She called me out of the blue.|彼女から突然電話がきた。
+get cold feet|熟語|おじけづく|He got cold feet before the speech.|彼はスピーチの前におじけづいた。
+pull an all-nighter|熟語|徹夜する|I pulled an all-nighter to finish my report.|レポートを終えるために徹夜した。
+play it by ear|熟語|臨機応変にやる|We don't have a plan, so let's play it by ear.|計画はないので、成り行きでいこう。
+go the extra mile|熟語|人一倍がんばる|She always goes the extra mile for her students.|彼女はいつも生徒のために人一倍がんばる。
+see eye to eye|熟語|意見が一致する|We don't always see eye to eye.|私たちはいつも意見が合うわけではない。
+back to square one|熟語|振り出しに戻る|The plan failed, so we're back to square one.|計画は失敗して、振り出しに戻った。
+ring a bell|熟語|聞き覚えがある|His name rings a bell.|彼の名前には聞き覚えがある。
+sleep on it|熟語|ひと晩考える|Let me sleep on it and tell you tomorrow.|ひと晩考えて、明日答えるよ。
+steal the show|熟語|主役を食う|The little dog stole the show.|その子犬が人気を独り占めした。
+cut corners|熟語|手を抜く|Don't cut corners on safety.|安全のことで手を抜いてはいけない。
+miss the boat|熟語|好機を逃す|If you wait any longer, you'll miss the boat.|これ以上待つと、チャンスを逃すよ。
+add fuel to the fire|熟語|火に油を注ぐ|His comment only added fuel to the fire.|彼の発言はかえって火に油を注いだ。
+barking up the wrong tree|熟語|見当違いのことをする|If you blame me, you're barking up the wrong tree.|私を責めるなら見当違いだよ。
+take it with a grain of salt|熟語|話半分に聞く|Take his story with a grain of salt.|彼の話は話半分に聞いておいて。
+come across|句動詞|偶然見つける・出くわす|I came across an old photo today.|今日、古い写真をたまたま見つけた。
+come up with|句動詞|思いつく|She came up with a great idea.|彼女はすばらしいアイデアを思いついた。
+figure out|句動詞|理解する・解き明かす|I can't figure out this puzzle.|このパズルが解けない。
+look into|句動詞|調べる|The police will look into the matter.|警察がその件を調べる。
+put up with|句動詞|我慢する|I can't put up with this noise.|この騒音には我慢できない。
+run out of|句動詞|使い果たす|We ran out of milk.|牛乳を切らしてしまった。
+turn down|句動詞|断る・音量を下げる|He turned down the job offer.|彼はその仕事の話を断った。
+carry out|句動詞|実行する|They carried out the plan perfectly.|彼らは計画を完璧に実行した。
+bring up|句動詞|育てる・話題に出す|She brought up the topic at dinner.|彼女は夕食のときにその話題を持ち出した。
+get over|句動詞|立ち直る・乗り越える|It took me a week to get over the cold.|風邪が治るのに1週間かかった。
+give up|句動詞|あきらめる|Never give up on your dreams.|夢を決してあきらめないで。
+hold on|句動詞|ちょっと待つ|Hold on a second, please.|ちょっと待ってください。
+look forward to|句動詞|楽しみにする|I'm looking forward to the concert.|コンサートを楽しみにしている。
+pass out|句動詞|気を失う|He passed out from the heat.|彼は暑さで気を失った。
+pick up|句動詞|拾う・迎えに行く・身につける|I'll pick you up at seven.|7時に迎えに行くよ。
+point out|句動詞|指摘する|She pointed out a mistake in my essay.|彼女は私の作文の間違いを指摘した。
+set up|句動詞|設置する・設立する|They set up a new club at school.|彼らは学校で新しいクラブを立ち上げた。
+show up|句動詞|現れる|He didn't show up at the party.|彼はパーティーに現れなかった。
+take over|句動詞|引き継ぐ|I'll take over from here.|ここからは私が引き継ぐよ。
+work out|句動詞|うまくいく・運動する|I hope everything works out.|すべてうまくいくといいな。
+wrap up|句動詞|締めくくる|Let's wrap up the meeting.|会議を締めくくりましょう。
+back up|句動詞|支持する・バックアップする|Please back up your files.|ファイルをバックアップしてください。
+break down|句動詞|故障する・分解する|Our car broke down on the highway.|私たちの車は高速道路で故障した。
+catch up|句動詞|追いつく|I have to catch up on my homework.|宿題の遅れを取り戻さなきゃ。
+cheer up|句動詞|元気づける|Cheer up! Things will get better.|元気を出して！きっと良くなるよ。
+drop by|句動詞|ちょっと立ち寄る|Drop by anytime you like.|いつでも好きなときに立ち寄って。
+fall apart|句動詞|ばらばらになる|The old chair fell apart.|その古い椅子はばらばらになった。
+fill in|句動詞|記入する・代わりを務める|Please fill in this form.|この用紙に記入してください。
+get along|句動詞|仲良くやる|Do you get along with your classmates?|クラスメートと仲良くやってる？
+go over|句動詞|見直す|Let's go over the main points again.|要点をもう一度見直そう。
+hang out|句動詞|ぶらぶら過ごす|We often hang out at the mall.|私たちはよくショッピングモールで過ごす。
+keep up with|句動詞|遅れずについていく|It's hard to keep up with the news.|ニュースについていくのは大変だ。
+make up|句動詞|でっち上げる・仲直りする|He made up an excuse.|彼は言い訳をでっち上げた。
+miss out|句動詞|機会を逃す|Don't miss out on this chance.|このチャンスを逃さないで。
+pay off|句動詞|成果が出る|Your hard work will pay off.|あなたの努力は報われるよ。
+sort out|句動詞|整理する・解決する|We need to sort out this problem.|この問題を解決する必要がある。
+stand out|句動詞|目立つ|Her red coat really stands out.|彼女の赤いコートはとても目立つ。
+sum up|句動詞|要約する|To sum up, we need more time.|要するに、もっと時間が必要だ。
+take after|句動詞|似ている・受け継ぐ|She takes after her mother.|彼女は母親似だ。
+throw away|句動詞|捨てる|Don't throw away the receipt.|レシートを捨てないで。
+turn out|句動詞|結果として〜になる|The party turned out to be a lot of fun.|パーティーは結局とても楽しかった。
+wear out|句動詞|すり減る・疲れさせる|My shoes are worn out.|私の靴はすり減っている。
+cope with|句動詞|うまく対処する|How do you cope with stress?|ストレスにどう対処していますか？
+deal with|句動詞|対処する|I have to deal with a difficult customer.|難しいお客さんに対応しなければならない。
+get rid of|句動詞|処分する|I want to get rid of old clothes.|古い服を処分したい。
+rule out|句動詞|除外する|Doctors ruled out a serious illness.|医者は重い病気の可能性を除外した。
+come down with|句動詞|病気にかかる|I think I'm coming down with a cold.|風邪をひきかけている気がする。
+feel like|句動詞|したい気分だ|I feel like eating ramen tonight.|今夜はラーメンが食べたい気分だ。
+at the end of the day|熟語|結局のところ|At the end of the day, it's your choice.|結局のところ、あなたが決めることだよ。
+by and large|熟語|おおむね|By and large, the trip was a success.|おおむね、その旅行は成功だった。
+in the long run|熟語|長い目で見れば|It will save money in the long run.|長い目で見れば、お金の節約になる。
+on the verge of|熟語|今にも〜しそうで|She was on the verge of tears.|彼女は今にも泣きそうだった。
+take for granted|熟語|当たり前だと思う|Don't take your health for granted.|健康を当たり前だと思ってはいけない。
+for the time being|熟語|さしあたり|We'll stay here for the time being.|さしあたり、私たちはここにいる。
+in a nutshell|熟語|ひとことで言えば|In a nutshell, we won.|ひとことで言えば、私たちが勝った。
+no big deal|熟語|たいしたことない|Don't worry, it's no big deal.|心配しないで、たいしたことないよ。
+what's up|熟語|調子はどう・どうしたの|Hey, what's up?|やあ、調子はどう？

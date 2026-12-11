@@ -26,7 +26,7 @@
 
 未使用の候補（`RESERVED`）：adultF1 ＝ af_heart、adultF2 ＝ af_bella。
 
-現在は 668 文（mio 293、you 216、sora 57、girlB 44、girlC 42、brown 16）。
+現在は 1386 文（mio 475、girlB 222、girlC 220、you 216、brown 196、sora 57）。
 
 ## 3. 準備（1回だけ）
 
@@ -63,6 +63,14 @@
    `node hokago-eigo/tests/smoke.cjs`（FAIL 0）
 7. `audio/c/` と `audio/clips.json` を**一緒に**コミットする。
    - 手順 4 の終わりに「使われなくなったファイル」が出たら、消してよい。消す前に利用者に知らせる。
+
+## 4.5 単語を足す（単語クエストの高校・ネイティブ）
+
+1. `content/vocab-high.txt`（高校）か `content/vocab-native.txt`（ネイティブ）の**末尾に**1行足す。形：`英単語|品詞|日本語の意味|例文|例文の日本語訳`。途中に入れない（行の順で担当キャラ＝声のファイル名が決まる）。
+2. `python3 hokago-eigo/tools/build_vocab_extra.py` → `content/vocab-extra.json` ができる。「エラー」が出たら直す（重複・項目不足など）。
+3. `python3 hokago-eigo/tools/collect_addon_voices.py`
+4. 手順 4 の「声を作る」以降（3 → 7）を行う。
+- 現在：高校 197 語、ネイティブ 162 語。英語・日本語・例文は AI が書いたもので、人の目では確かめていない。
 
 ## 5. 守ること
 

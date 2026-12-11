@@ -127,6 +127,7 @@
     text-align: center; background: #fff; opacity: 0.45;
   }
   .dex-item.unlocked { opacity: 1; border-color: #c9bcff; background: #fcfaff; }
+  .dex-noimg { width: 100%; aspect-ratio: 1; border-radius: 10px; margin-bottom: 6px; display: grid; place-items: center; background: linear-gradient(135deg, #efeaff, #fff3e6); color: #7a6cc0; font-weight: 800; font-size: .85rem; }
   .dex-item img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; margin-bottom: 6px; }
   .sensei-bar {
     display: flex; align-items: center; gap: 12px; background: #f4f7ff;
@@ -149,6 +150,7 @@
 <div class="wrap">
   <nav aria-label="追加レッスン"><a class="back-home" href="../#/">← 放課後えいごのホーム</a></nav>
   <p id="audio-status" role="status"></p>
+  <label class="auto-voice" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;margin:.2rem .8rem .2rem 0">レベル <select id="lv-sel"></select></label>
   <label class="auto-voice" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;margin:.2rem 0"><input type="checkbox" id="auto-voice-sw" checked> 自動で声を読む・正解したらすぐ次へ</label>
   <header>
     <div class="brand">
@@ -186,6 +188,7 @@
           <div style="flex:1;min-width:200px;">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <span class="pill" id="quiz-progress">Q 1 / 10</span>
+              <span class="pill" id="quiz-lv"></span>
               <span class="combo-badge" id="quiz-combo-tag" style="display:none;">COMBO!</span>
             </div>
             <p class="word-big" id="quiz-word" style="margin-top:8px;"></p>
@@ -358,7 +361,7 @@ function beep(freq, dur = 0.12, type = "sine") {
     osc.start(); osc.stop(ctx.currentTime + dur);
   } catch (e) {}
 }
-const VOICE_SP = { mio: 'mio', denim: 'girlB', teal: 'girlC', brown: 'brown' };
+const VOICE_SP = { mio: 'mio', denim: 'girlB', teal: 'girlC', brown: 'brown', sora: 'sora' };
 // 前もって作った声を優先し、無ければ端末の読み上げ。parts は1文または文の配列
 function speak(parts, ch = "mio") {
   const text = [].concat(parts).join(" ");
@@ -367,6 +370,28 @@ function speak(parts, ch = "mio") {
 }
 // 自動で読む：最初に画面に触れてから（ブラウザの決まり）、スイッチがオンの間だけ
 let voiceOn = false;
+// ---- レベル（中学＝上の WORDS、高校・ネイティブ＝content/vocab-extra.json）----
+const LV_NAMES = { chu: "中学", high: "高校", native: "ネイティブ" };
+WORDS.forEach(w => { w.lv = "chu"; });
+let lvSel = "all";
+try { lvSel = localStorage.getItem("vocabQuest.level") || "all"; } catch {}
+function pool() { return lvSel === "all" ? WORDS : WORDS.filter(w => w.lv === lvSel); }
+function lvCount(k) { return k === "all" ? WORDS.length : WORDS.filter(w => w.lv === k).length; }
+function fillLvSel() {
+  const sel = document.getElementById("lv-sel");
+  sel.innerHTML = [["all", "ぜんぶ"], ["chu", "中学"], ["high", "高校"], ["native", "ネイティブ"]]
+    .filter(([k]) => lvCount(k) > 0).map(([k, n]) => `<option value="${k}">${n}（${lvCount(k)}語）</option>`).join("");
+  if (![...sel.options].some(o => o.value === lvSel)) lvSel = "all";
+  sel.value = lvSel;
+}
+document.getElementById("lv-sel").addEventListener("change", e => {
+  lvSel = e.target.value; try { localStorage.setItem("vocabQuest.level", lvSel); } catch {}
+  cardIdx = 0; startQuiz(); renderCard(); renderDex();
+});
+function setPic(imgEl, item) {
+  if (item.img) { imgEl.style.display = ""; imgEl.src = item.img; imgEl.alt = item.w; }
+  else { imgEl.style.display = "none"; }
+}
 let deckToken = 0;   // やり直し・タブ切り替え後に、古い「次へ」を動かさないための印
 document.addEventListener("pointerdown", () => { voiceOn = true; }, { capture: true, once: true });
 const AUTO_KEY = "vocabQuest.autoVoice";
@@ -421,15 +446,16 @@ function updatePartner(prefix, mood, text) {
 }
 let deck = [], qIdx = 0, answered = false;
 function startQuiz() {
-  deckToken++; deck = [...WORDS].sort(() => Math.random() - 0.5).slice(0, 10); qIdx = 0;
+  deckToken++; deck = [...pool()].sort(() => Math.random() - 0.5).slice(0, 10); qIdx = 0;
   updatePartner("quiz", "idle", CASTS[state.cast].lines.start); showQuestion();
 }
 const _pre=new Set(); function preloadImg(u){ if(!u||_pre.has(u))return; _pre.add(u); const i=new Image(); i.decoding='async'; i.src=u; }
 function showQuestion() {
   answered = false; const item = deck[qIdx];
   document.getElementById("quiz-progress").textContent = `Q ${qIdx + 1} / ${deck.length}`;
-  document.getElementById("quiz-scene-img").src = item.img;
+  setPic(document.getElementById("quiz-scene-img"), item);
   if (deck[qIdx + 1]) preloadImg(deck[qIdx + 1].img);
+  document.getElementById("quiz-lv").textContent = LV_NAMES[item.lv] || "";
   document.getElementById("quiz-word").textContent = item.w;
   autoSay(item.w, item.char);
   document.getElementById("quiz-pos").textContent = `(${item.pos})`;
@@ -438,7 +464,7 @@ function showQuestion() {
   document.getElementById("quiz-restart-btn").style.display = "none";
   const ctag = document.getElementById("quiz-combo-tag");
   if (state.combo >= 2) { ctag.style.display = "inline-block"; ctag.textContent = `${state.combo} COMBO! 🔥`; } else { ctag.style.display = "none"; }
-  const distractors = WORDS.filter(x => x.id !== item.id).sort(() => Math.random() - 0.5).slice(0, 3);
+  const distractors = WORDS.filter(x => x.id !== item.id && x.lv === item.lv).sort(() => Math.random() - 0.5).slice(0, 3);
   const options = [item, ...distractors].sort(() => Math.random() - 0.5);
   const box = document.getElementById("quiz-choices"); box.innerHTML = "";
   options.forEach(opt => {
@@ -475,29 +501,40 @@ document.getElementById("quiz-next-btn").onclick = () => { deckToken++; qIdx++; 
 document.getElementById("quiz-restart-btn").onclick = startQuiz;
 let cardIdx = 0;
 function renderCard() {
-  const item = WORDS[cardIdx];
-  document.getElementById("card-index").textContent = `${cardIdx + 1} / ${WORDS.length}`;
-  document.getElementById("card-scene-img").src = item.img;
-  preloadImg(WORDS[(cardIdx + 1) % WORDS.length].img);
+  const P = pool(); if (cardIdx >= P.length) cardIdx = 0;
+  const item = P[cardIdx];
+  document.getElementById("card-index").textContent = `${cardIdx + 1} / ${P.length}（${LV_NAMES[item.lv]}）`;
+  setPic(document.getElementById("card-scene-img"), item);
+  preloadImg(P[(cardIdx + 1) % P.length].img);
   document.getElementById("card-word").textContent = item.w;
   document.getElementById("card-meaning").textContent = `(${item.pos}) ${item.ja}`;
   document.getElementById("card-example").innerHTML = `<strong>${item.ex}</strong><br><small style="color:var(--muted);">${item.exJa}</small>`;
   updatePartner("card", "idle", `「${item.w}」は「${item.ja}」だよ！`);
   autoSay([item.w, item.ex], item.char);
 }
-document.getElementById("card-prev").onclick = () => { cardIdx = (cardIdx - 1 + WORDS.length) % WORDS.length; renderCard(); };
-document.getElementById("card-next").onclick = () => { cardIdx = (cardIdx + 1) % WORDS.length; renderCard(); };
-document.getElementById("card-speak").onclick = () => { const item = WORDS[cardIdx]; speak([item.w, item.ex], item.char); };
+document.getElementById("card-prev").onclick = () => { const n = pool().length; cardIdx = (cardIdx - 1 + n) % n; renderCard(); };
+document.getElementById("card-next").onclick = () => { cardIdx = (cardIdx + 1) % pool().length; renderCard(); };
+document.getElementById("card-speak").onclick = () => { const item = pool()[cardIdx]; speak([item.w, item.ex], item.char); };
 function renderDex() {
   const grid = document.getElementById("dex-grid"); grid.innerHTML = "";
-  WORDS.forEach(item => {
+  pool().forEach(item => {
     const ok = state.mastered.includes(item.id);
     const div = document.createElement("div"); div.className = "dex-item" + (ok ? " unlocked" : "");
-    div.innerHTML = `<img src="${item.img}" loading="lazy" decoding="async" alt="${item.w}" /><div style="font-weight:800;">${ok ? item.w : "???"}</div><div style="font-size:0.78rem;color:var(--muted);">${ok ? item.ja : "クエストで解放"}</div>`;
+    div.innerHTML = `${item.img ? `<img src="${item.img}" loading="lazy" decoding="async" alt="${item.w}" />` : `<div class="dex-noimg">${LV_NAMES[item.lv]}</div>`}<div style="font-weight:800;">${ok ? item.w : "???"}</div><div style="font-size:0.78rem;color:var(--muted);">${ok ? item.ja : "クエストで解放"}</div>`;
     grid.appendChild(div);
   });
 }
-save(); startQuiz();
+save();
+fillLvSel(); startQuiz();
+// 高校・ネイティブの単語を読み込む（読めなかったら中学だけで動く）
+fetch("../content/vocab-extra.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => {
+  if (!j || !j.levels) return;
+  j.levels.forEach(L => L.words.forEach(w => { w.lv = L.id; WORDS.push(w); }));
+  fillLvSel(); cardIdx = 0;
+  const sel = document.getElementById("lv-sel"); sel.value = lvSel;
+  if (qIdx === 0 && !answered) startQuiz();   // もう答え始めていたら、いまの10問はそのまま続ける
+  renderCard(); renderDex();
+}).catch(() => {});
 </script>
 </body>
 </html>

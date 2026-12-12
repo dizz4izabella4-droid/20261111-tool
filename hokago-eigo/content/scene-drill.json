@@ -1,0 +1,3941 @@
+{
+ "version": 1,
+ "about": "場面ドリル（addons/scene-drill.html）の台本。content/scene-drill.txt から tools/build_scene_drill.py が作る。手で直さない。",
+ "scenes": [
+  {
+   "id": "konbini",
+   "title": "コンビニ",
+   "icon": "🏪",
+   "desc": "レジでお会計",
+   "intro": {
+    "en": "Let's practice! I'll be the clerk.",
+    "ja": "練習しよう！私が店員さんをやるね。",
+    "face": "lunch_time"
+   },
+   "steps": [
+    {
+     "en": "Hi! Did you find everything you need?",
+     "ja": "いらっしゃいませ。お探しのものは全部見つかりましたか？",
+     "face": "greet",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Yes, thank you.",
+       "ja": "はい、ありがとう。",
+       "note": "短くてていねい。そのまま使える定番の返事。",
+       "react": {
+        "en": "Great!",
+        "ja": "よかった！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Yeah.",
+       "ja": "うん。",
+       "note": "通じるけれど、そっけなく聞こえることもあるよ。",
+       "react": {
+        "en": "OK.",
+        "ja": "はーい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I am finding.",
+       "ja": "探している最中です。",
+       "note": "「I am finding」は不自然。見つけたなら「Yes, I did.」。",
+       "react": {
+        "en": "Oh... are you still looking?",
+        "ja": "あれ…まだ探してるのかな？"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Would you like a bag?",
+     "ja": "袋はご利用ですか？",
+     "face": "curious",
+     "options": [
+      {
+       "tone": "a",
+       "en": "No, thank you. I have my own bag.",
+       "ja": "いいえ、大丈夫です。持っています。",
+       "note": "断るときは「No, thank you.」にひと言足すと自然。",
+       "react": {
+        "en": "Oh, nice!",
+        "ja": "わ、えらいね！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "No bag.",
+       "ja": "袋なし。",
+       "note": "通じるけど単語だけ。「No, thank you.」を足そう。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I don't need.",
+       "ja": "いらない。",
+       "note": "「need」のあとに何もないと不自然。「I don't need one.」なら自然。",
+       "react": {
+        "en": "Um... a bag?",
+        "ja": "えっと…袋のこと？"
+       }
+      }
+     ]
+    },
+    {
+     "en": "That'll be 450 yen. How would you like to pay?",
+     "ja": "450円です。お支払いはどうされますか？",
+     "face": "ticket",
+     "options": [
+      {
+       "tone": "a",
+       "en": "I'll pay by card, please.",
+       "ja": "カードでお願いします。",
+       "note": "「I'll pay by ~」は支払い方法を言う定番。",
+       "react": {
+        "en": "Sure. Please tap your card.",
+        "ja": "はい。カードをタッチしてください。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Card.",
+       "ja": "カード。",
+       "note": "通じるけど、単語だけだとぶっきらぼう。",
+       "react": {
+        "en": "OK. Please tap your card.",
+        "ja": "はい。カードをタッチしてください。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I pay with credit.",
+       "ja": "クレジットで払う。",
+       "note": "意味は通じるけど、「I'll pay by card.」が自然。",
+       "react": {
+        "en": "Oh, by card? OK.",
+        "ja": "あ、カードですね。はい。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Do you want me to heat this up?",
+     "ja": "これ、温めますか？",
+     "face": "hungry",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Yes, please.",
+       "ja": "はい、お願いします。",
+       "note": "頼むときの基本は「Yes, please.」。",
+       "react": {
+        "en": "OK! Just a moment.",
+        "ja": "はい！少々お待ちください。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Yes.",
+       "ja": "はい。",
+       "note": "通じるけど「please」を足すとやわらかくなるよ。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Please heat me.",
+       "ja": "私を温めて。",
+       "note": "「heat me」は私自身を温めることに！「heat it up」が正解。",
+       "react": {
+        "en": "Heat... you? Ha ha, I mean the food!",
+        "ja": "あなたを？あはは、食べ物のことね！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Here's your receipt. Have a nice day!",
+     "ja": "レシートです。良い一日を！",
+     "face": "wave_bye",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Thank you. You, too!",
+       "ja": "ありがとう。あなたも！",
+       "note": "「You, too!」は「そちらも」と返せる便利な一言。",
+       "react": {
+        "en": "Bye!",
+        "ja": "ばいばい！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Thank you.",
+       "ja": "ありがとう。",
+       "note": "これでも十分。「You, too!」を足せたらパーフェクト。",
+       "react": {
+        "en": "Bye!",
+        "ja": "ばいばい！"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Same to you, thanks.",
+       "ja": "同じくありがとう。",
+       "note": "通じるけど古くて少し堅い言い方。「You, too!」が自然。",
+       "react": {
+        "en": "Ha ha, OK! Bye!",
+        "ja": "あはは、はーい！ばいばい！"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cafe",
+   "title": "カフェ",
+   "icon": "☕",
+   "desc": "飲み物を注文する",
+   "intro": {
+    "en": "Welcome to my cafe! I'll be the barista.",
+    "ja": "ようこそ、ミオのカフェへ！私がバリスタ役ね。",
+    "face": "cafe_vibe"
+   },
+   "steps": [
+    {
+     "en": "Hi! What can I get for you?",
+     "ja": "いらっしゃいませ。ご注文は？",
+     "face": "greet",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Can I have a medium latte, please?",
+       "ja": "ミディアムのラテをお願いします。",
+       "note": "「Can I have ~, please?」は注文の定番。",
+       "react": {
+        "en": "Sure! One medium latte.",
+        "ja": "はい！ミディアムのラテですね。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Medium latte.",
+       "ja": "ミディアムのラテ。",
+       "note": "通じるけど、「please」を足そう。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I want a latte.",
+       "ja": "ラテがほしい。",
+       "note": "「I want」は直接的で子どもっぽく聞こえがち。",
+       "react": {
+        "en": "Oh, a latte. OK!",
+        "ja": "あ、ラテね。はい！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "For here or to go?",
+     "ja": "店内ですか、お持ち帰りですか？",
+     "face": "curious",
+     "options": [
+      {
+       "tone": "a",
+       "en": "For here, please.",
+       "ja": "店内でお願いします。",
+       "note": "「For here / To go」は決まり文句。",
+       "react": {
+        "en": "Great. Please have a seat.",
+        "ja": "どうぞ、お座りください。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Here.",
+       "ja": "ここで。",
+       "note": "通じる。「For here.」と言うのが決まり。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I eat here.",
+       "ja": "ここで食べる。",
+       "note": "飲み物なら「eat」でなく「drink」。「For here.」で十分。",
+       "react": {
+        "en": "Oh, you'll eat here? OK.",
+        "ja": "ここで食べるのね？はい。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Would you like milk? We have soy and oat milk, too.",
+     "ja": "ミルクはどうしますか？豆乳とオーツミルクもあります。",
+     "face": "which_one",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Oat milk, please.",
+       "ja": "オーツミルクでお願いします。",
+       "note": "選ぶときは「~, please.」だけで十分。",
+       "react": {
+        "en": "Nice choice!",
+        "ja": "いいね！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Oat.",
+       "ja": "オーツ。",
+       "note": "通じる。「Oat milk, please.」のほうがていねい。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I like oat milk very much.",
+       "ja": "オーツミルクが大好きです。",
+       "note": "好みを言っただけで、注文の返事になっていないよ。",
+       "react": {
+        "en": "Oh... so, oat milk?",
+        "ja": "あれ…じゃあ、オーツミルクってこと？"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Anything else? How about a cookie?",
+     "ja": "ほかにはいかがですか？クッキーとか。",
+     "face": "cookie_share",
+     "options": [
+      {
+       "tone": "a",
+       "en": "No, that's all, thank you.",
+       "ja": "いいえ、以上です。ありがとう。",
+       "note": "「That's all.」は注文の終わりを伝える定番。",
+       "react": {
+        "en": "OK!",
+        "ja": "はーい！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "No more.",
+       "ja": "もうない。",
+       "note": "「No more」はぶっきらぼう。「That's all.」を使おう。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Nothing.",
+       "ja": "何も。",
+       "note": "冷たく聞こえるよ。「No, thank you.」を。",
+       "react": {
+        "en": "Oh... OK.",
+        "ja": "あ…はい。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Can I have your name for the order?",
+     "ja": "ご注文のお名前をいただけますか？",
+     "face": "tell_me",
+     "options": [
+      {
+       "tone": "a",
+       "en": "It's Yuki. Y-U-K-I.",
+       "ja": "ユキです。Y-U-K-I。",
+       "note": "名前は綴りを添えると確実。",
+       "react": {
+        "en": "Yuki. Got it!",
+        "ja": "ユキさん。わかりました！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Yuki.",
+       "ja": "ユキ。",
+       "note": "通じる。「It's Yuki.」と文にするとていねい。",
+       "react": {
+        "en": "Yuki. OK.",
+        "ja": "ユキさんね。はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "My name is called Yuki.",
+       "ja": "私の名前はユキと呼ばれます。",
+       "note": "「is called」は不自然。「It's Yuki.」でOK。",
+       "react": {
+        "en": "Um... Yuki?",
+        "ja": "えっと…ユキさん？"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "restaurant",
+   "title": "レストラン",
+   "icon": "🍽️",
+   "desc": "席に着いて注文する",
+   "intro": {
+    "en": "Welcome! I'll be your waiter today.",
+    "ja": "いらっしゃいませ！今日は私が店員さんね。",
+    "face": "yummy"
+   },
+   "steps": [
+    {
+     "en": "Hello! A table for how many?",
+     "ja": "いらっしゃいませ。何名様ですか？",
+     "face": "greet",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Two, please.",
+       "ja": "2人です。",
+       "note": "人数は「Two, please.」でOK。",
+       "react": {
+        "en": "This way, please.",
+        "ja": "こちらへどうぞ。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Two persons.",
+       "ja": "2人。",
+       "note": "通じるけど「persons」は堅い。「Two people」か「Two, please.」。",
+       "react": {
+        "en": "OK. This way.",
+        "ja": "はい、こちらへ。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "We are two.",
+       "ja": "私たちは2です。",
+       "note": "数が言い切れていない感じ。「Two, please.」が自然。",
+       "react": {
+        "en": "Two people? OK!",
+        "ja": "2名様ですね？はい！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Here's the menu. Are you ready to order?",
+     "ja": "メニューです。ご注文はお決まりですか？",
+     "face": "which_one",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Not yet. Could we have a few more minutes?",
+       "ja": "まだです。もう少し時間をいただけますか？",
+       "note": "「a few more minutes」で待ってほしいとていねいに言える。",
+       "react": {
+        "en": "Of course. Take your time.",
+        "ja": "もちろん。ごゆっくり。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Wait.",
+       "ja": "待って。",
+       "note": "命令っぽく聞こえるよ。「Just a moment, please.」。",
+       "react": {
+        "en": "Oh, OK.",
+        "ja": "あ、はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "No ready.",
+       "ja": "まだ準備なし。",
+       "note": "「Not ready yet.」「Not yet.」が正しい形。",
+       "react": {
+        "en": "Not ready? OK!",
+        "ja": "まだなのね？はい！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "What would you like to drink?",
+     "ja": "お飲み物は何にしますか？",
+     "face": "juice_break",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Water, please.",
+       "ja": "お水をお願いします。",
+       "note": "飲み物は「~, please.」で十分。",
+       "react": {
+        "en": "Sure.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Water.",
+       "ja": "水。",
+       "note": "通じる。「please」を足そう。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Give me water.",
+       "ja": "水をちょうだい。",
+       "note": "命令っぽくて失礼になりがち。「Can I have water?」。",
+       "react": {
+        "en": "Oh... OK.",
+        "ja": "あ…はい。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Is everything OK with your meal?",
+     "ja": "お食事はいかがですか？",
+     "face": "how_was_it",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Yes, it's delicious. Thank you!",
+       "ja": "はい、おいしいです。ありがとう！",
+       "note": "感想を伝えるとお店の人も喜ぶよ。",
+       "react": {
+        "en": "I'm so glad!",
+        "ja": "うれしい！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "It's OK.",
+       "ja": "まあまあです。",
+       "note": "「OK」だと「まあまあ」の印象に。「delicious」を使おう。",
+       "react": {
+        "en": "Oh... OK.",
+        "ja": "あ…そう。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I'm OK, thanks.",
+       "ja": "私は大丈夫です。",
+       "note": "聞かれているのは料理のこと。自分の調子ではないよ。",
+       "react": {
+        "en": "Um... and the food?",
+        "ja": "えっと…料理は？"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Would you like the check?",
+     "ja": "お会計をお持ちしますか？",
+     "face": "ticket",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Yes, could we have the check, please?",
+       "ja": "はい、お会計をお願いします。",
+       "note": "「check」（英）は「bill」とも言う。",
+       "react": {
+        "en": "Sure. One moment.",
+        "ja": "はい。少々お待ちを。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Check.",
+       "ja": "お会計。",
+       "note": "通じるけど単語だけ。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Money, please.",
+       "ja": "お金ください。",
+       "note": "「お金をください」に聞こえてしまう！「The check, please.」。",
+       "react": {
+        "en": "Ha ha, the check? OK!",
+        "ja": "あはは、お会計ね？はい！"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "airport",
+   "title": "空港チェックイン",
+   "icon": "✈️",
+   "desc": "カウンターで荷物を預ける",
+   "intro": {
+    "en": "Let's practice! I'll be the airline staff.",
+    "ja": "練習しよう！私が航空会社のスタッフ役ね。",
+    "face": "check_this"
+   },
+   "steps": [
+    {
+     "en": "Good morning. May I see your passport, please?",
+     "ja": "おはようございます。パスポートを拝見できますか？",
+     "face": "greet",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Sure. Here you are.",
+       "ja": "はい、どうぞ。",
+       "note": "物を渡すときの「Here you are.」は定番。",
+       "react": {
+        "en": "Thank you.",
+        "ja": "ありがとうございます。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Yes.",
+       "ja": "はい。",
+       "note": "通じるけど、渡すときは「Here you are.」も添えよう。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "This is my passport. Please see.",
+       "ja": "これが私のパスポートです。見て。",
+       "note": "「Please see.」は不自然。「Here you are.」だけでOK。",
+       "react": {
+        "en": "Thank you...",
+        "ja": "ありがとうございます…。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Where are you flying to today?",
+     "ja": "今日はどちらへ？",
+     "face": "where",
+     "options": [
+      {
+       "tone": "a",
+       "en": "I'm going to Singapore.",
+       "ja": "シンガポールへ行きます。",
+       "note": "「I'm going to ~」は行き先の基本。",
+       "react": {
+        "en": "Great!",
+        "ja": "いいですね！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Singapore.",
+       "ja": "シンガポール。",
+       "note": "通じるけど、短すぎ。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I fly Singapore.",
+       "ja": "私は飛ぶ、シンガポール。",
+       "note": "「I'm flying to Singapore.」。to が必要だよ。",
+       "react": {
+        "en": "Oh, Singapore!",
+        "ja": "ああ、シンガポールね！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Do you have any bags to check in?",
+     "ja": "お預けのお荷物はありますか？",
+     "face": "can_you",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Yes, just this one.",
+       "ja": "はい、これだけです。",
+       "note": "「just this one」で「これだけ」。",
+       "react": {
+        "en": "OK. Please put it here.",
+        "ja": "はい。こちらに置いてください。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Yes, one.",
+       "ja": "はい、1つ。",
+       "note": "通じる。「just this one」だともっと自然。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I have luggages.",
+       "ja": "荷物を持っています。",
+       "note": "「luggage」は数えられない名詞。「luggages」は×。",
+       "react": {
+        "en": "Luggages...? You mean luggage?",
+        "ja": "「ラゲージズ」…？荷物ってことね？"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Would you like a window seat or an aisle seat?",
+     "ja": "窓側と通路側、どちらがよろしいですか？",
+     "face": "which_one",
+     "options": [
+      {
+       "tone": "a",
+       "en": "A window seat, please.",
+       "ja": "窓側でお願いします。",
+       "note": "「a window seat」と言えば完璧。",
+       "react": {
+        "en": "Window seat. Got it.",
+        "ja": "窓側ですね。承知しました。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Window.",
+       "ja": "窓。",
+       "note": "通じる。「A window seat, please.」。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I like the window.",
+       "ja": "窓が好きです。",
+       "note": "好みを言っただけ。選ぶ返事ではないよ。",
+       "react": {
+        "en": "Oh... so, a window seat?",
+        "ja": "あれ…窓側ってこと？"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Here's your boarding pass. Boarding starts at 9:30 at gate 12.",
+     "ja": "搭乗券です。9時30分から12番ゲートで搭乗開始です。",
+     "face": "listen",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Thank you. Gate 12 at 9:30. Got it.",
+       "ja": "ありがとう。12番ゲート、9時30分。わかりました。",
+       "note": "数字は復唱して確認すると安心。",
+       "react": {
+        "en": "That's right. Have a nice flight!",
+        "ja": "その通りです。良いフライトを！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "OK.",
+       "ja": "はい。",
+       "note": "通じる。数字は復唱できるともっと安心。",
+       "react": {
+        "en": "Have a nice flight!",
+        "ja": "良いフライトを！"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "What?",
+       "ja": "何？",
+       "note": "とても失礼に聞こえる！「Sorry, could you say that again?」。",
+       "react": {
+        "en": "Oh... sorry! Gate 12, at 9:30.",
+        "ja": "あ…ごめんね！12番ゲート、9時30分です。"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "immigration",
+   "title": "入国審査",
+   "icon": "🛂",
+   "desc": "質問に答えて入国する",
+   "intro": {
+    "en": "I'll be the immigration officer. Don't be nervous!",
+    "ja": "私が入国審査官をやるね。緊張しないで！",
+    "face": "nervous"
+   },
+   "steps": [
+    {
+     "en": "What's the purpose of your visit?",
+     "ja": "訪問の目的は何ですか？",
+     "face": "listen",
+     "options": [
+      {
+       "tone": "a",
+       "en": "I'm here for sightseeing.",
+       "ja": "観光で来ました。",
+       "note": "「for sightseeing / business / study」を覚えよう。",
+       "react": {
+        "en": "Enjoy your visit!",
+        "ja": "楽しんでくださいね！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Travel.",
+       "ja": "旅行。",
+       "note": "通じる。文にすると安心。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I am tourist.",
+       "ja": "私は観光客です。",
+       "note": "「a tourist」と a が必要。",
+       "react": {
+        "en": "A tourist. OK.",
+        "ja": "観光客ですね。はい。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "How long will you stay?",
+     "ja": "何日間滞在しますか？",
+     "face": "curious",
+     "options": [
+      {
+       "tone": "a",
+       "en": "For five days.",
+       "ja": "5日間です。",
+       "note": "期間は「For ~ days.」。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Five days.",
+       "ja": "5日。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Five days later.",
+       "ja": "5日後。",
+       "note": "「later」は「5日後」の意味に！",
+       "react": {
+        "en": "Five days later? You mean for five days?",
+        "ja": "5日後？5日間ってことね？"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Where will you stay?",
+     "ja": "どこに滞在しますか？",
+     "face": "where",
+     "options": [
+      {
+       "tone": "a",
+       "en": "I'll stay at the Sunrise Hotel.",
+       "ja": "サンライズホテルに泊まります。",
+       "note": "「stay at ~」が定番。",
+       "react": {
+        "en": "Good.",
+        "ja": "いいですね。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Hotel.",
+       "ja": "ホテル。",
+       "note": "通じるけど、ホテル名も言えると安心。",
+       "react": {
+        "en": "Which hotel?",
+        "ja": "どのホテル？"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I sleep at a hotel.",
+       "ja": "ホテルで寝ます。",
+       "note": "通じるけど「stay at」が自然。「sleep」は変に聞こえる。",
+       "react": {
+        "en": "Ha ha, sleep? OK.",
+        "ja": "あはは、寝る？はい。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Do you have a return ticket?",
+     "ja": "帰りの航空券はありますか？",
+     "face": "ticket",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Yes, I do. Here it is.",
+       "ja": "はい、あります。こちらです。",
+       "note": "「Yes, I do.」と答えて見せよう。",
+       "react": {
+        "en": "Thank you.",
+        "ja": "ありがとう。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Yes.",
+       "ja": "はい。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I have back ticket.",
+       "ja": "戻りのチケットあります。",
+       "note": "「return ticket」が正しい。「back」ではなく。",
+       "react": {
+        "en": "Back ticket? Oh, return ticket!",
+        "ja": "バックチケット？ああ、帰りの航空券ね！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "OK. Welcome! Enjoy your trip.",
+     "ja": "結構です。ようこそ！旅をお楽しみください。",
+     "face": "smile",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Thank you very much!",
+       "ja": "どうもありがとうございます！",
+       "note": "笑顔で「Thank you very much!」。",
+       "react": {
+        "en": "Bye!",
+        "ja": "ばいばい！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Thanks.",
+       "ja": "ありがとう。",
+       "note": "通じる。",
+       "react": {
+        "en": "Bye!",
+        "ja": "ばいばい！"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "See you.",
+       "ja": "またね。",
+       "note": "初対面の人には「またね」は変だよ。",
+       "react": {
+        "en": "Ha ha, OK. Bye!",
+        "ja": "あはは、はーい。ばいばい！"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hotel",
+   "title": "ホテルのフロント",
+   "icon": "🏨",
+   "desc": "チェックインする",
+   "intro": {
+    "en": "Welcome! I'll be the hotel clerk.",
+    "ja": "ようこそ！私がホテルのフロント役ね。",
+    "face": "after_wait"
+   },
+   "steps": [
+    {
+     "en": "Welcome. Do you have a reservation?",
+     "ja": "いらっしゃいませ。ご予約はありますか？",
+     "face": "greet",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Yes. It's under Tanaka.",
+       "ja": "はい。田中で予約しています。",
+       "note": "「under ~（名前）」で予約名を言える。",
+       "react": {
+        "en": "Tanaka... yes, I found it!",
+        "ja": "田中さま…あ、ありました！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Yes, Tanaka.",
+       "ja": "はい、田中。",
+       "note": "通じる。「It's under Tanaka.」と言うと自然。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I reserved.",
+       "ja": "予約しました。",
+       "note": "目的語がなくて不自然。「I have a reservation.」。",
+       "react": {
+        "en": "Reserved? OK, your name?",
+        "ja": "予約？お名前は？"
+       }
+      }
+     ]
+    },
+    {
+     "en": "How many nights are you staying?",
+     "ja": "何泊のご予定ですか？",
+     "face": "which_one",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Two nights, please.",
+       "ja": "2泊です。",
+       "note": "「~ nights」と複数形に。",
+       "react": {
+        "en": "OK. Two nights.",
+        "ja": "はい。2泊ですね。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Two.",
+       "ja": "2。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Two night.",
+       "ja": "2泊。",
+       "note": "2つ以上は「nights」と複数に。",
+       "react": {
+        "en": "Two nights? OK!",
+        "ja": "2泊ですね？はい！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Here's your key. Breakfast is from seven to ten.",
+     "ja": "鍵です。朝食は7時から10時です。",
+     "face": "lunch_time",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Great. Where is the breakfast room?",
+       "ja": "いいですね。朝食会場はどこですか？",
+       "note": "「Where is ~?」は場所をたずねる基本。",
+       "react": {
+        "en": "It's on the first floor.",
+        "ja": "1階です。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "OK.",
+       "ja": "はい。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Where eat breakfast?",
+       "ja": "どこ朝食食べる？",
+       "note": "「Where is the breakfast room?」の形にしよう。",
+       "react": {
+        "en": "Oh, the breakfast room? On the first floor.",
+        "ja": "朝食会場ね？1階です。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Is there anything else I can help you with?",
+     "ja": "ほかに何かお手伝いできることは？",
+     "face": "can_you",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Could you tell me the Wi-Fi password, please?",
+       "ja": "Wi-Fiのパスワードを教えていただけますか？",
+       "note": "「Could you tell me ~?」はていねいな頼み方。",
+       "react": {
+        "en": "Sure! It's on the card.",
+        "ja": "はい！カードに書いてあります。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Wi-Fi password?",
+       "ja": "Wi-Fiのパスワード？",
+       "note": "通じる。「Could you tell me ~?」を足そう。",
+       "react": {
+        "en": "It's on the card.",
+        "ja": "カードに書いてあります。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Tell me Wi-Fi password.",
+       "ja": "Wi-Fiのパスワードを教えろ。",
+       "note": "命令っぽく聞こえるよ。",
+       "react": {
+        "en": "Oh... sure. It's on the card.",
+        "ja": "あ…はい。カードにあります。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "The room is on the fifth floor. The elevator is over there.",
+     "ja": "お部屋は5階です。エレベーターはあちらです。",
+     "face": "wave_bye",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Thank you. Have a good day!",
+       "ja": "ありがとう。良い一日を！",
+       "note": "最後のひと言があると感じがいい。",
+       "react": {
+        "en": "You, too!",
+        "ja": "あなたも！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Thanks.",
+       "ja": "ありがとう。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I understand. Bye.",
+       "ja": "理解しました。さようなら。",
+       "note": "「I understand」は堅くて、ここでは不自然。",
+       "react": {
+        "en": "Ha ha, OK. Bye!",
+        "ja": "あはは、はーい。ばいばい！"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "directions",
+   "title": "道をたずねる",
+   "icon": "🗺️",
+   "desc": "駅への行き方を聞く",
+   "intro": {
+    "en": "Let's practice! I'll be a kind stranger.",
+    "ja": "練習しよう！私が親切な通りがかりの人をやるね。",
+    "face": "window_view"
+   },
+   "steps": [
+    {
+     "en": "Excuse me. You look lost. Can I help you?",
+     "ja": "あの、迷っていますか？お手伝いしましょうか？",
+     "face": "curious",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Yes, please. Could you tell me how to get to the station?",
+       "ja": "はい、お願いします。駅への行き方を教えてもらえますか？",
+       "note": "「how to get to ~」は道をたずねる定番。",
+       "react": {
+        "en": "Sure!",
+        "ja": "もちろん！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Station?",
+       "ja": "駅？",
+       "note": "通じるけど、単語だけ。",
+       "react": {
+        "en": "The station? Sure.",
+        "ja": "駅ね？いいよ。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Teach me the station.",
+       "ja": "駅を教えて。",
+       "note": "「teach」は勉強を教えるとき。道は「tell」。",
+       "react": {
+        "en": "Teach...? Ha ha, I'll tell you!",
+        "ja": "教える？あはは、道を教えるね！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Go straight for two blocks, and turn left at the bank.",
+     "ja": "2ブロックまっすぐ行って、銀行を左に曲がってください。",
+     "face": "listen_careful",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Straight two blocks, then left at the bank. Right?",
+       "ja": "2ブロックまっすぐ、銀行を左ですね？",
+       "note": "復唱して「Right?」と確認しよう。",
+       "react": {
+        "en": "Yes, that's right!",
+        "ja": "そうです！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Left?",
+       "ja": "左？",
+       "note": "通じる。もう少し文にしてみよう。",
+       "react": {
+        "en": "Yes, left at the bank.",
+        "ja": "はい、銀行で左です。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I go left bank.",
+       "ja": "私は行く、左、銀行。",
+       "note": "「turn left at the bank」の形を覚えよう。",
+       "react": {
+        "en": "Left at the bank, yes.",
+        "ja": "銀行を左、そうです。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "You'll see a big park on your right.",
+     "ja": "右手に大きな公園が見えます。",
+     "face": "after_sky",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Is it far from here?",
+       "ja": "ここから遠いですか？",
+       "note": "「Is it far?」は距離をたずねる自然な形。",
+       "react": {
+        "en": "Not really.",
+        "ja": "そんなに遠くないよ。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Far?",
+       "ja": "遠い？",
+       "note": "通じる。",
+       "react": {
+        "en": "Not really.",
+        "ja": "そうでもないよ。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "How much far?",
+       "ja": "どのくらい遠い？",
+       "note": "距離は「How far is it?」。",
+       "react": {
+        "en": "How far? About ten minutes!",
+        "ja": "どのくらい？10分くらい！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "It's about a ten-minute walk.",
+     "ja": "歩いて10分くらいです。",
+     "face": "smile",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Great. I can walk there.",
+       "ja": "よかった。歩いて行けます。",
+       "note": "「I can walk there.」で自分の判断を伝える。",
+       "react": {
+        "en": "Have a nice walk!",
+        "ja": "気持ちのいい散歩を！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "OK.",
+       "ja": "はい。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK!",
+        "ja": "はい！"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Ten minutes is very long.",
+       "ja": "10分はとても長い。",
+       "note": "せっかく教えてくれたのに失礼に聞こえるよ。",
+       "react": {
+        "en": "Oh... sorry!",
+        "ja": "あ…ごめんね！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "You're welcome. Take care!",
+     "ja": "どういたしまして。気をつけて！",
+     "face": "wave_bye",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Thank you so much for your help!",
+       "ja": "助けてくれて本当にありがとう！",
+       "note": "「for your help」でお礼の理由を言える。",
+       "react": {
+        "en": "Anytime!",
+        "ja": "いつでも！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Thanks.",
+       "ja": "ありがとう。",
+       "note": "通じる。",
+       "react": {
+        "en": "Bye!",
+        "ja": "ばいばい！"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Good job!",
+       "ja": "よくやった！",
+       "note": "上から目線に聞こえてしまうよ。",
+       "react": {
+        "en": "Ha ha, thanks!",
+        "ja": "あはは、ありがとう！"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "train",
+   "title": "駅で切符を買う",
+   "icon": "🚆",
+   "desc": "きっぷと乗り場をたずねる",
+   "intro": {
+    "en": "Let's practice! I'll be the station staff.",
+    "ja": "練習しよう！私が駅員さんをやるね。",
+    "face": "ready_go"
+   },
+   "steps": [
+    {
+     "en": "Hello. Where would you like to go?",
+     "ja": "こんにちは。どちらまで行きますか？",
+     "face": "greet",
+     "options": [
+      {
+       "tone": "a",
+       "en": "One ticket to Kyoto, please.",
+       "ja": "京都まで1枚お願いします。",
+       "note": "「A ticket to ~, please.」が基本の形。",
+       "react": {
+        "en": "One ticket to Kyoto. OK.",
+        "ja": "京都まで1枚ですね。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Kyoto.",
+       "ja": "京都。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Kyoto, one ticket give me.",
+       "ja": "京都、1枚、くれ。",
+       "note": "日本語の順番のままだと伝わりにくい。",
+       "react": {
+        "en": "Um... one ticket to Kyoto?",
+        "ja": "えっと…京都まで1枚？"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Would you like a reserved seat or a non-reserved seat?",
+     "ja": "指定席と自由席、どちらにしますか？",
+     "face": "which_one",
+     "options": [
+      {
+       "tone": "a",
+       "en": "A reserved seat, please.",
+       "ja": "指定席でお願いします。",
+       "note": "「reserved」は予約済みの席。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Reserved.",
+       "ja": "指定。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I want to sit.",
+       "ja": "座りたいです。",
+       "note": "「座りたい」と言っただけ。席の種類を選ぼう。",
+       "react": {
+        "en": "Sit? Ha ha, a reserved seat?",
+        "ja": "座る？あはは、指定席？"
+       }
+      }
+     ]
+    },
+    {
+     "en": "That's 5,000 yen. The next train leaves at 10:15.",
+     "ja": "5,000円です。次の電車は10時15分発です。",
+     "face": "ticket",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Which platform does it leave from?",
+       "ja": "何番ホームから出ますか？",
+       "note": "「platform」はホームのこと。",
+       "react": {
+        "en": "Platform 3.",
+        "ja": "3番ホームです。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Platform?",
+       "ja": "ホーム？",
+       "note": "通じる。",
+       "react": {
+        "en": "Platform 3.",
+        "ja": "3番ホームです。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Where is the train?",
+       "ja": "電車はどこ？",
+       "note": "電車は場所ではなく「何番ホームか」をたずねよう。",
+       "react": {
+        "en": "Platform 3!",
+        "ja": "3番ホームだよ！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Platform 3. Please be careful. It's very crowded today.",
+     "ja": "3番ホームです。今日はとても混んでいるので気をつけて。",
+     "face": "sweat_drop",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Thank you. I'll be careful.",
+       "ja": "ありがとう。気をつけます。",
+       "note": "「I'll be careful.」で受け止める。",
+       "react": {
+        "en": "Good!",
+        "ja": "よし！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "OK.",
+       "ja": "はい。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "No problem!",
+       "ja": "問題ないよ！",
+       "note": "「No problem」は「どういたしまして」の意味。ここはちぐはぐ。",
+       "react": {
+        "en": "No... problem? Ha ha.",
+        "ja": "問題…ない？あはは。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Have a nice trip!",
+     "ja": "良い旅を！",
+     "face": "wave_bye",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Thank you! See you!",
+       "ja": "ありがとう！じゃあね！",
+       "note": "気持ちよく別れよう。",
+       "react": {
+        "en": "Bye!",
+        "ja": "ばいばい！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Bye.",
+       "ja": "じゃあね。",
+       "note": "通じる。",
+       "react": {
+        "en": "Bye!",
+        "ja": "ばいばい！"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Thank you. I will good trip.",
+       "ja": "ありがとう。私は良い旅をします。",
+       "note": "「I will good trip」は文になっていない。",
+       "react": {
+        "en": "Ha ha, I hope so!",
+        "ja": "あはは、そうなるといいね！"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clothes",
+   "title": "服屋さん",
+   "icon": "👗",
+   "desc": "試着してサイズをたずねる",
+   "intro": {
+    "en": "Let's practice! I'll be the shop clerk.",
+    "ja": "練習しよう！私が店員さんをやるね。",
+    "face": "after_fun"
+   },
+   "steps": [
+    {
+     "en": "Hi! Let me know if you need any help.",
+     "ja": "いらっしゃいませ。何かあればお声がけください。",
+     "face": "greet",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Thanks. I'm just looking.",
+       "ja": "ありがとう。見ているだけです。",
+       "note": "「I'm just looking.」は買い物の必須フレーズ。",
+       "react": {
+        "en": "Take your time!",
+        "ja": "ごゆっくり！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "No.",
+       "ja": "いいえ。",
+       "note": "冷たく聞こえるかも。",
+       "react": {
+        "en": "Oh... OK.",
+        "ja": "あ…はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Don't talk to me.",
+       "ja": "話しかけないで。",
+       "note": "とても失礼！",
+       "react": {
+        "en": "Oh! Sorry!",
+        "ja": "あっ！ごめんなさい！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "How does it fit?",
+     "ja": "サイズはどうですか？",
+     "face": "how_was_it",
+     "options": [
+      {
+       "tone": "a",
+       "en": "It's a little small. Do you have a bigger size?",
+       "ja": "少し小さいです。もう少し大きいサイズはありますか？",
+       "note": "「Do you have ~?」で在庫をたずねる。",
+       "react": {
+        "en": "Let me check.",
+        "ja": "見てきますね。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Small. Big one?",
+       "ja": "小さい。大きいの？",
+       "note": "通じるけど、文にしよう。",
+       "react": {
+        "en": "Oh, a bigger one?",
+        "ja": "大きいサイズね？"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "This is too short for me body.",
+       "ja": "これは私の体に短すぎます。",
+       "note": "「me body」は「my body」。それに服のサイズはそのまま small / big で。",
+       "react": {
+        "en": "Um... too small?",
+        "ja": "えっと…小さすぎる？"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Sure. Here's a large.",
+     "ja": "はい、Lサイズです。",
+     "face": "smile",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Perfect. Can I try it on?",
+       "ja": "ちょうどいい。試着していいですか？",
+       "note": "「try it on」は試着する。",
+       "react": {
+        "en": "Of course! The fitting room is over there.",
+        "ja": "もちろん！試着室はあちらです。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Try.",
+       "ja": "試着。",
+       "note": "通じる。",
+       "react": {
+        "en": "Fitting room is there.",
+        "ja": "試着室はあちらです。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I try wear this.",
+       "ja": "これを着てみようとする。",
+       "note": "「try to wear」でなく「try it on」。",
+       "react": {
+        "en": "Try it on? Sure!",
+        "ja": "試着ね？どうぞ！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "How do you like it?",
+     "ja": "いかがですか？",
+     "face": "really",
+     "options": [
+      {
+       "tone": "a",
+       "en": "I love it. I'll take it.",
+       "ja": "気に入りました。これにします。",
+       "note": "買うと決めたら「I'll take it.」。",
+       "react": {
+        "en": "Great choice!",
+        "ja": "いい選択！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Good. I buy.",
+       "ja": "いい。買う。",
+       "note": "通じるけど「I'll buy it.」「I'll take it.」。",
+       "react": {
+        "en": "OK!",
+        "ja": "はい！"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "It looks like good on me.",
+       "ja": "私に似合うように見える。",
+       "note": "「looks like good」は不自然。「It looks good on me.」。",
+       "react": {
+        "en": "Oh, it looks good? Yes!",
+        "ja": "似合ってる？うん！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Would you like to pay with cash or card?",
+     "ja": "現金とカード、どちらでお支払いですか？",
+     "face": "ticket",
+     "options": [
+      {
+       "tone": "a",
+       "en": "By card, please.",
+       "ja": "カードでお願いします。",
+       "note": "「By card」でOK。",
+       "react": {
+        "en": "Thank you!",
+        "ja": "ありがとうございます！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Card.",
+       "ja": "カード。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I pay by the card machine.",
+       "ja": "カードの機械で払います。",
+       "note": "通じるけど長い。「By card.」で十分。",
+       "react": {
+        "en": "Ha ha, yes, by card!",
+        "ja": "あはは、そう、カードね！"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "post",
+   "title": "郵便局",
+   "icon": "📮",
+   "desc": "荷物を送る",
+   "intro": {
+    "en": "Let's practice! I'll be the post office clerk.",
+    "ja": "練習しよう！私が郵便局の人をやるね。",
+    "face": "check_this"
+   },
+   "steps": [
+    {
+     "en": "Hello. How can I help you?",
+     "ja": "こんにちは。どうされましたか？",
+     "face": "greet",
+     "options": [
+      {
+       "tone": "a",
+       "en": "I'd like to send this package to Japan.",
+       "ja": "この荷物を日本へ送りたいです。",
+       "note": "「I'd like to ~」はていねいに頼む形。",
+       "react": {
+        "en": "Sure.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Send Japan.",
+       "ja": "送る、日本。",
+       "note": "通じるけど to が必要。",
+       "react": {
+        "en": "To Japan? OK.",
+        "ja": "日本へね？はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I want send to Japan this.",
+       "ja": "送りたい、日本へ、これ。",
+       "note": "語順が崩れているよ。",
+       "react": {
+        "en": "Um... this package to Japan?",
+        "ja": "えっと…この荷物を日本へ？"
+       }
+      }
+     ]
+    },
+    {
+     "en": "How would you like to send it? By air or by sea?",
+     "ja": "どう送りますか？航空便？船便？",
+     "face": "which_one",
+     "options": [
+      {
+       "tone": "a",
+       "en": "By air, please. How long will it take?",
+       "ja": "航空便で。どのくらいかかりますか？",
+       "note": "「How long will it take?」は所要日数の定番。",
+       "react": {
+        "en": "About one week.",
+        "ja": "約1週間です。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Air.",
+       "ja": "航空。",
+       "note": "通じる。",
+       "react": {
+        "en": "One week.",
+        "ja": "1週間です。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Air is more fast.",
+       "ja": "航空はもっと速い。",
+       "note": "「faster」と言う。ここは選ぶだけでOK。",
+       "react": {
+        "en": "Yes, it's faster!",
+        "ja": "そう、速いよ！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "What's inside the package?",
+     "ja": "中身は何ですか？",
+     "face": "listen",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Just clothes and some books.",
+       "ja": "服と本が少し入っています。",
+       "note": "「Just ~」で「~だけ」。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Clothes.",
+       "ja": "服。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Inside is nothing.",
+       "ja": "中は何もない。",
+       "note": "「nothing」だと空っぽに！",
+       "react": {
+        "en": "Nothing?! Ha ha!",
+        "ja": "何もない！？あはは！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "That will be 45 dollars.",
+     "ja": "45ドルです。",
+     "face": "ticket",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Can I pay by card?",
+       "ja": "カードで払えますか？",
+       "note": "「Can I ~?」で聞く。",
+       "react": {
+        "en": "Yes, you can.",
+        "ja": "はい、大丈夫です。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Card OK?",
+       "ja": "カードOK？",
+       "note": "通じる。",
+       "react": {
+        "en": "Yes.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I pay card.",
+       "ja": "私払う、カード。",
+       "note": "「I'll pay by card.」。",
+       "react": {
+        "en": "By card? OK.",
+        "ja": "カードね？はい。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Here's your receipt. You can track it online.",
+     "ja": "控えです。オンラインで追跡できます。",
+     "face": "smile",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Great, thank you.",
+       "ja": "助かります、ありがとう。",
+       "note": "「Great」で気持ちを伝える。",
+       "react": {
+        "en": "You're welcome!",
+        "ja": "どういたしまして！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "OK.",
+       "ja": "はい。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Track? I don't know.",
+       "ja": "追跡？知らない。",
+       "note": "ぶっきらぼう。「What does track mean?」と聞こう。",
+       "react": {
+        "en": "Oh... I'll explain!",
+        "ja": "あ…説明するね！"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hospital",
+   "title": "病院の受付",
+   "icon": "🏥",
+   "desc": "症状を伝える",
+   "intro": {
+    "en": "I'll be the nurse. Let's practice!",
+    "ja": "私が看護師さん役ね。練習しよう！",
+    "face": "talk_mom"
+   },
+   "steps": [
+    {
+     "en": "Hello. What seems to be the problem?",
+     "ja": "こんにちは。どうされましたか？",
+     "face": "listen",
+     "options": [
+      {
+       "tone": "a",
+       "en": "I have a stomachache.",
+       "ja": "おなかが痛いです。",
+       "note": "「I have a ~ache」は症状の定番。",
+       "react": {
+        "en": "Oh, that's too bad.",
+        "ja": "それはつらいね。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Stomach.",
+       "ja": "おなか。",
+       "note": "通じる。",
+       "react": {
+        "en": "Stomachache?",
+        "ja": "おなかが痛いの？"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "My stomach is pain.",
+       "ja": "私のおなかは痛み。",
+       "note": "「pain」は名詞。「hurts」「I have a pain」。",
+       "react": {
+        "en": "Your stomach hurts?",
+        "ja": "おなかが痛いのね？"
+       }
+      }
+     ]
+    },
+    {
+     "en": "How long have you had it?",
+     "ja": "いつからですか？",
+     "face": "when_time",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Since last night.",
+       "ja": "昨夜からです。",
+       "note": "「since」で「~から」。",
+       "react": {
+        "en": "I see.",
+        "ja": "なるほど。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Last night.",
+       "ja": "昨夜。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "From last night.",
+       "ja": "昨夜から。",
+       "note": "通じるけど「since」が自然。",
+       "react": {
+        "en": "Since last night? OK.",
+        "ja": "昨夜からね。はい。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Do you have a fever?",
+     "ja": "熱はありますか？",
+     "face": "think_deep",
+     "options": [
+      {
+       "tone": "a",
+       "en": "No, I don't think so.",
+       "ja": "いいえ、ないと思います。",
+       "note": "「I don't think so.」は「ないと思う」。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "No.",
+       "ja": "いいえ。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I have not fever.",
+       "ja": "私は熱を持っていない。",
+       "note": "「I don't have a fever.」。",
+       "react": {
+        "en": "No fever? OK.",
+        "ja": "熱はないのね？はい。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Do you have any allergies?",
+     "ja": "アレルギーはありますか？",
+     "face": "which_one",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Yes, I'm allergic to eggs.",
+       "ja": "はい、卵アレルギーです。",
+       "note": "「allergic to ~」が形容詞の形。",
+       "react": {
+        "en": "Eggs. Thank you.",
+        "ja": "卵ね。ありがとう。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Egg.",
+       "ja": "卵。",
+       "note": "通じる。",
+       "react": {
+        "en": "Egg allergy?",
+        "ja": "卵アレルギー？"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I am allergy egg.",
+       "ja": "私はアレルギー卵。",
+       "note": "「allergic to」にしよう。",
+       "react": {
+        "en": "Egg allergy? OK.",
+        "ja": "卵アレルギー？はい。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "OK. Please wait here. The doctor will call your name.",
+     "ja": "こちらでお待ちください。先生がお名前を呼びます。",
+     "face": "listen_friend",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Thank you. I'll wait here.",
+       "ja": "ありがとう。ここで待ちます。",
+       "note": "「I'll wait here.」で応じる。",
+       "react": {
+        "en": "Thank you.",
+        "ja": "ありがとう。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "OK.",
+       "ja": "はい。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Hurry up, please.",
+       "ja": "急いでください。",
+       "note": "失礼に聞こえるよ。",
+       "react": {
+        "en": "Oh... I'm sorry.",
+        "ja": "あ…ごめんなさい。"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "intro",
+   "title": "自己紹介",
+   "icon": "🙋",
+   "desc": "初対面の人と話す",
+   "intro": {
+    "en": "Let's practice! I'm a new friend you just met.",
+    "ja": "練習しよう！私は初めて会う友だち役。",
+    "face": "introduce"
+   },
+   "steps": [
+    {
+     "en": "Hi! I'm Mio. Nice to meet you!",
+     "ja": "こんにちは！ミオです。はじめまして！",
+     "face": "greet",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Nice to meet you, too. I'm Yuki.",
+       "ja": "こちらこそ、はじめまして。ユキです。",
+       "note": "「too」で「こちらこそ」。",
+       "react": {
+        "en": "Hi, Yuki!",
+        "ja": "よろしくね、ユキ！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Yuki.",
+       "ja": "ユキ。",
+       "note": "通じる。",
+       "react": {
+        "en": "Hi, Yuki!",
+        "ja": "よろしくね、ユキ！"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I'm glad to see you first time.",
+       "ja": "初めて会えてうれしい。",
+       "note": "「for the first time」と足そう。「Nice to meet you.」が自然。",
+       "react": {
+        "en": "Oh, thanks! Me too.",
+        "ja": "ありがとう！私も。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Where are you from?",
+     "ja": "どこの出身？",
+     "face": "where",
+     "options": [
+      {
+       "tone": "a",
+       "en": "I'm from Japan. I live in Aomori.",
+       "ja": "日本出身です。青森に住んでいます。",
+       "note": "「from」は出身、「live in」は住んでいる場所。",
+       "react": {
+        "en": "Oh, nice!",
+        "ja": "わあ、いいね！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Japan.",
+       "ja": "日本。",
+       "note": "通じる。",
+       "react": {
+        "en": "Cool.",
+        "ja": "いいね。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I'm Japan.",
+       "ja": "私は日本。",
+       "note": "「I'm Japanese.」「I'm from Japan.」。",
+       "react": {
+        "en": "You're Japan?! Ha ha!",
+        "ja": "あなたが日本！？あはは！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "What do you do in your free time?",
+     "ja": "暇なときは何をしているの？",
+     "face": "which_one",
+     "options": [
+      {
+       "tone": "a",
+       "en": "I like playing the guitar.",
+       "ja": "ギターを弾くのが好きです。",
+       "note": "「like ~ing」で趣味を言う。",
+       "react": {
+        "en": "Really? That's cool!",
+        "ja": "ほんと？かっこいい！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Guitar.",
+       "ja": "ギター。",
+       "note": "通じる。",
+       "react": {
+        "en": "Oh, guitar!",
+        "ja": "ギターね！"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "My hobby is play guitar.",
+       "ja": "趣味はギターを弾く。",
+       "note": "「playing」にしよう。",
+       "react": {
+        "en": "Oh, you play guitar?",
+        "ja": "ギター弾くのね？"
+       }
+      }
+     ]
+    },
+    {
+     "en": "How long have you played?",
+     "ja": "どのくらい弾いているの？",
+     "face": "how_was_it",
+     "options": [
+      {
+       "tone": "a",
+       "en": "For about two years.",
+       "ja": "2年くらいです。",
+       "note": "期間は「for」。",
+       "react": {
+        "en": "Wow!",
+        "ja": "わあ！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Two years.",
+       "ja": "2年。",
+       "note": "通じる。",
+       "react": {
+        "en": "Wow!",
+        "ja": "わあ！"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Since two years.",
+       "ja": "2年から。",
+       "note": "「since」は始まりの時。期間は「for」。",
+       "react": {
+        "en": "Two years? Wow!",
+        "ja": "2年？わあ！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Let's play together sometime!",
+     "ja": "今度いっしょに弾こうよ！",
+     "face": "guitar_duet",
+     "options": [
+      {
+       "tone": "a",
+       "en": "I'd love to!",
+       "ja": "ぜひ！",
+       "note": "「I'd love to!」は喜んで受ける。",
+       "react": {
+        "en": "Yay!",
+        "ja": "やった！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "OK.",
+       "ja": "いいよ。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK!",
+        "ja": "うん！"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Yes, I must.",
+       "ja": "はい、私はしなければならない。",
+       "note": "「must」は義務。誘いには合わない。",
+       "react": {
+        "en": "Must...? Ha ha!",
+        "ja": "しなきゃ…？あはは！"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phone",
+   "title": "電話で予約",
+   "icon": "📞",
+   "desc": "レストランを予約する",
+   "intro": {
+    "en": "Let's practice! I'll be the restaurant staff on the phone.",
+    "ja": "練習しよう！私が電話に出るお店の人をやるね。",
+    "face": "call_you"
+   },
+   "steps": [
+    {
+     "en": "Hello, Green Table. How can I help you?",
+     "ja": "グリーンテーブルです。ご用件は？",
+     "face": "talk",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Hello. I'd like to make a reservation, please.",
+       "ja": "予約をお願いしたいのですが。",
+       "note": "「make a reservation」で予約する。",
+       "react": {
+        "en": "Of course.",
+        "ja": "かしこまりました。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Reservation.",
+       "ja": "予約。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I want reserve.",
+       "ja": "予約したい。",
+       "note": "「I want to reserve.」と to が必要。",
+       "react": {
+        "en": "Oh, a reservation?",
+        "ja": "ご予約ですね？"
+       }
+      }
+     ]
+    },
+    {
+     "en": "For what day and time?",
+     "ja": "何日の何時ですか？",
+     "face": "when_time",
+     "options": [
+      {
+       "tone": "a",
+       "en": "This Saturday at seven p.m.",
+       "ja": "今度の土曜日の午後7時です。",
+       "note": "「at ~」で時刻。",
+       "react": {
+        "en": "Saturday at seven. OK.",
+        "ja": "土曜の7時ですね。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Saturday seven.",
+       "ja": "土曜、7。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Saturday at seven o'clock night.",
+       "ja": "土曜日、7時、夜。",
+       "note": "「seven p.m.」が自然。",
+       "react": {
+        "en": "Seven in the evening? OK.",
+        "ja": "夜の7時？はい。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "And how many people?",
+     "ja": "何名様ですか？",
+     "face": "which_one",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Four people, please.",
+       "ja": "4人です。",
+       "note": "人数は「~ people」。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Four.",
+       "ja": "4。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Four peoples.",
+       "ja": "4 peoples。",
+       "note": "「people」は複数のまま。「peoples」にしない。",
+       "react": {
+        "en": "Four people? OK.",
+        "ja": "4名様ね。はい。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Could I have your name and phone number?",
+     "ja": "お名前とお電話番号をいただけますか？",
+     "face": "tell_me",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Sure. It's Yuki Sato. My number is 090-1234-5678.",
+       "ja": "はい。佐藤ユキです。番号は090-1234-5678です。",
+       "note": "名前と番号を順に言う。",
+       "react": {
+        "en": "Thank you.",
+        "ja": "ありがとうございます。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Yuki Sato. 090-1234-5678.",
+       "ja": "佐藤ユキ。090-1234-5678。",
+       "note": "通じる。文にするとていねい。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Name is Sato. Number is wait.",
+       "ja": "名前は佐藤。番号は待って。",
+       "note": "文として崩れているよ。",
+       "react": {
+        "en": "Um... can you say it again?",
+        "ja": "えっと…もう一度言えますか？"
+       }
+      }
+     ]
+    },
+    {
+     "en": "All set. See you on Saturday!",
+     "ja": "承りました。土曜日にお待ちしています！",
+     "face": "wave_bye",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Thank you. See you on Saturday!",
+       "ja": "ありがとう。土曜日に！",
+       "note": "「See you on ~」で次の約束。",
+       "react": {
+        "en": "Bye!",
+        "ja": "ばいばい！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "OK, bye.",
+       "ja": "はい、さよなら。",
+       "note": "通じる。",
+       "react": {
+        "en": "Bye!",
+        "ja": "ばいばい！"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I'm waiting.",
+       "ja": "待ってます。",
+       "note": "お店が待つ側。ちぐはぐ。",
+       "react": {
+        "en": "Ha ha, we'll wait for you!",
+        "ja": "あはは、私たちが待ってるよ！"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "taxi",
+   "title": "タクシー",
+   "icon": "🚕",
+   "desc": "行き先を伝える",
+   "intro": {
+    "en": "Let's practice! I'll be the taxi driver.",
+    "ja": "練習しよう！私がタクシーの運転手さんをやるね。",
+    "face": "lets_go"
+   },
+   "steps": [
+    {
+     "en": "Hi! Where to?",
+     "ja": "こんにちは！どちらまで？",
+     "face": "greet",
+     "options": [
+      {
+       "tone": "a",
+       "en": "To the airport, please.",
+       "ja": "空港までお願いします。",
+       "note": "「To ~, please.」が行き先の基本。",
+       "react": {
+        "en": "Sure!",
+        "ja": "はい！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Airport.",
+       "ja": "空港。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I go airport.",
+       "ja": "私は行く、空港。",
+       "note": "「To the airport, please.」。",
+       "react": {
+        "en": "Airport? OK!",
+        "ja": "空港ね？はい！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Do you have luggage for the trunk?",
+     "ja": "トランクに入れる荷物はありますか？",
+     "face": "can_you",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Yes, one suitcase, please.",
+       "ja": "はい、スーツケースが1つです。",
+       "note": "数も添える。",
+       "react": {
+        "en": "OK. I'll put it in.",
+        "ja": "はい。入れますね。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Yes.",
+       "ja": "はい。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Take my luggages.",
+       "ja": "私の荷物を持って。",
+       "note": "「luggages」は×。命令にも聞こえる。",
+       "react": {
+        "en": "OK, your luggage.",
+        "ja": "はい、お荷物ね。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "It'll take about thirty minutes. Is that OK?",
+     "ja": "30分ほどかかります。よろしいですか？",
+     "face": "think_deep",
+     "options": [
+      {
+       "tone": "a",
+       "en": "That's fine. I have enough time.",
+       "ja": "大丈夫です。時間は十分あります。",
+       "note": "「That's fine.」は了承の形。",
+       "react": {
+        "en": "Great.",
+        "ja": "よかった。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "OK.",
+       "ja": "はい。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Why thirty minutes? Too slow!",
+       "ja": "なぜ30分？遅すぎる！",
+       "note": "失礼に聞こえるよ。",
+       "react": {
+        "en": "Oh... sorry!",
+        "ja": "あ…ごめんなさい！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Which terminal?",
+     "ja": "どのターミナルですか？",
+     "face": "where",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Terminal 2, please.",
+       "ja": "第2ターミナルでお願いします。",
+       "note": "「Terminal 2」と言い切る。",
+       "react": {
+        "en": "Terminal 2. Got it.",
+        "ja": "第2ターミナルですね。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Two.",
+       "ja": "2。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "The terminal which is two.",
+       "ja": "2であるターミナル。",
+       "note": "回りくどい。",
+       "react": {
+        "en": "Terminal two? OK!",
+        "ja": "第2ターミナルね？はい！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Here we are. That's 4,800 yen.",
+     "ja": "着きました。4,800円です。",
+     "face": "ticket",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Here you go. Thank you for the ride!",
+       "ja": "はい、どうぞ。乗せてくれてありがとう！",
+       "note": "運転手さんへのお礼。",
+       "react": {
+        "en": "Thank you! Have a safe flight!",
+        "ja": "ありがとう！良いフライトを！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Thanks.",
+       "ja": "ありがとう。",
+       "note": "通じる。",
+       "react": {
+        "en": "Bye!",
+        "ja": "ばいばい！"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Money is this.",
+       "ja": "お金はこれ。",
+       "note": "「Here you go.」が自然。",
+       "react": {
+        "en": "Ha ha, thank you!",
+        "ja": "あはは、ありがとう！"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lost",
+   "title": "落とし物",
+   "icon": "👛",
+   "desc": "財布をなくしたと伝える",
+   "intro": {
+    "en": "Let's practice! I'll be the staff at the lost-and-found.",
+    "ja": "練習しよう！私が落とし物係をやるね。",
+    "face": "oops"
+   },
+   "steps": [
+    {
+     "en": "Hello. Can I help you?",
+     "ja": "こんにちは。どうされましたか？",
+     "face": "greet",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Hi. I think I lost my wallet.",
+       "ja": "財布をなくしたと思います。",
+       "note": "「I think I lost ~」。",
+       "react": {
+        "en": "Oh no!",
+        "ja": "それは大変！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Wallet lost.",
+       "ja": "財布、なくした。",
+       "note": "通じる。",
+       "react": {
+        "en": "Oh no.",
+        "ja": "大変。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "My wallet is disappeared.",
+       "ja": "財布が消えました。",
+       "note": "「disappear」は自分で消える意味。「I lost」。",
+       "react": {
+        "en": "Disappeared?!",
+        "ja": "消えた！？"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Where did you last see it?",
+     "ja": "最後に見たのはどこ？",
+     "face": "where",
+     "options": [
+      {
+       "tone": "a",
+       "en": "I think I left it on the train.",
+       "ja": "電車に置き忘れたと思います。",
+       "note": "「leave」は置き忘れる。",
+       "react": {
+        "en": "The train. OK.",
+        "ja": "電車ね。はい。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Train.",
+       "ja": "電車。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I forget the wallet on the train.",
+       "ja": "電車で財布を忘れる。",
+       "note": "「I left it」が自然。",
+       "react": {
+        "en": "You left it? OK.",
+        "ja": "置き忘れたのね。はい。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "What does it look like?",
+     "ja": "どんな見た目ですか？",
+     "face": "which_one",
+     "options": [
+      {
+       "tone": "a",
+       "en": "It's a small black leather wallet.",
+       "ja": "小さな黒い革の財布です。",
+       "note": "大きさ→色→素材の順。",
+       "react": {
+        "en": "Small, black, leather. OK.",
+        "ja": "小さくて黒い革ね。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Black.",
+       "ja": "黒。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "It is a black and a small.",
+       "ja": "それは黒と小さい。",
+       "note": "「a small black wallet」。",
+       "react": {
+        "en": "Small and black? OK.",
+        "ja": "小さくて黒いのね。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "We'll check. Could you fill out this form, please?",
+     "ja": "確認します。この用紙に記入してもらえますか？",
+     "face": "memo_write",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Sure. Could you help me with this word?",
+       "ja": "はい。この単語を教えてもらえますか？",
+       "note": "わからない言葉は聞いてOK。",
+       "react": {
+        "en": "Of course!",
+        "ja": "もちろん！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Yes.",
+       "ja": "はい。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I can't write English.",
+       "ja": "私は英語が書けません。",
+       "note": "助けを頼む形にしよう。",
+       "react": {
+        "en": "Oh, don't worry! I'll help you.",
+        "ja": "大丈夫！手伝うよ。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "We'll call you if we find it.",
+     "ja": "見つかったらお電話します。",
+     "face": "smile",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Thank you so much. I hope you find it.",
+       "ja": "ありがとう。見つかるといいです。",
+       "note": "「I hope ~」で願いを伝える。",
+       "react": {
+        "en": "Me too!",
+        "ja": "私も！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "OK.",
+       "ja": "はい。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I'm believing you.",
+       "ja": "あなたを信じています。",
+       "note": "「I'm believing」は不自然。",
+       "react": {
+        "en": "Ha ha, thank you!",
+        "ja": "あはは、ありがとう！"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "class",
+   "title": "授業のとなりの席",
+   "icon": "🏫",
+   "desc": "宿題を教えてもらう",
+   "intro": {
+    "en": "Let's practice! I'm your classmate.",
+    "ja": "練習しよう！私がクラスメイト役ね。",
+    "face": "after_talk"
+   },
+   "steps": [
+    {
+     "en": "Hi! Is this seat taken?",
+     "ja": "こんにちは！この席、空いてる？",
+     "face": "curious",
+     "options": [
+      {
+       "tone": "a",
+       "en": "No, go ahead.",
+       "ja": "ううん、どうぞ。",
+       "note": "「Go ahead.」は「どうぞ」。",
+       "react": {
+        "en": "Thanks!",
+        "ja": "ありがとう！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "No.",
+       "ja": "ううん。",
+       "note": "通じる。",
+       "react": {
+        "en": "Thanks.",
+        "ja": "ありがとう。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Yes, no problem.",
+       "ja": "はい、問題ない。",
+       "note": "「Yes」は「空いていない」に。",
+       "react": {
+        "en": "Yes...? Is it taken?",
+        "ja": "え…空いてないの？"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Did you understand the homework?",
+     "ja": "宿題わかった？",
+     "face": "which_one",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Not really. Could you help me?",
+       "ja": "あまり。手伝ってくれる？",
+       "note": "「Not really.」は「あまり」。",
+       "react": {
+        "en": "Sure!",
+        "ja": "もちろん！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "No.",
+       "ja": "ううん。",
+       "note": "通じる。",
+       "react": {
+        "en": "Oh.",
+        "ja": "そっか。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I am not understand.",
+       "ja": "私は理解しない。",
+       "note": "「I don't understand.」。",
+       "react": {
+        "en": "You don't? OK!",
+        "ja": "わからないのね？うん！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Sure. Which question?",
+     "ja": "いいよ。どの問題？",
+     "face": "listen_friend",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Number three. I don't get it.",
+       "ja": "3番。わからなくて。",
+       "note": "「I don't get it.」は「ピンとこない」。",
+       "react": {
+        "en": "OK, number three.",
+        "ja": "3番ね。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Three.",
+       "ja": "3。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "うん。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Three is difficult for me, no.",
+       "ja": "3は私に難しい、ない。",
+       "note": "語尾の「no」は不自然。",
+       "react": {
+        "en": "Number three is hard? OK.",
+        "ja": "3番が難しいのね。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Here, let me show you.",
+     "ja": "ほら、見せるね。",
+     "face": "check_this",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Oh, I see! That makes sense.",
+       "ja": "ああ、なるほど！納得。",
+       "note": "「That makes sense.」は「筋が通る」。",
+       "react": {
+        "en": "Great!",
+        "ja": "よかった！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Yes.",
+       "ja": "うん。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "うん。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I understood.",
+       "ja": "私は理解した。",
+       "note": "過去形だと「前からわかっていた」感じに。",
+       "react": {
+        "en": "Oh, you understood?",
+        "ja": "わかってたの？"
+       }
+      }
+     ]
+    },
+    {
+     "en": "No problem! Let's study together again.",
+     "ja": "どういたしまして！またいっしょに勉強しよう。",
+     "face": "high_five",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Yes, let's! Thanks a lot.",
+       "ja": "うん、そうしよう！ありがとう。",
+       "note": "「Yes, let's!」は誘いへの返事。",
+       "react": {
+        "en": "Yay!",
+        "ja": "やった！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "OK.",
+       "ja": "いいよ。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK!",
+        "ja": "うん！"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "You're welcome, too.",
+       "ja": "あなたもどういたしまして。",
+       "note": "お礼を言われたのは私。ちぐはぐ。",
+       "react": {
+        "en": "Ha ha!",
+        "ja": "あはは！"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "invite",
+   "title": "友だちを誘う",
+   "icon": "🎬",
+   "desc": "週末の約束",
+   "intro": {
+    "en": "Let's practice! I'm your friend.",
+    "ja": "練習しよう！私が友だち役ね。",
+    "face": "invite_friend"
+   },
+   "steps": [
+    {
+     "en": "Hey! What are you doing this weekend?",
+     "ja": "ねえ！今週末は何してる？",
+     "face": "call_you",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Nothing special. How about you?",
+       "ja": "特に予定なし。あなたは？",
+       "note": "「How about you?」で聞き返す。",
+       "react": {
+        "en": "I'm going to a movie!",
+        "ja": "映画に行くんだ！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Nothing.",
+       "ja": "なにも。",
+       "note": "通じる。",
+       "react": {
+        "en": "Oh.",
+        "ja": "そっか。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I have nothing to do. I'm lonely.",
+       "ja": "やることがない。さびしい。",
+       "note": "重くなりすぎ。",
+       "react": {
+        "en": "Oh no... come with me!",
+        "ja": "えっ…いっしょに行こう！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "I'm going to see a movie. Do you want to come?",
+     "ja": "映画を見に行くんだ。来ない？",
+     "face": "which_one",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Sure! That sounds fun.",
+       "ja": "いいね！楽しそう。",
+       "note": "「That sounds fun.」。",
+       "react": {
+        "en": "Yay!",
+        "ja": "やった！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "OK.",
+       "ja": "うん。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK!",
+        "ja": "うん！"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I'm okay.",
+       "ja": "私は大丈夫。",
+       "note": "「いらない」とも「行く」とも取れる。",
+       "react": {
+        "en": "Okay... yes or no?",
+        "ja": "大丈夫って…行く？行かない？"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Great! How about Saturday afternoon?",
+     "ja": "よかった！土曜の午後はどう？",
+     "face": "when_time",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Saturday works for me.",
+       "ja": "土曜は大丈夫。",
+       "note": "「works for me」は都合がいい。",
+       "react": {
+        "en": "Perfect!",
+        "ja": "よかった！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Yes, Saturday.",
+       "ja": "うん、土曜。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "うん。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Saturday is possible to me.",
+       "ja": "土曜は私に可能。",
+       "note": "堅い。",
+       "react": {
+        "en": "Possible? OK!",
+        "ja": "可能ね？うん！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Where should we meet?",
+     "ja": "どこで待ち合わせる？",
+     "face": "where",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Let's meet in front of the station.",
+       "ja": "駅前で会おう。",
+       "note": "「in front of」は~の前。",
+       "react": {
+        "en": "OK!",
+        "ja": "うん！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Station.",
+       "ja": "駅。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "うん。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I will be in front of station at you.",
+       "ja": "あなたの駅の前にいる。",
+       "note": "意味が通じにくい。",
+       "react": {
+        "en": "Um... in front of the station?",
+        "ja": "えっと…駅前？"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Cool. See you then!",
+     "ja": "いいね。じゃあ、その時に！",
+     "face": "wave_bye",
+     "options": [
+      {
+       "tone": "a",
+       "en": "See you then! I'm looking forward to it.",
+       "ja": "またね！楽しみ。",
+       "note": "「look forward to ~」。",
+       "react": {
+        "en": "Me too!",
+        "ja": "私も！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Bye.",
+       "ja": "じゃあね。",
+       "note": "通じる。",
+       "react": {
+        "en": "Bye!",
+        "ja": "ばいばい！"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I'm looking forward you.",
+       "ja": "あなたを楽しみにしている。",
+       "note": "「forward to you」と to が必要。",
+       "react": {
+        "en": "Ha ha, me too!",
+        "ja": "あはは、私も！"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "burger",
+   "title": "ファストフード",
+   "icon": "🍔",
+   "desc": "セットを注文する",
+   "intro": {
+    "en": "Let's practice! I'll be the burger shop clerk.",
+    "ja": "練習しよう！私がバーガーショップの店員さんをやるね。",
+    "face": "hungry"
+   },
+   "steps": [
+    {
+     "en": "Welcome! What can I get for you?",
+     "ja": "いらっしゃいませ！ご注文は？",
+     "face": "greet",
+     "options": [
+      {
+       "tone": "a",
+       "en": "I'll have a cheeseburger and a small fries, please.",
+       "ja": "チーズバーガーとポテトのSを。",
+       "note": "「I'll have ~」は注文の定番。",
+       "react": {
+        "en": "OK!",
+        "ja": "はい！"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Cheeseburger, fries.",
+       "ja": "チーズバーガー、ポテト。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Give me one cheese burger and fry potato.",
+       "ja": "チーズバーガーとフライドポテトちょうだい。",
+       "note": "「fry potato」は「fries」。",
+       "react": {
+        "en": "OK... fries!",
+        "ja": "あ、ポテトね！"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Would you like a drink with that?",
+     "ja": "お飲み物はいかがですか？",
+     "face": "juice_break",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Yes, a large cola, please.",
+       "ja": "はい、コーラのLをお願いします。",
+       "note": "サイズ＋飲み物。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Cola.",
+       "ja": "コーラ。",
+       "note": "通じる。",
+       "react": {
+        "en": "Large?",
+        "ja": "Lサイズ？"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I want drink.",
+       "ja": "飲み物ほしい。",
+       "note": "「a drink」。",
+       "react": {
+        "en": "What drink?",
+        "ja": "どの飲み物？"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Is that for here or to go?",
+     "ja": "こちらでお召し上がりですか、お持ち帰りですか？",
+     "face": "which_one",
+     "options": [
+      {
+       "tone": "a",
+       "en": "To go, please.",
+       "ja": "持ち帰りでお願いします。",
+       "note": "「To go」は持ち帰り。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "Go.",
+       "ja": "行く。",
+       "note": "「To go.」と言おう。",
+       "react": {
+        "en": "To go? OK.",
+        "ja": "お持ち帰りね。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "I take out.",
+       "ja": "私は取り出す。",
+       "note": "「take out」は米英で通じるが、「To go」が一般的。",
+       "react": {
+        "en": "Take out? OK.",
+        "ja": "テイクアウトね。はい。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Would you like to make it a set for 200 yen more?",
+     "ja": "プラス200円でセットにしますか？",
+     "face": "think_deep",
+     "options": [
+      {
+       "tone": "a",
+       "en": "No, thank you. Just as it is.",
+       "ja": "いいえ、結構です。このままで。",
+       "note": "「Just as it is.」はそのままで。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "No.",
+       "ja": "いいえ。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Set is no.",
+       "ja": "セットはない。",
+       "note": "語順が崩れている。",
+       "react": {
+        "en": "No set? OK.",
+        "ja": "セットなしね。"
+       }
+      }
+     ]
+    },
+    {
+     "en": "Your total is 1,050 yen. Here's your number.",
+     "ja": "合計1,050円です。番号札です。",
+     "face": "ticket",
+     "options": [
+      {
+       "tone": "a",
+       "en": "Thank you. Where should I wait?",
+       "ja": "ありがとう。どこで待てばいいですか？",
+       "note": "「Where should I ~?」。",
+       "react": {
+        "en": "Please wait there.",
+        "ja": "あちらでお待ちください。"
+       }
+      },
+      {
+       "tone": "b",
+       "en": "OK.",
+       "ja": "はい。",
+       "note": "通じる。",
+       "react": {
+        "en": "OK.",
+        "ja": "はい。"
+       }
+      },
+      {
+       "tone": "c",
+       "en": "Where is my food?",
+       "ja": "私の食べ物はどこ？",
+       "note": "まだ作っていないよ！失礼。",
+       "react": {
+        "en": "Oh... please wait!",
+        "ja": "あ…お待ちください！"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "jp": [
+  {
+   "id": "hello",
+   "face": "smile",
+   "ja": "こんにちは！ わたし は ミオ です。 にほんご、 すこし だけ。",
+   "voice": "Konnichiwa! Watashi wa Mio desu. Nihongo, sukoshi dake.",
+   "hint": "こんにちは！私はミオです。日本語は少しだけ。",
+   "options": [
+    {
+     "en": "Your Japanese is great!",
+     "ja": "日本語、上手だよ！",
+     "react": {
+      "ja": "ほんとう？ ありがとう！",
+      "voice": "Hontou? Arigatou!",
+      "hint": "ほんと？ありがとう！",
+      "face": "happy"
+     }
+    },
+    {
+     "en": "Let's speak slowly together.",
+     "ja": "いっしょにゆっくり話そう。",
+     "react": {
+      "ja": "ゆっくり、 おねがい します！",
+      "voice": "Yukkuri, onegai shimasu!",
+      "hint": "ゆっくり、お願いします！",
+      "face": "listen"
+     }
+    },
+    {
+     "en": "Please speak English.",
+     "ja": "英語で話して。",
+     "react": {
+      "ja": "あ… ごめん なさい。",
+      "voice": "A... gomen nasai.",
+      "hint": "あ…ごめんなさい。",
+      "face": "bummer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "onaka",
+   "face": "hungry",
+   "ja": "おなか が すきました。 ラーメン、 たべたい です。",
+   "voice": "Onaka ga sukimashita. Raamen, tabetai desu.",
+   "hint": "おなかがすきました。ラーメンが食べたいです。",
+   "options": [
+    {
+     "en": "Let's go together!",
+     "ja": "いっしょに行こう！",
+     "react": {
+      "ja": "やった！ いっしょ、 うれしい！",
+      "voice": "Yatta! Issho, ureshii!",
+      "hint": "やった！いっしょ、うれしい！",
+      "face": "happy"
+     }
+    },
+    {
+     "en": "What kind of ramen?",
+     "ja": "どんなラーメン？",
+     "react": {
+      "ja": "みそ ラーメン、 すき です！",
+      "voice": "Miso raamen, suki desu!",
+      "hint": "みそラーメンが好きです！",
+      "face": "yummy"
+     }
+    },
+    {
+     "en": "I'm not hungry.",
+     "ja": "私はおなかすいてないよ。",
+     "react": {
+      "ja": "そう ですか… じゃあ、 ジュース。",
+      "voice": "Sou desu ka... jaa, juusu.",
+      "hint": "そうですか…じゃあ、ジュース。",
+      "face": "juice_break"
+     }
+    }
+   ]
+  },
+  {
+   "id": "arigatou",
+   "face": "think_deep",
+   "ja": "ありがとう ございました。 …あれ？ ございます？",
+   "voice": "Arigatou gozaimashita. ...Are? Gozaimasu?",
+   "hint": "ありがとうございました。…あれ？ございます？",
+   "options": [
+    {
+     "en": "Both are OK!",
+     "ja": "どっちも大丈夫！",
+     "react": {
+      "ja": "よかった！ にほんご、 むずかしい ね。",
+      "voice": "Yokatta! Nihongo, muzukashii ne.",
+      "hint": "よかった！日本語、難しいね。",
+      "face": "happy"
+     }
+    },
+    {
+     "en": "\"Gozaimashita\" is for after something is done.",
+     "ja": "「ございました」は終わったあとに使うんだよ。",
+     "react": {
+      "ja": "なるほど！ ありがとう ございました！",
+      "voice": "Naruhodo! Arigatou gozaimashita!",
+      "hint": "なるほど！ありがとうございました！",
+      "face": "aha_moment"
+     }
+    },
+    {
+     "en": "Just say \"Arigatou\"!",
+     "ja": "「ありがとう」だけで大丈夫！",
+     "react": {
+      "ja": "かんたん！ ありがとう！",
+      "voice": "Kantan! Arigatou!",
+      "hint": "かんたん！ありがとう！",
+      "face": "giggle"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tomodachi",
+   "face": "curious",
+   "ja": "きのう、 にほん の ともだち と はなしました。 わたし の にほんご、 へん？",
+   "voice": "Kinou, Nihon no tomodachi to hanashimashita. Watashi no nihongo, hen?",
+   "hint": "きのう、日本の友だちと話しました。私の日本語、変？",
+   "options": [
+    {
+     "en": "Not strange at all!",
+     "ja": "ぜんぜん変じゃないよ！",
+     "react": {
+      "ja": "ほんと！？ うれしい です！",
+      "voice": "Honto!? Ureshii desu!",
+      "hint": "ほんと！？うれしいです！",
+      "face": "joy_bounce"
+     }
+    },
+    {
+     "en": "A little, but it's cute.",
+     "ja": "ちょっとだけ。でもかわいいよ。",
+     "react": {
+      "ja": "えっ！ はずかしい…",
+      "voice": "E! Hazukashii...",
+      "hint": "えっ！はずかしい…",
+      "face": "shy"
+     }
+    },
+    {
+     "en": "I'll help you practice.",
+     "ja": "練習につきあうよ。",
+     "react": {
+      "ja": "おねがい します！ せんせい！",
+      "voice": "Onegai shimasu! Sensei!",
+      "hint": "お願いします！先生！",
+      "face": "cheer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "toire",
+   "face": "nervous",
+   "ja": "すみません、 トイレ は どこ ですか？",
+   "voice": "Sumimasen, toire wa doko desu ka?",
+   "hint": "すみません、トイレはどこですか？",
+   "options": [
+    {
+     "en": "That's perfect Japanese!",
+     "ja": "完ぺきな日本語だよ！",
+     "react": {
+      "ja": "やった！ ぱーふぇくと！",
+      "voice": "Yatta! Paafekuto!",
+      "hint": "やった！パーフェクト！",
+      "face": "great_job"
+     }
+    },
+    {
+     "en": "It's down the hall, on the left.",
+     "ja": "廊下の先、左だよ。",
+     "react": {
+      "ja": "ひだり… ありがとう ございます！",
+      "voice": "Hidari... arigatou gozaimasu!",
+      "hint": "左…ありがとうございます！",
+      "face": "thank_you"
+     }
+    },
+    {
+     "en": "You can say \"Toire doko?\" with friends.",
+     "ja": "友だちには「トイレどこ？」でいいよ。",
+     "react": {
+      "ja": "なるほど！ トイレ どこ？",
+      "voice": "Naruhodo! Toire doko?",
+      "hint": "なるほど！トイレどこ？",
+      "face": "smile"
+     }
+    }
+   ]
+  },
+  {
+   "id": "itadakimasu",
+   "face": "yummy",
+   "ja": "いただきます！",
+   "voice": "Itadakimasu!",
+   "hint": "いただきます！",
+   "options": [
+    {
+     "en": "Enjoy your meal!",
+     "ja": "めしあがれ！",
+     "react": {
+      "ja": "おいしい！ おいしい です！",
+      "voice": "Oishii! Oishii desu!",
+      "hint": "おいしい！おいしいです！",
+      "face": "yummy"
+     }
+    },
+    {
+     "en": "Do you say that every time?",
+     "ja": "毎回それを言うの？",
+     "react": {
+      "ja": "はい！ まいにち、 いいます！",
+      "voice": "Hai! Mainichi, iimasu!",
+      "hint": "はい！毎日、言います！",
+      "face": "smile"
+     }
+    },
+    {
+     "en": "Me too! Itadakimasu!",
+     "ja": "私も！いただきます！",
+     "react": {
+      "ja": "いっしょ！ うれしい！",
+      "voice": "Issho! Ureshii!",
+      "hint": "いっしょ！うれしい！",
+      "face": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tenki",
+   "face": "window_view",
+   "ja": "あした、 てんき は どう ですか？ あめ？ はれ？",
+   "voice": "Ashita, tenki wa dou desu ka? Ame? Hare?",
+   "hint": "あした、天気はどうですか？雨？晴れ？",
+   "options": [
+    {
+     "en": "I think it will be sunny.",
+     "ja": "晴れると思うよ。",
+     "react": {
+      "ja": "やった！ はれ、 だいすき！",
+      "voice": "Yatta! Hare, daisuki!",
+      "hint": "やった！晴れ、大好き！",
+      "face": "sunny_day"
+     }
+    },
+    {
+     "en": "It might rain.",
+     "ja": "雨かもしれないよ。",
+     "react": {
+      "ja": "あめ… かさ、 わすれない！",
+      "voice": "Ame... kasa, wasurenai!",
+      "hint": "雨…かさ、忘れない！",
+      "face": "rainy_room"
+     }
+    },
+    {
+     "en": "Let's check the weather together.",
+     "ja": "いっしょに天気を見よう。",
+     "react": {
+      "ja": "はい！ スマホ、 みる！",
+      "voice": "Hai! Sumaho, miru!",
+      "hint": "はい！スマホ、見る！",
+      "face": "check_this"
+     }
+    }
+   ]
+  },
+  {
+   "id": "benkyou",
+   "face": "english_fun",
+   "ja": "わたし、 にほんご の べんきょう、 たのしい です！ あなた の えいご も、 たのしい？",
+   "voice": "Watashi, nihongo no benkyou, tanoshii desu! Anata no eigo mo, tanoshii?",
+   "hint": "私、日本語の勉強、楽しいです！あなたの英語も、楽しい？",
+   "options": [
+    {
+     "en": "Yes, English is fun!",
+     "ja": "うん、英語は楽しいよ！",
+     "react": {
+      "ja": "よかった！ いっしょ、 がんばろう！",
+      "voice": "Yokatta! Issho, ganbarou!",
+      "hint": "よかった！いっしょにがんばろう！",
+      "face": "cheer"
+     }
+    },
+    {
+     "en": "Sometimes it's hard.",
+     "ja": "ときどき難しいかな。",
+     "react": {
+      "ja": "だいじょうぶ！ わたし も おなじ！",
+      "voice": "Daijoubu! Watashi mo onaji!",
+      "hint": "だいじょうぶ！私も同じ！",
+      "face": "encourage"
+     }
+    },
+    {
+     "en": "Let's study together!",
+     "ja": "いっしょに勉強しよう！",
+     "react": {
+      "ja": "はい！ ともだち、 いっしょ！",
+      "voice": "Hai! Tomodachi, issho!",
+      "hint": "はい！友だち、いっしょ！",
+      "face": "high_five"
+     }
+    }
+   ]
+  }
+ ],
+ "ui": {
+  "start": {
+   "en": "Let's start!",
+   "ja": "さあ、始めよう！",
+   "face": "ready_go"
+  },
+  "again": {
+   "en": "Let's try again!",
+   "ja": "もう一回やってみよう！",
+   "face": "go_ahead"
+  },
+  "star3": {
+   "en": "Perfect! You sound so natural!",
+   "ja": "パーフェクト！すごく自然だよ！",
+   "face": "perfect"
+  },
+  "star2": {
+   "en": "Nice! You did well.",
+   "ja": "いいね！よくできました。",
+   "face": "great_job"
+  },
+  "star1": {
+   "en": "Good try! Let's practice again.",
+   "ja": "いい挑戦！もう一回練習しよう。",
+   "face": "encourage"
+  },
+  "giggle1": {
+   "en": "Ha ha! Sorry, I forgot my line!",
+   "ja": "あはは！ごめん、セリフ忘れちゃった！",
+   "face": "big_laugh"
+  },
+  "giggle2": {
+   "en": "Oops! Let me try again.",
+   "ja": "おっと！もう一回言うね。",
+   "face": "oops"
+  },
+  "hint": {
+   "en": "Psst! Try the polite one.",
+   "ja": "ひそひそ…ていねいなほうを選んでみて。",
+   "face": "secret_talk"
+  },
+  "streak": {
+   "en": "Wow! You're a natural!",
+   "ja": "わあ！天才だね！",
+   "face": "rock_star"
+  },
+  "jpwait": {
+   "en": "Oh! Wait. Let me try Japanese!",
+   "ja": "あっ！待って。日本語で話してみるね！",
+   "face": "excited"
+  },
+  "jpend": {
+   "en": "Thank you for helping me with Japanese!",
+   "ja": "日本語に付き合ってくれてありがとう！",
+   "face": "thank_you"
+  }
+ }
+}

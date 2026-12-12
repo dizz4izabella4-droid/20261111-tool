@@ -95,3 +95,10 @@
 - 現在の追加先：t_hi・t_music・t_snack（各-1）、c_after_e01（-2）。ストーリー用フラグは立てない（選択肢に flags を付けない）。
 - 下がって段階の条件（minLevel）を割ると、その段階向けの会話は一時的に出なくなり、再び上がれば戻る。
 - 返事の声は build_voices.py が chat.json から拾う（ミオ＝reply、you＝選択肢）。
+
+## 場面ドリル（ミオの小窓 出張版）`addons/scene-drill.html`
+- 台本は `content/scene-drill.txt`（形式は冒頭に記載）。`python3 tools/build_scene_drill.py` で `content/scene-drill.json` を作る（検査つき。JSONは手で直さない）。18場面×5問。各問は a（自然）・b（通じるがそっけない）・c（不自然・失礼）の3択で、選ぶと解説とミオの反応が出る。
+- 声は `tools/collect_addon_voices.py` が台本から集める（NPC＝mio、選択肢＝you、反応＝mio）。足したら Mac で build_voices → check_voices 欠け0。
+- レア演出：①日本語ミオ（8種。`!jp`。かなで表示し、声は英語の声がローマ字を読む＝日本語が不慣れな感じ）②セリフ忘れ③ひそひそヒント④3連続⑤全問ぴったり。1場面に1回まで。`?rare=jp:hello|giggle|hint|streak` で強制（`?rare=none` でレアなし。テスト用）、`?scene=<id>` で直接開始。
+- 保存：`sceneDrill.state`（星・図鑑・設定）。本体の記録・好感度とは独立。
+- 確認：`tests/drill.cjs`（ヘッドレスのみ。実機・耳での確認は未実施）。

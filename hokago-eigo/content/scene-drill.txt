@@ -1,0 +1,446 @@
+# 場面ドリルの台本（tools/build_scene_drill.py が content/scene-drill.json にする）
+# 形式（区切りは「 | 」。行頭の記号で種類が決まる）
+#   @ id | 場面名 | 絵文字 | 説明 | ミオの最初の一言(en) | 同(ja) | 表情
+#   ? 相手の台詞(en) | 訳(ja) | 表情
+#   + a/b/c | 返事(en) | 訳(ja) | ひとこと解説 | 相手の反応(en) | 訳(ja)
+#       a＝ちょうどよく自然 / b＝通じるが、くだけすぎ・そっけない / c＝通じにくい・不自然・失礼になりがち
+#   !jp id | 表情 | 日本語(かな) | 声に使うローマ字 | 意味(ja)    ← 日本語がまだ不慣れなミオが日本語で話すレア演出
+#   ~ 返事(en) | 訳(ja) | ミオの日本語(かな) | 声に使うローマ字 | 意味(ja) | 表情
+# 各「?」には「+」をちょうど3つ（a・b・cを1つずつ）。1場面は5つの「?」。
+
+@ konbini | コンビニ | 🏪 | レジでお会計 | Let's practice! I'll be the clerk. | 練習しよう！私が店員さんをやるね。 | lunch_time
+? Hi! Did you find everything you need? | いらっしゃいませ。お探しのものは全部見つかりましたか？ | greet
++ a | Yes, thank you. | はい、ありがとう。 | 短くてていねい。そのまま使える定番の返事。 | Great! | よかった！
++ b | Yeah. | うん。 | 通じるけれど、そっけなく聞こえることもあるよ。 | OK. | はーい。
++ c | I am finding. | 探している最中です。 | 「I am finding」は不自然。見つけたなら「Yes, I did.」。 | Oh... are you still looking? | あれ…まだ探してるのかな？
+? Would you like a bag? | 袋はご利用ですか？ | curious
++ a | No, thank you. I have my own bag. | いいえ、大丈夫です。持っています。 | 断るときは「No, thank you.」にひと言足すと自然。 | Oh, nice! | わ、えらいね！
++ b | No bag. | 袋なし。 | 通じるけど単語だけ。「No, thank you.」を足そう。 | OK. | はい。
++ c | I don't need. | いらない。 | 「need」のあとに何もないと不自然。「I don't need one.」なら自然。 | Um... a bag? | えっと…袋のこと？
+? That'll be 450 yen. How would you like to pay? | 450円です。お支払いはどうされますか？ | ticket
++ a | I'll pay by card, please. | カードでお願いします。 | 「I'll pay by ~」は支払い方法を言う定番。 | Sure. Please tap your card. | はい。カードをタッチしてください。
++ b | Card. | カード。 | 通じるけど、単語だけだとぶっきらぼう。 | OK. Please tap your card. | はい。カードをタッチしてください。
++ c | I pay with credit. | クレジットで払う。 | 意味は通じるけど、「I'll pay by card.」が自然。 | Oh, by card? OK. | あ、カードですね。はい。
+? Do you want me to heat this up? | これ、温めますか？ | hungry
++ a | Yes, please. | はい、お願いします。 | 頼むときの基本は「Yes, please.」。 | OK! Just a moment. | はい！少々お待ちください。
++ b | Yes. | はい。 | 通じるけど「please」を足すとやわらかくなるよ。 | OK. | はい。
++ c | Please heat me. | 私を温めて。 | 「heat me」は私自身を温めることに！「heat it up」が正解。 | Heat... you? Ha ha, I mean the food! | あなたを？あはは、食べ物のことね！
+? Here's your receipt. Have a nice day! | レシートです。良い一日を！ | wave_bye
++ a | Thank you. You, too! | ありがとう。あなたも！ | 「You, too!」は「そちらも」と返せる便利な一言。 | Bye! | ばいばい！
++ b | Thank you. | ありがとう。 | これでも十分。「You, too!」を足せたらパーフェクト。 | Bye! | ばいばい！
++ c | Same to you, thanks. | 同じくありがとう。 | 通じるけど古くて少し堅い言い方。「You, too!」が自然。 | Ha ha, OK! Bye! | あはは、はーい！ばいばい！
+
+@ cafe | カフェ | ☕ | 飲み物を注文する | Welcome to my cafe! I'll be the barista. | ようこそ、ミオのカフェへ！私がバリスタ役ね。 | cafe_vibe
+? Hi! What can I get for you? | いらっしゃいませ。ご注文は？ | greet
++ a | Can I have a medium latte, please? | ミディアムのラテをお願いします。 | 「Can I have ~, please?」は注文の定番。 | Sure! One medium latte. | はい！ミディアムのラテですね。
++ b | Medium latte. | ミディアムのラテ。 | 通じるけど、「please」を足そう。 | OK. | はい。
++ c | I want a latte. | ラテがほしい。 | 「I want」は直接的で子どもっぽく聞こえがち。 | Oh, a latte. OK! | あ、ラテね。はい！
+? For here or to go? | 店内ですか、お持ち帰りですか？ | curious
++ a | For here, please. | 店内でお願いします。 | 「For here / To go」は決まり文句。 | Great. Please have a seat. | どうぞ、お座りください。
++ b | Here. | ここで。 | 通じる。「For here.」と言うのが決まり。 | OK. | はい。
++ c | I eat here. | ここで食べる。 | 飲み物なら「eat」でなく「drink」。「For here.」で十分。 | Oh, you'll eat here? OK. | ここで食べるのね？はい。
+? Would you like milk? We have soy and oat milk, too. | ミルクはどうしますか？豆乳とオーツミルクもあります。 | which_one
++ a | Oat milk, please. | オーツミルクでお願いします。 | 選ぶときは「~, please.」だけで十分。 | Nice choice! | いいね！
++ b | Oat. | オーツ。 | 通じる。「Oat milk, please.」のほうがていねい。 | OK. | はい。
++ c | I like oat milk very much. | オーツミルクが大好きです。 | 好みを言っただけで、注文の返事になっていないよ。 | Oh... so, oat milk? | あれ…じゃあ、オーツミルクってこと？
+? Anything else? How about a cookie? | ほかにはいかがですか？クッキーとか。 | cookie_share
++ a | No, that's all, thank you. | いいえ、以上です。ありがとう。 | 「That's all.」は注文の終わりを伝える定番。 | OK! | はーい！
++ b | No more. | もうない。 | 「No more」はぶっきらぼう。「That's all.」を使おう。 | OK. | はい。
++ c | Nothing. | 何も。 | 冷たく聞こえるよ。「No, thank you.」を。 | Oh... OK. | あ…はい。
+? Can I have your name for the order? | ご注文のお名前をいただけますか？ | tell_me
++ a | It's Yuki. Y-U-K-I. | ユキです。Y-U-K-I。 | 名前は綴りを添えると確実。 | Yuki. Got it! | ユキさん。わかりました！
++ b | Yuki. | ユキ。 | 通じる。「It's Yuki.」と文にするとていねい。 | Yuki. OK. | ユキさんね。はい。
++ c | My name is called Yuki. | 私の名前はユキと呼ばれます。 | 「is called」は不自然。「It's Yuki.」でOK。 | Um... Yuki? | えっと…ユキさん？
+
+@ restaurant | レストラン | 🍽️ | 席に着いて注文する | Welcome! I'll be your waiter today. | いらっしゃいませ！今日は私が店員さんね。 | yummy
+? Hello! A table for how many? | いらっしゃいませ。何名様ですか？ | greet
++ a | Two, please. | 2人です。 | 人数は「Two, please.」でOK。 | This way, please. | こちらへどうぞ。
++ b | Two persons. | 2人。 | 通じるけど「persons」は堅い。「Two people」か「Two, please.」。 | OK. This way. | はい、こちらへ。
++ c | We are two. | 私たちは2です。 | 数が言い切れていない感じ。「Two, please.」が自然。 | Two people? OK! | 2名様ですね？はい！
+? Here's the menu. Are you ready to order? | メニューです。ご注文はお決まりですか？ | which_one
++ a | Not yet. Could we have a few more minutes? | まだです。もう少し時間をいただけますか？ | 「a few more minutes」で待ってほしいとていねいに言える。 | Of course. Take your time. | もちろん。ごゆっくり。
++ b | Wait. | 待って。 | 命令っぽく聞こえるよ。「Just a moment, please.」。 | Oh, OK. | あ、はい。
++ c | No ready. | まだ準備なし。 | 「Not ready yet.」「Not yet.」が正しい形。 | Not ready? OK! | まだなのね？はい！
+? What would you like to drink? | お飲み物は何にしますか？ | juice_break
++ a | Water, please. | お水をお願いします。 | 飲み物は「~, please.」で十分。 | Sure. | はい。
++ b | Water. | 水。 | 通じる。「please」を足そう。 | OK. | はい。
++ c | Give me water. | 水をちょうだい。 | 命令っぽくて失礼になりがち。「Can I have water?」。 | Oh... OK. | あ…はい。
+? Is everything OK with your meal? | お食事はいかがですか？ | how_was_it
++ a | Yes, it's delicious. Thank you! | はい、おいしいです。ありがとう！ | 感想を伝えるとお店の人も喜ぶよ。 | I'm so glad! | うれしい！
++ b | It's OK. | まあまあです。 | 「OK」だと「まあまあ」の印象に。「delicious」を使おう。 | Oh... OK. | あ…そう。
++ c | I'm OK, thanks. | 私は大丈夫です。 | 聞かれているのは料理のこと。自分の調子ではないよ。 | Um... and the food? | えっと…料理は？
+? Would you like the check? | お会計をお持ちしますか？ | ticket
++ a | Yes, could we have the check, please? | はい、お会計をお願いします。 | 「check」（英）は「bill」とも言う。 | Sure. One moment. | はい。少々お待ちを。
++ b | Check. | お会計。 | 通じるけど単語だけ。 | OK. | はい。
++ c | Money, please. | お金ください。 | 「お金をください」に聞こえてしまう！「The check, please.」。 | Ha ha, the check? OK! | あはは、お会計ね？はい！
+
+@ airport | 空港チェックイン | ✈️ | カウンターで荷物を預ける | Let's practice! I'll be the airline staff. | 練習しよう！私が航空会社のスタッフ役ね。 | check_this
+? Good morning. May I see your passport, please? | おはようございます。パスポートを拝見できますか？ | greet
++ a | Sure. Here you are. | はい、どうぞ。 | 物を渡すときの「Here you are.」は定番。 | Thank you. | ありがとうございます。
++ b | Yes. | はい。 | 通じるけど、渡すときは「Here you are.」も添えよう。 | OK. | はい。
++ c | This is my passport. Please see. | これが私のパスポートです。見て。 | 「Please see.」は不自然。「Here you are.」だけでOK。 | Thank you... | ありがとうございます…。
+? Where are you flying to today? | 今日はどちらへ？ | where
++ a | I'm going to Singapore. | シンガポールへ行きます。 | 「I'm going to ~」は行き先の基本。 | Great! | いいですね！
++ b | Singapore. | シンガポール。 | 通じるけど、短すぎ。 | OK. | はい。
++ c | I fly Singapore. | 私は飛ぶ、シンガポール。 | 「I'm flying to Singapore.」。to が必要だよ。 | Oh, Singapore! | ああ、シンガポールね！
+? Do you have any bags to check in? | お預けのお荷物はありますか？ | can_you
++ a | Yes, just this one. | はい、これだけです。 | 「just this one」で「これだけ」。 | OK. Please put it here. | はい。こちらに置いてください。
++ b | Yes, one. | はい、1つ。 | 通じる。「just this one」だともっと自然。 | OK. | はい。
++ c | I have luggages. | 荷物を持っています。 | 「luggage」は数えられない名詞。「luggages」は×。 | Luggages...? You mean luggage? | 「ラゲージズ」…？荷物ってことね？
+? Would you like a window seat or an aisle seat? | 窓側と通路側、どちらがよろしいですか？ | which_one
++ a | A window seat, please. | 窓側でお願いします。 | 「a window seat」と言えば完璧。 | Window seat. Got it. | 窓側ですね。承知しました。
++ b | Window. | 窓。 | 通じる。「A window seat, please.」。 | OK. | はい。
++ c | I like the window. | 窓が好きです。 | 好みを言っただけ。選ぶ返事ではないよ。 | Oh... so, a window seat? | あれ…窓側ってこと？
+? Here's your boarding pass. Boarding starts at 9:30 at gate 12. | 搭乗券です。9時30分から12番ゲートで搭乗開始です。 | listen
++ a | Thank you. Gate 12 at 9:30. Got it. | ありがとう。12番ゲート、9時30分。わかりました。 | 数字は復唱して確認すると安心。 | That's right. Have a nice flight! | その通りです。良いフライトを！
++ b | OK. | はい。 | 通じる。数字は復唱できるともっと安心。 | Have a nice flight! | 良いフライトを！
++ c | What? | 何？ | とても失礼に聞こえる！「Sorry, could you say that again?」。 | Oh... sorry! Gate 12, at 9:30. | あ…ごめんね！12番ゲート、9時30分です。
+
+@ immigration | 入国審査 | 🛂 | 質問に答えて入国する | I'll be the immigration officer. Don't be nervous! | 私が入国審査官をやるね。緊張しないで！ | nervous
+? What's the purpose of your visit? | 訪問の目的は何ですか？ | listen
++ a | I'm here for sightseeing. | 観光で来ました。 | 「for sightseeing / business / study」を覚えよう。 | Enjoy your visit! | 楽しんでくださいね！
++ b | Travel. | 旅行。 | 通じる。文にすると安心。 | OK. | はい。
++ c | I am tourist. | 私は観光客です。 | 「a tourist」と a が必要。 | A tourist. OK. | 観光客ですね。はい。
+? How long will you stay? | 何日間滞在しますか？ | curious
++ a | For five days. | 5日間です。 | 期間は「For ~ days.」。 | OK. | はい。
++ b | Five days. | 5日。 | 通じる。 | OK. | はい。
++ c | Five days later. | 5日後。 | 「later」は「5日後」の意味に！ | Five days later? You mean for five days? | 5日後？5日間ってことね？
+? Where will you stay? | どこに滞在しますか？ | where
++ a | I'll stay at the Sunrise Hotel. | サンライズホテルに泊まります。 | 「stay at ~」が定番。 | Good. | いいですね。
++ b | Hotel. | ホテル。 | 通じるけど、ホテル名も言えると安心。 | Which hotel? | どのホテル？
++ c | I sleep at a hotel. | ホテルで寝ます。 | 通じるけど「stay at」が自然。「sleep」は変に聞こえる。 | Ha ha, sleep? OK. | あはは、寝る？はい。
+? Do you have a return ticket? | 帰りの航空券はありますか？ | ticket
++ a | Yes, I do. Here it is. | はい、あります。こちらです。 | 「Yes, I do.」と答えて見せよう。 | Thank you. | ありがとう。
++ b | Yes. | はい。 | 通じる。 | OK. | はい。
++ c | I have back ticket. | 戻りのチケットあります。 | 「return ticket」が正しい。「back」ではなく。 | Back ticket? Oh, return ticket! | バックチケット？ああ、帰りの航空券ね！
+? OK. Welcome! Enjoy your trip. | 結構です。ようこそ！旅をお楽しみください。 | smile
++ a | Thank you very much! | どうもありがとうございます！ | 笑顔で「Thank you very much!」。 | Bye! | ばいばい！
++ b | Thanks. | ありがとう。 | 通じる。 | Bye! | ばいばい！
++ c | See you. | またね。 | 初対面の人には「またね」は変だよ。 | Ha ha, OK. Bye! | あはは、はーい。ばいばい！
+
+@ hotel | ホテルのフロント | 🏨 | チェックインする | Welcome! I'll be the hotel clerk. | ようこそ！私がホテルのフロント役ね。 | after_wait
+? Welcome. Do you have a reservation? | いらっしゃいませ。ご予約はありますか？ | greet
++ a | Yes. It's under Tanaka. | はい。田中で予約しています。 | 「under ~（名前）」で予約名を言える。 | Tanaka... yes, I found it! | 田中さま…あ、ありました！
++ b | Yes, Tanaka. | はい、田中。 | 通じる。「It's under Tanaka.」と言うと自然。 | OK. | はい。
++ c | I reserved. | 予約しました。 | 目的語がなくて不自然。「I have a reservation.」。 | Reserved? OK, your name? | 予約？お名前は？
+? How many nights are you staying? | 何泊のご予定ですか？ | which_one
++ a | Two nights, please. | 2泊です。 | 「~ nights」と複数形に。 | OK. Two nights. | はい。2泊ですね。
++ b | Two. | 2。 | 通じる。 | OK. | はい。
++ c | Two night. | 2泊。 | 2つ以上は「nights」と複数に。 | Two nights? OK! | 2泊ですね？はい！
+? Here's your key. Breakfast is from seven to ten. | 鍵です。朝食は7時から10時です。 | lunch_time
++ a | Great. Where is the breakfast room? | いいですね。朝食会場はどこですか？ | 「Where is ~?」は場所をたずねる基本。 | It's on the first floor. | 1階です。
++ b | OK. | はい。 | 通じる。 | OK. | はい。
++ c | Where eat breakfast? | どこ朝食食べる？ | 「Where is the breakfast room?」の形にしよう。 | Oh, the breakfast room? On the first floor. | 朝食会場ね？1階です。
+? Is there anything else I can help you with? | ほかに何かお手伝いできることは？ | can_you
++ a | Could you tell me the Wi-Fi password, please? | Wi-Fiのパスワードを教えていただけますか？ | 「Could you tell me ~?」はていねいな頼み方。 | Sure! It's on the card. | はい！カードに書いてあります。
++ b | Wi-Fi password? | Wi-Fiのパスワード？ | 通じる。「Could you tell me ~?」を足そう。 | It's on the card. | カードに書いてあります。
++ c | Tell me Wi-Fi password. | Wi-Fiのパスワードを教えろ。 | 命令っぽく聞こえるよ。 | Oh... sure. It's on the card. | あ…はい。カードにあります。
+? The room is on the fifth floor. The elevator is over there. | お部屋は5階です。エレベーターはあちらです。 | wave_bye
++ a | Thank you. Have a good day! | ありがとう。良い一日を！ | 最後のひと言があると感じがいい。 | You, too! | あなたも！
++ b | Thanks. | ありがとう。 | 通じる。 | OK. | はい。
++ c | I understand. Bye. | 理解しました。さようなら。 | 「I understand」は堅くて、ここでは不自然。 | Ha ha, OK. Bye! | あはは、はーい。ばいばい！
+
+@ directions | 道をたずねる | 🗺️ | 駅への行き方を聞く | Let's practice! I'll be a kind stranger. | 練習しよう！私が親切な通りがかりの人をやるね。 | window_view
+? Excuse me. You look lost. Can I help you? | あの、迷っていますか？お手伝いしましょうか？ | curious
++ a | Yes, please. Could you tell me how to get to the station? | はい、お願いします。駅への行き方を教えてもらえますか？ | 「how to get to ~」は道をたずねる定番。 | Sure! | もちろん！
++ b | Station? | 駅？ | 通じるけど、単語だけ。 | The station? Sure. | 駅ね？いいよ。
++ c | Teach me the station. | 駅を教えて。 | 「teach」は勉強を教えるとき。道は「tell」。 | Teach...? Ha ha, I'll tell you! | 教える？あはは、道を教えるね！
+? Go straight for two blocks, and turn left at the bank. | 2ブロックまっすぐ行って、銀行を左に曲がってください。 | listen_careful
++ a | Straight two blocks, then left at the bank. Right? | 2ブロックまっすぐ、銀行を左ですね？ | 復唱して「Right?」と確認しよう。 | Yes, that's right! | そうです！
++ b | Left? | 左？ | 通じる。もう少し文にしてみよう。 | Yes, left at the bank. | はい、銀行で左です。
++ c | I go left bank. | 私は行く、左、銀行。 | 「turn left at the bank」の形を覚えよう。 | Left at the bank, yes. | 銀行を左、そうです。
+? You'll see a big park on your right. | 右手に大きな公園が見えます。 | after_sky
++ a | Is it far from here? | ここから遠いですか？ | 「Is it far?」は距離をたずねる自然な形。 | Not really. | そんなに遠くないよ。
++ b | Far? | 遠い？ | 通じる。 | Not really. | そうでもないよ。
++ c | How much far? | どのくらい遠い？ | 距離は「How far is it?」。 | How far? About ten minutes! | どのくらい？10分くらい！
+? It's about a ten-minute walk. | 歩いて10分くらいです。 | smile
++ a | Great. I can walk there. | よかった。歩いて行けます。 | 「I can walk there.」で自分の判断を伝える。 | Have a nice walk! | 気持ちのいい散歩を！
++ b | OK. | はい。 | 通じる。 | OK! | はい！
++ c | Ten minutes is very long. | 10分はとても長い。 | せっかく教えてくれたのに失礼に聞こえるよ。 | Oh... sorry! | あ…ごめんね！
+? You're welcome. Take care! | どういたしまして。気をつけて！ | wave_bye
++ a | Thank you so much for your help! | 助けてくれて本当にありがとう！ | 「for your help」でお礼の理由を言える。 | Anytime! | いつでも！
++ b | Thanks. | ありがとう。 | 通じる。 | Bye! | ばいばい！
++ c | Good job! | よくやった！ | 上から目線に聞こえてしまうよ。 | Ha ha, thanks! | あはは、ありがとう！
+
+@ train | 駅で切符を買う | 🚆 | きっぷと乗り場をたずねる | Let's practice! I'll be the station staff. | 練習しよう！私が駅員さんをやるね。 | ready_go
+? Hello. Where would you like to go? | こんにちは。どちらまで行きますか？ | greet
++ a | One ticket to Kyoto, please. | 京都まで1枚お願いします。 | 「A ticket to ~, please.」が基本の形。 | One ticket to Kyoto. OK. | 京都まで1枚ですね。
++ b | Kyoto. | 京都。 | 通じる。 | OK. | はい。
++ c | Kyoto, one ticket give me. | 京都、1枚、くれ。 | 日本語の順番のままだと伝わりにくい。 | Um... one ticket to Kyoto? | えっと…京都まで1枚？
+? Would you like a reserved seat or a non-reserved seat? | 指定席と自由席、どちらにしますか？ | which_one
++ a | A reserved seat, please. | 指定席でお願いします。 | 「reserved」は予約済みの席。 | OK. | はい。
++ b | Reserved. | 指定。 | 通じる。 | OK. | はい。
++ c | I want to sit. | 座りたいです。 | 「座りたい」と言っただけ。席の種類を選ぼう。 | Sit? Ha ha, a reserved seat? | 座る？あはは、指定席？
+? That's 5,000 yen. The next train leaves at 10:15. | 5,000円です。次の電車は10時15分発です。 | ticket
++ a | Which platform does it leave from? | 何番ホームから出ますか？ | 「platform」はホームのこと。 | Platform 3. | 3番ホームです。
++ b | Platform? | ホーム？ | 通じる。 | Platform 3. | 3番ホームです。
++ c | Where is the train? | 電車はどこ？ | 電車は場所ではなく「何番ホームか」をたずねよう。 | Platform 3! | 3番ホームだよ！
+? Platform 3. Please be careful. It's very crowded today. | 3番ホームです。今日はとても混んでいるので気をつけて。 | sweat_drop
++ a | Thank you. I'll be careful. | ありがとう。気をつけます。 | 「I'll be careful.」で受け止める。 | Good! | よし！
++ b | OK. | はい。 | 通じる。 | OK. | はい。
++ c | No problem! | 問題ないよ！ | 「No problem」は「どういたしまして」の意味。ここはちぐはぐ。 | No... problem? Ha ha. | 問題…ない？あはは。
+? Have a nice trip! | 良い旅を！ | wave_bye
++ a | Thank you! See you! | ありがとう！じゃあね！ | 気持ちよく別れよう。 | Bye! | ばいばい！
++ b | Bye. | じゃあね。 | 通じる。 | Bye! | ばいばい！
++ c | Thank you. I will good trip. | ありがとう。私は良い旅をします。 | 「I will good trip」は文になっていない。 | Ha ha, I hope so! | あはは、そうなるといいね！
+
+@ clothes | 服屋さん | 👗 | 試着してサイズをたずねる | Let's practice! I'll be the shop clerk. | 練習しよう！私が店員さんをやるね。 | after_fun
+? Hi! Let me know if you need any help. | いらっしゃいませ。何かあればお声がけください。 | greet
++ a | Thanks. I'm just looking. | ありがとう。見ているだけです。 | 「I'm just looking.」は買い物の必須フレーズ。 | Take your time! | ごゆっくり！
++ b | No. | いいえ。 | 冷たく聞こえるかも。 | Oh... OK. | あ…はい。
++ c | Don't talk to me. | 話しかけないで。 | とても失礼！ | Oh! Sorry! | あっ！ごめんなさい！
+? How does it fit? | サイズはどうですか？ | how_was_it
++ a | It's a little small. Do you have a bigger size? | 少し小さいです。もう少し大きいサイズはありますか？ | 「Do you have ~?」で在庫をたずねる。 | Let me check. | 見てきますね。
++ b | Small. Big one? | 小さい。大きいの？ | 通じるけど、文にしよう。 | Oh, a bigger one? | 大きいサイズね？
++ c | This is too short for me body. | これは私の体に短すぎます。 | 「me body」は「my body」。それに服のサイズはそのまま small / big で。 | Um... too small? | えっと…小さすぎる？
+? Sure. Here's a large. | はい、Lサイズです。 | smile
++ a | Perfect. Can I try it on? | ちょうどいい。試着していいですか？ | 「try it on」は試着する。 | Of course! The fitting room is over there. | もちろん！試着室はあちらです。
++ b | Try. | 試着。 | 通じる。 | Fitting room is there. | 試着室はあちらです。
++ c | I try wear this. | これを着てみようとする。 | 「try to wear」でなく「try it on」。 | Try it on? Sure! | 試着ね？どうぞ！
+? How do you like it? | いかがですか？ | really
++ a | I love it. I'll take it. | 気に入りました。これにします。 | 買うと決めたら「I'll take it.」。 | Great choice! | いい選択！
++ b | Good. I buy. | いい。買う。 | 通じるけど「I'll buy it.」「I'll take it.」。 | OK! | はい！
++ c | It looks like good on me. | 私に似合うように見える。 | 「looks like good」は不自然。「It looks good on me.」。 | Oh, it looks good? Yes! | 似合ってる？うん！
+? Would you like to pay with cash or card? | 現金とカード、どちらでお支払いですか？ | ticket
++ a | By card, please. | カードでお願いします。 | 「By card」でOK。 | Thank you! | ありがとうございます！
++ b | Card. | カード。 | 通じる。 | OK. | はい。
++ c | I pay by the card machine. | カードの機械で払います。 | 通じるけど長い。「By card.」で十分。 | Ha ha, yes, by card! | あはは、そう、カードね！
+
+@ post | 郵便局 | 📮 | 荷物を送る | Let's practice! I'll be the post office clerk. | 練習しよう！私が郵便局の人をやるね。 | check_this
+? Hello. How can I help you? | こんにちは。どうされましたか？ | greet
++ a | I'd like to send this package to Japan. | この荷物を日本へ送りたいです。 | 「I'd like to ~」はていねいに頼む形。 | Sure. | はい。
++ b | Send Japan. | 送る、日本。 | 通じるけど to が必要。 | To Japan? OK. | 日本へね？はい。
++ c | I want send to Japan this. | 送りたい、日本へ、これ。 | 語順が崩れているよ。 | Um... this package to Japan? | えっと…この荷物を日本へ？
+? How would you like to send it? By air or by sea? | どう送りますか？航空便？船便？ | which_one
++ a | By air, please. How long will it take? | 航空便で。どのくらいかかりますか？ | 「How long will it take?」は所要日数の定番。 | About one week. | 約1週間です。
++ b | Air. | 航空。 | 通じる。 | One week. | 1週間です。
++ c | Air is more fast. | 航空はもっと速い。 | 「faster」と言う。ここは選ぶだけでOK。 | Yes, it's faster! | そう、速いよ！
+? What's inside the package? | 中身は何ですか？ | listen
++ a | Just clothes and some books. | 服と本が少し入っています。 | 「Just ~」で「~だけ」。 | OK. | はい。
++ b | Clothes. | 服。 | 通じる。 | OK. | はい。
++ c | Inside is nothing. | 中は何もない。 | 「nothing」だと空っぽに！ | Nothing?! Ha ha! | 何もない！？あはは！
+? That will be 45 dollars. | 45ドルです。 | ticket
++ a | Can I pay by card? | カードで払えますか？ | 「Can I ~?」で聞く。 | Yes, you can. | はい、大丈夫です。
++ b | Card OK? | カードOK？ | 通じる。 | Yes. | はい。
++ c | I pay card. | 私払う、カード。 | 「I'll pay by card.」。 | By card? OK. | カードね？はい。
+? Here's your receipt. You can track it online. | 控えです。オンラインで追跡できます。 | smile
++ a | Great, thank you. | 助かります、ありがとう。 | 「Great」で気持ちを伝える。 | You're welcome! | どういたしまして！
++ b | OK. | はい。 | 通じる。 | OK. | はい。
++ c | Track? I don't know. | 追跡？知らない。 | ぶっきらぼう。「What does track mean?」と聞こう。 | Oh... I'll explain! | あ…説明するね！
+
+@ hospital | 病院の受付 | 🏥 | 症状を伝える | I'll be the nurse. Let's practice! | 私が看護師さん役ね。練習しよう！ | talk_mom
+? Hello. What seems to be the problem? | こんにちは。どうされましたか？ | listen
++ a | I have a stomachache. | おなかが痛いです。 | 「I have a ~ache」は症状の定番。 | Oh, that's too bad. | それはつらいね。
++ b | Stomach. | おなか。 | 通じる。 | Stomachache? | おなかが痛いの？
++ c | My stomach is pain. | 私のおなかは痛み。 | 「pain」は名詞。「hurts」「I have a pain」。 | Your stomach hurts? | おなかが痛いのね？
+? How long have you had it? | いつからですか？ | when_time
++ a | Since last night. | 昨夜からです。 | 「since」で「~から」。 | I see. | なるほど。
++ b | Last night. | 昨夜。 | 通じる。 | OK. | はい。
++ c | From last night. | 昨夜から。 | 通じるけど「since」が自然。 | Since last night? OK. | 昨夜からね。はい。
+? Do you have a fever? | 熱はありますか？ | think_deep
++ a | No, I don't think so. | いいえ、ないと思います。 | 「I don't think so.」は「ないと思う」。 | OK. | はい。
++ b | No. | いいえ。 | 通じる。 | OK. | はい。
++ c | I have not fever. | 私は熱を持っていない。 | 「I don't have a fever.」。 | No fever? OK. | 熱はないのね？はい。
+? Do you have any allergies? | アレルギーはありますか？ | which_one
++ a | Yes, I'm allergic to eggs. | はい、卵アレルギーです。 | 「allergic to ~」が形容詞の形。 | Eggs. Thank you. | 卵ね。ありがとう。
++ b | Egg. | 卵。 | 通じる。 | Egg allergy? | 卵アレルギー？
++ c | I am allergy egg. | 私はアレルギー卵。 | 「allergic to」にしよう。 | Egg allergy? OK. | 卵アレルギー？はい。
+? OK. Please wait here. The doctor will call your name. | こちらでお待ちください。先生がお名前を呼びます。 | listen_friend
++ a | Thank you. I'll wait here. | ありがとう。ここで待ちます。 | 「I'll wait here.」で応じる。 | Thank you. | ありがとう。
++ b | OK. | はい。 | 通じる。 | OK. | はい。
++ c | Hurry up, please. | 急いでください。 | 失礼に聞こえるよ。 | Oh... I'm sorry. | あ…ごめんなさい。
+
+@ intro | 自己紹介 | 🙋 | 初対面の人と話す | Let's practice! I'm a new friend you just met. | 練習しよう！私は初めて会う友だち役。 | introduce
+? Hi! I'm Mio. Nice to meet you! | こんにちは！ミオです。はじめまして！ | greet
++ a | Nice to meet you, too. I'm Yuki. | こちらこそ、はじめまして。ユキです。 | 「too」で「こちらこそ」。 | Hi, Yuki! | よろしくね、ユキ！
++ b | Yuki. | ユキ。 | 通じる。 | Hi, Yuki! | よろしくね、ユキ！
++ c | I'm glad to see you first time. | 初めて会えてうれしい。 | 「for the first time」と足そう。「Nice to meet you.」が自然。 | Oh, thanks! Me too. | ありがとう！私も。
+? Where are you from? | どこの出身？ | where
++ a | I'm from Japan. I live in Aomori. | 日本出身です。青森に住んでいます。 | 「from」は出身、「live in」は住んでいる場所。 | Oh, nice! | わあ、いいね！
++ b | Japan. | 日本。 | 通じる。 | Cool. | いいね。
++ c | I'm Japan. | 私は日本。 | 「I'm Japanese.」「I'm from Japan.」。 | You're Japan?! Ha ha! | あなたが日本！？あはは！
+? What do you do in your free time? | 暇なときは何をしているの？ | which_one
++ a | I like playing the guitar. | ギターを弾くのが好きです。 | 「like ~ing」で趣味を言う。 | Really? That's cool! | ほんと？かっこいい！
++ b | Guitar. | ギター。 | 通じる。 | Oh, guitar! | ギターね！
++ c | My hobby is play guitar. | 趣味はギターを弾く。 | 「playing」にしよう。 | Oh, you play guitar? | ギター弾くのね？
+? How long have you played? | どのくらい弾いているの？ | how_was_it
++ a | For about two years. | 2年くらいです。 | 期間は「for」。 | Wow! | わあ！
++ b | Two years. | 2年。 | 通じる。 | Wow! | わあ！
++ c | Since two years. | 2年から。 | 「since」は始まりの時。期間は「for」。 | Two years? Wow! | 2年？わあ！
+? Let's play together sometime! | 今度いっしょに弾こうよ！ | guitar_duet
++ a | I'd love to! | ぜひ！ | 「I'd love to!」は喜んで受ける。 | Yay! | やった！
++ b | OK. | いいよ。 | 通じる。 | OK! | うん！
++ c | Yes, I must. | はい、私はしなければならない。 | 「must」は義務。誘いには合わない。 | Must...? Ha ha! | しなきゃ…？あはは！
+
+@ phone | 電話で予約 | 📞 | レストランを予約する | Let's practice! I'll be the restaurant staff on the phone. | 練習しよう！私が電話に出るお店の人をやるね。 | call_you
+? Hello, Green Table. How can I help you? | グリーンテーブルです。ご用件は？ | talk
++ a | Hello. I'd like to make a reservation, please. | 予約をお願いしたいのですが。 | 「make a reservation」で予約する。 | Of course. | かしこまりました。
++ b | Reservation. | 予約。 | 通じる。 | OK. | はい。
++ c | I want reserve. | 予約したい。 | 「I want to reserve.」と to が必要。 | Oh, a reservation? | ご予約ですね？
+? For what day and time? | 何日の何時ですか？ | when_time
++ a | This Saturday at seven p.m. | 今度の土曜日の午後7時です。 | 「at ~」で時刻。 | Saturday at seven. OK. | 土曜の7時ですね。
++ b | Saturday seven. | 土曜、7。 | 通じる。 | OK. | はい。
++ c | Saturday at seven o'clock night. | 土曜日、7時、夜。 | 「seven p.m.」が自然。 | Seven in the evening? OK. | 夜の7時？はい。
+? And how many people? | 何名様ですか？ | which_one
++ a | Four people, please. | 4人です。 | 人数は「~ people」。 | OK. | はい。
++ b | Four. | 4。 | 通じる。 | OK. | はい。
++ c | Four peoples. | 4 peoples。 | 「people」は複数のまま。「peoples」にしない。 | Four people? OK. | 4名様ね。はい。
+? Could I have your name and phone number? | お名前とお電話番号をいただけますか？ | tell_me
++ a | Sure. It's Yuki Sato. My number is 090-1234-5678. | はい。佐藤ユキです。番号は090-1234-5678です。 | 名前と番号を順に言う。 | Thank you. | ありがとうございます。
++ b | Yuki Sato. 090-1234-5678. | 佐藤ユキ。090-1234-5678。 | 通じる。文にするとていねい。 | OK. | はい。
++ c | Name is Sato. Number is wait. | 名前は佐藤。番号は待って。 | 文として崩れているよ。 | Um... can you say it again? | えっと…もう一度言えますか？
+? All set. See you on Saturday! | 承りました。土曜日にお待ちしています！ | wave_bye
++ a | Thank you. See you on Saturday! | ありがとう。土曜日に！ | 「See you on ~」で次の約束。 | Bye! | ばいばい！
++ b | OK, bye. | はい、さよなら。 | 通じる。 | Bye! | ばいばい！
++ c | I'm waiting. | 待ってます。 | お店が待つ側。ちぐはぐ。 | Ha ha, we'll wait for you! | あはは、私たちが待ってるよ！
+
+@ taxi | タクシー | 🚕 | 行き先を伝える | Let's practice! I'll be the taxi driver. | 練習しよう！私がタクシーの運転手さんをやるね。 | lets_go
+? Hi! Where to? | こんにちは！どちらまで？ | greet
++ a | To the airport, please. | 空港までお願いします。 | 「To ~, please.」が行き先の基本。 | Sure! | はい！
++ b | Airport. | 空港。 | 通じる。 | OK. | はい。
++ c | I go airport. | 私は行く、空港。 | 「To the airport, please.」。 | Airport? OK! | 空港ね？はい！
+? Do you have luggage for the trunk? | トランクに入れる荷物はありますか？ | can_you
++ a | Yes, one suitcase, please. | はい、スーツケースが1つです。 | 数も添える。 | OK. I'll put it in. | はい。入れますね。
++ b | Yes. | はい。 | 通じる。 | OK. | はい。
++ c | Take my luggages. | 私の荷物を持って。 | 「luggages」は×。命令にも聞こえる。 | OK, your luggage. | はい、お荷物ね。
+? It'll take about thirty minutes. Is that OK? | 30分ほどかかります。よろしいですか？ | think_deep
++ a | That's fine. I have enough time. | 大丈夫です。時間は十分あります。 | 「That's fine.」は了承の形。 | Great. | よかった。
++ b | OK. | はい。 | 通じる。 | OK. | はい。
++ c | Why thirty minutes? Too slow! | なぜ30分？遅すぎる！ | 失礼に聞こえるよ。 | Oh... sorry! | あ…ごめんなさい！
+? Which terminal? | どのターミナルですか？ | where
++ a | Terminal 2, please. | 第2ターミナルでお願いします。 | 「Terminal 2」と言い切る。 | Terminal 2. Got it. | 第2ターミナルですね。
++ b | Two. | 2。 | 通じる。 | OK. | はい。
++ c | The terminal which is two. | 2であるターミナル。 | 回りくどい。 | Terminal two? OK! | 第2ターミナルね？はい！
+? Here we are. That's 4,800 yen. | 着きました。4,800円です。 | ticket
++ a | Here you go. Thank you for the ride! | はい、どうぞ。乗せてくれてありがとう！ | 運転手さんへのお礼。 | Thank you! Have a safe flight! | ありがとう！良いフライトを！
++ b | Thanks. | ありがとう。 | 通じる。 | Bye! | ばいばい！
++ c | Money is this. | お金はこれ。 | 「Here you go.」が自然。 | Ha ha, thank you! | あはは、ありがとう！
+
+@ lost | 落とし物 | 👛 | 財布をなくしたと伝える | Let's practice! I'll be the staff at the lost-and-found. | 練習しよう！私が落とし物係をやるね。 | oops
+? Hello. Can I help you? | こんにちは。どうされましたか？ | greet
++ a | Hi. I think I lost my wallet. | 財布をなくしたと思います。 | 「I think I lost ~」。 | Oh no! | それは大変！
++ b | Wallet lost. | 財布、なくした。 | 通じる。 | Oh no. | 大変。
++ c | My wallet is disappeared. | 財布が消えました。 | 「disappear」は自分で消える意味。「I lost」。 | Disappeared?! | 消えた！？
+? Where did you last see it? | 最後に見たのはどこ？ | where
++ a | I think I left it on the train. | 電車に置き忘れたと思います。 | 「leave」は置き忘れる。 | The train. OK. | 電車ね。はい。
++ b | Train. | 電車。 | 通じる。 | OK. | はい。
++ c | I forget the wallet on the train. | 電車で財布を忘れる。 | 「I left it」が自然。 | You left it? OK. | 置き忘れたのね。はい。
+? What does it look like? | どんな見た目ですか？ | which_one
++ a | It's a small black leather wallet. | 小さな黒い革の財布です。 | 大きさ→色→素材の順。 | Small, black, leather. OK. | 小さくて黒い革ね。
++ b | Black. | 黒。 | 通じる。 | OK. | はい。
++ c | It is a black and a small. | それは黒と小さい。 | 「a small black wallet」。 | Small and black? OK. | 小さくて黒いのね。
+? We'll check. Could you fill out this form, please? | 確認します。この用紙に記入してもらえますか？ | memo_write
++ a | Sure. Could you help me with this word? | はい。この単語を教えてもらえますか？ | わからない言葉は聞いてOK。 | Of course! | もちろん！
++ b | Yes. | はい。 | 通じる。 | OK. | はい。
++ c | I can't write English. | 私は英語が書けません。 | 助けを頼む形にしよう。 | Oh, don't worry! I'll help you. | 大丈夫！手伝うよ。
+? We'll call you if we find it. | 見つかったらお電話します。 | smile
++ a | Thank you so much. I hope you find it. | ありがとう。見つかるといいです。 | 「I hope ~」で願いを伝える。 | Me too! | 私も！
++ b | OK. | はい。 | 通じる。 | OK. | はい。
++ c | I'm believing you. | あなたを信じています。 | 「I'm believing」は不自然。 | Ha ha, thank you! | あはは、ありがとう！
+
+@ class | 授業のとなりの席 | 🏫 | 宿題を教えてもらう | Let's practice! I'm your classmate. | 練習しよう！私がクラスメイト役ね。 | after_talk
+? Hi! Is this seat taken? | こんにちは！この席、空いてる？ | curious
++ a | No, go ahead. | ううん、どうぞ。 | 「Go ahead.」は「どうぞ」。 | Thanks! | ありがとう！
++ b | No. | ううん。 | 通じる。 | Thanks. | ありがとう。
++ c | Yes, no problem. | はい、問題ない。 | 「Yes」は「空いていない」に。 | Yes...? Is it taken? | え…空いてないの？
+? Did you understand the homework? | 宿題わかった？ | which_one
++ a | Not really. Could you help me? | あまり。手伝ってくれる？ | 「Not really.」は「あまり」。 | Sure! | もちろん！
++ b | No. | ううん。 | 通じる。 | Oh. | そっか。
++ c | I am not understand. | 私は理解しない。 | 「I don't understand.」。 | You don't? OK! | わからないのね？うん！
+? Sure. Which question? | いいよ。どの問題？ | listen_friend
++ a | Number three. I don't get it. | 3番。わからなくて。 | 「I don't get it.」は「ピンとこない」。 | OK, number three. | 3番ね。
++ b | Three. | 3。 | 通じる。 | OK. | うん。
++ c | Three is difficult for me, no. | 3は私に難しい、ない。 | 語尾の「no」は不自然。 | Number three is hard? OK. | 3番が難しいのね。
+? Here, let me show you. | ほら、見せるね。 | check_this
++ a | Oh, I see! That makes sense. | ああ、なるほど！納得。 | 「That makes sense.」は「筋が通る」。 | Great! | よかった！
++ b | Yes. | うん。 | 通じる。 | OK. | うん。
++ c | I understood. | 私は理解した。 | 過去形だと「前からわかっていた」感じに。 | Oh, you understood? | わかってたの？
+? No problem! Let's study together again. | どういたしまして！またいっしょに勉強しよう。 | high_five
++ a | Yes, let's! Thanks a lot. | うん、そうしよう！ありがとう。 | 「Yes, let's!」は誘いへの返事。 | Yay! | やった！
++ b | OK. | いいよ。 | 通じる。 | OK! | うん！
++ c | You're welcome, too. | あなたもどういたしまして。 | お礼を言われたのは私。ちぐはぐ。 | Ha ha! | あはは！
+
+@ invite | 友だちを誘う | 🎬 | 週末の約束 | Let's practice! I'm your friend. | 練習しよう！私が友だち役ね。 | invite_friend
+? Hey! What are you doing this weekend? | ねえ！今週末は何してる？ | call_you
++ a | Nothing special. How about you? | 特に予定なし。あなたは？ | 「How about you?」で聞き返す。 | I'm going to a movie! | 映画に行くんだ！
++ b | Nothing. | なにも。 | 通じる。 | Oh. | そっか。
++ c | I have nothing to do. I'm lonely. | やることがない。さびしい。 | 重くなりすぎ。 | Oh no... come with me! | えっ…いっしょに行こう！
+? I'm going to see a movie. Do you want to come? | 映画を見に行くんだ。来ない？ | which_one
++ a | Sure! That sounds fun. | いいね！楽しそう。 | 「That sounds fun.」。 | Yay! | やった！
++ b | OK. | うん。 | 通じる。 | OK! | うん！
++ c | I'm okay. | 私は大丈夫。 | 「いらない」とも「行く」とも取れる。 | Okay... yes or no? | 大丈夫って…行く？行かない？
+? Great! How about Saturday afternoon? | よかった！土曜の午後はどう？ | when_time
++ a | Saturday works for me. | 土曜は大丈夫。 | 「works for me」は都合がいい。 | Perfect! | よかった！
++ b | Yes, Saturday. | うん、土曜。 | 通じる。 | OK. | うん。
++ c | Saturday is possible to me. | 土曜は私に可能。 | 堅い。 | Possible? OK! | 可能ね？うん！
+? Where should we meet? | どこで待ち合わせる？ | where
++ a | Let's meet in front of the station. | 駅前で会おう。 | 「in front of」は~の前。 | OK! | うん！
++ b | Station. | 駅。 | 通じる。 | OK. | うん。
++ c | I will be in front of station at you. | あなたの駅の前にいる。 | 意味が通じにくい。 | Um... in front of the station? | えっと…駅前？
+? Cool. See you then! | いいね。じゃあ、その時に！ | wave_bye
++ a | See you then! I'm looking forward to it. | またね！楽しみ。 | 「look forward to ~」。 | Me too! | 私も！
++ b | Bye. | じゃあね。 | 通じる。 | Bye! | ばいばい！
++ c | I'm looking forward you. | あなたを楽しみにしている。 | 「forward to you」と to が必要。 | Ha ha, me too! | あはは、私も！
+
+@ burger | ファストフード | 🍔 | セットを注文する | Let's practice! I'll be the burger shop clerk. | 練習しよう！私がバーガーショップの店員さんをやるね。 | hungry
+? Welcome! What can I get for you? | いらっしゃいませ！ご注文は？ | greet
++ a | I'll have a cheeseburger and a small fries, please. | チーズバーガーとポテトのSを。 | 「I'll have ~」は注文の定番。 | OK! | はい！
++ b | Cheeseburger, fries. | チーズバーガー、ポテト。 | 通じる。 | OK. | はい。
++ c | Give me one cheese burger and fry potato. | チーズバーガーとフライドポテトちょうだい。 | 「fry potato」は「fries」。 | OK... fries! | あ、ポテトね！
+? Would you like a drink with that? | お飲み物はいかがですか？ | juice_break
++ a | Yes, a large cola, please. | はい、コーラのLをお願いします。 | サイズ＋飲み物。 | OK. | はい。
++ b | Cola. | コーラ。 | 通じる。 | Large? | Lサイズ？
++ c | I want drink. | 飲み物ほしい。 | 「a drink」。 | What drink? | どの飲み物？
+? Is that for here or to go? | こちらでお召し上がりですか、お持ち帰りですか？ | which_one
++ a | To go, please. | 持ち帰りでお願いします。 | 「To go」は持ち帰り。 | OK. | はい。
++ b | Go. | 行く。 | 「To go.」と言おう。 | To go? OK. | お持ち帰りね。
++ c | I take out. | 私は取り出す。 | 「take out」は米英で通じるが、「To go」が一般的。 | Take out? OK. | テイクアウトね。はい。
+? Would you like to make it a set for 200 yen more? | プラス200円でセットにしますか？ | think_deep
++ a | No, thank you. Just as it is. | いいえ、結構です。このままで。 | 「Just as it is.」はそのままで。 | OK. | はい。
++ b | No. | いいえ。 | 通じる。 | OK. | はい。
++ c | Set is no. | セットはない。 | 語順が崩れている。 | No set? OK. | セットなしね。
+? Your total is 1,050 yen. Here's your number. | 合計1,050円です。番号札です。 | ticket
++ a | Thank you. Where should I wait? | ありがとう。どこで待てばいいですか？ | 「Where should I ~?」。 | Please wait there. | あちらでお待ちください。
++ b | OK. | はい。 | 通じる。 | OK. | はい。
++ c | Where is my food? | 私の食べ物はどこ？ | まだ作っていないよ！失礼。 | Oh... please wait! | あ…お待ちください！
+
+# ---- 日本語がまだ不慣れなミオ（レア演出）。声は、英語の声がローマ字を読む＝外国の人が日本語を話している感じになる ----
+!jp hello | smile | こんにちは！ わたし は ミオ です。 にほんご、 すこし だけ。 | Konnichiwa! Watashi wa Mio desu. Nihongo, sukoshi dake. | こんにちは！私はミオです。日本語は少しだけ。
+~ Your Japanese is great! | 日本語、上手だよ！ | ほんとう？ ありがとう！ | Hontou? Arigatou! | ほんと？ありがとう！ | happy
+~ Let's speak slowly together. | いっしょにゆっくり話そう。 | ゆっくり、 おねがい します！ | Yukkuri, onegai shimasu! | ゆっくり、お願いします！ | listen
+~ Please speak English. | 英語で話して。 | あ… ごめん なさい。 | A... gomen nasai. | あ…ごめんなさい。 | bummer
+
+!jp onaka | hungry | おなか が すきました。 ラーメン、 たべたい です。 | Onaka ga sukimashita. Raamen, tabetai desu. | おなかがすきました。ラーメンが食べたいです。
+~ Let's go together! | いっしょに行こう！ | やった！ いっしょ、 うれしい！ | Yatta! Issho, ureshii! | やった！いっしょ、うれしい！ | happy
+~ What kind of ramen? | どんなラーメン？ | みそ ラーメン、 すき です！ | Miso raamen, suki desu! | みそラーメンが好きです！ | yummy
+~ I'm not hungry. | 私はおなかすいてないよ。 | そう ですか… じゃあ、 ジュース。 | Sou desu ka... jaa, juusu. | そうですか…じゃあ、ジュース。 | juice_break
+
+!jp arigatou | think_deep | ありがとう ございました。 …あれ？ ございます？ | Arigatou gozaimashita. ...Are? Gozaimasu? | ありがとうございました。…あれ？ございます？
+~ Both are OK! | どっちも大丈夫！ | よかった！ にほんご、 むずかしい ね。 | Yokatta! Nihongo, muzukashii ne. | よかった！日本語、難しいね。 | happy
+~ "Gozaimashita" is for after something is done. | 「ございました」は終わったあとに使うんだよ。 | なるほど！ ありがとう ございました！ | Naruhodo! Arigatou gozaimashita! | なるほど！ありがとうございました！ | aha_moment
+~ Just say "Arigatou"! | 「ありがとう」だけで大丈夫！ | かんたん！ ありがとう！ | Kantan! Arigatou! | かんたん！ありがとう！ | giggle
+
+!jp tomodachi | curious | きのう、 にほん の ともだち と はなしました。 わたし の にほんご、 へん？ | Kinou, Nihon no tomodachi to hanashimashita. Watashi no nihongo, hen? | きのう、日本の友だちと話しました。私の日本語、変？
+~ Not strange at all! | ぜんぜん変じゃないよ！ | ほんと！？ うれしい です！ | Honto!? Ureshii desu! | ほんと！？うれしいです！ | joy_bounce
+~ A little, but it's cute. | ちょっとだけ。でもかわいいよ。 | えっ！ はずかしい… | E! Hazukashii... | えっ！はずかしい… | shy
+~ I'll help you practice. | 練習につきあうよ。 | おねがい します！ せんせい！ | Onegai shimasu! Sensei! | お願いします！先生！ | cheer
+
+!jp toire | nervous | すみません、 トイレ は どこ ですか？ | Sumimasen, toire wa doko desu ka? | すみません、トイレはどこですか？
+~ That's perfect Japanese! | 完ぺきな日本語だよ！ | やった！ ぱーふぇくと！ | Yatta! Paafekuto! | やった！パーフェクト！ | great_job
+~ It's down the hall, on the left. | 廊下の先、左だよ。 | ひだり… ありがとう ございます！ | Hidari... arigatou gozaimasu! | 左…ありがとうございます！ | thank_you
+~ You can say "Toire doko?" with friends. | 友だちには「トイレどこ？」でいいよ。 | なるほど！ トイレ どこ？ | Naruhodo! Toire doko? | なるほど！トイレどこ？ | smile
+
+!jp itadakimasu | yummy | いただきます！ | Itadakimasu! | いただきます！
+~ Enjoy your meal! | めしあがれ！ | おいしい！ おいしい です！ | Oishii! Oishii desu! | おいしい！おいしいです！ | yummy
+~ Do you say that every time? | 毎回それを言うの？ | はい！ まいにち、 いいます！ | Hai! Mainichi, iimasu! | はい！毎日、言います！ | smile
+~ Me too! Itadakimasu! | 私も！いただきます！ | いっしょ！ うれしい！ | Issho! Ureshii! | いっしょ！うれしい！ | happy
+
+!jp tenki | window_view | あした、 てんき は どう ですか？ あめ？ はれ？ | Ashita, tenki wa dou desu ka? Ame? Hare? | あした、天気はどうですか？雨？晴れ？
+~ I think it will be sunny. | 晴れると思うよ。 | やった！ はれ、 だいすき！ | Yatta! Hare, daisuki! | やった！晴れ、大好き！ | sunny_day
+~ It might rain. | 雨かもしれないよ。 | あめ… かさ、 わすれない！ | Ame... kasa, wasurenai! | 雨…かさ、忘れない！ | rainy_room
+~ Let's check the weather together. | いっしょに天気を見よう。 | はい！ スマホ、 みる！ | Hai! Sumaho, miru! | はい！スマホ、見る！ | check_this
+
+!jp benkyou | english_fun | わたし、 にほんご の べんきょう、 たのしい です！ あなた の えいご も、 たのしい？ | Watashi, nihongo no benkyou, tanoshii desu! Anata no eigo mo, tanoshii? | 私、日本語の勉強、楽しいです！あなたの英語も、楽しい？
+~ Yes, English is fun! | うん、英語は楽しいよ！ | よかった！ いっしょ、 がんばろう！ | Yokatta! Issho, ganbarou! | よかった！いっしょにがんばろう！ | cheer
+~ Sometimes it's hard. | ときどき難しいかな。 | だいじょうぶ！ わたし も おなじ！ | Daijoubu! Watashi mo onaji! | だいじょうぶ！私も同じ！ | encourage
+~ Let's study together! | いっしょに勉強しよう！ | はい！ ともだち、 いっしょ！ | Hai! Tomodachi, issho! | はい！友だち、いっしょ！ | high_five

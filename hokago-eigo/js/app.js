@@ -178,6 +178,7 @@ function renderHome() {
         <a class="btn s" href="addons/vocab-listen.html">単語 聞き流し</a>
         <a class="btn s" href="addons/sentence-builder.html">語順パズル道場</a>
         <a class="btn s" href="addons/chat-plus.html">コミュニケーション広場 Plus</a>
+        <a class="btn s" href="addons/scene-drill.html">場面ドリル（ミオの小窓 出張版）</a>
       </div>
     </section>
     <h2>すべての会話</h2>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>放課後えいご｜場面ドリル（ミオの小窓 出張版）</title>
+<style>
+  :root {
+    --bg: #fbf7f0; --card: #ffffff; --ink: #24262b; --sub: #6b6f78; --line: #e7e0d3;
+    --acc: #2f6f8f; --accbg: #e4f0f6; --accink: #ffffff; --mio-bg: #fde7ec;
+    --ok: #2f8a5b; --okbg: #e5f4ec; --mid: #8a6a1f; --midbg: #fff6dd; --ng: #b5452f; --ngbg: #fdebe3;
+    --you: #2f6f8f; --shadow: 0 6px 24px rgba(40, 30, 10, .14); color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17191d; --card: #21242a; --ink: #ecebe6; --sub: #a0a5ae; --line: #343841;
+      --acc: #7cc3e3; --accbg: #1f3440; --accink: #10202a; --mio-bg: #3d2a31;
+      --ok: #7fd3a5; --okbg: #1f3428; --mid: #ffc861; --midbg: #33301f; --ng: #ff9a85; --ngbg: #3d2620;
+      --you: #7cc3e3; --shadow: 0 6px 24px rgba(0, 0, 0, .5); color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.6;
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", system-ui, sans-serif;
+    padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 14px 12px 40px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .top a, .top button { font-size: 14px; }
+  a { color: var(--acc); }
+  h1 { font-size: 19px; margin: 4px 0 2px; }
+  .sub { color: var(--sub); font-size: 13px; }
+  .btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 12px; padding: 9px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+  .btn.p { background: var(--acc); color: var(--accink); border-color: var(--acc); font-weight: 700; }
+  .btn.sm { padding: 5px 10px; font-size: 13px; }
+  .btn[aria-pressed="true"] { background: var(--accbg); border-color: var(--acc); }
+  .tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .scene { text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; cursor: pointer; font: inherit; color: inherit; }
+  .scene .ic { font-size: 24px; display: block; }
+  .scene b { display: block; font-size: 15px; }
+  .scene small { color: var(--sub); font-size: 12px; display: block; }
+  .stars { color: #e0a21b; letter-spacing: 2px; font-size: 14px; }
+  .stars .off { color: var(--line); }
+  /* 小窓 */
+  .win { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+  .win-bar { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: var(--mio-bg); border-bottom: 1px solid var(--line); }
+  .win-bar .pic { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; border: 3px solid var(--card); background: var(--mio-bg); flex: none; }
+  .win-bar .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .win-bar .ttl { flex: 1; min-width: 0; }
+  .win-bar .ttl b { display: block; font-size: 15px; }
+  .win-bar .ttl small { color: var(--sub); font-size: 12px; }
+  .prog { display: flex; gap: 4px; }
+  .prog i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); display: block; }
+  .prog i.on { background: var(--acc); } .prog i.done { background: var(--ok); }
+  .log { padding: 10px; height: min(46vh, 380px); overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  .b { max-width: 86%; padding: 8px 12px; border-radius: 14px; font-size: 16px; line-height: 1.45; word-break: break-word; }
+  .b .en { font-family: system-ui, "Segoe UI", sans-serif; }
+  .b small { display: block; color: var(--sub); font-size: 12px; margin-top: 2px; }
+  .b.her { align-self: flex-start; background: var(--mio-bg); border-bottom-left-radius: 4px; }
+  .b.me { align-self: flex-end; background: var(--accbg); border-bottom-right-radius: 4px; }
+  .b.whisper { font-size: 14px; opacity: .85; font-style: italic; }
+  .b.jp { border: 2px dashed var(--acc); background: var(--card); font-size: 18px; }
+  .b.jp .tag { display: block; font-size: 11px; color: var(--acc); font-weight: 700; margin-bottom: 2px; }
+  .fb { align-self: stretch; border-radius: 12px; padding: 8px 12px; font-size: 14px; }
+  .fb.a { background: var(--okbg); } .fb.b { background: var(--midbg); } .fb.c { background: var(--ngbg); }
+  .fb b { display: block; }
+  .act { padding: 8px 10px 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; min-height: 64px; }
+  .opt { text-align: left; border: 2px solid var(--line); background: var(--card); color: inherit; border-radius: 12px; padding: 10px 12px; font: inherit; cursor: pointer; }
+  .opt .en { font-size: 16px; font-weight: 600; font-family: system-ui, "Segoe UI", sans-serif; }
+  .opt small { display: block; color: var(--sub); font-size: 12px; }
+  .opt.hinted { border-color: var(--ok); box-shadow: 0 0 0 2px var(--okbg); }
+  .opt:disabled { opacity: .6; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .phrases { margin: 10px 0; display: flex; flex-direction: column; gap: 6px; }
+  .ph { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; display: flex; gap: 8px; align-items: center; }
+  .ph .t { flex: 1; } .ph .en { font-weight: 600; font-family: system-ui, "Segoe UI", sans-serif; } .ph small { color: var(--sub); display: block; font-size: 12px; }
+  .big { text-align: center; padding: 14px 8px; }
+  .big .pic { width: 120px; height: 120px; margin: 0 auto 8px; border-radius: 50%; overflow: hidden; background: var(--mio-bg); border: 4px solid var(--card); box-shadow: var(--shadow); }
+  .big .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .big .stars { font-size: 30px; }
+  .zk { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; margin: 6px 0; }
+  .zk.off { opacity: .55; }
+  .hide { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../index.html">← 放課後えいご</a><span class="sub" id="total"></span></div>
+
+  <!-- 場面を選ぶ -->
+  <section id="home">
+    <h1>場面ドリル <small class="sub">ミオの小窓 出張版</small></h1>
+    <div class="sub">お店・空港・病院…場面ごとに、ミオを相手に英語で答える練習。声つき。</div>
+    <div class="tools">
+      <button class="btn p" id="rand">🎲 ランダムな場面</button>
+      <button class="btn" id="zukan-open">📖 レア図鑑 <span id="zk-n"></span></button>
+    </div>
+    <div class="tools">
+      <button class="btn sm" id="t-voice" aria-pressed="true">🔊 声</button>
+      <button class="btn sm" id="t-slow" aria-pressed="false">🐢 ゆっくり</button>
+      <button class="btn sm" id="t-ja" aria-pressed="true">訳</button>
+    </div>
+    <div class="grid" id="scenes"></div>
+  </section>
+
+  <!-- ドリル -->
+  <section id="drill" class="hide">
+    <div class="win">
+      <div class="win-bar">
+        <div class="pic"><img id="face" alt="" src="" /></div>
+        <div class="ttl"><b id="d-title"></b><small id="d-sub"></small></div>
+        <div class="prog" id="prog"></div>
+      </div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="act" id="act"></div>
+    </div>
+    <div class="tools">
+      <button class="btn sm" id="d-ja" aria-pressed="true">訳</button>
+      <button class="btn sm" id="d-slow" aria-pressed="false">🐢 ゆっくり</button>
+      <button class="btn sm" id="d-quit">やめる</button>
+    </div>
+  </section>
+
+  <!-- 結果 -->
+  <section id="result" class="hide"></section>
+
+  <!-- レア図鑑 -->
+  <section id="zukan" class="hide"></section>
+</div>
+
+<script src="voice-clips.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var shuffle = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+  var KEY = 'sceneDrill.state';
+  var DATA = null, D = null;
+  var st = { best: {}, rare: {}, voice: true, slow: false, ja: true };
+  try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  var params = new URLSearchParams(location.search);
+
+  var RARE_KINDS = ['giggle', 'hint', 'streak', 'perfect'];
+  var RARE_NAMES = { giggle: 'ミオ、セリフを忘れる', hint: 'ミオのひそひそヒント', streak: '3連続！ミオ大感激', perfect: '全問ぴったり！' };
+
+  /* ---- 声 ---- */
+  function say(items, done) {
+    done = done || function () {};
+    if (!st.voice || !window.HokagoVoice) { setTimeout(done, 250); return; }
+    window.HokagoVoice.seq(items, st.slow ? 0.8 : 0.94, done);
+  }
+  function sayP(items) { return new Promise(function (r) { say(items, r); }); }
+  function stopVoice() { if (window.HokagoVoice) window.HokagoVoice.stop(); }
+
+  /* ---- 表示まわり ---- */
+  function faceURL(id) { return '../assets/portraits/gif/mio-' + id + '.gif'; }
+  function setFace(id) {
+    var im = $('#face'); im.onerror = function () { im.onerror = null; im.src = faceURL('idle'); };
+    im.src = faceURL(id || 'idle');
+  }
+  function stars(n, max) { max = max || 3; var s = ''; for (var i = 0; i < max; i++) s += i < n ? '★' : '<span class="off">★</span>'; return '<span class="stars">' + s + '</span>'; }
+  function show(id) { ['home', 'drill', 'result', 'zukan'].forEach(function (x) { $('#' + x).classList.toggle('hide', x !== id); }); window.scrollTo(0, 0); }
+  function totalStars() { var n = 0; Object.keys(st.best).forEach(function (k) { n += st.best[k]; }); return n; }
+  function rareCount() { return Object.keys(st.rare).filter(function (k) { return st.rare[k] > 0; }).length; }
+  function rareTotal() { return DATA.jp.length + RARE_KINDS.length; }
+  function markRare(key) { st.rare[key] = (st.rare[key] || 0) + 1; save(); updateHome(); }
+
+  function bubble(cls, html) {
+    var el = document.createElement('div'); el.className = 'b ' + cls; el.innerHTML = html;
+    var lg = $('#log'); lg.appendChild(el); lg.scrollTop = lg.scrollHeight; return el;
+  }
+  function her(en, ja, extra) { return bubble('her' + (extra ? ' ' + extra : ''), '<span class="en" lang="en">' + esc(en) + '</span>' + (st.ja && ja ? '<small class="ja">' + esc(ja) + '</small>' : '')); }
+  function me(en, ja) { return bubble('me', '<span class="en" lang="en">' + esc(en) + '</span>' + (st.ja && ja ? '<small class="ja">' + esc(ja) + '</small>' : '')); }
+  function mioLine(u) { setFace(u.face); her(u.en, u.ja); return sayP([{ speaker: 'mio', text: u.en }]); }
+  function setAct(html) { $('#act').innerHTML = html; }
+  function applyJa() { var lg = $('#log'); lg.classList.toggle('noja', !st.ja); }
+
+  /* ---- ホーム ---- */
+  function updateHome() {
+    $('#total').textContent = '★ ' + totalStars() + ' / ' + (DATA.scenes.length * 3);
+    $('#zk-n').textContent = rareCount() + '/' + rareTotal();
+    $('#scenes').innerHTML = DATA.scenes.map(function (s) {
+      return '<button class="scene" data-id="' + s.id + '"><span class="ic">' + s.icon + '</span><b>' + esc(s.title) + '</b><small>' + esc(s.desc) + '</small>' + stars(st.best[s.id] || 0) + '</button>';
+    }).join('');
+    ['voice', 'slow', 'ja'].forEach(function (k) { var b = $('#t-' + k); if (b) b.setAttribute('aria-pressed', st[k] ? 'true' : 'false'); });
+  }
+
+  /* ---- ドリル ---- */
+  function startScene(id) {
+    var sc = DATA.scenes.filter(function (s) { return s.id === id; })[0]; if (!sc) return;
+    D = { scene: sc, i: 0, score: 0, streak: 0, token: (D ? D.token : 0) + 1, rareUsed: false, rare: null, forced: false, picks: [], locked: false };
+    show('drill'); $('#log').innerHTML = '';
+    $('#d-title').textContent = sc.icon + ' ' + sc.title; $('#d-sub').textContent = sc.desc;
+    $('#d-ja').setAttribute('aria-pressed', st.ja ? 'true' : 'false'); $('#d-slow').setAttribute('aria-pressed', st.slow ? 'true' : 'false');
+    renderProg(); setAct('');
+    var tok = D.token;
+    (async function () {
+      setFace(sc.intro.face); her(sc.intro.en, sc.intro.ja);
+      await sayP([{ speaker: 'mio', text: sc.intro.en }]);
+      if (D.token !== tok) return;
+      showStep();
+    })();
+  }
+  function renderProg() {
+    $('#prog').innerHTML = D.scene.steps.map(function (_, k) { return '<i class="' + (k < D.i ? 'done' : k === D.i ? 'on' : '') + '"></i>'; }).join('');
+  }
+  async function showStep() {
+    var tok = D.token, s = D.scene.steps[D.i];
+    renderProg(); D.locked = false;
+    if (D.rare === 'giggle') {
+      D.rare = null; markRare('giggle');
+      await mioLine(DATA.ui.giggle1); if (D.token !== tok) return;
+      await mioLine(DATA.ui.giggle2); if (D.token !== tok) return;
+    }
+    var hint = D.rare === 'hint'; if (hint) { D.rare = null; markRare('hint'); }
+    setFace(s.face); her(s.en, s.ja);
+    var opts = shuffle(s.options); D.opts = opts;
+    setAct(opts.map(function (o, k) {
+      return '<button class="opt" data-k="' + k + '"><span class="en" lang="en">' + esc(o.en) + '</span>' + (st.ja ? '<small>' + esc(o.ja) + '</small>' : '') + '</button>';
+    }).join('') + '<div class="row"><button class="btn sm" id="a-again">🔊 もう一回</button><button class="btn sm" id="a-opts">🎧 選択肢を聞く</button></div>');
+    var p = sayP([{ speaker: 'mio', text: s.en }]);
+    if (hint) {
+      await p; if (D.token !== tok) return;
+      D.opts.forEach(function (o, k) { if (o.tone === 'a') { var b = document.querySelector('.opt[data-k="' + k + '"]'); if (b) b.classList.add('hinted'); } });
+      setFace(DATA.ui.hint.face); bubble('her whisper', '<span class="en" lang="en">' + esc(DATA.ui.hint.en) + '</span>' + (st.ja ? '<small>' + esc(DATA.ui.hint.ja) + '</small>' : ''));
+      await sayP([{ speaker: 'mio', text: DATA.ui.hint.en }]);
+    }
+  }
+  var REACT_FACES = { a: ['happy', 'great_job', 'smile_nod', 'clap_clap'], b: ['soft_nod', 'smile', 'gentle_smile'], c: ['huh', 'curious', 'sweat_drop'] };
+  var FB = { a: ['⭐⭐ ぴったり！', 'そのまま使える自然な言い方'], b: ['⭐ 通じるよ', 'もう一歩で、もっと自然になる'], c: ['💦 ちょっと違うかも', 'こう言うと伝わりやすい'] };
+  async function onPick(k) {
+    if (!D || D.locked) return; D.locked = true;
+    var tok = D.token, o = D.opts[k], s = D.scene.steps[D.i];
+    var good = s.options.filter(function (x) { return x.tone === 'a'; })[0];
+    setAct(''); me(o.en, o.ja);
+    D.score += { a: 2, b: 1, c: 0 }[o.tone]; D.streak = o.tone === 'a' ? D.streak + 1 : 0; D.picks.push(o.tone);
+    await sayP([{ speaker: 'you', text: o.en }]); if (D.token !== tok) return;
+    setFace(pick(REACT_FACES[o.tone])); her(o.react.en, o.react.ja);
+    var p = sayP([{ speaker: 'mio', text: o.react.en }]);
+    var fb = FB[o.tone];
+    bubble('fb ' + o.tone, '<b>' + fb[0] + '</b>' + esc(o.note) + (o.tone === 'a' ? '' : '<br>👉 <span class="en" lang="en">' + esc(good.en) + '</span>'));
+    var last = D.i >= D.scene.steps.length - 1;
+    setAct('<button class="btn p" id="a-next">' + (last ? '結果を見る' : 'つぎへ') + '</button>');
+    await p;
+  }
+  function rollRare() {
+    var f = params.get('rare');
+    if (f === 'none') return null;
+    if (f && !D.forced) { D.forced = true; return f; }
+    if (D.rareUsed) return null;
+    if (D.streak >= 3 && Math.random() < 0.6) return 'streak';
+    var r = Math.random();
+    if (r < 0.08) return 'jp'; if (r < 0.13) return 'giggle'; if (r < 0.18) return 'hint';
+    return null;
+  }
+  async function onNext() {
+    if (!D || !$('#a-next')) return;
+    var tok = D.token; setAct(''); stopVoice();
+    D.i++;
+    if (D.i >= D.scene.steps.length) { finish(); return; }
+    var r = rollRare();
+    if (r) D.rareUsed = true;
+    if (r === 'streak') { markRare('streak'); await mioLine(DATA.ui.streak); if (D.token !== tok) return; }
+    else if (r && r.indexOf('jp') === 0) { await jpEvent(r.split(':')[1]); if (D.token !== tok) return; }
+    else if (r === 'giggle' || r === 'hint') D.rare = r;
+    showStep();
+  }
+  function jpEvent(forceId) {
+    var tok = D.token;
+    var j = DATA.jp.filter(function (x) { return x.id === forceId; })[0];
+    if (!j) {
+      var min = Math.min.apply(null, DATA.jp.map(function (x) { return st.rare['jp:' + x.id] || 0; }));
+      j = pick(DATA.jp.filter(function (x) { return (st.rare['jp:' + x.id] || 0) === min; }));
+    }
+    return (async function () {
+      await mioLine(DATA.ui.jpwait); if (D.token !== tok) return;
+      setFace(j.face);
+      bubble('her jp', '<span class="tag">🇯🇵 ミオの日本語（がんばり中）</span>' + esc(j.ja));
+      await sayP([{ speaker: 'mio', text: j.voice }]); if (D.token !== tok) return;
+      markRare('jp:' + j.id);
+      var chosen = await new Promise(function (resolve) {
+        D.jpResolve = resolve;
+        setAct(j.options.map(function (o, k) {
+          return '<button class="opt" data-jp="' + k + '"><span class="en" lang="en">' + esc(o.en) + '</span>' + (st.ja ? '<small>' + esc(o.ja) + '</small>' : '') + '</button>';
+        }).join(''));
+      });
+      if (D.token !== tok) return;
+      var o = j.options[chosen]; setAct(''); me(o.en, o.ja);
+      await sayP([{ speaker: 'you', text: o.en }]); if (D.token !== tok) return;
+      setFace(o.react.face); bubble('her jp', '<span class="tag">🇯🇵 ミオの日本語</span>' + esc(o.react.ja));
+      await sayP([{ speaker: 'mio', text: o.react.voice }]); if (D.token !== tok) return;
+      await mioLine(DATA.ui.jpend);
+    })();
+  }
+  function finish() {
+    stopVoice();
+    var sc = D.scene, max = sc.steps.length * 2, n = D.score;
+    var s = n >= max - 1 ? 3 : n >= Math.ceil(max * 0.6) ? 2 : 1;
+    var firstPerfect = n === max;
+    if (s > (st.best[sc.id] || 0)) st.best[sc.id] = s;
+    if (firstPerfect) markRare('perfect');
+    save(); updateHome();
+    var line = DATA.ui[firstPerfect || s === 3 ? 'star3' : s === 2 ? 'star2' : 'star1'];
+    var fc = firstPerfect ? 'rainbow_star' : line.face;
+    var phrases = sc.steps.map(function (stp) { return stp.options.filter(function (o) { return o.tone === 'a'; })[0]; });
+    $('#result').innerHTML =
+      '<div class="big"><div class="pic"><img id="rface" alt="" src="' + faceURL(fc) + '"></div>' + stars(s) +
+      '<h1>' + n + ' / ' + max + ' 点</h1><div class="en" lang="en" style="font-weight:600">' + esc(line.en) + '</div><div class="sub">' + esc(line.ja) + '</div>' +
+      (firstPerfect ? '<div class="sub">✨ 全問ぴったり！ レア図鑑に載ったよ</div>' : '') + '</div>' +
+      '<b>この場面で使えるフレーズ</b><div class="phrases">' + phrases.map(function (o, k) {
+        return '<div class="ph"><div class="t"><span class="en" lang="en">' + esc(o.en) + '</span><small>' + esc(o.ja) + '</small></div><button class="btn sm" data-ph="' + k + '" aria-label="聞く">🔊</button></div>';
+      }).join('') + '</div>' +
+      '<div class="row"><button class="btn p" id="r-all">🎧 会話をまとめて聞く</button><button class="btn" id="r-again">もう一度</button><button class="btn" id="r-home">ほかの場面</button></div>';
+    document.getElementById('rface').onerror = function () { this.onerror = null; this.src = faceURL('idle'); };
+    D.phrases = phrases; show('result');
+    say([{ speaker: 'mio', text: line.en }]);
+  }
+
+  /* ---- レア図鑑 ---- */
+  function showZukan() {
+    var h = '<div class="top"><button class="btn" id="z-back">← もどる</button><span class="sub">' + rareCount() + ' / ' + rareTotal() + '</span></div><h1>レア図鑑</h1><div class="sub">ドリルの途中で、ときどきミオが見せてくれる特別な演出。</div>';
+    h += '<h2 style="font-size:15px">🇯🇵 日本語ミオ</h2>';
+    DATA.jp.forEach(function (j) {
+      var c = st.rare['jp:' + j.id] || 0;
+      h += '<div class="zk ' + (c ? '' : 'off') + '">' + (c ? esc(j.ja) + '<small class="sub"> ×' + c + '</small>' : '？？？（まだ見ていない）') + '</div>';
+    });
+    h += '<h2 style="font-size:15px">そのほか</h2>';
+    RARE_KINDS.forEach(function (k) {
+      var c = st.rare[k] || 0; h += '<div class="zk ' + (c ? '' : 'off') + '">' + (c ? esc(RARE_NAMES[k]) + '<small class="sub"> ×' + c + '</small>' : '？？？（まだ見ていない）') + '</div>';
+    });
+    $('#zukan').innerHTML = h; show('zukan');
+  }
+
+  /* ---- 操作 ---- */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('button'); if (!t) return;
+    if (t.classList.contains('scene')) { startScene(t.dataset.id); return; }
+    if (t.classList.contains('opt') && t.dataset.k != null) { onPick(+t.dataset.k); return; }
+    if (t.classList.contains('opt') && t.dataset.jp != null) { if (D && D.jpResolve) { var r = D.jpResolve; D.jpResolve = null; r(+t.dataset.jp); } return; }
+    if (t.dataset.ph != null && D) { say([{ speaker: 'you', text: D.phrases[+t.dataset.ph].en }]); return; }
+    switch (t.id) {
+      case 'a-next': onNext(); break;
+      case 'a-again': if (D) say([{ speaker: 'mio', text: D.scene.steps[D.i].en }]); break;
+      case 'a-opts': if (D) say(D.opts.map(function (o) { return { speaker: 'you', text: o.en }; })); break;
+      case 'rand': startScene(pick(DATA.scenes).id); break;
+      case 'zukan-open': showZukan(); break;
+      case 'z-back': show('home'); break;
+      case 'd-quit': stopVoice(); if (D) D.token++; show('home'); break;
+      case 'r-home': stopVoice(); show('home'); break;
+      case 'r-again': startScene(D.scene.id); break;
+      case 'r-all': (function () {
+        var items = []; D.scene.steps.forEach(function (stp, k) { items.push({ speaker: 'mio', text: stp.en }); items.push({ speaker: 'you', text: D.phrases[k].en }); });
+        say(items);
+      })(); break;
+      case 't-voice': case 'd-voice': st.voice = !st.voice; if (!st.voice) stopVoice(); save(); updateHome(); break;
+      case 't-slow': case 'd-slow': st.slow = !st.slow; save(); updateHome(); $('#d-slow').setAttribute('aria-pressed', st.slow ? 'true' : 'false'); break;
+      case 't-ja': case 'd-ja': st.ja = !st.ja; save(); updateHome(); $('#d-ja').setAttribute('aria-pressed', st.ja ? 'true' : 'false');
+        document.querySelectorAll('#log .ja, #act .opt small').forEach(function (x) { x.style.display = st.ja ? '' : 'none'; }); break;
+    }
+  });
+
+  fetch('../content/scene-drill.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
+    DATA = j; updateHome();
+    var sid = params.get('scene');
+    if (sid) startScene(sid);
+  }).catch(function () { $('#scenes').textContent = '台本を読み込めませんでした。'; });
+})();
+</script>
+</body>
+</html>

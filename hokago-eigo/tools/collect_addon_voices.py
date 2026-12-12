@@ -76,6 +76,25 @@ def extract_lines():
             add('mio', m.group(2), 'chat-plus:teach')
         add('mio', "You're welcome! Anytime.", 'chat-plus:teach')
 
+    # 場面ドリル（content/scene-drill.json は tools/build_scene_drill.py が作る）
+    sd_path = os.path.join(ROOT, 'content', 'scene-drill.json')
+    if os.path.isfile(sd_path):
+        sd = json.load(open(sd_path, encoding='utf-8'))
+        for s in sd.get('scenes', []):
+            add('mio', s['intro']['en'], f"scene-drill:{s['id']}:intro")
+            for st in s['steps']:
+                add('mio', st['en'], f"scene-drill:{s['id']}:npc")
+                for o in st['options']:
+                    add('you', o['en'], f"scene-drill:{s['id']}:option")
+                    add('mio', o['react']['en'], f"scene-drill:{s['id']}:react")
+        for j in sd.get('jp', []):   # 日本語が不慣れなミオ：英語の声がローマ字を読む
+            add('mio', j['voice'], f"scene-drill:jp:{j['id']}")
+            for o in j['options']:
+                add('you', o['en'], f"scene-drill:jp:{j['id']}:option")
+                add('mio', o['react']['voice'], f"scene-drill:jp:{j['id']}:react")
+        for k, u in sd.get('ui', {}).items():
+            add('mio', u['en'], f'scene-drill:ui:{k}')
+
     return items
 
 

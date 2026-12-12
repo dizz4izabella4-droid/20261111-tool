@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 6176,
+  "count": 6768,
   "lines": [
     {
       "speaker": "mio",
@@ -30881,6 +30881,2966 @@
       "speaker": "mio",
       "text": "You're welcome! Anytime.",
       "source": "chat-plus:teach"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's practice! I'll be the clerk.",
+      "source": "scene-drill:konbini:intro"
+    },
+    {
+      "speaker": "mio",
+      "text": "Hi! Did you find everything you need?",
+      "source": "scene-drill:konbini:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, thank you.",
+      "source": "scene-drill:konbini:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Great!",
+      "source": "scene-drill:konbini:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Yeah.",
+      "source": "scene-drill:konbini:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "OK.",
+      "source": "scene-drill:konbini:react"
+    },
+    {
+      "speaker": "you",
+      "text": "I am finding.",
+      "source": "scene-drill:konbini:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh... are you still looking?",
+      "source": "scene-drill:konbini:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Would you like a bag?",
+      "source": "scene-drill:konbini:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "No, thank you. I have my own bag.",
+      "source": "scene-drill:konbini:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh, nice!",
+      "source": "scene-drill:konbini:react"
+    },
+    {
+      "speaker": "you",
+      "text": "No bag.",
+      "source": "scene-drill:konbini:option"
+    },
+    {
+      "speaker": "you",
+      "text": "I don't need.",
+      "source": "scene-drill:konbini:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Um... a bag?",
+      "source": "scene-drill:konbini:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "That'll be 450 yen. How would you like to pay?",
+      "source": "scene-drill:konbini:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "I'll pay by card, please.",
+      "source": "scene-drill:konbini:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sure. Please tap your card.",
+      "source": "scene-drill:konbini:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Card.",
+      "source": "scene-drill:konbini:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "OK. Please tap your card.",
+      "source": "scene-drill:konbini:react"
+    },
+    {
+      "speaker": "you",
+      "text": "I pay with credit.",
+      "source": "scene-drill:konbini:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh, by card? OK.",
+      "source": "scene-drill:konbini:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Do you want me to heat this up?",
+      "source": "scene-drill:konbini:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, please.",
+      "source": "scene-drill:konbini:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "OK! Just a moment.",
+      "source": "scene-drill:konbini:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes.",
+      "source": "scene-drill:konbini:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Please heat me.",
+      "source": "scene-drill:konbini:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Heat... you? Ha ha, I mean the food!",
+      "source": "scene-drill:konbini:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Here's your receipt. Have a nice day!",
+      "source": "scene-drill:konbini:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Thank you. You, too!",
+      "source": "scene-drill:konbini:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Bye!",
+      "source": "scene-drill:konbini:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Thank you.",
+      "source": "scene-drill:konbini:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Same to you, thanks.",
+      "source": "scene-drill:konbini:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Ha ha, OK! Bye!",
+      "source": "scene-drill:konbini:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Welcome to my cafe! I'll be the barista.",
+      "source": "scene-drill:cafe:intro"
+    },
+    {
+      "speaker": "mio",
+      "text": "Hi! What can I get for you?",
+      "source": "scene-drill:cafe:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Can I have a medium latte, please?",
+      "source": "scene-drill:cafe:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sure! One medium latte.",
+      "source": "scene-drill:cafe:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Medium latte.",
+      "source": "scene-drill:cafe:option"
+    },
+    {
+      "speaker": "you",
+      "text": "I want a latte.",
+      "source": "scene-drill:cafe:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh, a latte. OK!",
+      "source": "scene-drill:cafe:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "For here or to go?",
+      "source": "scene-drill:cafe:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "For here, please.",
+      "source": "scene-drill:cafe:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Great. Please have a seat.",
+      "source": "scene-drill:cafe:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Here.",
+      "source": "scene-drill:cafe:option"
+    },
+    {
+      "speaker": "you",
+      "text": "I eat here.",
+      "source": "scene-drill:cafe:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh, you'll eat here? OK.",
+      "source": "scene-drill:cafe:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Would you like milk? We have soy and oat milk, too.",
+      "source": "scene-drill:cafe:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Oat milk, please.",
+      "source": "scene-drill:cafe:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Nice choice!",
+      "source": "scene-drill:cafe:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Oat.",
+      "source": "scene-drill:cafe:option"
+    },
+    {
+      "speaker": "you",
+      "text": "I like oat milk very much.",
+      "source": "scene-drill:cafe:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh... so, oat milk?",
+      "source": "scene-drill:cafe:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Anything else? How about a cookie?",
+      "source": "scene-drill:cafe:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "No, that's all, thank you.",
+      "source": "scene-drill:cafe:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "OK!",
+      "source": "scene-drill:cafe:react"
+    },
+    {
+      "speaker": "you",
+      "text": "No more.",
+      "source": "scene-drill:cafe:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Nothing.",
+      "source": "scene-drill:cafe:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh... OK.",
+      "source": "scene-drill:cafe:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Can I have your name for the order?",
+      "source": "scene-drill:cafe:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "It's Yuki. Y-U-K-I.",
+      "source": "scene-drill:cafe:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Yuki. Got it!",
+      "source": "scene-drill:cafe:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Yuki.",
+      "source": "scene-drill:cafe:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Yuki. OK.",
+      "source": "scene-drill:cafe:react"
+    },
+    {
+      "speaker": "you",
+      "text": "My name is called Yuki.",
+      "source": "scene-drill:cafe:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Um... Yuki?",
+      "source": "scene-drill:cafe:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Welcome! I'll be your waiter today.",
+      "source": "scene-drill:restaurant:intro"
+    },
+    {
+      "speaker": "mio",
+      "text": "Hello! A table for how many?",
+      "source": "scene-drill:restaurant:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Two, please.",
+      "source": "scene-drill:restaurant:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "This way, please.",
+      "source": "scene-drill:restaurant:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Two persons.",
+      "source": "scene-drill:restaurant:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "OK. This way.",
+      "source": "scene-drill:restaurant:react"
+    },
+    {
+      "speaker": "you",
+      "text": "We are two.",
+      "source": "scene-drill:restaurant:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Two people? OK!",
+      "source": "scene-drill:restaurant:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Here's the menu. Are you ready to order?",
+      "source": "scene-drill:restaurant:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Not yet. Could we have a few more minutes?",
+      "source": "scene-drill:restaurant:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Of course. Take your time.",
+      "source": "scene-drill:restaurant:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Wait.",
+      "source": "scene-drill:restaurant:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh, OK.",
+      "source": "scene-drill:restaurant:react"
+    },
+    {
+      "speaker": "you",
+      "text": "No ready.",
+      "source": "scene-drill:restaurant:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Not ready? OK!",
+      "source": "scene-drill:restaurant:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "What would you like to drink?",
+      "source": "scene-drill:restaurant:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Water, please.",
+      "source": "scene-drill:restaurant:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sure.",
+      "source": "scene-drill:restaurant:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Water.",
+      "source": "scene-drill:restaurant:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Give me water.",
+      "source": "scene-drill:restaurant:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Is everything OK with your meal?",
+      "source": "scene-drill:restaurant:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, it's delicious. Thank you!",
+      "source": "scene-drill:restaurant:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "I'm so glad!",
+      "source": "scene-drill:restaurant:react"
+    },
+    {
+      "speaker": "you",
+      "text": "It's OK.",
+      "source": "scene-drill:restaurant:option"
+    },
+    {
+      "speaker": "you",
+      "text": "I'm OK, thanks.",
+      "source": "scene-drill:restaurant:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Um... and the food?",
+      "source": "scene-drill:restaurant:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Would you like the check?",
+      "source": "scene-drill:restaurant:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, could we have the check, please?",
+      "source": "scene-drill:restaurant:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sure. One moment.",
+      "source": "scene-drill:restaurant:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Check.",
+      "source": "scene-drill:restaurant:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Money, please.",
+      "source": "scene-drill:restaurant:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Ha ha, the check? OK!",
+      "source": "scene-drill:restaurant:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's practice! I'll be the airline staff.",
+      "source": "scene-drill:airport:intro"
+    },
+    {
+      "speaker": "mio",
+      "text": "Good morning. May I see your passport, please?",
+      "source": "scene-drill:airport:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Sure. Here you are.",
+      "source": "scene-drill:airport:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Thank you.",
+      "source": "scene-drill:airport:react"
+    },
+    {
+      "speaker": "you",
+      "text": "This is my passport. Please see.",
+      "source": "scene-drill:airport:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Thank you...",
+      "source": "scene-drill:airport:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Where are you flying to today?",
+      "source": "scene-drill:airport:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "I'm going to Singapore.",
+      "source": "scene-drill:airport:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Singapore.",
+      "source": "scene-drill:airport:option"
+    },
+    {
+      "speaker": "you",
+      "text": "I fly Singapore.",
+      "source": "scene-drill:airport:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh, Singapore!",
+      "source": "scene-drill:airport:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Do you have any bags to check in?",
+      "source": "scene-drill:airport:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, just this one.",
+      "source": "scene-drill:airport:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "OK. Please put it here.",
+      "source": "scene-drill:airport:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, one.",
+      "source": "scene-drill:airport:option"
+    },
+    {
+      "speaker": "you",
+      "text": "I have luggages.",
+      "source": "scene-drill:airport:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Luggages...? You mean luggage?",
+      "source": "scene-drill:airport:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Would you like a window seat or an aisle seat?",
+      "source": "scene-drill:airport:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "A window seat, please.",
+      "source": "scene-drill:airport:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Window seat. Got it.",
+      "source": "scene-drill:airport:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Window.",
+      "source": "scene-drill:airport:option"
+    },
+    {
+      "speaker": "you",
+      "text": "I like the window.",
+      "source": "scene-drill:airport:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh... so, a window seat?",
+      "source": "scene-drill:airport:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Here's your boarding pass. Boarding starts at 9:30 at gate 12.",
+      "source": "scene-drill:airport:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Thank you. Gate 12 at 9:30. Got it.",
+      "source": "scene-drill:airport:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "That's right. Have a nice flight!",
+      "source": "scene-drill:airport:react"
+    },
+    {
+      "speaker": "you",
+      "text": "OK.",
+      "source": "scene-drill:airport:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Have a nice flight!",
+      "source": "scene-drill:airport:react"
+    },
+    {
+      "speaker": "you",
+      "text": "What?",
+      "source": "scene-drill:airport:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh... sorry! Gate 12, at 9:30.",
+      "source": "scene-drill:airport:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "I'll be the immigration officer. Don't be nervous!",
+      "source": "scene-drill:immigration:intro"
+    },
+    {
+      "speaker": "mio",
+      "text": "What's the purpose of your visit?",
+      "source": "scene-drill:immigration:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "I'm here for sightseeing.",
+      "source": "scene-drill:immigration:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Enjoy your visit!",
+      "source": "scene-drill:immigration:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Travel.",
+      "source": "scene-drill:immigration:option"
+    },
+    {
+      "speaker": "you",
+      "text": "I am tourist.",
+      "source": "scene-drill:immigration:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "A tourist. OK.",
+      "source": "scene-drill:immigration:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "How long will you stay?",
+      "source": "scene-drill:immigration:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "For five days.",
+      "source": "scene-drill:immigration:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Five days.",
+      "source": "scene-drill:immigration:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Five days later.",
+      "source": "scene-drill:immigration:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Five days later? You mean for five days?",
+      "source": "scene-drill:immigration:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Where will you stay?",
+      "source": "scene-drill:immigration:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "I'll stay at the Sunrise Hotel.",
+      "source": "scene-drill:immigration:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Good.",
+      "source": "scene-drill:immigration:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Hotel.",
+      "source": "scene-drill:immigration:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Which hotel?",
+      "source": "scene-drill:immigration:react"
+    },
+    {
+      "speaker": "you",
+      "text": "I sleep at a hotel.",
+      "source": "scene-drill:immigration:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Ha ha, sleep? OK.",
+      "source": "scene-drill:immigration:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Do you have a return ticket?",
+      "source": "scene-drill:immigration:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, I do. Here it is.",
+      "source": "scene-drill:immigration:option"
+    },
+    {
+      "speaker": "you",
+      "text": "I have back ticket.",
+      "source": "scene-drill:immigration:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Back ticket? Oh, return ticket!",
+      "source": "scene-drill:immigration:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "OK. Welcome! Enjoy your trip.",
+      "source": "scene-drill:immigration:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Thank you very much!",
+      "source": "scene-drill:immigration:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Thanks.",
+      "source": "scene-drill:immigration:option"
+    },
+    {
+      "speaker": "you",
+      "text": "See you.",
+      "source": "scene-drill:immigration:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Ha ha, OK. Bye!",
+      "source": "scene-drill:immigration:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Welcome! I'll be the hotel clerk.",
+      "source": "scene-drill:hotel:intro"
+    },
+    {
+      "speaker": "mio",
+      "text": "Welcome. Do you have a reservation?",
+      "source": "scene-drill:hotel:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes. It's under Tanaka.",
+      "source": "scene-drill:hotel:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Tanaka... yes, I found it!",
+      "source": "scene-drill:hotel:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, Tanaka.",
+      "source": "scene-drill:hotel:option"
+    },
+    {
+      "speaker": "you",
+      "text": "I reserved.",
+      "source": "scene-drill:hotel:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Reserved? OK, your name?",
+      "source": "scene-drill:hotel:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "How many nights are you staying?",
+      "source": "scene-drill:hotel:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Two nights, please.",
+      "source": "scene-drill:hotel:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "OK. Two nights.",
+      "source": "scene-drill:hotel:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Two.",
+      "source": "scene-drill:hotel:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Two night.",
+      "source": "scene-drill:hotel:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Two nights? OK!",
+      "source": "scene-drill:hotel:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Here's your key. Breakfast is from seven to ten.",
+      "source": "scene-drill:hotel:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Great. Where is the breakfast room?",
+      "source": "scene-drill:hotel:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "It's on the first floor.",
+      "source": "scene-drill:hotel:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Where eat breakfast?",
+      "source": "scene-drill:hotel:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh, the breakfast room? On the first floor.",
+      "source": "scene-drill:hotel:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Is there anything else I can help you with?",
+      "source": "scene-drill:hotel:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Could you tell me the Wi-Fi password, please?",
+      "source": "scene-drill:hotel:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sure! It's on the card.",
+      "source": "scene-drill:hotel:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Wi-Fi password?",
+      "source": "scene-drill:hotel:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "It's on the card.",
+      "source": "scene-drill:hotel:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Tell me Wi-Fi password.",
+      "source": "scene-drill:hotel:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh... sure. It's on the card.",
+      "source": "scene-drill:hotel:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "The room is on the fifth floor. The elevator is over there.",
+      "source": "scene-drill:hotel:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Thank you. Have a good day!",
+      "source": "scene-drill:hotel:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "You, too!",
+      "source": "scene-drill:hotel:react"
+    },
+    {
+      "speaker": "you",
+      "text": "I understand. Bye.",
+      "source": "scene-drill:hotel:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's practice! I'll be a kind stranger.",
+      "source": "scene-drill:directions:intro"
+    },
+    {
+      "speaker": "mio",
+      "text": "Excuse me. You look lost. Can I help you?",
+      "source": "scene-drill:directions:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, please. Could you tell me how to get to the station?",
+      "source": "scene-drill:directions:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sure!",
+      "source": "scene-drill:directions:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Station?",
+      "source": "scene-drill:directions:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "The station? Sure.",
+      "source": "scene-drill:directions:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Teach me the station.",
+      "source": "scene-drill:directions:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Teach...? Ha ha, I'll tell you!",
+      "source": "scene-drill:directions:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Go straight for two blocks, and turn left at the bank.",
+      "source": "scene-drill:directions:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Straight two blocks, then left at the bank. Right?",
+      "source": "scene-drill:directions:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Yes, that's right!",
+      "source": "scene-drill:directions:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Left?",
+      "source": "scene-drill:directions:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Yes, left at the bank.",
+      "source": "scene-drill:directions:react"
+    },
+    {
+      "speaker": "you",
+      "text": "I go left bank.",
+      "source": "scene-drill:directions:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Left at the bank, yes.",
+      "source": "scene-drill:directions:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "You'll see a big park on your right.",
+      "source": "scene-drill:directions:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Is it far from here?",
+      "source": "scene-drill:directions:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Not really.",
+      "source": "scene-drill:directions:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Far?",
+      "source": "scene-drill:directions:option"
+    },
+    {
+      "speaker": "you",
+      "text": "How much far?",
+      "source": "scene-drill:directions:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "How far? About ten minutes!",
+      "source": "scene-drill:directions:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "It's about a ten-minute walk.",
+      "source": "scene-drill:directions:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Great. I can walk there.",
+      "source": "scene-drill:directions:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Have a nice walk!",
+      "source": "scene-drill:directions:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Ten minutes is very long.",
+      "source": "scene-drill:directions:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh... sorry!",
+      "source": "scene-drill:directions:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "You're welcome. Take care!",
+      "source": "scene-drill:directions:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Thank you so much for your help!",
+      "source": "scene-drill:directions:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Anytime!",
+      "source": "scene-drill:directions:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Good job!",
+      "source": "scene-drill:directions:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Ha ha, thanks!",
+      "source": "scene-drill:directions:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's practice! I'll be the station staff.",
+      "source": "scene-drill:train:intro"
+    },
+    {
+      "speaker": "mio",
+      "text": "Hello. Where would you like to go?",
+      "source": "scene-drill:train:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "One ticket to Kyoto, please.",
+      "source": "scene-drill:train:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "One ticket to Kyoto. OK.",
+      "source": "scene-drill:train:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Kyoto.",
+      "source": "scene-drill:train:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Kyoto, one ticket give me.",
+      "source": "scene-drill:train:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Um... one ticket to Kyoto?",
+      "source": "scene-drill:train:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Would you like a reserved seat or a non-reserved seat?",
+      "source": "scene-drill:train:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "A reserved seat, please.",
+      "source": "scene-drill:train:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Reserved.",
+      "source": "scene-drill:train:option"
+    },
+    {
+      "speaker": "you",
+      "text": "I want to sit.",
+      "source": "scene-drill:train:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sit? Ha ha, a reserved seat?",
+      "source": "scene-drill:train:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "That's 5,000 yen. The next train leaves at 10:15.",
+      "source": "scene-drill:train:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Which platform does it leave from?",
+      "source": "scene-drill:train:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Platform 3.",
+      "source": "scene-drill:train:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Platform?",
+      "source": "scene-drill:train:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Where is the train?",
+      "source": "scene-drill:train:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Platform 3!",
+      "source": "scene-drill:train:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Platform 3. Please be careful. It's very crowded today.",
+      "source": "scene-drill:train:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Thank you. I'll be careful.",
+      "source": "scene-drill:train:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Good!",
+      "source": "scene-drill:train:react"
+    },
+    {
+      "speaker": "you",
+      "text": "No problem!",
+      "source": "scene-drill:train:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "No... problem? Ha ha.",
+      "source": "scene-drill:train:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Have a nice trip!",
+      "source": "scene-drill:train:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Thank you! See you!",
+      "source": "scene-drill:train:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Bye.",
+      "source": "scene-drill:train:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Thank you. I will good trip.",
+      "source": "scene-drill:train:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Ha ha, I hope so!",
+      "source": "scene-drill:train:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's practice! I'll be the shop clerk.",
+      "source": "scene-drill:clothes:intro"
+    },
+    {
+      "speaker": "mio",
+      "text": "Hi! Let me know if you need any help.",
+      "source": "scene-drill:clothes:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Thanks. I'm just looking.",
+      "source": "scene-drill:clothes:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Take your time!",
+      "source": "scene-drill:clothes:react"
+    },
+    {
+      "speaker": "you",
+      "text": "No.",
+      "source": "scene-drill:clothes:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Don't talk to me.",
+      "source": "scene-drill:clothes:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh! Sorry!",
+      "source": "scene-drill:clothes:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "How does it fit?",
+      "source": "scene-drill:clothes:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "It's a little small. Do you have a bigger size?",
+      "source": "scene-drill:clothes:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let me check.",
+      "source": "scene-drill:clothes:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Small. Big one?",
+      "source": "scene-drill:clothes:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh, a bigger one?",
+      "source": "scene-drill:clothes:react"
+    },
+    {
+      "speaker": "you",
+      "text": "This is too short for me body.",
+      "source": "scene-drill:clothes:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Um... too small?",
+      "source": "scene-drill:clothes:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sure. Here's a large.",
+      "source": "scene-drill:clothes:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Perfect. Can I try it on?",
+      "source": "scene-drill:clothes:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Of course! The fitting room is over there.",
+      "source": "scene-drill:clothes:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Try.",
+      "source": "scene-drill:clothes:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Fitting room is there.",
+      "source": "scene-drill:clothes:react"
+    },
+    {
+      "speaker": "you",
+      "text": "I try wear this.",
+      "source": "scene-drill:clothes:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Try it on? Sure!",
+      "source": "scene-drill:clothes:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "How do you like it?",
+      "source": "scene-drill:clothes:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "I love it. I'll take it.",
+      "source": "scene-drill:clothes:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Great choice!",
+      "source": "scene-drill:clothes:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Good. I buy.",
+      "source": "scene-drill:clothes:option"
+    },
+    {
+      "speaker": "you",
+      "text": "It looks like good on me.",
+      "source": "scene-drill:clothes:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh, it looks good? Yes!",
+      "source": "scene-drill:clothes:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Would you like to pay with cash or card?",
+      "source": "scene-drill:clothes:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "By card, please.",
+      "source": "scene-drill:clothes:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Thank you!",
+      "source": "scene-drill:clothes:react"
+    },
+    {
+      "speaker": "you",
+      "text": "I pay by the card machine.",
+      "source": "scene-drill:clothes:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Ha ha, yes, by card!",
+      "source": "scene-drill:clothes:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's practice! I'll be the post office clerk.",
+      "source": "scene-drill:post:intro"
+    },
+    {
+      "speaker": "mio",
+      "text": "Hello. How can I help you?",
+      "source": "scene-drill:post:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "I'd like to send this package to Japan.",
+      "source": "scene-drill:post:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Send Japan.",
+      "source": "scene-drill:post:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "To Japan? OK.",
+      "source": "scene-drill:post:react"
+    },
+    {
+      "speaker": "you",
+      "text": "I want send to Japan this.",
+      "source": "scene-drill:post:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Um... this package to Japan?",
+      "source": "scene-drill:post:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "How would you like to send it? By air or by sea?",
+      "source": "scene-drill:post:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "By air, please. How long will it take?",
+      "source": "scene-drill:post:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "About one week.",
+      "source": "scene-drill:post:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Air.",
+      "source": "scene-drill:post:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "One week.",
+      "source": "scene-drill:post:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Air is more fast.",
+      "source": "scene-drill:post:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Yes, it's faster!",
+      "source": "scene-drill:post:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "What's inside the package?",
+      "source": "scene-drill:post:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Just clothes and some books.",
+      "source": "scene-drill:post:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Clothes.",
+      "source": "scene-drill:post:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Inside is nothing.",
+      "source": "scene-drill:post:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Nothing?! Ha ha!",
+      "source": "scene-drill:post:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "That will be 45 dollars.",
+      "source": "scene-drill:post:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Can I pay by card?",
+      "source": "scene-drill:post:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Yes, you can.",
+      "source": "scene-drill:post:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Card OK?",
+      "source": "scene-drill:post:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Yes.",
+      "source": "scene-drill:post:react"
+    },
+    {
+      "speaker": "you",
+      "text": "I pay card.",
+      "source": "scene-drill:post:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "By card? OK.",
+      "source": "scene-drill:post:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Here's your receipt. You can track it online.",
+      "source": "scene-drill:post:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Great, thank you.",
+      "source": "scene-drill:post:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "You're welcome!",
+      "source": "scene-drill:post:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Track? I don't know.",
+      "source": "scene-drill:post:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh... I'll explain!",
+      "source": "scene-drill:post:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "I'll be the nurse. Let's practice!",
+      "source": "scene-drill:hospital:intro"
+    },
+    {
+      "speaker": "mio",
+      "text": "Hello. What seems to be the problem?",
+      "source": "scene-drill:hospital:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "I have a stomachache.",
+      "source": "scene-drill:hospital:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh, that's too bad.",
+      "source": "scene-drill:hospital:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Stomach.",
+      "source": "scene-drill:hospital:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Stomachache?",
+      "source": "scene-drill:hospital:react"
+    },
+    {
+      "speaker": "you",
+      "text": "My stomach is pain.",
+      "source": "scene-drill:hospital:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Your stomach hurts?",
+      "source": "scene-drill:hospital:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "How long have you had it?",
+      "source": "scene-drill:hospital:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Since last night.",
+      "source": "scene-drill:hospital:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "I see.",
+      "source": "scene-drill:hospital:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Last night.",
+      "source": "scene-drill:hospital:option"
+    },
+    {
+      "speaker": "you",
+      "text": "From last night.",
+      "source": "scene-drill:hospital:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Since last night? OK.",
+      "source": "scene-drill:hospital:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Do you have a fever?",
+      "source": "scene-drill:hospital:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "No, I don't think so.",
+      "source": "scene-drill:hospital:option"
+    },
+    {
+      "speaker": "you",
+      "text": "I have not fever.",
+      "source": "scene-drill:hospital:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "No fever? OK.",
+      "source": "scene-drill:hospital:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Do you have any allergies?",
+      "source": "scene-drill:hospital:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, I'm allergic to eggs.",
+      "source": "scene-drill:hospital:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Eggs. Thank you.",
+      "source": "scene-drill:hospital:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Egg.",
+      "source": "scene-drill:hospital:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Egg allergy?",
+      "source": "scene-drill:hospital:react"
+    },
+    {
+      "speaker": "you",
+      "text": "I am allergy egg.",
+      "source": "scene-drill:hospital:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Egg allergy? OK.",
+      "source": "scene-drill:hospital:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "OK. Please wait here. The doctor will call your name.",
+      "source": "scene-drill:hospital:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Thank you. I'll wait here.",
+      "source": "scene-drill:hospital:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Hurry up, please.",
+      "source": "scene-drill:hospital:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh... I'm sorry.",
+      "source": "scene-drill:hospital:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's practice! I'm a new friend you just met.",
+      "source": "scene-drill:intro:intro"
+    },
+    {
+      "speaker": "mio",
+      "text": "Hi! I'm Mio. Nice to meet you!",
+      "source": "scene-drill:intro:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Nice to meet you, too. I'm Yuki.",
+      "source": "scene-drill:intro:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Hi, Yuki!",
+      "source": "scene-drill:intro:react"
+    },
+    {
+      "speaker": "you",
+      "text": "I'm glad to see you first time.",
+      "source": "scene-drill:intro:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh, thanks! Me too.",
+      "source": "scene-drill:intro:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Where are you from?",
+      "source": "scene-drill:intro:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "I'm from Japan. I live in Aomori.",
+      "source": "scene-drill:intro:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Japan.",
+      "source": "scene-drill:intro:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Cool.",
+      "source": "scene-drill:intro:react"
+    },
+    {
+      "speaker": "you",
+      "text": "I'm Japan.",
+      "source": "scene-drill:intro:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "You're Japan?! Ha ha!",
+      "source": "scene-drill:intro:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "What do you do in your free time?",
+      "source": "scene-drill:intro:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "I like playing the guitar.",
+      "source": "scene-drill:intro:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Really? That's cool!",
+      "source": "scene-drill:intro:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Guitar.",
+      "source": "scene-drill:intro:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh, guitar!",
+      "source": "scene-drill:intro:react"
+    },
+    {
+      "speaker": "you",
+      "text": "My hobby is play guitar.",
+      "source": "scene-drill:intro:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh, you play guitar?",
+      "source": "scene-drill:intro:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "How long have you played?",
+      "source": "scene-drill:intro:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "For about two years.",
+      "source": "scene-drill:intro:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Wow!",
+      "source": "scene-drill:intro:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Two years.",
+      "source": "scene-drill:intro:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Since two years.",
+      "source": "scene-drill:intro:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Two years? Wow!",
+      "source": "scene-drill:intro:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's play together sometime!",
+      "source": "scene-drill:intro:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "I'd love to!",
+      "source": "scene-drill:intro:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Yay!",
+      "source": "scene-drill:intro:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, I must.",
+      "source": "scene-drill:intro:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Must...? Ha ha!",
+      "source": "scene-drill:intro:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's practice! I'll be the restaurant staff on the phone.",
+      "source": "scene-drill:phone:intro"
+    },
+    {
+      "speaker": "mio",
+      "text": "Hello, Green Table. How can I help you?",
+      "source": "scene-drill:phone:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Hello. I'd like to make a reservation, please.",
+      "source": "scene-drill:phone:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Of course.",
+      "source": "scene-drill:phone:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Reservation.",
+      "source": "scene-drill:phone:option"
+    },
+    {
+      "speaker": "you",
+      "text": "I want reserve.",
+      "source": "scene-drill:phone:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh, a reservation?",
+      "source": "scene-drill:phone:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "For what day and time?",
+      "source": "scene-drill:phone:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "This Saturday at seven p.m.",
+      "source": "scene-drill:phone:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Saturday at seven. OK.",
+      "source": "scene-drill:phone:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Saturday seven.",
+      "source": "scene-drill:phone:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Saturday at seven o'clock night.",
+      "source": "scene-drill:phone:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Seven in the evening? OK.",
+      "source": "scene-drill:phone:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "And how many people?",
+      "source": "scene-drill:phone:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Four people, please.",
+      "source": "scene-drill:phone:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Four.",
+      "source": "scene-drill:phone:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Four peoples.",
+      "source": "scene-drill:phone:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Four people? OK.",
+      "source": "scene-drill:phone:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Could I have your name and phone number?",
+      "source": "scene-drill:phone:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Sure. It's Yuki Sato. My number is 090-1234-5678.",
+      "source": "scene-drill:phone:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Yuki Sato. 090-1234-5678.",
+      "source": "scene-drill:phone:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Name is Sato. Number is wait.",
+      "source": "scene-drill:phone:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Um... can you say it again?",
+      "source": "scene-drill:phone:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "All set. See you on Saturday!",
+      "source": "scene-drill:phone:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Thank you. See you on Saturday!",
+      "source": "scene-drill:phone:option"
+    },
+    {
+      "speaker": "you",
+      "text": "OK, bye.",
+      "source": "scene-drill:phone:option"
+    },
+    {
+      "speaker": "you",
+      "text": "I'm waiting.",
+      "source": "scene-drill:phone:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Ha ha, we'll wait for you!",
+      "source": "scene-drill:phone:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's practice! I'll be the taxi driver.",
+      "source": "scene-drill:taxi:intro"
+    },
+    {
+      "speaker": "mio",
+      "text": "Hi! Where to?",
+      "source": "scene-drill:taxi:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "To the airport, please.",
+      "source": "scene-drill:taxi:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Airport.",
+      "source": "scene-drill:taxi:option"
+    },
+    {
+      "speaker": "you",
+      "text": "I go airport.",
+      "source": "scene-drill:taxi:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Airport? OK!",
+      "source": "scene-drill:taxi:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Do you have luggage for the trunk?",
+      "source": "scene-drill:taxi:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, one suitcase, please.",
+      "source": "scene-drill:taxi:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "OK. I'll put it in.",
+      "source": "scene-drill:taxi:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Take my luggages.",
+      "source": "scene-drill:taxi:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "OK, your luggage.",
+      "source": "scene-drill:taxi:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "It'll take about thirty minutes. Is that OK?",
+      "source": "scene-drill:taxi:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "That's fine. I have enough time.",
+      "source": "scene-drill:taxi:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Great.",
+      "source": "scene-drill:taxi:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Why thirty minutes? Too slow!",
+      "source": "scene-drill:taxi:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Which terminal?",
+      "source": "scene-drill:taxi:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Terminal 2, please.",
+      "source": "scene-drill:taxi:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Terminal 2. Got it.",
+      "source": "scene-drill:taxi:react"
+    },
+    {
+      "speaker": "you",
+      "text": "The terminal which is two.",
+      "source": "scene-drill:taxi:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Terminal two? OK!",
+      "source": "scene-drill:taxi:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Here we are. That's 4,800 yen.",
+      "source": "scene-drill:taxi:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Here you go. Thank you for the ride!",
+      "source": "scene-drill:taxi:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Thank you! Have a safe flight!",
+      "source": "scene-drill:taxi:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Money is this.",
+      "source": "scene-drill:taxi:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Ha ha, thank you!",
+      "source": "scene-drill:taxi:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's practice! I'll be the staff at the lost-and-found.",
+      "source": "scene-drill:lost:intro"
+    },
+    {
+      "speaker": "mio",
+      "text": "Hello. Can I help you?",
+      "source": "scene-drill:lost:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Hi. I think I lost my wallet.",
+      "source": "scene-drill:lost:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh no!",
+      "source": "scene-drill:lost:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Wallet lost.",
+      "source": "scene-drill:lost:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh no.",
+      "source": "scene-drill:lost:react"
+    },
+    {
+      "speaker": "you",
+      "text": "My wallet is disappeared.",
+      "source": "scene-drill:lost:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Disappeared?!",
+      "source": "scene-drill:lost:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Where did you last see it?",
+      "source": "scene-drill:lost:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "I think I left it on the train.",
+      "source": "scene-drill:lost:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "The train. OK.",
+      "source": "scene-drill:lost:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Train.",
+      "source": "scene-drill:lost:option"
+    },
+    {
+      "speaker": "you",
+      "text": "I forget the wallet on the train.",
+      "source": "scene-drill:lost:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "You left it? OK.",
+      "source": "scene-drill:lost:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "What does it look like?",
+      "source": "scene-drill:lost:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "It's a small black leather wallet.",
+      "source": "scene-drill:lost:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Small, black, leather. OK.",
+      "source": "scene-drill:lost:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Black.",
+      "source": "scene-drill:lost:option"
+    },
+    {
+      "speaker": "you",
+      "text": "It is a black and a small.",
+      "source": "scene-drill:lost:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Small and black? OK.",
+      "source": "scene-drill:lost:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "We'll check. Could you fill out this form, please?",
+      "source": "scene-drill:lost:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Sure. Could you help me with this word?",
+      "source": "scene-drill:lost:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Of course!",
+      "source": "scene-drill:lost:react"
+    },
+    {
+      "speaker": "you",
+      "text": "I can't write English.",
+      "source": "scene-drill:lost:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh, don't worry! I'll help you.",
+      "source": "scene-drill:lost:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "We'll call you if we find it.",
+      "source": "scene-drill:lost:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Thank you so much. I hope you find it.",
+      "source": "scene-drill:lost:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Me too!",
+      "source": "scene-drill:lost:react"
+    },
+    {
+      "speaker": "you",
+      "text": "I'm believing you.",
+      "source": "scene-drill:lost:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's practice! I'm your classmate.",
+      "source": "scene-drill:class:intro"
+    },
+    {
+      "speaker": "mio",
+      "text": "Hi! Is this seat taken?",
+      "source": "scene-drill:class:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "No, go ahead.",
+      "source": "scene-drill:class:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Thanks!",
+      "source": "scene-drill:class:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Thanks.",
+      "source": "scene-drill:class:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, no problem.",
+      "source": "scene-drill:class:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Yes...? Is it taken?",
+      "source": "scene-drill:class:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Did you understand the homework?",
+      "source": "scene-drill:class:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Not really. Could you help me?",
+      "source": "scene-drill:class:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh.",
+      "source": "scene-drill:class:react"
+    },
+    {
+      "speaker": "you",
+      "text": "I am not understand.",
+      "source": "scene-drill:class:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "You don't? OK!",
+      "source": "scene-drill:class:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sure. Which question?",
+      "source": "scene-drill:class:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Number three. I don't get it.",
+      "source": "scene-drill:class:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "OK, number three.",
+      "source": "scene-drill:class:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Three.",
+      "source": "scene-drill:class:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Three is difficult for me, no.",
+      "source": "scene-drill:class:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Number three is hard? OK.",
+      "source": "scene-drill:class:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Here, let me show you.",
+      "source": "scene-drill:class:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Oh, I see! That makes sense.",
+      "source": "scene-drill:class:option"
+    },
+    {
+      "speaker": "you",
+      "text": "I understood.",
+      "source": "scene-drill:class:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh, you understood?",
+      "source": "scene-drill:class:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "No problem! Let's study together again.",
+      "source": "scene-drill:class:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, let's! Thanks a lot.",
+      "source": "scene-drill:class:option"
+    },
+    {
+      "speaker": "you",
+      "text": "You're welcome, too.",
+      "source": "scene-drill:class:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Ha ha!",
+      "source": "scene-drill:class:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's practice! I'm your friend.",
+      "source": "scene-drill:invite:intro"
+    },
+    {
+      "speaker": "mio",
+      "text": "Hey! What are you doing this weekend?",
+      "source": "scene-drill:invite:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Nothing special. How about you?",
+      "source": "scene-drill:invite:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "I'm going to a movie!",
+      "source": "scene-drill:invite:react"
+    },
+    {
+      "speaker": "you",
+      "text": "I have nothing to do. I'm lonely.",
+      "source": "scene-drill:invite:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh no... come with me!",
+      "source": "scene-drill:invite:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "I'm going to see a movie. Do you want to come?",
+      "source": "scene-drill:invite:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Sure! That sounds fun.",
+      "source": "scene-drill:invite:option"
+    },
+    {
+      "speaker": "you",
+      "text": "I'm okay.",
+      "source": "scene-drill:invite:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Okay... yes or no?",
+      "source": "scene-drill:invite:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Great! How about Saturday afternoon?",
+      "source": "scene-drill:invite:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Saturday works for me.",
+      "source": "scene-drill:invite:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Perfect!",
+      "source": "scene-drill:invite:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, Saturday.",
+      "source": "scene-drill:invite:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Saturday is possible to me.",
+      "source": "scene-drill:invite:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Possible? OK!",
+      "source": "scene-drill:invite:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Where should we meet?",
+      "source": "scene-drill:invite:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Let's meet in front of the station.",
+      "source": "scene-drill:invite:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Station.",
+      "source": "scene-drill:invite:option"
+    },
+    {
+      "speaker": "you",
+      "text": "I will be in front of station at you.",
+      "source": "scene-drill:invite:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Um... in front of the station?",
+      "source": "scene-drill:invite:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Cool. See you then!",
+      "source": "scene-drill:invite:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "See you then! I'm looking forward to it.",
+      "source": "scene-drill:invite:option"
+    },
+    {
+      "speaker": "you",
+      "text": "I'm looking forward you.",
+      "source": "scene-drill:invite:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Ha ha, me too!",
+      "source": "scene-drill:invite:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's practice! I'll be the burger shop clerk.",
+      "source": "scene-drill:burger:intro"
+    },
+    {
+      "speaker": "mio",
+      "text": "Welcome! What can I get for you?",
+      "source": "scene-drill:burger:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "I'll have a cheeseburger and a small fries, please.",
+      "source": "scene-drill:burger:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Cheeseburger, fries.",
+      "source": "scene-drill:burger:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Give me one cheese burger and fry potato.",
+      "source": "scene-drill:burger:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "OK... fries!",
+      "source": "scene-drill:burger:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Would you like a drink with that?",
+      "source": "scene-drill:burger:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, a large cola, please.",
+      "source": "scene-drill:burger:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Cola.",
+      "source": "scene-drill:burger:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Large?",
+      "source": "scene-drill:burger:react"
+    },
+    {
+      "speaker": "you",
+      "text": "I want drink.",
+      "source": "scene-drill:burger:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "What drink?",
+      "source": "scene-drill:burger:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Is that for here or to go?",
+      "source": "scene-drill:burger:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "To go, please.",
+      "source": "scene-drill:burger:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Go.",
+      "source": "scene-drill:burger:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "To go? OK.",
+      "source": "scene-drill:burger:react"
+    },
+    {
+      "speaker": "you",
+      "text": "I take out.",
+      "source": "scene-drill:burger:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Take out? OK.",
+      "source": "scene-drill:burger:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Would you like to make it a set for 200 yen more?",
+      "source": "scene-drill:burger:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "No, thank you. Just as it is.",
+      "source": "scene-drill:burger:option"
+    },
+    {
+      "speaker": "you",
+      "text": "Set is no.",
+      "source": "scene-drill:burger:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "No set? OK.",
+      "source": "scene-drill:burger:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Your total is 1,050 yen. Here's your number.",
+      "source": "scene-drill:burger:npc"
+    },
+    {
+      "speaker": "you",
+      "text": "Thank you. Where should I wait?",
+      "source": "scene-drill:burger:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Please wait there.",
+      "source": "scene-drill:burger:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Where is my food?",
+      "source": "scene-drill:burger:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh... please wait!",
+      "source": "scene-drill:burger:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Konnichiwa! Watashi wa Mio desu. Nihongo, sukoshi dake.",
+      "source": "scene-drill:jp:hello"
+    },
+    {
+      "speaker": "you",
+      "text": "Your Japanese is great!",
+      "source": "scene-drill:jp:hello:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Hontou? Arigatou!",
+      "source": "scene-drill:jp:hello:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Let's speak slowly together.",
+      "source": "scene-drill:jp:hello:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Yukkuri, onegai shimasu!",
+      "source": "scene-drill:jp:hello:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Please speak English.",
+      "source": "scene-drill:jp:hello:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "A... gomen nasai.",
+      "source": "scene-drill:jp:hello:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Onaka ga sukimashita. Raamen, tabetai desu.",
+      "source": "scene-drill:jp:onaka"
+    },
+    {
+      "speaker": "you",
+      "text": "Let's go together!",
+      "source": "scene-drill:jp:onaka:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Yatta! Issho, ureshii!",
+      "source": "scene-drill:jp:onaka:react"
+    },
+    {
+      "speaker": "you",
+      "text": "What kind of ramen?",
+      "source": "scene-drill:jp:onaka:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Miso raamen, suki desu!",
+      "source": "scene-drill:jp:onaka:react"
+    },
+    {
+      "speaker": "you",
+      "text": "I'm not hungry.",
+      "source": "scene-drill:jp:onaka:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sou desu ka... jaa, juusu.",
+      "source": "scene-drill:jp:onaka:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Arigatou gozaimashita. ...Are? Gozaimasu?",
+      "source": "scene-drill:jp:arigatou"
+    },
+    {
+      "speaker": "you",
+      "text": "Both are OK!",
+      "source": "scene-drill:jp:arigatou:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Yokatta! Nihongo, muzukashii ne.",
+      "source": "scene-drill:jp:arigatou:react"
+    },
+    {
+      "speaker": "you",
+      "text": "\"Gozaimashita\" is for after something is done.",
+      "source": "scene-drill:jp:arigatou:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Naruhodo! Arigatou gozaimashita!",
+      "source": "scene-drill:jp:arigatou:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Just say \"Arigatou\"!",
+      "source": "scene-drill:jp:arigatou:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Kantan! Arigatou!",
+      "source": "scene-drill:jp:arigatou:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Kinou, Nihon no tomodachi to hanashimashita. Watashi no nihongo, hen?",
+      "source": "scene-drill:jp:tomodachi"
+    },
+    {
+      "speaker": "you",
+      "text": "Not strange at all!",
+      "source": "scene-drill:jp:tomodachi:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Honto!? Ureshii desu!",
+      "source": "scene-drill:jp:tomodachi:react"
+    },
+    {
+      "speaker": "you",
+      "text": "A little, but it's cute.",
+      "source": "scene-drill:jp:tomodachi:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "E! Hazukashii...",
+      "source": "scene-drill:jp:tomodachi:react"
+    },
+    {
+      "speaker": "you",
+      "text": "I'll help you practice.",
+      "source": "scene-drill:jp:tomodachi:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Onegai shimasu! Sensei!",
+      "source": "scene-drill:jp:tomodachi:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sumimasen, toire wa doko desu ka?",
+      "source": "scene-drill:jp:toire"
+    },
+    {
+      "speaker": "you",
+      "text": "That's perfect Japanese!",
+      "source": "scene-drill:jp:toire:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Yatta! Paafekuto!",
+      "source": "scene-drill:jp:toire:react"
+    },
+    {
+      "speaker": "you",
+      "text": "It's down the hall, on the left.",
+      "source": "scene-drill:jp:toire:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Hidari... arigatou gozaimasu!",
+      "source": "scene-drill:jp:toire:react"
+    },
+    {
+      "speaker": "you",
+      "text": "You can say \"Toire doko?\" with friends.",
+      "source": "scene-drill:jp:toire:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Naruhodo! Toire doko?",
+      "source": "scene-drill:jp:toire:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Itadakimasu!",
+      "source": "scene-drill:jp:itadakimasu"
+    },
+    {
+      "speaker": "you",
+      "text": "Enjoy your meal!",
+      "source": "scene-drill:jp:itadakimasu:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oishii! Oishii desu!",
+      "source": "scene-drill:jp:itadakimasu:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Do you say that every time?",
+      "source": "scene-drill:jp:itadakimasu:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Hai! Mainichi, iimasu!",
+      "source": "scene-drill:jp:itadakimasu:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Me too! Itadakimasu!",
+      "source": "scene-drill:jp:itadakimasu:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Issho! Ureshii!",
+      "source": "scene-drill:jp:itadakimasu:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Ashita, tenki wa dou desu ka? Ame? Hare?",
+      "source": "scene-drill:jp:tenki"
+    },
+    {
+      "speaker": "you",
+      "text": "I think it will be sunny.",
+      "source": "scene-drill:jp:tenki:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Yatta! Hare, daisuki!",
+      "source": "scene-drill:jp:tenki:react"
+    },
+    {
+      "speaker": "you",
+      "text": "It might rain.",
+      "source": "scene-drill:jp:tenki:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Ame... kasa, wasurenai!",
+      "source": "scene-drill:jp:tenki:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Let's check the weather together.",
+      "source": "scene-drill:jp:tenki:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Hai! Sumaho, miru!",
+      "source": "scene-drill:jp:tenki:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Watashi, nihongo no benkyou, tanoshii desu! Anata no eigo mo, tanoshii?",
+      "source": "scene-drill:jp:benkyou"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, English is fun!",
+      "source": "scene-drill:jp:benkyou:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Yokatta! Issho, ganbarou!",
+      "source": "scene-drill:jp:benkyou:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Sometimes it's hard.",
+      "source": "scene-drill:jp:benkyou:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Daijoubu! Watashi mo onaji!",
+      "source": "scene-drill:jp:benkyou:react"
+    },
+    {
+      "speaker": "you",
+      "text": "Let's study together!",
+      "source": "scene-drill:jp:benkyou:option"
+    },
+    {
+      "speaker": "mio",
+      "text": "Hai! Tomodachi, issho!",
+      "source": "scene-drill:jp:benkyou:react"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's start!",
+      "source": "scene-drill:ui:start"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's try again!",
+      "source": "scene-drill:ui:again"
+    },
+    {
+      "speaker": "mio",
+      "text": "Perfect! You sound so natural!",
+      "source": "scene-drill:ui:star3"
+    },
+    {
+      "speaker": "mio",
+      "text": "Nice! You did well.",
+      "source": "scene-drill:ui:star2"
+    },
+    {
+      "speaker": "mio",
+      "text": "Good try! Let's practice again.",
+      "source": "scene-drill:ui:star1"
+    },
+    {
+      "speaker": "mio",
+      "text": "Ha ha! Sorry, I forgot my line!",
+      "source": "scene-drill:ui:giggle1"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oops! Let me try again.",
+      "source": "scene-drill:ui:giggle2"
+    },
+    {
+      "speaker": "mio",
+      "text": "Psst! Try the polite one.",
+      "source": "scene-drill:ui:hint"
+    },
+    {
+      "speaker": "mio",
+      "text": "Wow! You're a natural!",
+      "source": "scene-drill:ui:streak"
+    },
+    {
+      "speaker": "mio",
+      "text": "Oh! Wait. Let me try Japanese!",
+      "source": "scene-drill:ui:jpwait"
+    },
+    {
+      "speaker": "mio",
+      "text": "Thank you for helping me with Japanese!",
+      "source": "scene-drill:ui:jpend"
     }
   ]
 }

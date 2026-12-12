@@ -31,6 +31,9 @@ def extract_lines():
             sp = {'mio': 'mio', 'denim': 'girlB', 'teal': 'girlC'}.get(m.group(1), 'mio')
             add(sp, m.group(2), 'vocab-quest:word')
             add(sp, m.group(3), 'vocab-quest:example')
+            if m.group(1) == 'denim':  # 聞き流しモードの「ミオの声」用（アオイの語もミオの声で読めるように）
+                add('mio', m.group(2), 'vocab-listen:mio-word')
+                add('mio', m.group(3), 'vocab-listen:mio-example')
 
     # 追加の単語（高校・ネイティブ）。content/vocab-extra.json は tools/build_vocab_extra.py が作る
     ve_path = os.path.join(ROOT, 'content', 'vocab-extra.json')
@@ -41,6 +44,9 @@ def extract_lines():
                 sp = sp_map.get(w['char'], 'mio')
                 add(sp, w['w'], f"vocab-extra:{lv['id']}:word")
                 add(sp, w['ex'], f"vocab-extra:{lv['id']}:example")
+                if w['char'] == 'denim':  # 聞き流しモードの「ミオの声」用
+                    add('mio', w['w'], 'vocab-listen:mio-word')
+                    add('mio', w['ex'], 'vocab-listen:mio-example')
 
     sb_path = os.path.join(ADDONS, 'sentence-builder.html')
     if os.path.isfile(sb_path):

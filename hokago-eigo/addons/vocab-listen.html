@@ -194,7 +194,7 @@
   // ---- 1語ぶん ----
   async function playItem(it, tk) {
     show(it);
-    var sp = SP[it.char] || 'mio';
+    var sp = (cfg.voice === 'mio') ? 'mio' : (SP[it.char] || 'mio');
     var steps = [['en', sp, it.w]];
     if (cfg.ja) steps.push(['ja', it.ja]);
     if (cfg.ex) { steps.push(['en', sp, it.ex]); if (cfg.ja) steps.push(['ja', it.exJa]); }
@@ -299,7 +299,7 @@
     var list = all.filter(function (w) {
       if (cfg.lv !== 'all' && w.lv !== cfg.lv) return false;
       if (cfg.g.length && cfg.g.indexOf(w.g) < 0) return false;
-      if (cfg.voice === 'mio' && w.char !== 'mio') return false;
+      if (cfg.voice === 'mio' && w.char !== 'mio' && w.char !== 'denim') return false;
       return true;
     });
     if (cfg.rand) { var r = rng(cfg.seed), a = list.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } list = a; }
@@ -318,7 +318,7 @@
     var cnt = {};
     all.forEach(function (w) {
       if (cfg.lv !== 'all' && w.lv !== cfg.lv) return;
-      if (cfg.voice === 'mio' && w.char !== 'mio') return;
+      if (cfg.voice === 'mio' && w.char !== 'mio' && w.char !== 'denim') return;
       cnt[w.g] = (cnt[w.g] || 0) + 1;
     });
     var box = $('genres'); box.textContent = '';

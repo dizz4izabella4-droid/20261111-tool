@@ -43,6 +43,8 @@ const INIT = (mode) => {
     const n0 = await pg.textContent('#count');
     ok(/語が対象/.test(n0), '対象の語数が出る: ' + n0);
     // レベル=高校、ジャンル=体・健康・医療
+    await pg.selectOption('#o-voice', 'mio');   // 初期は「その単語の担当の声」。ここでミオだけに絞る
+    ok(await pg.locator('#avatar').count() === 1, '話者の顔が出る枠がある');
     await pg.selectOption('#lv', 'high');
     await pg.click('#genres .chip:nth-child(3)');
     const n1 = await pg.textContent('#count');

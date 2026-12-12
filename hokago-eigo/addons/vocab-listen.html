@@ -43,7 +43,8 @@
   <p class="sub">答えを押さなくても、選んだ単語が英語→日本語の順に続けて流れます。</p>
 
   <section class="card now" aria-live="polite">
-    <div><span class="badge" id="b-lv">-</span><span class="badge" id="b-g">-</span><span class="badge" id="b-n">0 / 0</span></div>
+    <div><img id="avatar" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;background:#efeaff;display:none"></div>
+    <div><span class="badge" id="b-who">-</span><span class="badge" id="b-lv">-</span><span class="badge" id="b-g">-</span><span class="badge" id="b-n">0 / 0</span></div>
     <div class="en" id="t-en">「はじめる」を押してください</div>
     <div class="ja" id="t-ja"></div>
     <div class="ex" id="t-ex"></div>
@@ -74,8 +75,8 @@
     <label class="row"><input type="checkbox" id="o-rand"> ランダムな順番にする</label>
     <label class="row">英語の声：
       <select id="o-voice">
-        <option value="mio">ミオの声がある単語だけ</option>
-        <option value="all">ぜんぶの単語（その単語の担当の声）</option>
+        <option value="all">その単語の担当の声（ミオ・アオイ・ヒナタ・ブラウン先生）</option>
+        <option value="mio">ミオの声だけ（ミオ・アオイ担当の単語に絞る）</option>
       </select>
     </label>
     <label class="row">速さ：
@@ -114,17 +115,19 @@
   var SP = { mio: 'mio', denim: 'girlB', teal: 'girlC', brown: 'brown', sora: 'sora' };
   var LV = { all: 'ぜんぶ', chu: '中学', high: '高校', native: 'ネイティブ' };
   var KEY = 'vocabListen.state';
+  var WHO = { mio: 'ミオ', denim: 'アオイ', teal: 'ヒナタ', brown: 'ブラウン先生', sora: 'ソラ' };
+  var AV = { mio: '../assets/portraits/gif/mio-idle.gif', denim: '../assets/portraits/gif/denim-idle.gif', teal: '../assets/portraits/gif/teal-idle.gif', brown: '../assets/portraits/brown-idle.webp', sora: '../assets/portraits/sora-idle.webp' };
   var $ = function (id) { return document.getElementById(id); };
 
   var data = null, clips = null, genres = [], all = [];
-  var cfg = { lv: 'all', g: [], ja: true, ex: false, rand: false, voice: 'mio', rate: '1', hidden: 'skip', seed: 1, cur: null };
+  var cfg = { ver: 2, lv: 'all', g: [], ja: true, ex: false, rand: false, voice: 'all', rate: '1', hidden: 'skip', seed: 1, cur: null };
   var queue = [], idx = 0, running = false, token = 0, jaBlocked = false, skipped = 0, jaFail = 0;
   var audio = new Audio();
   audio.setAttribute('playsinline', ''); audio.preload = 'auto';
 
   // ---- 保存 ----
   function save() { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} }
-  function load() { try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) for (var k in s) cfg[k] = s[k]; } catch (e) {} }
+  function load() { try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) { for (var k in s) cfg[k] = s[k]; if (cfg.ver !== 2) { cfg.ver = 2; cfg.voice = 'all'; } } } catch (e) {} }
 
   // ---- 無音（再生を保つため、日本語の読み上げ中に流す）----
   var silenceUrl = (function () {
@@ -285,6 +288,11 @@
     $('t-ex').textContent = cfg.ex ? it.ex : '';
     $('t-exja').textContent = cfg.ex && cfg.ja ? it.exJa : '';
     $('b-lv').textContent = LV[it.lv] || it.lv;
+    var who = (cfg.voice === 'mio') ? 'mio' : (it.char || 'mio');
+    $('b-who').textContent = WHO[who] || 'ミオ';
+    var av = $('avatar'); av.onerror = function () { av.style.display = 'none'; };
+    av.onload = function () { av.style.display = 'inline-block'; };
+    av.src = AV[who] || AV.mio;
     $('b-g').textContent = gname(it.g);
     $('b-n').textContent = (idx + 1) + ' / ' + queue.length;
     $('bar').style.width = (queue.length ? ((idx + 1) / queue.length * 100) : 0) + '%';

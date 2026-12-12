@@ -40,6 +40,29 @@ function prefetchEpisodeAssets(ep) {
   }
 }
 
+function setupDev() {
+  // ?dev=1 で開発者モードをオン、?dev=0 でオフ（端末を変えたときにすぐ使える）
+  const q = new URLSearchParams(location.search).get('dev');
+  if (q === '1') S.setDev(true); else if (q === '0') S.setDev(false);
+  const b = document.createElement('button');
+  b.id = 'dev-toggle'; b.type = 'button';
+  const paint = () => {
+    const on = S.devMode();
+    b.textContent = on ? 'DEV' : '🛠';
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-label', on ? '開発者モード（オン）：全部の会話とミオの話を解放中。押すとオフ' : '開発者モード（オフ）：押すと全部の会話とミオの話を解放');
+    b.title = on ? '開発者モード：オン' : '開発者モード';
+  };
+  paint();
+  b.onclick = () => {
+    S.setDev(!S.devMode()); paint();
+    toast(S.devMode() ? '開発者モード オン：全部の会話とミオの話が出ます' : '開発者モード オフ：ふつうの進み方に戻りました');
+    route();
+  };
+  document.body.appendChild(b);
+}
+
 async function boot() {
   S.load();
   try {
@@ -65,6 +88,7 @@ async function boot() {
     (D.appear[id] = D.appear[id] || []).push({ ep, line: l, kind });
   }
   applyTheme();
+  setupDev();
   window.addEventListener('hashchange', route);
   document.addEventListener('click', onClick);
   document.addEventListener('pointerdown', () => { sfx.unlock(); }, { once: true });
@@ -151,6 +175,7 @@ function renderHome() {
       <h2 id="addon-title">追加レッスン</h2>
       <div class="row">
         <a class="btn s" href="addons/vocab-quest.html">単語クエスト</a>
+        <a class="btn s" href="addons/vocab-listen.html">単語 聞き流し</a>
         <a class="btn s" href="addons/sentence-builder.html">語順パズル道場</a>
         <a class="btn s" href="addons/chat-plus.html">コミュニケーション広場 Plus</a>
       </div>

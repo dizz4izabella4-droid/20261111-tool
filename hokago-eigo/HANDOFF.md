@@ -84,3 +84,8 @@
 - `addons/vocab-listen.html`：選んだレベル・ジャンルの単語を 英語（既存の録音）→日本語訳（端末の ja-JP 読み上げ）で続けて流す。日本語の録音は作っていない。
 - 語彙とジャンルは `content/vocab-listen.json`。語を足したら `python3 hokago-eigo/tools/build_vocab_listen.py` を再実行（ジャンルは日本語の意味と GENRE_WORDS で機械的に付く。直すときは GENRE_WORDS / FORCE に足す）。
 - 確認は `node hokago-eigo/tests/listen.cjs`（ヘッドレス）。iPhone 実機のロック中の挙動は未確認。
+
+## 開発者モード（2026-12-12）
+- 右下の小さなアイコン（🛠／オンのとき DEV）で、全部の会話ロックとミオの話の出る条件（会話を聞いた・好感度・日数）を無視する。`?dev=1` を付けて開くと、端末を変えても一発でオン、`?dev=0` でオフ。
+- 鍵は `hokagoEigo.dev`（進み具合の `hokagoEigo.state` とは別。記録を消しても残る）。実装は `js/store.js` の `devMode()` / `setDev()`、アイコンは `js/app.js` の `setupDev()`。
+- 確認：`node hokago-eigo/tests/devmode.cjs`（ヘッドレス）。

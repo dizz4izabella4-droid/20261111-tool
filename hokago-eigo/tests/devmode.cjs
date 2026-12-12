@@ -1,0 +1,58 @@
+// 開発者モード（全解放）の確認。ヘッドレス Chromium。  node hokago-eigo/tests/devmode.cjs
+const { chromium } = require('playwright');
+const { spawn } = require('child_process');
+const path = require('path');
+const ROOT = path.resolve(__dirname, '..', '..');
+const PORT = 8990 + Math.floor(Math.random() * 100);
+const BASE = `http://localhost:${PORT}/hokago-eigo/`;
+let pass = 0, fail = 0;
+const ok = (c, n) => { if (c) { pass++; console.log('PASS', n); } else { fail++; console.log('FAIL', n); } };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  const srv = spawn('python3', ['-m', 'http.server', String(PORT)], { cwd: ROOT, stdio: 'ignore' });
+  await sleep(800);
+  const b = await chromium.launch();
+  try {
+    const ctx = await b.newContext({ viewport: { width: 390, height: 800 } });
+    const pg = await ctx.newPage();
+    const errs = []; pg.on('pageerror', e => errs.push(String(e))); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+    await pg.goto(BASE); await pg.waitForSelector('.ep-card');
+    const locked0 = await pg.locator('.ep-list .ep-card.locked').count();
+    const total = await pg.locator('.ep-list .ep-card').count();
+    ok(locked0 > 0 && total === 20, `新しい端末ではロックされた会話がある: ${locked0}/${total}`);
+    ok(await pg.locator('#dev-toggle').isVisible(), '右下に小さなアイコンがある');
+    const box = await pg.locator('#dev-toggle').boundingBox();
+    ok(box.width <= 30 && box.x + box.width > 360 && box.y + box.height > 760, `右下の隅・小さい: ${Math.round(box.width)}px`);
+    await pg.click('#dev-toggle'); await sleep(300);
+    const locked1 = await pg.locator('.ep-list .ep-card.locked').count();
+    ok(locked1 === 0, '押すと全部の会話が解放される');
+    ok(await pg.locator('#dev-toggle').textContent() === 'DEV', 'オン表示（DEV）');
+    // ロックだった会話を実際に開ける
+    const lastId = await pg.locator('.ep-list .ep-card').last().getAttribute('data-ep');
+    await pg.locator('.ep-list .ep-card').last().click(); await sleep(500);
+    ok(pg.url().includes('#/ep/' + lastId), '最後の会話も開ける: ' + lastId);
+    // 記録を消しても、鍵は別なので残る
+    await pg.evaluate(() => localStorage.removeItem('hokagoEigo.state'));
+    await pg.goto(BASE + '#/'); await pg.reload(); await pg.waitForSelector('.ep-card');
+    ok(await pg.locator('.ep-list .ep-card.locked').count() === 0, '記録を消してもオンのまま');
+    // 切る
+    await pg.click('#dev-toggle'); await sleep(300);
+    ok(await pg.locator('.ep-list .ep-card.locked').count() === locked0, 'もう一度押すと元のロックに戻る');
+    // ?dev=1 で別環境でも一発
+    const p2 = await (await b.newContext({ viewport: { width: 390, height: 800 } })).newPage();
+    await p2.goto(BASE + '?dev=1'); await p2.waitForSelector('.ep-card');
+    ok(await p2.locator('.ep-list .ep-card.locked').count() === 0 && await p2.locator('#dev-toggle.on').count() === 1, '?dev=1 で最初から全解放');
+    await p2.goto(BASE + '?dev=0'); await p2.waitForSelector('.ep-card');
+    ok(await p2.locator('.ep-list .ep-card.locked').count() === locked0, '?dev=0 で解除');
+    // ミオの小窓が重ならない
+    await p2.goto(BASE + '?dev=1'); await p2.waitForSelector('.mio-face');
+    const mf = await p2.locator('.mio-face').boundingBox(), db = await p2.locator('#dev-toggle').boundingBox();
+    const overlap = !(mf.x + mf.width < db.x || db.x + db.width < mf.x || mf.y + mf.height < db.y || db.y + db.height < mf.y);
+    ok(!overlap, 'ミオの小窓とアイコンが重ならない');
+    // 開発者モードでミオの話が増える
+    await p2.click('.mio-face'); await sleep(600);
+    ok(await p2.locator('.mio-panel').count() === 1, 'ミオの小窓が開く（開発者モード）');
+    ok(errs.length === 0, 'エラーなし ' + errs.join('|'));
+  } finally { await b.close(); srv.kill(); }
+  console.log(`PASS ${pass} / FAIL ${fail}`); process.exit(fail ? 1 : 0);
+})();

@@ -154,7 +154,14 @@ export function markCheck(episode, ok) {
 export function setFlag(f) { if (state.flags[f] == null) state.flags[f] = today(); }
 
 // ---- 出せる会話と、おすすめの順 ----
+// ---- 開発者モード（全部の会話・ミオの話を解放する）----
+// 進み具合の記録（hokagoEigo.state）とは別の鍵に置く。記録を消した・端末を変えた後でも、?dev=1 を付けて開けばすぐ戻せる。
+const DEV_KEY = 'hokagoEigo.dev';
+export function devMode() { try { return localStorage.getItem(DEV_KEY) === '1'; } catch (e) { return false; } }
+export function setDev(on) { try { if (on) localStorage.setItem(DEV_KEY, '1'); else localStorage.removeItem(DEV_KEY); } catch (e) {} }
+
 export function unlocked(episode) {
+  if (devMode()) return { ok: true };
   const u = episode.unlock || {};
   for (const a of u.after || []) if (!state.episodes[a]?.done) return { ok: false, why: 'まえの会話を聞くと出てきます' };
   for (const i of u.introduced || []) {
@@ -201,6 +208,7 @@ export function talkAvailable(talk, levels) {
   const done = state.aff.talks[talk.id];
   if (talk.once && done != null) return false;
   if (!talk.once && done === t) return false;
+  if (devMode()) return true; // 開発者モード：話せる条件（会話を聞いた・好感度・日数）を無視する
   if (w.afterEpisode && !state.episodes[w.afterEpisode]?.done) return false;
   if (w.minLevel != null && level(levels) < w.minLevel) return false;
   for (const [f, d] of Object.entries(w.flagDaysAgo || {})) {

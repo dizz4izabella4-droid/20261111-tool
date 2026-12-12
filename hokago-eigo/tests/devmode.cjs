@@ -52,6 +52,20 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     // 開発者モードでミオの話が増える
     await p2.click('.mio-face'); await sleep(600);
     ok(await p2.locator('.mio-panel').count() === 1, 'ミオの小窓が開く（開発者モード）');
+    // 好感度：一日に増えるのは2まで（開発者モードでは制限なし）
+    const p3 = await (await b.newContext()).newPage();
+    await p3.goto(BASE); await p3.waitForSelector('.ep-card');
+    const r = await p3.evaluate(async () => {
+      const S = await import('./js/store.js'); S.load();
+      const o = { flags: [] }; const out = [];
+      for (const id of ['x1', 'x2', 'x3', 'x4']) out.push(S.completeTalk({ id, points: 1 }, o, false));
+      const normal = { gained: out, points: S.get().aff.points };
+      S.setDev(true);
+      const g2 = S.completeTalk({ id: 'x5', points: 1 }, o, false); S.setDev(false);
+      return { normal, dev: g2 };
+    });
+    ok(JSON.stringify(r.normal.gained) === '[1,1,0,0]' && r.normal.points === 2, '好感度：一日2まで ' + JSON.stringify(r.normal));
+    ok(r.dev === 1, '好感度：開発者モードは制限なし');
     ok(errs.length === 0, 'エラーなし ' + errs.join('|'));
   } finally { await b.close(); srv.kill(); }
   console.log(`PASS ${pass} / FAIL ${fail}`); process.exit(fail ? 1 : 0);

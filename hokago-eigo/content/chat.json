@@ -4,9 +4,9 @@
   "levels": [
     { "min": 0,  "label": "クラスメイト" },
     { "min": 2,  "label": "話す仲" },
-    { "min": 5,  "label": "友だち" },
-    { "min": 9,  "label": "仲良し" },
-    { "min": 14, "label": "親友" }
+    { "min": 6,  "label": "友だち" },
+    { "min": 14, "label": "仲良し" },
+    { "min": 28, "label": "親友" }
   ],
   "greetings": [
     { "minLevel": 0, "en": "Hi there!", "ja": "あ、こんにちは！", "face": "greet" },

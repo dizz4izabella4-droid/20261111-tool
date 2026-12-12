@@ -217,12 +217,19 @@ export function talkAvailable(talk, levels) {
   return true;
 }
 // 一往復が成立したら進める。くり返しの会話は一日一回まで数える
+export const DAILY_CAP = 2; // 一日に増える好感度の上限
 export function completeTalk(talk, option, viaHint) {
   const t = today();
   const already = state.aff.talks[talk.id] === t;
   state.aff.talks[talk.id] = t;
   let gained = 0;
-  if (!already) { gained = talk.points || 1; state.aff.points += gained; }
+  if (!already) {
+    // 仲良くなる速さを抑える：一日に増える好感度は DAILY_CAP まで（開発者モードは制限なし）
+    const g = state.aff.gain && state.aff.gain.day === t ? state.aff.gain : (state.aff.gain = { day: t, n: 0 });
+    const room = devMode() ? Infinity : Math.max(0, DAILY_CAP - g.n);
+    gained = Math.min(talk.points || 1, room);
+    g.n += gained; state.aff.points += gained;
+  }
   (option.flags || []).forEach(f => setFlag(f));
   logEv('chat', { talk: talk.id, hint: !!viaHint });
   save();

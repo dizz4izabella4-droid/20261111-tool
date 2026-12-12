@@ -223,11 +223,16 @@ export function completeTalk(talk, option, viaHint) {
   const already = state.aff.talks[talk.id] === t;
   state.aff.talks[talk.id] = t;
   let gained = 0;
-  if (!already) {
+  const op = Number.isFinite(option.points) ? option.points : null;
+  if (op != null && op < 0) {
+    // 好感度が下がる選択肢：すぐ反映する（下限は0。一日の上限は増える側にだけかかる）
+    gained = -Math.min(-op, state.aff.points);
+    state.aff.points += gained;
+  } else if (!already) {
     // 仲良くなる速さを抑える：一日に増える好感度は DAILY_CAP まで（開発者モードは制限なし）
     const g = state.aff.gain && state.aff.gain.day === t ? state.aff.gain : (state.aff.gain = { day: t, n: 0 });
     const room = devMode() ? Infinity : Math.max(0, DAILY_CAP - g.n);
-    gained = Math.min(talk.points || 1, room);
+    gained = Math.min(op != null ? op : (talk.points || 1), room);
     g.n += gained; state.aff.points += gained;
   }
   (option.flags || []).forEach(f => setFlag(f));

@@ -66,6 +66,19 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     });
     ok(JSON.stringify(r.normal.gained) === '[1,1,0,0]' && r.normal.points === 2, '好感度：一日2まで ' + JSON.stringify(r.normal));
     ok(r.dev === 1, '好感度：開発者モードは制限なし');
+    // 好感度が下がる選択肢：下がる／0未満にならない／一日の上限に関係なく下がる
+    const p4 = await (await b.newContext()).newPage();
+    await p4.goto(BASE); await p4.waitForSelector('.ep-card');
+    const d = await p4.evaluate(async () => {
+      const S = await import('./js/store.js'); S.load();
+      const up = { flags: [] }, down = { flags: [], points: -1 };
+      S.completeTalk({ id: 'y1', points: 1 }, up, false); S.completeTalk({ id: 'y2', points: 1 }, up, false);
+      const a = S.get().aff.points;
+      const g1 = S.completeTalk({ id: 'y3', points: 1 }, down, false); const b1 = S.get().aff.points;
+      S.completeTalk({ id: 'y4', points: 1 }, { points: -2 }, false); S.completeTalk({ id: 'y5', points: 1 }, { points: -2 }, false);
+      return { a, g1, b1, end: S.get().aff.points };
+    });
+    ok(d.a === 2 && d.g1 === -1 && d.b1 === 1 && d.end === 0, '好感度ダウン：下がる・0未満にならない ' + JSON.stringify(d));
     ok(errs.length === 0, 'エラーなし ' + errs.join('|'));
   } finally { await b.close(); srv.kill(); }
   console.log(`PASS ${pass} / FAIL ${fail}`); process.exit(fail ? 1 : 0);

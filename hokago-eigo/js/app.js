@@ -823,7 +823,8 @@ async function mioPick(i) {
   mioFace(o.reply.face || 'smile');
   MIO.busy = false; MIO.done = true;
   renderMio();
-  if (gained) toast(`ミオと少し仲良くなった ♥`);
+  if (o.points < 0) toast('ミオは少し悲しそう… 好感度が下がりました');
+  else if (gained) toast(`ミオと少し仲良くなった ♥`);
   else if (!S.devMode() && S.get().aff.gain?.n >= S.DAILY_CAP) toast('今日はたくさん話したね。続きはまた明日');
 }
 

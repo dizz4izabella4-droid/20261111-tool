@@ -89,3 +89,9 @@
 - 右下の小さなアイコン（🛠／オンのとき DEV）で、全部の会話ロックとミオの話の出る条件（会話を聞いた・好感度・日数）を無視する。`?dev=1` を付けて開くと、端末を変えても一発でオン、`?dev=0` でオフ。
 - 鍵は `hokagoEigo.dev`（進み具合の `hokagoEigo.state` とは別。記録を消しても残る）。実装は `js/store.js` の `devMode()` / `setDev()`、アイコンは `js/app.js` の `setupDev()`。
 - 確認：`node hokago-eigo/tests/devmode.cjs`（ヘッドレス）。
+
+## 好感度が下がる選択肢（ミオの会話）
+- `content/chat.json` の選択肢に `points`（-3〜3の整数）を書ける。マイナスなら選んだ直後に好感度が下がる（下限0。一日の増加上限 DAILY_CAP には関係なく下がる）。`js/store.js` の `completeTalk` が処理し、`js/app.js` の `mioPick` が「ミオは少し悲しそう…」を表示する。
+- 現在の追加先：t_hi・t_music・t_snack（各-1）、c_after_e01（-2）。ストーリー用フラグは立てない（選択肢に flags を付けない）。
+- 下がって段階の条件（minLevel）を割ると、その段階向けの会話は一時的に出なくなり、再び上がれば戻る。
+- 返事の声は build_voices.py が chat.json から拾う（ミオ＝reply、you＝選択肢）。

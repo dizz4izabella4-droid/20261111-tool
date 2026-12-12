@@ -24,7 +24,9 @@
         { "en": "Yes! Can I play with you again?", "ja": "うん！また一緒に弾いてもいい？", "flags": ["askedPlay"],
           "reply": { "en": "Sure! Anytime.", "ja": "もちろん！いつでも大歓迎だよ。", "face": "best_friend" } },
         { "en": "Thank you, Mio.", "ja": "ありがとう、ミオ。",
-          "reply": { "en": "You're welcome!", "ja": "どういたしまして！また弾こうね。", "face": "thank_you" } }
+          "reply": { "en": "You're welcome!", "ja": "どういたしまして！また弾こうね。", "face": "thank_you" } },
+          { "en": "It was boring.", "ja": "つまらなかった。", "points": -2,
+            "reply": { "en": "Oh... I thought it was fun.", "ja": "えっ…私は楽しかったのにな。", "face": "bummer" } }
       ]
     },
     {
@@ -134,7 +136,9 @@
         { "en": "I'm good. And you?", "ja": "元気だよ。ミオは？",
           "reply": { "en": "I'm good, too!", "ja": "私もバッチリ元気だよ！", "face": "full_energy" } },
         { "en": "I'm sleepy.", "ja": "ちょっと眠いかも。",
-          "reply": { "en": "Me too! Ha ha.", "ja": "あはは、わかる！午後の授業って眠くなるよね。", "face": "afternoon_nap" } }
+          "reply": { "en": "Me too! Ha ha.", "ja": "あはは、わかる！午後の授業って眠くなるよね。", "face": "afternoon_nap" } },
+          { "en": "I don't want to talk.", "ja": "いまは話したくない。", "points": -1,
+            "reply": { "en": "Oh... OK. Sorry.", "ja": "あ…そっか。ごめんね。", "face": "bummer" } }
       ]
     },
     {
@@ -145,7 +149,9 @@
         { "en": "Yes, I do!", "ja": "うん、音楽大好き！",
           "reply": { "en": "Me too!", "ja": "気が合うね！私も音楽がないとダメなんだ。", "face": "love_music" } },
         { "en": "Yes. I like rock.", "ja": "うん、ロックをよく聴くよ。",
-          "reply": { "en": "Cool! I like rock, too.", "ja": "いいね！私もロック大好き！今度おすすめの曲教えてよ。", "face": "rock_beat" } }
+          "reply": { "en": "Cool! I like rock, too.", "ja": "いいね！私もロック大好き！今度おすすめの曲教えてよ。", "face": "rock_beat" } },
+          { "en": "Music is boring.", "ja": "音楽ってつまらない。", "points": -1,
+            "reply": { "en": "Oh. That makes me sad.", "ja": "そっか…ちょっとさみしいな。", "face": "bummer" } }
       ]
     },
     {
@@ -156,7 +162,9 @@
         { "en": "Me too!", "ja": "わかる、すっごくすく！",
           "reply": { "en": "Let's get some juice later!", "ja": "だよね！あとでジュースでも買って帰ろうよ。", "face": "juice_break" } },
         { "en": "I'm OK.", "ja": "まだ大丈夫かな。",
-          "reply": { "en": "Really? You're strong!", "ja": "ほんと？すごいなあ、私もうグーグー鳴りそう。", "face": "oh_really" } }
+          "reply": { "en": "Really? You're strong!", "ja": "ほんと？すごいなあ、私もうグーグー鳴りそう。", "face": "oh_really" } },
+          { "en": "Not now. I'm busy.", "ja": "いまはだめ。忙しいの。", "points": -1,
+            "reply": { "en": "Oh, sorry! Later, then.", "ja": "あっ、ごめん！じゃあ、またあとでね。", "face": "sweat_drop" } }
       ]
     }
   ]

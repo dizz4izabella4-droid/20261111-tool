@@ -234,6 +234,8 @@ def main():
             for n, o in enumerate(t.get('options', [])):
                 if not (o.get('reply') or {}).get('en'):
                     err(f'{tw} options[{n}]', '相手の反応（reply.en）がありません')
+                if 'points' in o and (not isinstance(o['points'], int) or isinstance(o['points'], bool) or not -3 <= o['points'] <= 3):
+                    err(f'{tw} options[{n}]', 'points は -3〜3 の整数にしてください（マイナスは好感度が下がる選択肢）')
         for eid, ep in episodes.items():
             if ep.get('afterChat') and ep['afterChat'] not in talk_ids:
                 err(f'{eid}.json', f"afterChat「{ep['afterChat']}」が chat.json にありません")

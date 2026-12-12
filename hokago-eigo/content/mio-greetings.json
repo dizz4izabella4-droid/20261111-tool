@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "lines": [
+    {
+      "id": "first_visit_01",
+      "category": "first_visit",
+      "en": "(placeholder first_visit)",
+      "ja": "(placeholder first_visit)",
+      "voice": ""
+    },
+    {
+      "id": "away_7plus_01",
+      "category": "away_7plus",
+      "en": "(placeholder away_7plus)",
+      "ja": "(placeholder away_7plus)",
+      "voice": ""
+    },
+    {
+      "id": "away_2to6_01",
+      "category": "away_2to6",
+      "en": "(placeholder away_2to6)",
+      "ja": "(placeholder away_2to6)",
+      "voice": ""
+    },
+    {
+      "id": "same_day_01",
+      "category": "same_day",
+      "en": "(placeholder same_day)",
+      "ja": "(placeholder same_day)",
+      "voice": ""
+    },
+    {
+      "id": "morning_01",
+      "category": "morning",
+      "en": "(placeholder morning)",
+      "ja": "(placeholder morning)",
+      "voice": ""
+    },
+    {
+      "id": "daytime_01",
+      "category": "daytime",
+      "en": "(placeholder daytime)",
+      "ja": "(placeholder daytime)",
+      "voice": ""
+    },
+    {
+      "id": "evening_01",
+      "category": "evening",
+      "en": "(placeholder evening)",
+      "ja": "(placeholder evening)",
+      "voice": ""
+    },
+    {
+      "id": "night_01",
+      "category": "night",
+      "en": "(placeholder night)",
+      "ja": "(placeholder night)",
+      "voice": ""
+    }
+  ]
+}

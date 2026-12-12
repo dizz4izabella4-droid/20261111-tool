@@ -28,6 +28,18 @@ for m in re.finditer(r'\{\s*id:\s*"w\d+".*?\bw:\s*"([^"]+)"', vq):
     base.add(m.group(1).lower())
 
 errors, out, seen = [], [], {}
+# 2026-12-12 本人指示：アオイ(denim)は英語の発音が苦手な設定なので、単語の収録には「これから増やさない」。
+# すでに録音した語（FROZEN 件ぶん）は今のまま残し、それより後ろに足す語は denim を飛ばして割り当てる。
+FROZEN = {'high': 2047, 'native': 325}
+
+
+def char_for(lid, i, cycle):
+    if i < FROZEN.get(lid, 0):
+        return cycle[i % 4]
+    rest = [c for c in cycle if c != 'denim']
+    return rest[(i - FROZEN.get(lid, 0)) % len(rest)]
+
+
 for lid, name, fn, pre, cycle in LEVELS:
     words = []
     for no, raw in enumerate(open(os.path.join(C, fn), encoding='utf-8'), 1):
@@ -48,7 +60,7 @@ for lid, name, fn, pre, cycle in LEVELS:
         if ' ' not in key and stem not in ex.lower() and key not in ex.lower():  # 熟語・句動詞は活用で形が変わるので見ない
             errors.append(f'{fn}:{no} 例文に単語が見当たらない: {w} / {ex}')
         i = len(words)
-        words.append({'id': f'{pre}{i + 1:03d}', 'w': w, 'pos': pos, 'ja': ja, 'ex': ex, 'exJa': exja, 'char': cycle[i % 4]})
+        words.append({'id': f'{pre}{i + 1:03d}', 'w': w, 'pos': pos, 'ja': ja, 'ex': ex, 'exJa': exja, 'char': char_for(lid, i, cycle)})
     out.append({'id': lid, 'name': name, 'words': words})
 
 if errors:

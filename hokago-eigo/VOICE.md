@@ -21,7 +21,7 @@
 | `mio` | ミオ | af_bella 70% ＋ jf_alpha 30% |
 | `sora` | ソラ | am_adam 70% ＋ af_heart 30% |
 | `brown` | ブラウン先生 | af_jessica 100% |
-| `girlB` | アオイ（アプリ内の id は denim） | jf_nezumi 50% ＋ jf_tebukuro 50% |
+| `girlB` | アオイ（アプリ内の id は denim）。**単語・例文の収録をこれから増やさない**（日本語の声が元で英語の発音が苦手な設定。すでに録音した分は残す。新しい語は denim を飛ばして割り当てる） | jf_nezumi 50% ＋ jf_tebukuro 50% |
 | `girlC` | ヒナタ（アプリ内の id は teal） | af_jessica 30% ＋ jf_tebukuro 70% |
 
 未使用の候補（`RESERVED`）：adultF1 ＝ af_heart、adultF2 ＝ af_bella。

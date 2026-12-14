@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>放課後えいご｜授業のあとに</title>
+<style>
+  :root { --bg:#f3f7ff; --card:#fff; --ink:#242636; --muted:#5c6078; --accent:#2563c9; --soft:#e8f1ff; --ok:#13803a; --oks:#e8f9ee; --ng:#c02222; --ngs:#feecec; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  .wrap { max-width:760px; margin:0 auto; padding:16px 14px 48px; }
+  h1 { font-size:1.3rem; margin:8px 0; } h2 { font-size:1.05rem; margin:18px 0 8px; }
+  a { color:var(--accent); }
+  .sub { color:var(--muted); font-size:.88rem; }
+  .card { background:var(--card); border-radius:16px; padding:16px; box-shadow:0 6px 18px rgba(36,38,54,.08); margin:10px 0; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; }
+  button { font:inherit; font-weight:700; border:2px solid #d5e1f8; background:#fff; color:var(--ink); border-radius:12px; padding:10px 14px; cursor:pointer; }
+  button:disabled { opacity:.55; cursor:default; }
+  button[aria-pressed="true"], button.main { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .list button, .choices button { display:block; width:100%; text-align:left; margin:8px 0; }
+  .rec { display:block; font-weight:400; font-size:.8rem; color:var(--muted); }
+  .en { font-size:1.2rem; font-weight:700; margin:8px 0; overflow-wrap:anywhere; }
+  .slots { min-height:56px; border:2px dashed #b9c9ea; border-radius:12px; padding:8px; margin:10px 0; }
+  .fb.ok { background:var(--oks); border:2px solid var(--ok); } .fb.ng { background:var(--ngs); border:2px solid var(--ng); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="../index.html">← 今日の会話へもどる</a>
+  <h1>授業のあとに</h1>
+  <p class="sub">塾の授業動画を見たあとの、単元に合わせた復習です。問題はこのアプリのオリジナルで、授業の説明順や確認テストとは同じではありません。結果はこのアプリだけの練習記録です。</p>
+  <main id="view" aria-live="polite">読み込み中…</main>
+</div>
+<script>
+"use strict";
+const KEY = 'hokagoEigo.afterClass';
+const view = document.getElementById('view');
+const KIND = { regular: '通常', summer: '夏期講習' };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let D, rec = { v: 1, grade: 1, month: null, records: {} }, saveOk = true, run = null;
+try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && o.v === 1 && o.records) rec = o; } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(rec)); saveOk = true; } catch (e) { saveOk = false; } }
+const unit = id => D.units.find(u => u.id === id);
+const sid = s => `${s.grade}-${s.kind}-${s.no}`;
+const recText = id => { const r = rec.records[id]; return r ? `練習 ${r.tries}回・前回 ${r.last}/${r.total}・最高 ${r.best}/${r.total}（${r.date}）` : 'まだ練習していません'; };
+
+function home() {
+  run = null;
+  const g = rec.grade, all = D.sessions.filter(s => s.grade === g), total = D.totals[g];
+  const months = [...new Set(all.map(s => s.month))];   // 公開表の順（4月→翌3月）
+  if (!months.includes(rec.month)) rec.month = months[0];
+  const done = all.filter(s => s.units.length).length;
+  let h = `<h2>① 学年</h2><div class="row">${[1,2,3].map(n => `<button data-grade="${n}" aria-pressed="${n === g}">中${n}</button>`).join('')}</div>`;
+  h += `<div class="card sub" id="coverage">中${g}の講座 ${total}回のうち、復習に対応 ${done}回・未対応 ${total - done}回。</div>`;
+  h += `<h2>② 月</h2><div class="row">${months.map(m => `<button data-month="${m}" aria-pressed="${m === rec.month}">${m}月</button>`).join('')}</div><h2>③ 回・単元</h2><div class="list">`;
+  h += D.sessions.map((s, i) => {
+    if (s.grade !== g || s.month !== rec.month) return '';
+    const label = `${KIND[s.kind]} 第${s.no}回　${esc(s.title)}`;
+    return s.units.length ? `<button data-s="${i}">${label}<span class="rec">${recText(sid(s))}</span></button>`
+                          : `<button disabled>${label}<span class="rec">未対応：${esc(s.why)}</span></button>`;
+  }).join('') + '</div>';
+  h += `<p class="sub">回の順と単元名は<a href="${D.source.url}" target="_blank" rel="noopener">${esc(D.source.title)}</a>の公開表をもとにした短いラベルです（${D.source.received} 時点の書き出し）。授業動画の中身とは照合していません。</p>`;
+  if (!saveOk) h += `<p class="sub">この端末では記録を保存できません。</p>`;
+  view.innerHTML = h;
+}
+
+// 一つの単元はそのまま。まとめの回などは、単元をまんべんなく6〜8問
+function pick(ids) {
+  const pools = shuffle(ids).map(id => shuffle(unit(id).questions));
+  const n = pools.length === 1 ? pools[0].length : Math.min(8, Math.max(6, pools.length));
+  const out = [];
+  for (let r = 0; out.length < n && r < 8; r++) for (const p of pools) if (p[r] && out.length < n) out.push(p[r]);
+  return shuffle(out);
+}
+function start(i) {
+  const s = D.sessions[i];
+  run = { s: i, id: sid(s), label: `中${s.grade}・${s.month}月　${KIND[s.kind]} 第${s.no}回　${esc(s.title)}`, qs: pick(s.units), i: 0, ok: 0, miss: [] };
+  ask(); scrollTo(0, 0);
+}
+function ask() {
+  const q = run.qs[run.i];
+  run.done = false; run.picked = [];
+  run.bank = q.t === 'order' ? shuffle(q.words.map((w, n) => ({ w, n }))) : null;
+  if (run.bank && run.bank.map(x => x.w).join(' ') === q.words.join(' ')) run.bank.reverse();
+  run.choices = q.choices ? shuffle(q.choices) : null;
+  draw();
+}
+function draw() {
+  const q = run.qs[run.i];
+  let h = `<p class="sub">${run.label}<br>${run.i + 1} / ${run.qs.length}問</p><div class="card" data-q="${q.id}">`;
+  if (q.t === 'order') {
+    h += `<div class="sub">語をならべて英文にしよう</div><p>${esc(q.ja)}</p><div class="slots row">${run.picked.map((x, k) => `<button data-back="${k}">${esc(x.w)}</button>`).join('')}</div>
+      <div class="row">${run.bank.map((x, k) => `<button data-word="${k}">${esc(x.w)}</button>`).join('')}</div>
+      <p><button class="main" data-check ${run.bank.length ? 'disabled' : ''}>答え合わせ</button></p>`;
+  } else {
+    h += q.t === 'blank' ? `<div class="sub">空いた所に入る語は？</div><p>${esc(q.ja)}</p><div class="en">${esc(q.en)}</div>`
+                         : `<div class="sub">場面：${esc(q.ja)}。合う返事は？</div><div class="en">${esc(q.en)}</div>`;
+    h += `<div class="choices">${run.choices.map((c, k) => `<button data-choice="${k}">${esc(c)}</button>`).join('')}</div>`;
+  }
+  view.innerHTML = h + `</div><div id="fb"></div><p><button data-quit>やめて一覧へ</button></p>`;
+}
+function judge(ans) {
+  if (run.done) return;
+  run.done = true;
+  const q = run.qs[run.i];
+  const right = q.t === 'order' ? q.words.join(' ') : q.choices[0];
+  const ok = ans === right || (q.alt || []).includes(ans);
+  if (ok) run.ok++; else run.miss.push(q);
+  view.querySelectorAll('.card button').forEach(b => b.disabled = true);
+  document.getElementById('fb').innerHTML = `<div class="card fb ${ok ? 'ok' : 'ng'}"><b>${ok ? '○ 正解' : '× おしい'}</b>
+    <div class="en">${esc(q.t === 'blank' ? q.en.replace('___', right) : right)}</div><div>${esc(q.exp)}</div>
+    <p><button class="main" data-next>${run.i + 1 < run.qs.length ? '次へ' : '結果を見る'}</button></p></div>`;
+}
+function result() {
+  const n = run.qs.length, old = rec.records[run.id] || { tries: 0, best: 0 };
+  const d = new Date();
+  rec.records[run.id] = { tries: old.tries + 1, last: run.ok, best: Math.max(old.best, run.ok), total: n, date: `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}` };
+  save();
+  view.innerHTML = `<div class="card" id="result"><p class="sub">${run.label}</p><h2>${n}問中 ${run.ok}問 正解</h2>
+    <p class="sub">${saveOk ? '練習記録に保存しました。' : 'この端末では記録を保存できません。'}</p>
+    ${run.miss.length ? '<b>見直す文</b><ul>' + run.miss.map(q => `<li>${esc(q.t === 'order' ? q.words.join(' ') : q.t === 'blank' ? q.en.replace('___', q.choices[0]) : q.en + ' — ' + q.choices[0])}</li>`).join('') + '</ul>' : ''}
+    <div class="row"><button class="main" data-s="${run.s}">もう一度</button><button data-quit>一覧へ</button></div></div>`;
+}
+view.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  const s = b.dataset;
+  if (s.grade) { rec.grade = +s.grade; rec.month = null; save(); home(); }
+  else if (s.month) { rec.month = +s.month; save(); home(); }
+  else if (s.s !== undefined) start(+s.s);
+  else if ('quit' in s) home();
+  else if (s.word !== undefined) { run.picked.push(...run.bank.splice(+s.word, 1)); draw(); }
+  else if (s.back !== undefined) { run.bank.push(...run.picked.splice(+s.back, 1)); draw(); }
+  else if ('check' in s) judge(run.picked.map(x => x.w).join(' '));
+  else if (s.choice !== undefined) judge(run.choices[+s.choice]);
+  else if ('next' in s) { if (++run.i < run.qs.length) ask(); else result(); }
+});
+fetch('../content/after-class.json').then(r => { if (!r.ok) throw 0; return r.json(); })
+  .then(d => { D = d; home(); }).catch(() => { view.textContent = '問題を読み込めませんでした。通信を確かめて、もう一度開いてください。'; });
+</script>
+</body>
+</html>

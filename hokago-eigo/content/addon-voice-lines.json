@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 7421,
+  "count": 7562,
   "lines": [
     {
       "speaker": "mio",
@@ -37106,6 +37106,711 @@
       "speaker": "mio",
       "text": "He asked me to open the window.",
       "source": "after-class"
+    },
+    {
+      "speaker": "you",
+      "text": "Could you say that again?",
+      "source": "plan-talk"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's practice the guitar together! When are you free?",
+      "source": "plan-talk:guitar"
+    },
+    {
+      "speaker": "mio",
+      "text": "What time is good for you?",
+      "source": "plan-talk:guitar"
+    },
+    {
+      "speaker": "mio",
+      "text": "OK! Let's meet in the music room.",
+      "source": "plan-talk:guitar"
+    },
+    {
+      "speaker": "mio",
+      "text": "OK. No problem.",
+      "source": "plan-talk:guitar"
+    },
+    {
+      "speaker": "mio",
+      "text": "See you then!",
+      "source": "plan-talk:guitar"
+    },
+    {
+      "speaker": "you",
+      "text": "Are you free on Monday?",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Great! Let's practice the guitar on Monday.",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, I'm busy on Monday.",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sorry, I have a piano lesson on Monday.",
+      "source": "plan-talk:guitar"
+    },
+    {
+      "speaker": "you",
+      "text": "Are you free on Tuesday?",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Great! Let's practice the guitar on Tuesday.",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, I'm going out with my family on Tuesday.",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sorry, I have a swimming lesson on Tuesday.",
+      "source": "plan-talk:guitar"
+    },
+    {
+      "speaker": "you",
+      "text": "Are you free on Wednesday?",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Great! Let's practice the guitar on Wednesday.",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, I'm busy on Wednesday.",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "mio",
+      "text": "Yes, I'm free on Wednesday!",
+      "source": "plan-talk:guitar"
+    },
+    {
+      "speaker": "you",
+      "text": "Are you free on Thursday?",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Great! Let's practice the guitar on Thursday.",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, I have club practice on Thursday.",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "mio",
+      "text": "Yes, I'm free on Thursday!",
+      "source": "plan-talk:guitar"
+    },
+    {
+      "speaker": "you",
+      "text": "Are you free on Friday?",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Great! Let's practice the guitar on Friday.",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, I'm busy on Friday.",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sorry, I have a piano lesson on Friday.",
+      "source": "plan-talk:guitar"
+    },
+    {
+      "speaker": "you",
+      "text": "I'm free after three.",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "you",
+      "text": "I'm free after four.",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "you",
+      "text": "I'm free after five.",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "mio",
+      "text": "OK! Let's meet at four.",
+      "source": "plan-talk:guitar"
+    },
+    {
+      "speaker": "you",
+      "text": "See you on Wednesday at four in the music room.",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sorry, I have a swimming lesson on Monday.",
+      "source": "plan-talk:guitar"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, I'm busy on Tuesday.",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "mio",
+      "text": "Yes, I'm free on Tuesday!",
+      "source": "plan-talk:guitar"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, I have cram school on Wednesday.",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sorry, I'm going to my grandma's house on Thursday.",
+      "source": "plan-talk:guitar"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sorry, I have a swimming lesson on Friday.",
+      "source": "plan-talk:guitar"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sorry, I'm busy until four. How about four?",
+      "source": "plan-talk:guitar"
+    },
+    {
+      "speaker": "you",
+      "text": "OK. Four is fine.",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "you",
+      "text": "No. Three, please.",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "you",
+      "text": "See you on Tuesday at four in the music room.",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, I'm going out with my family on Monday.",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "mio",
+      "text": "Yes, I'm free on Monday!",
+      "source": "plan-talk:guitar"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sorry, I have a piano lesson on Wednesday.",
+      "source": "plan-talk:guitar"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, I'm busy on Thursday.",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sorry, I have to help my mother on Friday.",
+      "source": "plan-talk:guitar"
+    },
+    {
+      "speaker": "you",
+      "text": "See you on Thursday at four in the music room.",
+      "source": "plan-talk:guitar:you"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's study together together! When are you free?",
+      "source": "plan-talk:library"
+    },
+    {
+      "speaker": "mio",
+      "text": "OK! Let's meet in the library.",
+      "source": "plan-talk:library"
+    },
+    {
+      "speaker": "you",
+      "text": "Great! Let's study together on Monday.",
+      "source": "plan-talk:library:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Great! Let's study together on Tuesday.",
+      "source": "plan-talk:library:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Great! Let's study together on Wednesday.",
+      "source": "plan-talk:library:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, I have club practice on Wednesday.",
+      "source": "plan-talk:library:you"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sorry, I'm going to my grandma's house on Wednesday.",
+      "source": "plan-talk:library"
+    },
+    {
+      "speaker": "you",
+      "text": "Great! Let's study together on Thursday.",
+      "source": "plan-talk:library:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, I'm going out with my family on Thursday.",
+      "source": "plan-talk:library:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Great! Let's study together on Friday.",
+      "source": "plan-talk:library:you"
+    },
+    {
+      "speaker": "you",
+      "text": "See you on Monday at four in the library.",
+      "source": "plan-talk:library:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, I'm going out with my family on Wednesday.",
+      "source": "plan-talk:library:you"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sorry, I have to help my mother on Wednesday.",
+      "source": "plan-talk:library"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, I have to go to the dentist on Thursday.",
+      "source": "plan-talk:library:you"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sorry, I'm going to my grandma's house on Friday.",
+      "source": "plan-talk:library"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, I have cram school on Monday.",
+      "source": "plan-talk:library:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, I have to go to the dentist on Tuesday.",
+      "source": "plan-talk:library:you"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sorry, I'm busy until five. How about five?",
+      "source": "plan-talk:library"
+    },
+    {
+      "speaker": "you",
+      "text": "OK. Five is fine.",
+      "source": "plan-talk:library:you"
+    },
+    {
+      "speaker": "you",
+      "text": "No. Four, please.",
+      "source": "plan-talk:library:you"
+    },
+    {
+      "speaker": "you",
+      "text": "See you on Wednesday at five in the library.",
+      "source": "plan-talk:library:you"
+    },
+    {
+      "speaker": "sora",
+      "text": "Let's practice soccer together! When are you free?",
+      "source": "plan-talk:soccer"
+    },
+    {
+      "speaker": "sora",
+      "text": "What time is good for you?",
+      "source": "plan-talk:soccer"
+    },
+    {
+      "speaker": "sora",
+      "text": "OK! Let's meet at the park.",
+      "source": "plan-talk:soccer"
+    },
+    {
+      "speaker": "sora",
+      "text": "OK. No problem.",
+      "source": "plan-talk:soccer"
+    },
+    {
+      "speaker": "sora",
+      "text": "See you then!",
+      "source": "plan-talk:soccer"
+    },
+    {
+      "speaker": "you",
+      "text": "Great! Let's practice soccer on Monday.",
+      "source": "plan-talk:soccer:you"
+    },
+    {
+      "speaker": "sora",
+      "text": "Sorry, I have to help my mother on Monday.",
+      "source": "plan-talk:soccer"
+    },
+    {
+      "speaker": "you",
+      "text": "Great! Let's practice soccer on Tuesday.",
+      "source": "plan-talk:soccer:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, I have club practice on Tuesday.",
+      "source": "plan-talk:soccer:you"
+    },
+    {
+      "speaker": "sora",
+      "text": "Yes, I'm free on Tuesday!",
+      "source": "plan-talk:soccer"
+    },
+    {
+      "speaker": "you",
+      "text": "Great! Let's practice soccer on Wednesday.",
+      "source": "plan-talk:soccer:you"
+    },
+    {
+      "speaker": "sora",
+      "text": "Sorry, I have a piano lesson on Wednesday.",
+      "source": "plan-talk:soccer"
+    },
+    {
+      "speaker": "you",
+      "text": "Great! Let's practice soccer on Thursday.",
+      "source": "plan-talk:soccer:you"
+    },
+    {
+      "speaker": "sora",
+      "text": "Sorry, I'm going to my grandma's house on Thursday.",
+      "source": "plan-talk:soccer"
+    },
+    {
+      "speaker": "you",
+      "text": "Great! Let's practice soccer on Friday.",
+      "source": "plan-talk:soccer:you"
+    },
+    {
+      "speaker": "sora",
+      "text": "Yes, I'm free on Friday!",
+      "source": "plan-talk:soccer"
+    },
+    {
+      "speaker": "sora",
+      "text": "Sorry, I'm busy until four. How about four?",
+      "source": "plan-talk:soccer"
+    },
+    {
+      "speaker": "you",
+      "text": "See you on Friday at four at the park.",
+      "source": "plan-talk:soccer:you"
+    },
+    {
+      "speaker": "sora",
+      "text": "Yes, I'm free on Monday!",
+      "source": "plan-talk:soccer"
+    },
+    {
+      "speaker": "sora",
+      "text": "Sorry, I have to help my mother on Tuesday.",
+      "source": "plan-talk:soccer"
+    },
+    {
+      "speaker": "sora",
+      "text": "Yes, I'm free on Wednesday!",
+      "source": "plan-talk:soccer"
+    },
+    {
+      "speaker": "sora",
+      "text": "Sorry, I have a piano lesson on Friday.",
+      "source": "plan-talk:soccer"
+    },
+    {
+      "speaker": "sora",
+      "text": "Sorry, I'm busy until five. How about five?",
+      "source": "plan-talk:soccer"
+    },
+    {
+      "speaker": "you",
+      "text": "See you on Wednesday at five at the park.",
+      "source": "plan-talk:soccer:you"
+    },
+    {
+      "speaker": "sora",
+      "text": "Sorry, I have a piano lesson on Monday.",
+      "source": "plan-talk:soccer"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, I have to go to the dentist on Wednesday.",
+      "source": "plan-talk:soccer:you"
+    },
+    {
+      "speaker": "sora",
+      "text": "Sorry, I'm going to my grandma's house on Wednesday.",
+      "source": "plan-talk:soccer"
+    },
+    {
+      "speaker": "sora",
+      "text": "Yes, I'm free on Thursday!",
+      "source": "plan-talk:soccer"
+    },
+    {
+      "speaker": "sora",
+      "text": "OK! Let's meet at three.",
+      "source": "plan-talk:soccer"
+    },
+    {
+      "speaker": "you",
+      "text": "See you on Thursday at three at the park.",
+      "source": "plan-talk:soccer:you"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's go shopping together! When are you free?",
+      "source": "plan-talk:present"
+    },
+    {
+      "speaker": "mio",
+      "text": "OK! Let's meet at the station.",
+      "source": "plan-talk:present"
+    },
+    {
+      "speaker": "you",
+      "text": "Great! Let's go shopping on Monday.",
+      "source": "plan-talk:present:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Great! Let's go shopping on Tuesday.",
+      "source": "plan-talk:present:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, I have cram school on Tuesday.",
+      "source": "plan-talk:present:you"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sorry, I have a piano lesson on Tuesday.",
+      "source": "plan-talk:present"
+    },
+    {
+      "speaker": "you",
+      "text": "Great! Let's go shopping on Wednesday.",
+      "source": "plan-talk:present:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Great! Let's go shopping on Thursday.",
+      "source": "plan-talk:present:you"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sorry, I have a swimming lesson on Thursday.",
+      "source": "plan-talk:present"
+    },
+    {
+      "speaker": "you",
+      "text": "Great! Let's go shopping on Friday.",
+      "source": "plan-talk:present:you"
+    },
+    {
+      "speaker": "you",
+      "text": "See you on Wednesday at four at the station.",
+      "source": "plan-talk:present:you"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sorry, I have to help my mother on Tuesday.",
+      "source": "plan-talk:present"
+    },
+    {
+      "speaker": "mio",
+      "text": "Yes, I'm free on Friday!",
+      "source": "plan-talk:present"
+    },
+    {
+      "speaker": "you",
+      "text": "See you on Friday at four at the station.",
+      "source": "plan-talk:present:you"
+    },
+    {
+      "speaker": "mio",
+      "text": "OK! Let's meet at three.",
+      "source": "plan-talk:present"
+    },
+    {
+      "speaker": "you",
+      "text": "See you on Friday at three at the station.",
+      "source": "plan-talk:present:you"
+    },
+    {
+      "speaker": "sora",
+      "text": "Let's see a movie together! When are you free?",
+      "source": "plan-talk:movie"
+    },
+    {
+      "speaker": "sora",
+      "text": "OK! Let's meet in front of the theater.",
+      "source": "plan-talk:movie"
+    },
+    {
+      "speaker": "you",
+      "text": "Great! Let's see a movie on Friday.",
+      "source": "plan-talk:movie:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Are you free on Saturday?",
+      "source": "plan-talk:movie:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Great! Let's see a movie on Saturday.",
+      "source": "plan-talk:movie:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, I'm going out with my family on Saturday.",
+      "source": "plan-talk:movie:you"
+    },
+    {
+      "speaker": "sora",
+      "text": "Yes, I'm free on Saturday!",
+      "source": "plan-talk:movie"
+    },
+    {
+      "speaker": "you",
+      "text": "Are you free on Sunday?",
+      "source": "plan-talk:movie:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Great! Let's see a movie on Sunday.",
+      "source": "plan-talk:movie:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, I'm busy on Sunday.",
+      "source": "plan-talk:movie:you"
+    },
+    {
+      "speaker": "sora",
+      "text": "Sorry, I'm going to my grandma's house on Sunday.",
+      "source": "plan-talk:movie"
+    },
+    {
+      "speaker": "you",
+      "text": "I'm free after ten.",
+      "source": "plan-talk:movie:you"
+    },
+    {
+      "speaker": "you",
+      "text": "I'm free after one.",
+      "source": "plan-talk:movie:you"
+    },
+    {
+      "speaker": "sora",
+      "text": "OK! Let's meet at one.",
+      "source": "plan-talk:movie"
+    },
+    {
+      "speaker": "you",
+      "text": "See you on Friday at one in front of the theater.",
+      "source": "plan-talk:movie:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, I have club practice on Friday.",
+      "source": "plan-talk:movie:you"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, I'm busy on Saturday.",
+      "source": "plan-talk:movie:you"
+    },
+    {
+      "speaker": "sora",
+      "text": "Sorry, I have a swimming lesson on Saturday.",
+      "source": "plan-talk:movie"
+    },
+    {
+      "speaker": "sora",
+      "text": "Yes, I'm free on Sunday!",
+      "source": "plan-talk:movie"
+    },
+    {
+      "speaker": "sora",
+      "text": "OK! Let's meet at ten.",
+      "source": "plan-talk:movie"
+    },
+    {
+      "speaker": "you",
+      "text": "See you on Sunday at ten in front of the theater.",
+      "source": "plan-talk:movie:you"
+    },
+    {
+      "speaker": "sora",
+      "text": "Sorry, I have to help my mother on Friday.",
+      "source": "plan-talk:movie"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, I have club practice on Saturday.",
+      "source": "plan-talk:movie:you"
+    },
+    {
+      "speaker": "sora",
+      "text": "Sorry, I'm busy until one. How about one?",
+      "source": "plan-talk:movie"
+    },
+    {
+      "speaker": "you",
+      "text": "OK. One is fine.",
+      "source": "plan-talk:movie:you"
+    },
+    {
+      "speaker": "you",
+      "text": "No. Ten, please.",
+      "source": "plan-talk:movie:you"
+    },
+    {
+      "speaker": "you",
+      "text": "See you on Sunday at one in front of the theater.",
+      "source": "plan-talk:movie:you"
     }
   ]
 }

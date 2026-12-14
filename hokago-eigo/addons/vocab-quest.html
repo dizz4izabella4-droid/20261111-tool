@@ -151,6 +151,7 @@
   <nav aria-label="追加レッスン"><a class="back-home" href="../#/">← 放課後えいごのホーム</a> <a class="back-home" href="vocab-listen.html" style="margin-left:1rem">🎧 聞き流しモード</a></nav>
   <p id="audio-status" role="status"></p>
   <label class="auto-voice" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;margin:.2rem .8rem .2rem 0">レベル <select id="lv-sel"></select></label>
+  <label class="auto-voice" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;margin:.2rem .8rem .2rem 0">向き <select id="dir-sel"><option value="ej">英語 → 意味</option><option value="je">意味 → 英語（思い出す）</option></select></label>
   <label class="auto-voice" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;margin:.2rem 0"><input type="checkbox" id="auto-voice-sw" checked> 自動で声を読む・正解したらすぐ次へ</label>
   <header>
     <div class="brand">
@@ -163,6 +164,7 @@
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <span class="pill">🔥 コンボ <strong id="combo-num">0</strong></span>
       <span class="pill">⭐ 覚えた単語 <strong id="master-num">0</strong>/45</span>
+      <span class="pill">🗣 英語で思い出せた <strong id="recall-num">0</strong></span>
     </div>
   </header>
   <div class="tabs">
@@ -349,6 +351,7 @@ function save() {
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch {}
   document.getElementById("combo-num").textContent = state.combo;
   document.getElementById("master-num").textContent = state.mastered.length;
+  { const r = document.getElementById("recall-num"); if (r) r.textContent = (state.recalled || []).length; }
 }
 function beep(freq, dur = 0.12, type = "sine") {
   try {
@@ -450,15 +453,26 @@ function startQuiz() {
   updatePartner("quiz", "idle", CASTS[state.cast].lines.start); showQuestion();
 }
 const _pre=new Set(); function preloadImg(u){ if(!u||_pre.has(u))return; _pre.add(u); const i=new Image(); i.decoding='async'; i.src=u; }
+// 向き：ej＝英語を見て意味を選ぶ、je＝意味と例文から英語を思い出す（自分で思い出す練習）
+let dir = "ej";
+try { dir = localStorage.getItem("vocabQuest.dir") === "je" ? "je" : "ej"; } catch {}
+document.getElementById("dir-sel").value = dir;
+document.getElementById("dir-sel").addEventListener("change", e => { dir = e.target.value; try { localStorage.setItem("vocabQuest.dir", dir); } catch {} if (window.HokagoVoice) HokagoVoice.stop(); startQuiz(); });
 function showQuestion() {
   answered = false; const item = deck[qIdx];
   document.getElementById("quiz-progress").textContent = `Q ${qIdx + 1} / ${deck.length}`;
   setPic(document.getElementById("quiz-scene-img"), item);
   if (deck[qIdx + 1]) preloadImg(deck[qIdx + 1].img);
   document.getElementById("quiz-lv").textContent = LV_NAMES[item.lv] || "";
-  document.getElementById("quiz-word").textContent = item.w;
-  autoSay(item.w, item.char);
-  document.getElementById("quiz-pos").textContent = `(${item.pos})`;
+  if (dir === "je") {
+    document.getElementById("quiz-word").textContent = item.ja;
+    document.getElementById("quiz-pos").textContent = `(${item.pos})　英語で言うと？　例：${item.exJa}`;
+  } else {
+    document.getElementById("quiz-word").textContent = item.w;
+    autoSay(item.w, item.char);
+    document.getElementById("quiz-pos").textContent = `(${item.pos})`;
+  }
+  document.getElementById("quiz-speak-btn").style.display = dir === "je" ? "none" : "";
   document.getElementById("quiz-explain").style.display = "none";
   document.getElementById("quiz-next-btn").style.display = "none";
   document.getElementById("quiz-restart-btn").style.display = "none";
@@ -468,16 +482,18 @@ function showQuestion() {
   const options = [item, ...distractors].sort(() => Math.random() - 0.5);
   const box = document.getElementById("quiz-choices"); box.innerHTML = "";
   options.forEach(opt => {
-    const btn = document.createElement("button"); btn.className = "choice-btn"; btn.textContent = opt.ja;
+    const btn = document.createElement("button"); btn.className = "choice-btn"; btn.textContent = dir === "je" ? opt.w : opt.ja;
     btn.onclick = () => checkAnswer(btn, opt.id === item.id, item); box.appendChild(btn);
   });
 }
 function checkAnswer(btn, isOk, item) {
   if (answered) return; answered = true; const c = CASTS[state.cast];
-  document.querySelectorAll(".choice-btn").forEach(b => { b.disabled = true; if (b.textContent === item.ja) b.classList.add("ok"); });
+  document.querySelectorAll(".choice-btn").forEach(b => { b.disabled = true; if (b.textContent === (dir === "je" ? item.w : item.ja)) b.classList.add("ok"); });
+  if (dir === "je") { document.getElementById("quiz-word").textContent = `${item.ja} ＝ ${item.w}`; document.getElementById("quiz-speak-btn").style.display = ""; if (autoVoice) speak(item.w, item.char); }
   if (isOk) {
     state.combo += 1; state.affinity[state.cast] = (state.affinity[state.cast] || 0) + 1;
-    if (!state.mastered.includes(item.id)) state.mastered.push(item.id);
+    if (dir === "je") { state.recalled = state.recalled || []; if (!state.recalled.includes(item.id)) state.recalled.push(item.id); }
+    else if (!state.mastered.includes(item.id)) state.mastered.push(item.id);
     updatePartner("quiz", "happy", c.lines.ok[Math.floor(Math.random() * c.lines.ok.length)]);
     beep(880, 0.12); setTimeout(() => beep(1174, 0.16), 90);
   } else {

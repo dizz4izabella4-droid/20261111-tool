@@ -110,6 +110,25 @@ def extract_lines():
                 for p in q.get('voice', []):   # 読解・聞き取りの本文など（[話者, 英文]）
                     add(p[0], p[1], 'after-class:passage')
 
+    # 予定を決めよう（content/plan-talk.json は tools/build_plan_talk.py が作る）
+    pt_path = os.path.join(ROOT, 'content', 'plan-talk.json')
+    if os.path.isfile(pt_path):
+        pt = json.load(open(pt_path, encoding='utf-8'))
+        add('you', pt['repeat'], 'plan-talk')
+        for s in pt['scenes']:
+            sp = s['partner']
+            for k in ('open', 'timeQ', 'meet', 'okNo', 'thanks'):
+                add(sp, s[k]['en'], f"plan-talk:{s['id']}")
+            for v in s['variants']:
+                for d in v['days']:
+                    add('you', d['ask'], f"plan-talk:{s['id']}:you"); add('you', d['great'], f"plan-talk:{s['id']}:you"); add('you', d['sorry'], f"plan-talk:{s['id']}:you")
+                    add(sp, d['reply']['en'], f"plan-talk:{s['id']}")
+                for t in v['timeOpts']:
+                    add('you', t['en'], f"plan-talk:{s['id']}:you")
+                add(sp, v['timeReply']['en'], f"plan-talk:{s['id']}")
+                for k in ('agreeOk', 'agreeNg', 'final'):
+                    if v.get(k): add('you', v[k], f"plan-talk:{s['id']}:you")
+
     return items
 
 

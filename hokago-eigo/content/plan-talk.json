@@ -1,0 +1,1669 @@
+{
+ "v": 1,
+ "repeat": "Could you say that again?",
+ "scenes": [
+  {
+   "id": "guitar",
+   "partner": "mio",
+   "title": "ミオとギターの練習日を決める",
+   "intro": "ミオと放課後にギターを練習したい。あなたの予定はカレンダーのとおり。ミオの予定は、聞かないとわからない。",
+   "act": "ギターの練習",
+   "place": "音楽室",
+   "open": {
+    "en": "Let's practice the guitar together! When are you free?",
+    "ja": "いっしょにギターの練習しよう！いつ空いてる？"
+   },
+   "timeQ": {
+    "en": "What time is good for you?",
+    "ja": "何時がいい？"
+   },
+   "meet": {
+    "en": "OK! Let's meet in the music room.",
+    "ja": "わかった！音楽室で会おう。"
+   },
+   "okNo": {
+    "en": "OK. No problem.",
+    "ja": "そっか、だいじょうぶ。"
+   },
+   "thanks": {
+    "en": "See you then!",
+    "ja": "じゃあ、そのときにね！"
+   },
+   "variants": [
+    {
+     "days": [
+      {
+       "day": "Monday",
+       "ja": "月曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Monday?",
+       "reply": {
+        "en": "Sorry, I have a piano lesson on Monday.",
+        "ja": "ごめん、月曜日はピアノのレッスンがあるの。",
+        "free": false
+       },
+       "great": "Great! Let's practice the guitar on Monday.",
+       "sorry": "Sorry, I'm busy on Monday."
+      },
+      {
+       "day": "Tuesday",
+       "ja": "火曜",
+       "you": {
+        "ja": "家族で出かける",
+        "en": "Sorry, I'm going out with my family on Tuesday."
+       },
+       "common": false,
+       "ask": "Are you free on Tuesday?",
+       "reply": {
+        "en": "Sorry, I have a swimming lesson on Tuesday.",
+        "ja": "ごめん、火曜日は水泳教室があるの。",
+        "free": false
+       },
+       "great": "Great! Let's practice the guitar on Tuesday.",
+       "sorry": "Sorry, I'm going out with my family on Tuesday."
+      },
+      {
+       "day": "Wednesday",
+       "ja": "水曜",
+       "you": null,
+       "common": true,
+       "ask": "Are you free on Wednesday?",
+       "reply": {
+        "en": "Yes, I'm free on Wednesday!",
+        "ja": "うん、水曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's practice the guitar on Wednesday.",
+       "sorry": "Sorry, I'm busy on Wednesday."
+      },
+      {
+       "day": "Thursday",
+       "ja": "木曜",
+       "you": {
+        "ja": "部活",
+        "en": "Sorry, I have club practice on Thursday."
+       },
+       "common": false,
+       "ask": "Are you free on Thursday?",
+       "reply": {
+        "en": "Yes, I'm free on Thursday!",
+        "ja": "うん、木曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's practice the guitar on Thursday.",
+       "sorry": "Sorry, I have club practice on Thursday."
+      },
+      {
+       "day": "Friday",
+       "ja": "金曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Friday?",
+       "reply": {
+        "en": "Sorry, I have a piano lesson on Friday.",
+        "ja": "ごめん、金曜日はピアノのレッスンがあるの。",
+        "free": false
+       },
+       "great": "Great! Let's practice the guitar on Friday.",
+       "sorry": "Sorry, I'm busy on Friday."
+      }
+     ],
+     "youFrom": "four",
+     "youFromJa": "4時",
+     "timeOpts": [
+      {
+       "en": "I'm free after three.",
+       "t": "three",
+       "ja": "3時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after four.",
+       "t": "four",
+       "ja": "4時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after five.",
+       "t": "five",
+       "ja": "5時からなら空いてる。"
+      }
+     ],
+     "agreed": "four",
+     "timeReply": {
+      "en": "OK! Let's meet at four.",
+      "ja": "いいよ！4時に会おう。"
+     },
+     "final": "See you on Wednesday at four in the music room.",
+     "finalJa": "水曜日の4時に、音楽室で会おうね。"
+    },
+    {
+     "days": [
+      {
+       "day": "Monday",
+       "ja": "月曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Monday?",
+       "reply": {
+        "en": "Sorry, I have a swimming lesson on Monday.",
+        "ja": "ごめん、月曜日は水泳教室があるの。",
+        "free": false
+       },
+       "great": "Great! Let's practice the guitar on Monday.",
+       "sorry": "Sorry, I'm busy on Monday."
+      },
+      {
+       "day": "Tuesday",
+       "ja": "火曜",
+       "you": null,
+       "common": true,
+       "ask": "Are you free on Tuesday?",
+       "reply": {
+        "en": "Yes, I'm free on Tuesday!",
+        "ja": "うん、火曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's practice the guitar on Tuesday.",
+       "sorry": "Sorry, I'm busy on Tuesday."
+      },
+      {
+       "day": "Wednesday",
+       "ja": "水曜",
+       "you": {
+        "ja": "塾",
+        "en": "Sorry, I have cram school on Wednesday."
+       },
+       "common": false,
+       "ask": "Are you free on Wednesday?",
+       "reply": {
+        "en": "Yes, I'm free on Wednesday!",
+        "ja": "うん、水曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's practice the guitar on Wednesday.",
+       "sorry": "Sorry, I have cram school on Wednesday."
+      },
+      {
+       "day": "Thursday",
+       "ja": "木曜",
+       "you": {
+        "ja": "部活",
+        "en": "Sorry, I have club practice on Thursday."
+       },
+       "common": false,
+       "ask": "Are you free on Thursday?",
+       "reply": {
+        "en": "Sorry, I'm going to my grandma's house on Thursday.",
+        "ja": "ごめん、木曜日はおばあちゃんの家があるの。",
+        "free": false
+       },
+       "great": "Great! Let's practice the guitar on Thursday.",
+       "sorry": "Sorry, I have club practice on Thursday."
+      },
+      {
+       "day": "Friday",
+       "ja": "金曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Friday?",
+       "reply": {
+        "en": "Sorry, I have a swimming lesson on Friday.",
+        "ja": "ごめん、金曜日は水泳教室があるの。",
+        "free": false
+       },
+       "great": "Great! Let's practice the guitar on Friday.",
+       "sorry": "Sorry, I'm busy on Friday."
+      }
+     ],
+     "youFrom": "three",
+     "youFromJa": "3時",
+     "timeOpts": [
+      {
+       "en": "I'm free after three.",
+       "t": "three",
+       "ja": "3時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after four.",
+       "t": "four",
+       "ja": "4時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after five.",
+       "t": "five",
+       "ja": "5時からなら空いてる。"
+      }
+     ],
+     "agreed": "four",
+     "timeReply": {
+      "en": "Sorry, I'm busy until four. How about four?",
+      "ja": "ごめん、4時までは用事があるの。4時はどう？"
+     },
+     "agreeOk": "OK. Four is fine.",
+     "agreeNg": "No. Three, please.",
+     "final": "See you on Tuesday at four in the music room.",
+     "finalJa": "火曜日の4時に、音楽室で会おうね。"
+    },
+    {
+     "days": [
+      {
+       "day": "Monday",
+       "ja": "月曜",
+       "you": {
+        "ja": "家族で出かける",
+        "en": "Sorry, I'm going out with my family on Monday."
+       },
+       "common": false,
+       "ask": "Are you free on Monday?",
+       "reply": {
+        "en": "Yes, I'm free on Monday!",
+        "ja": "うん、月曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's practice the guitar on Monday.",
+       "sorry": "Sorry, I'm going out with my family on Monday."
+      },
+      {
+       "day": "Tuesday",
+       "ja": "火曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Tuesday?",
+       "reply": {
+        "en": "Sorry, I have a swimming lesson on Tuesday.",
+        "ja": "ごめん、火曜日は水泳教室があるの。",
+        "free": false
+       },
+       "great": "Great! Let's practice the guitar on Tuesday.",
+       "sorry": "Sorry, I'm busy on Tuesday."
+      },
+      {
+       "day": "Wednesday",
+       "ja": "水曜",
+       "you": {
+        "ja": "塾",
+        "en": "Sorry, I have cram school on Wednesday."
+       },
+       "common": false,
+       "ask": "Are you free on Wednesday?",
+       "reply": {
+        "en": "Sorry, I have a piano lesson on Wednesday.",
+        "ja": "ごめん、水曜日はピアノのレッスンがあるの。",
+        "free": false
+       },
+       "great": "Great! Let's practice the guitar on Wednesday.",
+       "sorry": "Sorry, I have cram school on Wednesday."
+      },
+      {
+       "day": "Thursday",
+       "ja": "木曜",
+       "you": null,
+       "common": true,
+       "ask": "Are you free on Thursday?",
+       "reply": {
+        "en": "Yes, I'm free on Thursday!",
+        "ja": "うん、木曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's practice the guitar on Thursday.",
+       "sorry": "Sorry, I'm busy on Thursday."
+      },
+      {
+       "day": "Friday",
+       "ja": "金曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Friday?",
+       "reply": {
+        "en": "Sorry, I have to help my mother on Friday.",
+        "ja": "ごめん、金曜日はお母さんの手伝いがあるの。",
+        "free": false
+       },
+       "great": "Great! Let's practice the guitar on Friday.",
+       "sorry": "Sorry, I'm busy on Friday."
+      }
+     ],
+     "youFrom": "three",
+     "youFromJa": "3時",
+     "timeOpts": [
+      {
+       "en": "I'm free after three.",
+       "t": "three",
+       "ja": "3時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after four.",
+       "t": "four",
+       "ja": "4時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after five.",
+       "t": "five",
+       "ja": "5時からなら空いてる。"
+      }
+     ],
+     "agreed": "four",
+     "timeReply": {
+      "en": "Sorry, I'm busy until four. How about four?",
+      "ja": "ごめん、4時までは用事があるの。4時はどう？"
+     },
+     "agreeOk": "OK. Four is fine.",
+     "agreeNg": "No. Three, please.",
+     "final": "See you on Thursday at four in the music room.",
+     "finalJa": "木曜日の4時に、音楽室で会おうね。"
+    }
+   ]
+  },
+  {
+   "id": "library",
+   "partner": "mio",
+   "title": "図書室での勉強会の日を決める",
+   "intro": "前の週と同じやり方で、今度は図書室での勉強会。相手の予定も、あなたの予定も変わっています。",
+   "act": "いっしょに勉強",
+   "place": "図書室",
+   "open": {
+    "en": "Let's study together together! When are you free?",
+    "ja": "いっしょにいっしょに勉強しよう！いつ空いてる？"
+   },
+   "timeQ": {
+    "en": "What time is good for you?",
+    "ja": "何時がいい？"
+   },
+   "meet": {
+    "en": "OK! Let's meet in the library.",
+    "ja": "わかった！図書室で会おう。"
+   },
+   "okNo": {
+    "en": "OK. No problem.",
+    "ja": "そっか、だいじょうぶ。"
+   },
+   "thanks": {
+    "en": "See you then!",
+    "ja": "じゃあ、そのときにね！"
+   },
+   "variants": [
+    {
+     "days": [
+      {
+       "day": "Monday",
+       "ja": "月曜",
+       "you": null,
+       "common": true,
+       "ask": "Are you free on Monday?",
+       "reply": {
+        "en": "Yes, I'm free on Monday!",
+        "ja": "うん、月曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's study together on Monday.",
+       "sorry": "Sorry, I'm busy on Monday."
+      },
+      {
+       "day": "Tuesday",
+       "ja": "火曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Tuesday?",
+       "reply": {
+        "en": "Sorry, I have a swimming lesson on Tuesday.",
+        "ja": "ごめん、火曜日は水泳教室があるの。",
+        "free": false
+       },
+       "great": "Great! Let's study together on Tuesday.",
+       "sorry": "Sorry, I'm busy on Tuesday."
+      },
+      {
+       "day": "Wednesday",
+       "ja": "水曜",
+       "you": {
+        "ja": "部活",
+        "en": "Sorry, I have club practice on Wednesday."
+       },
+       "common": false,
+       "ask": "Are you free on Wednesday?",
+       "reply": {
+        "en": "Sorry, I'm going to my grandma's house on Wednesday.",
+        "ja": "ごめん、水曜日はおばあちゃんの家があるの。",
+        "free": false
+       },
+       "great": "Great! Let's study together on Wednesday.",
+       "sorry": "Sorry, I have club practice on Wednesday."
+      },
+      {
+       "day": "Thursday",
+       "ja": "木曜",
+       "you": {
+        "ja": "家族で出かける",
+        "en": "Sorry, I'm going out with my family on Thursday."
+       },
+       "common": false,
+       "ask": "Are you free on Thursday?",
+       "reply": {
+        "en": "Yes, I'm free on Thursday!",
+        "ja": "うん、木曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's study together on Thursday.",
+       "sorry": "Sorry, I'm going out with my family on Thursday."
+      },
+      {
+       "day": "Friday",
+       "ja": "金曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Friday?",
+       "reply": {
+        "en": "Sorry, I have to help my mother on Friday.",
+        "ja": "ごめん、金曜日はお母さんの手伝いがあるの。",
+        "free": false
+       },
+       "great": "Great! Let's study together on Friday.",
+       "sorry": "Sorry, I'm busy on Friday."
+      }
+     ],
+     "youFrom": "three",
+     "youFromJa": "3時",
+     "timeOpts": [
+      {
+       "en": "I'm free after three.",
+       "t": "three",
+       "ja": "3時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after four.",
+       "t": "four",
+       "ja": "4時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after five.",
+       "t": "five",
+       "ja": "5時からなら空いてる。"
+      }
+     ],
+     "agreed": "four",
+     "timeReply": {
+      "en": "Sorry, I'm busy until four. How about four?",
+      "ja": "ごめん、4時までは用事があるの。4時はどう？"
+     },
+     "agreeOk": "OK. Four is fine.",
+     "agreeNg": "No. Three, please.",
+     "final": "See you on Monday at four in the library.",
+     "finalJa": "月曜日の4時に、図書室で会おうね。"
+    },
+    {
+     "days": [
+      {
+       "day": "Monday",
+       "ja": "月曜",
+       "you": null,
+       "common": true,
+       "ask": "Are you free on Monday?",
+       "reply": {
+        "en": "Yes, I'm free on Monday!",
+        "ja": "うん、月曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's study together on Monday.",
+       "sorry": "Sorry, I'm busy on Monday."
+      },
+      {
+       "day": "Tuesday",
+       "ja": "火曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Tuesday?",
+       "reply": {
+        "en": "Sorry, I have a swimming lesson on Tuesday.",
+        "ja": "ごめん、火曜日は水泳教室があるの。",
+        "free": false
+       },
+       "great": "Great! Let's study together on Tuesday.",
+       "sorry": "Sorry, I'm busy on Tuesday."
+      },
+      {
+       "day": "Wednesday",
+       "ja": "水曜",
+       "you": {
+        "ja": "家族で出かける",
+        "en": "Sorry, I'm going out with my family on Wednesday."
+       },
+       "common": false,
+       "ask": "Are you free on Wednesday?",
+       "reply": {
+        "en": "Sorry, I have to help my mother on Wednesday.",
+        "ja": "ごめん、水曜日はお母さんの手伝いがあるの。",
+        "free": false
+       },
+       "great": "Great! Let's study together on Wednesday.",
+       "sorry": "Sorry, I'm going out with my family on Wednesday."
+      },
+      {
+       "day": "Thursday",
+       "ja": "木曜",
+       "you": {
+        "ja": "歯医者",
+        "en": "Sorry, I have to go to the dentist on Thursday."
+       },
+       "common": false,
+       "ask": "Are you free on Thursday?",
+       "reply": {
+        "en": "Yes, I'm free on Thursday!",
+        "ja": "うん、木曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's study together on Thursday.",
+       "sorry": "Sorry, I have to go to the dentist on Thursday."
+      },
+      {
+       "day": "Friday",
+       "ja": "金曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Friday?",
+       "reply": {
+        "en": "Sorry, I'm going to my grandma's house on Friday.",
+        "ja": "ごめん、金曜日はおばあちゃんの家があるの。",
+        "free": false
+       },
+       "great": "Great! Let's study together on Friday.",
+       "sorry": "Sorry, I'm busy on Friday."
+      }
+     ],
+     "youFrom": "three",
+     "youFromJa": "3時",
+     "timeOpts": [
+      {
+       "en": "I'm free after three.",
+       "t": "three",
+       "ja": "3時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after four.",
+       "t": "four",
+       "ja": "4時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after five.",
+       "t": "five",
+       "ja": "5時からなら空いてる。"
+      }
+     ],
+     "agreed": "four",
+     "timeReply": {
+      "en": "Sorry, I'm busy until four. How about four?",
+      "ja": "ごめん、4時までは用事があるの。4時はどう？"
+     },
+     "agreeOk": "OK. Four is fine.",
+     "agreeNg": "No. Three, please.",
+     "final": "See you on Monday at four in the library.",
+     "finalJa": "月曜日の4時に、図書室で会おうね。"
+    },
+    {
+     "days": [
+      {
+       "day": "Monday",
+       "ja": "月曜",
+       "you": {
+        "ja": "塾",
+        "en": "Sorry, I have cram school on Monday."
+       },
+       "common": false,
+       "ask": "Are you free on Monday?",
+       "reply": {
+        "en": "Sorry, I have a swimming lesson on Monday.",
+        "ja": "ごめん、月曜日は水泳教室があるの。",
+        "free": false
+       },
+       "great": "Great! Let's study together on Monday.",
+       "sorry": "Sorry, I have cram school on Monday."
+      },
+      {
+       "day": "Tuesday",
+       "ja": "火曜",
+       "you": {
+        "ja": "歯医者",
+        "en": "Sorry, I have to go to the dentist on Tuesday."
+       },
+       "common": false,
+       "ask": "Are you free on Tuesday?",
+       "reply": {
+        "en": "Yes, I'm free on Tuesday!",
+        "ja": "うん、火曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's study together on Tuesday.",
+       "sorry": "Sorry, I have to go to the dentist on Tuesday."
+      },
+      {
+       "day": "Wednesday",
+       "ja": "水曜",
+       "you": null,
+       "common": true,
+       "ask": "Are you free on Wednesday?",
+       "reply": {
+        "en": "Yes, I'm free on Wednesday!",
+        "ja": "うん、水曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's study together on Wednesday.",
+       "sorry": "Sorry, I'm busy on Wednesday."
+      },
+      {
+       "day": "Thursday",
+       "ja": "木曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Thursday?",
+       "reply": {
+        "en": "Sorry, I'm going to my grandma's house on Thursday.",
+        "ja": "ごめん、木曜日はおばあちゃんの家があるの。",
+        "free": false
+       },
+       "great": "Great! Let's study together on Thursday.",
+       "sorry": "Sorry, I'm busy on Thursday."
+      },
+      {
+       "day": "Friday",
+       "ja": "金曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Friday?",
+       "reply": {
+        "en": "Sorry, I have a swimming lesson on Friday.",
+        "ja": "ごめん、金曜日は水泳教室があるの。",
+        "free": false
+       },
+       "great": "Great! Let's study together on Friday.",
+       "sorry": "Sorry, I'm busy on Friday."
+      }
+     ],
+     "youFrom": "four",
+     "youFromJa": "4時",
+     "timeOpts": [
+      {
+       "en": "I'm free after three.",
+       "t": "three",
+       "ja": "3時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after four.",
+       "t": "four",
+       "ja": "4時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after five.",
+       "t": "five",
+       "ja": "5時からなら空いてる。"
+      }
+     ],
+     "agreed": "five",
+     "timeReply": {
+      "en": "Sorry, I'm busy until five. How about five?",
+      "ja": "ごめん、5時までは用事があるの。5時はどう？"
+     },
+     "agreeOk": "OK. Five is fine.",
+     "agreeNg": "No. Four, please.",
+     "final": "See you on Wednesday at five in the library.",
+     "finalJa": "水曜日の5時に、図書室で会おうね。"
+    }
+   ]
+  },
+  {
+   "id": "soccer",
+   "partner": "sora",
+   "title": "ソラとサッカーの練習日を決める",
+   "intro": "ソラが公園でサッカーの練習をしようと言っている。いつなら二人とも行けるかな。",
+   "act": "サッカーの練習",
+   "place": "公園",
+   "open": {
+    "en": "Let's practice soccer together! When are you free?",
+    "ja": "いっしょにサッカーの練習しよう！いつ空いてる？"
+   },
+   "timeQ": {
+    "en": "What time is good for you?",
+    "ja": "何時がいい？"
+   },
+   "meet": {
+    "en": "OK! Let's meet at the park.",
+    "ja": "わかった！公園で会おう。"
+   },
+   "okNo": {
+    "en": "OK. No problem.",
+    "ja": "そっか、だいじょうぶ。"
+   },
+   "thanks": {
+    "en": "See you then!",
+    "ja": "じゃあ、そのときにね！"
+   },
+   "variants": [
+    {
+     "days": [
+      {
+       "day": "Monday",
+       "ja": "月曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Monday?",
+       "reply": {
+        "en": "Sorry, I have to help my mother on Monday.",
+        "ja": "ごめん、月曜日はお母さんの手伝いがあるの。",
+        "free": false
+       },
+       "great": "Great! Let's practice soccer on Monday.",
+       "sorry": "Sorry, I'm busy on Monday."
+      },
+      {
+       "day": "Tuesday",
+       "ja": "火曜",
+       "you": {
+        "ja": "部活",
+        "en": "Sorry, I have club practice on Tuesday."
+       },
+       "common": false,
+       "ask": "Are you free on Tuesday?",
+       "reply": {
+        "en": "Yes, I'm free on Tuesday!",
+        "ja": "うん、火曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's practice soccer on Tuesday.",
+       "sorry": "Sorry, I have club practice on Tuesday."
+      },
+      {
+       "day": "Wednesday",
+       "ja": "水曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Wednesday?",
+       "reply": {
+        "en": "Sorry, I have a piano lesson on Wednesday.",
+        "ja": "ごめん、水曜日はピアノのレッスンがあるの。",
+        "free": false
+       },
+       "great": "Great! Let's practice soccer on Wednesday.",
+       "sorry": "Sorry, I'm busy on Wednesday."
+      },
+      {
+       "day": "Thursday",
+       "ja": "木曜",
+       "you": {
+        "ja": "歯医者",
+        "en": "Sorry, I have to go to the dentist on Thursday."
+       },
+       "common": false,
+       "ask": "Are you free on Thursday?",
+       "reply": {
+        "en": "Sorry, I'm going to my grandma's house on Thursday.",
+        "ja": "ごめん、木曜日はおばあちゃんの家があるの。",
+        "free": false
+       },
+       "great": "Great! Let's practice soccer on Thursday.",
+       "sorry": "Sorry, I have to go to the dentist on Thursday."
+      },
+      {
+       "day": "Friday",
+       "ja": "金曜",
+       "you": null,
+       "common": true,
+       "ask": "Are you free on Friday?",
+       "reply": {
+        "en": "Yes, I'm free on Friday!",
+        "ja": "うん、金曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's practice soccer on Friday.",
+       "sorry": "Sorry, I'm busy on Friday."
+      }
+     ],
+     "youFrom": "three",
+     "youFromJa": "3時",
+     "timeOpts": [
+      {
+       "en": "I'm free after three.",
+       "t": "three",
+       "ja": "3時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after four.",
+       "t": "four",
+       "ja": "4時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after five.",
+       "t": "five",
+       "ja": "5時からなら空いてる。"
+      }
+     ],
+     "agreed": "four",
+     "timeReply": {
+      "en": "Sorry, I'm busy until four. How about four?",
+      "ja": "ごめん、4時までは用事があるの。4時はどう？"
+     },
+     "agreeOk": "OK. Four is fine.",
+     "agreeNg": "No. Three, please.",
+     "final": "See you on Friday at four at the park.",
+     "finalJa": "金曜日の4時に、公園で会おうね。"
+    },
+    {
+     "days": [
+      {
+       "day": "Monday",
+       "ja": "月曜",
+       "you": {
+        "ja": "塾",
+        "en": "Sorry, I have cram school on Monday."
+       },
+       "common": false,
+       "ask": "Are you free on Monday?",
+       "reply": {
+        "en": "Yes, I'm free on Monday!",
+        "ja": "うん、月曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's practice soccer on Monday.",
+       "sorry": "Sorry, I have cram school on Monday."
+      },
+      {
+       "day": "Tuesday",
+       "ja": "火曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Tuesday?",
+       "reply": {
+        "en": "Sorry, I have to help my mother on Tuesday.",
+        "ja": "ごめん、火曜日はお母さんの手伝いがあるの。",
+        "free": false
+       },
+       "great": "Great! Let's practice soccer on Tuesday.",
+       "sorry": "Sorry, I'm busy on Tuesday."
+      },
+      {
+       "day": "Wednesday",
+       "ja": "水曜",
+       "you": null,
+       "common": true,
+       "ask": "Are you free on Wednesday?",
+       "reply": {
+        "en": "Yes, I'm free on Wednesday!",
+        "ja": "うん、水曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's practice soccer on Wednesday.",
+       "sorry": "Sorry, I'm busy on Wednesday."
+      },
+      {
+       "day": "Thursday",
+       "ja": "木曜",
+       "you": {
+        "ja": "歯医者",
+        "en": "Sorry, I have to go to the dentist on Thursday."
+       },
+       "common": false,
+       "ask": "Are you free on Thursday?",
+       "reply": {
+        "en": "Sorry, I'm going to my grandma's house on Thursday.",
+        "ja": "ごめん、木曜日はおばあちゃんの家があるの。",
+        "free": false
+       },
+       "great": "Great! Let's practice soccer on Thursday.",
+       "sorry": "Sorry, I have to go to the dentist on Thursday."
+      },
+      {
+       "day": "Friday",
+       "ja": "金曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Friday?",
+       "reply": {
+        "en": "Sorry, I have a piano lesson on Friday.",
+        "ja": "ごめん、金曜日はピアノのレッスンがあるの。",
+        "free": false
+       },
+       "great": "Great! Let's practice soccer on Friday.",
+       "sorry": "Sorry, I'm busy on Friday."
+      }
+     ],
+     "youFrom": "four",
+     "youFromJa": "4時",
+     "timeOpts": [
+      {
+       "en": "I'm free after three.",
+       "t": "three",
+       "ja": "3時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after four.",
+       "t": "four",
+       "ja": "4時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after five.",
+       "t": "five",
+       "ja": "5時からなら空いてる。"
+      }
+     ],
+     "agreed": "five",
+     "timeReply": {
+      "en": "Sorry, I'm busy until five. How about five?",
+      "ja": "ごめん、5時までは用事があるの。5時はどう？"
+     },
+     "agreeOk": "OK. Five is fine.",
+     "agreeNg": "No. Four, please.",
+     "final": "See you on Wednesday at five at the park.",
+     "finalJa": "水曜日の5時に、公園で会おうね。"
+    },
+    {
+     "days": [
+      {
+       "day": "Monday",
+       "ja": "月曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Monday?",
+       "reply": {
+        "en": "Sorry, I have a piano lesson on Monday.",
+        "ja": "ごめん、月曜日はピアノのレッスンがあるの。",
+        "free": false
+       },
+       "great": "Great! Let's practice soccer on Monday.",
+       "sorry": "Sorry, I'm busy on Monday."
+      },
+      {
+       "day": "Tuesday",
+       "ja": "火曜",
+       "you": {
+        "ja": "家族で出かける",
+        "en": "Sorry, I'm going out with my family on Tuesday."
+       },
+       "common": false,
+       "ask": "Are you free on Tuesday?",
+       "reply": {
+        "en": "Yes, I'm free on Tuesday!",
+        "ja": "うん、火曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's practice soccer on Tuesday.",
+       "sorry": "Sorry, I'm going out with my family on Tuesday."
+      },
+      {
+       "day": "Wednesday",
+       "ja": "水曜",
+       "you": {
+        "ja": "歯医者",
+        "en": "Sorry, I have to go to the dentist on Wednesday."
+       },
+       "common": false,
+       "ask": "Are you free on Wednesday?",
+       "reply": {
+        "en": "Sorry, I'm going to my grandma's house on Wednesday.",
+        "ja": "ごめん、水曜日はおばあちゃんの家があるの。",
+        "free": false
+       },
+       "great": "Great! Let's practice soccer on Wednesday.",
+       "sorry": "Sorry, I have to go to the dentist on Wednesday."
+      },
+      {
+       "day": "Thursday",
+       "ja": "木曜",
+       "you": null,
+       "common": true,
+       "ask": "Are you free on Thursday?",
+       "reply": {
+        "en": "Yes, I'm free on Thursday!",
+        "ja": "うん、木曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's practice soccer on Thursday.",
+       "sorry": "Sorry, I'm busy on Thursday."
+      },
+      {
+       "day": "Friday",
+       "ja": "金曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Friday?",
+       "reply": {
+        "en": "Sorry, I have a piano lesson on Friday.",
+        "ja": "ごめん、金曜日はピアノのレッスンがあるの。",
+        "free": false
+       },
+       "great": "Great! Let's practice soccer on Friday.",
+       "sorry": "Sorry, I'm busy on Friday."
+      }
+     ],
+     "youFrom": "three",
+     "youFromJa": "3時",
+     "timeOpts": [
+      {
+       "en": "I'm free after three.",
+       "t": "three",
+       "ja": "3時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after four.",
+       "t": "four",
+       "ja": "4時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after five.",
+       "t": "five",
+       "ja": "5時からなら空いてる。"
+      }
+     ],
+     "agreed": "three",
+     "timeReply": {
+      "en": "OK! Let's meet at three.",
+      "ja": "いいよ！3時に会おう。"
+     },
+     "final": "See you on Thursday at three at the park.",
+     "finalJa": "木曜日の3時に、公園で会おうね。"
+    }
+   ]
+  },
+  {
+   "id": "present",
+   "partner": "mio",
+   "title": "先生へのプレゼントを買いに行く日を決める",
+   "intro": "ブラウン先生の誕生日プレゼントを、ミオと買いに行きたい。",
+   "act": "買い物",
+   "place": "駅",
+   "open": {
+    "en": "Let's go shopping together! When are you free?",
+    "ja": "いっしょに買い物しよう！いつ空いてる？"
+   },
+   "timeQ": {
+    "en": "What time is good for you?",
+    "ja": "何時がいい？"
+   },
+   "meet": {
+    "en": "OK! Let's meet at the station.",
+    "ja": "わかった！駅で会おう。"
+   },
+   "okNo": {
+    "en": "OK. No problem.",
+    "ja": "そっか、だいじょうぶ。"
+   },
+   "thanks": {
+    "en": "See you then!",
+    "ja": "じゃあ、そのときにね！"
+   },
+   "variants": [
+    {
+     "days": [
+      {
+       "day": "Monday",
+       "ja": "月曜",
+       "you": {
+        "ja": "家族で出かける",
+        "en": "Sorry, I'm going out with my family on Monday."
+       },
+       "common": false,
+       "ask": "Are you free on Monday?",
+       "reply": {
+        "en": "Yes, I'm free on Monday!",
+        "ja": "うん、月曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's go shopping on Monday.",
+       "sorry": "Sorry, I'm going out with my family on Monday."
+      },
+      {
+       "day": "Tuesday",
+       "ja": "火曜",
+       "you": {
+        "ja": "塾",
+        "en": "Sorry, I have cram school on Tuesday."
+       },
+       "common": false,
+       "ask": "Are you free on Tuesday?",
+       "reply": {
+        "en": "Sorry, I have a piano lesson on Tuesday.",
+        "ja": "ごめん、火曜日はピアノのレッスンがあるの。",
+        "free": false
+       },
+       "great": "Great! Let's go shopping on Tuesday.",
+       "sorry": "Sorry, I have cram school on Tuesday."
+      },
+      {
+       "day": "Wednesday",
+       "ja": "水曜",
+       "you": null,
+       "common": true,
+       "ask": "Are you free on Wednesday?",
+       "reply": {
+        "en": "Yes, I'm free on Wednesday!",
+        "ja": "うん、水曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's go shopping on Wednesday.",
+       "sorry": "Sorry, I'm busy on Wednesday."
+      },
+      {
+       "day": "Thursday",
+       "ja": "木曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Thursday?",
+       "reply": {
+        "en": "Sorry, I have a swimming lesson on Thursday.",
+        "ja": "ごめん、木曜日は水泳教室があるの。",
+        "free": false
+       },
+       "great": "Great! Let's go shopping on Thursday.",
+       "sorry": "Sorry, I'm busy on Thursday."
+      },
+      {
+       "day": "Friday",
+       "ja": "金曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Friday?",
+       "reply": {
+        "en": "Sorry, I'm going to my grandma's house on Friday.",
+        "ja": "ごめん、金曜日はおばあちゃんの家があるの。",
+        "free": false
+       },
+       "great": "Great! Let's go shopping on Friday.",
+       "sorry": "Sorry, I'm busy on Friday."
+      }
+     ],
+     "youFrom": "four",
+     "youFromJa": "4時",
+     "timeOpts": [
+      {
+       "en": "I'm free after three.",
+       "t": "three",
+       "ja": "3時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after four.",
+       "t": "four",
+       "ja": "4時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after five.",
+       "t": "five",
+       "ja": "5時からなら空いてる。"
+      }
+     ],
+     "agreed": "four",
+     "timeReply": {
+      "en": "OK! Let's meet at four.",
+      "ja": "いいよ！4時に会おう。"
+     },
+     "final": "See you on Wednesday at four at the station.",
+     "finalJa": "水曜日の4時に、駅で会おうね。"
+    },
+    {
+     "days": [
+      {
+       "day": "Monday",
+       "ja": "月曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Monday?",
+       "reply": {
+        "en": "Sorry, I have a swimming lesson on Monday.",
+        "ja": "ごめん、月曜日は水泳教室があるの。",
+        "free": false
+       },
+       "great": "Great! Let's go shopping on Monday.",
+       "sorry": "Sorry, I'm busy on Monday."
+      },
+      {
+       "day": "Tuesday",
+       "ja": "火曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Tuesday?",
+       "reply": {
+        "en": "Sorry, I have to help my mother on Tuesday.",
+        "ja": "ごめん、火曜日はお母さんの手伝いがあるの。",
+        "free": false
+       },
+       "great": "Great! Let's go shopping on Tuesday.",
+       "sorry": "Sorry, I'm busy on Tuesday."
+      },
+      {
+       "day": "Wednesday",
+       "ja": "水曜",
+       "you": {
+        "ja": "部活",
+        "en": "Sorry, I have club practice on Wednesday."
+       },
+       "common": false,
+       "ask": "Are you free on Wednesday?",
+       "reply": {
+        "en": "Sorry, I'm going to my grandma's house on Wednesday.",
+        "ja": "ごめん、水曜日はおばあちゃんの家があるの。",
+        "free": false
+       },
+       "great": "Great! Let's go shopping on Wednesday.",
+       "sorry": "Sorry, I have club practice on Wednesday."
+      },
+      {
+       "day": "Thursday",
+       "ja": "木曜",
+       "you": {
+        "ja": "家族で出かける",
+        "en": "Sorry, I'm going out with my family on Thursday."
+       },
+       "common": false,
+       "ask": "Are you free on Thursday?",
+       "reply": {
+        "en": "Yes, I'm free on Thursday!",
+        "ja": "うん、木曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's go shopping on Thursday.",
+       "sorry": "Sorry, I'm going out with my family on Thursday."
+      },
+      {
+       "day": "Friday",
+       "ja": "金曜",
+       "you": null,
+       "common": true,
+       "ask": "Are you free on Friday?",
+       "reply": {
+        "en": "Yes, I'm free on Friday!",
+        "ja": "うん、金曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's go shopping on Friday.",
+       "sorry": "Sorry, I'm busy on Friday."
+      }
+     ],
+     "youFrom": "four",
+     "youFromJa": "4時",
+     "timeOpts": [
+      {
+       "en": "I'm free after three.",
+       "t": "three",
+       "ja": "3時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after four.",
+       "t": "four",
+       "ja": "4時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after five.",
+       "t": "five",
+       "ja": "5時からなら空いてる。"
+      }
+     ],
+     "agreed": "four",
+     "timeReply": {
+      "en": "OK! Let's meet at four.",
+      "ja": "いいよ！4時に会おう。"
+     },
+     "final": "See you on Friday at four at the station.",
+     "finalJa": "金曜日の4時に、駅で会おうね。"
+    },
+    {
+     "days": [
+      {
+       "day": "Monday",
+       "ja": "月曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Monday?",
+       "reply": {
+        "en": "Sorry, I have a piano lesson on Monday.",
+        "ja": "ごめん、月曜日はピアノのレッスンがあるの。",
+        "free": false
+       },
+       "great": "Great! Let's go shopping on Monday.",
+       "sorry": "Sorry, I'm busy on Monday."
+      },
+      {
+       "day": "Tuesday",
+       "ja": "火曜",
+       "you": {
+        "ja": "塾",
+        "en": "Sorry, I have cram school on Tuesday."
+       },
+       "common": false,
+       "ask": "Are you free on Tuesday?",
+       "reply": {
+        "en": "Sorry, I have a swimming lesson on Tuesday.",
+        "ja": "ごめん、火曜日は水泳教室があるの。",
+        "free": false
+       },
+       "great": "Great! Let's go shopping on Tuesday.",
+       "sorry": "Sorry, I have cram school on Tuesday."
+      },
+      {
+       "day": "Wednesday",
+       "ja": "水曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Wednesday?",
+       "reply": {
+        "en": "Sorry, I'm going to my grandma's house on Wednesday.",
+        "ja": "ごめん、水曜日はおばあちゃんの家があるの。",
+        "free": false
+       },
+       "great": "Great! Let's go shopping on Wednesday.",
+       "sorry": "Sorry, I'm busy on Wednesday."
+      },
+      {
+       "day": "Thursday",
+       "ja": "木曜",
+       "you": {
+        "ja": "歯医者",
+        "en": "Sorry, I have to go to the dentist on Thursday."
+       },
+       "common": false,
+       "ask": "Are you free on Thursday?",
+       "reply": {
+        "en": "Yes, I'm free on Thursday!",
+        "ja": "うん、木曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's go shopping on Thursday.",
+       "sorry": "Sorry, I have to go to the dentist on Thursday."
+      },
+      {
+       "day": "Friday",
+       "ja": "金曜",
+       "you": null,
+       "common": true,
+       "ask": "Are you free on Friday?",
+       "reply": {
+        "en": "Yes, I'm free on Friday!",
+        "ja": "うん、金曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's go shopping on Friday.",
+       "sorry": "Sorry, I'm busy on Friday."
+      }
+     ],
+     "youFrom": "three",
+     "youFromJa": "3時",
+     "timeOpts": [
+      {
+       "en": "I'm free after three.",
+       "t": "three",
+       "ja": "3時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after four.",
+       "t": "four",
+       "ja": "4時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after five.",
+       "t": "five",
+       "ja": "5時からなら空いてる。"
+      }
+     ],
+     "agreed": "three",
+     "timeReply": {
+      "en": "OK! Let's meet at three.",
+      "ja": "いいよ！3時に会おう。"
+     },
+     "final": "See you on Friday at three at the station.",
+     "finalJa": "金曜日の3時に、駅で会おうね。"
+    }
+   ]
+  },
+  {
+   "id": "movie",
+   "partner": "sora",
+   "title": "ソラと映画に行く日を決める",
+   "intro": "週末にソラと映画を見たい。金・土・日のどれかで。",
+   "act": "映画",
+   "place": "映画館の前",
+   "open": {
+    "en": "Let's see a movie together! When are you free?",
+    "ja": "いっしょに映画しよう！いつ空いてる？"
+   },
+   "timeQ": {
+    "en": "What time is good for you?",
+    "ja": "何時がいい？"
+   },
+   "meet": {
+    "en": "OK! Let's meet in front of the theater.",
+    "ja": "わかった！映画館の前で会おう。"
+   },
+   "okNo": {
+    "en": "OK. No problem.",
+    "ja": "そっか、だいじょうぶ。"
+   },
+   "thanks": {
+    "en": "See you then!",
+    "ja": "じゃあ、そのときにね！"
+   },
+   "variants": [
+    {
+     "days": [
+      {
+       "day": "Friday",
+       "ja": "金曜",
+       "you": null,
+       "common": true,
+       "ask": "Are you free on Friday?",
+       "reply": {
+        "en": "Yes, I'm free on Friday!",
+        "ja": "うん、金曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's see a movie on Friday.",
+       "sorry": "Sorry, I'm busy on Friday."
+      },
+      {
+       "day": "Saturday",
+       "ja": "土曜",
+       "you": {
+        "ja": "家族で出かける",
+        "en": "Sorry, I'm going out with my family on Saturday."
+       },
+       "common": false,
+       "ask": "Are you free on Saturday?",
+       "reply": {
+        "en": "Yes, I'm free on Saturday!",
+        "ja": "うん、土曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's see a movie on Saturday.",
+       "sorry": "Sorry, I'm going out with my family on Saturday."
+      },
+      {
+       "day": "Sunday",
+       "ja": "日曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Sunday?",
+       "reply": {
+        "en": "Sorry, I'm going to my grandma's house on Sunday.",
+        "ja": "ごめん、日曜日はおばあちゃんの家があるの。",
+        "free": false
+       },
+       "great": "Great! Let's see a movie on Sunday.",
+       "sorry": "Sorry, I'm busy on Sunday."
+      }
+     ],
+     "youFrom": "one",
+     "youFromJa": "1時",
+     "timeOpts": [
+      {
+       "en": "I'm free after ten.",
+       "t": "ten",
+       "ja": "10時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after one.",
+       "t": "one",
+       "ja": "1時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after four.",
+       "t": "four",
+       "ja": "4時からなら空いてる。"
+      }
+     ],
+     "agreed": "one",
+     "timeReply": {
+      "en": "OK! Let's meet at one.",
+      "ja": "いいよ！1時に会おう。"
+     },
+     "final": "See you on Friday at one in front of the theater.",
+     "finalJa": "金曜日の1時に、映画館の前で会おうね。"
+    },
+    {
+     "days": [
+      {
+       "day": "Friday",
+       "ja": "金曜",
+       "you": {
+        "ja": "部活",
+        "en": "Sorry, I have club practice on Friday."
+       },
+       "common": false,
+       "ask": "Are you free on Friday?",
+       "reply": {
+        "en": "Yes, I'm free on Friday!",
+        "ja": "うん、金曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's see a movie on Friday.",
+       "sorry": "Sorry, I have club practice on Friday."
+      },
+      {
+       "day": "Saturday",
+       "ja": "土曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Saturday?",
+       "reply": {
+        "en": "Sorry, I have a swimming lesson on Saturday.",
+        "ja": "ごめん、土曜日は水泳教室があるの。",
+        "free": false
+       },
+       "great": "Great! Let's see a movie on Saturday.",
+       "sorry": "Sorry, I'm busy on Saturday."
+      },
+      {
+       "day": "Sunday",
+       "ja": "日曜",
+       "you": null,
+       "common": true,
+       "ask": "Are you free on Sunday?",
+       "reply": {
+        "en": "Yes, I'm free on Sunday!",
+        "ja": "うん、日曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's see a movie on Sunday.",
+       "sorry": "Sorry, I'm busy on Sunday."
+      }
+     ],
+     "youFrom": "ten",
+     "youFromJa": "10時",
+     "timeOpts": [
+      {
+       "en": "I'm free after ten.",
+       "t": "ten",
+       "ja": "10時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after one.",
+       "t": "one",
+       "ja": "1時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after four.",
+       "t": "four",
+       "ja": "4時からなら空いてる。"
+      }
+     ],
+     "agreed": "ten",
+     "timeReply": {
+      "en": "OK! Let's meet at ten.",
+      "ja": "いいよ！10時に会おう。"
+     },
+     "final": "See you on Sunday at ten in front of the theater.",
+     "finalJa": "日曜日の10時に、映画館の前で会おうね。"
+    },
+    {
+     "days": [
+      {
+       "day": "Friday",
+       "ja": "金曜",
+       "you": null,
+       "common": false,
+       "ask": "Are you free on Friday?",
+       "reply": {
+        "en": "Sorry, I have to help my mother on Friday.",
+        "ja": "ごめん、金曜日はお母さんの手伝いがあるの。",
+        "free": false
+       },
+       "great": "Great! Let's see a movie on Friday.",
+       "sorry": "Sorry, I'm busy on Friday."
+      },
+      {
+       "day": "Saturday",
+       "ja": "土曜",
+       "you": {
+        "ja": "部活",
+        "en": "Sorry, I have club practice on Saturday."
+       },
+       "common": false,
+       "ask": "Are you free on Saturday?",
+       "reply": {
+        "en": "Yes, I'm free on Saturday!",
+        "ja": "うん、土曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's see a movie on Saturday.",
+       "sorry": "Sorry, I have club practice on Saturday."
+      },
+      {
+       "day": "Sunday",
+       "ja": "日曜",
+       "you": null,
+       "common": true,
+       "ask": "Are you free on Sunday?",
+       "reply": {
+        "en": "Yes, I'm free on Sunday!",
+        "ja": "うん、日曜日は空いてるよ！",
+        "free": true
+       },
+       "great": "Great! Let's see a movie on Sunday.",
+       "sorry": "Sorry, I'm busy on Sunday."
+      }
+     ],
+     "youFrom": "ten",
+     "youFromJa": "10時",
+     "timeOpts": [
+      {
+       "en": "I'm free after ten.",
+       "t": "ten",
+       "ja": "10時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after one.",
+       "t": "one",
+       "ja": "1時からなら空いてる。"
+      },
+      {
+       "en": "I'm free after four.",
+       "t": "four",
+       "ja": "4時からなら空いてる。"
+      }
+     ],
+     "agreed": "one",
+     "timeReply": {
+      "en": "Sorry, I'm busy until one. How about one?",
+      "ja": "ごめん、1時までは用事があるの。1時はどう？"
+     },
+     "agreeOk": "OK. One is fine.",
+     "agreeNg": "No. Ten, please.",
+     "final": "See you on Sunday at one in front of the theater.",
+     "finalJa": "日曜日の1時に、映画館の前で会おうね。"
+    }
+   ]
+  }
+ ]
+}

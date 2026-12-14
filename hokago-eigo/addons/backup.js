@@ -3,7 +3,7 @@
 // 復元したあとは、本体の画面を開き直す（再読み込み）と反映される。
 export const KEY = 'hokagoEigo.state', SNAP = 'hokagoEigo.snapshot';
 // 追加モジュールの記録も一緒に保存・復元する（無ければ飛ばす）
-export const EXTRA = ['hokagoEigo.afterClass'];
+export const EXTRA = ['hokagoEigo.afterClass', 'hokagoEigo.planTalk'];
 const readExtra = () => { const o = {}; for (const k of EXTRA) { try { const v = localStorage.getItem(k); if (v != null) o[k] = JSON.parse(v); } catch (e) {} } return o; };
 const REQ = ['settings', 'episodes', 'items', 'flags', 'aff'];
 export function read() { try { const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }

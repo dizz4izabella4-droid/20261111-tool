@@ -305,3 +305,6 @@ body.noctrl .mio { bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
 #dev-toggle { position: fixed; right: 4px; bottom: calc(4px + env(safe-area-inset-bottom, 0px)); z-index: 40; width: 28px; height: 28px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--sub); font-size: 13px; line-height: 1; opacity: .55; cursor: pointer; display: grid; place-items: center; }
 #dev-toggle:hover, #dev-toggle:focus-visible { opacity: 1; }
 #dev-toggle.on { opacity: 1; width: auto; min-width: 28px; padding: 0 7px; border-radius: 99px; background: var(--acc); color: var(--accink); border-color: var(--acc); font-size: 11px; font-weight: 700; letter-spacing: .5px; }
+
+/* 聞き取りのつまずきの原因（openHelp） */
+.box.focus, .chunks.focus { outline: 3px solid #2563c9; outline-offset: 2px; }

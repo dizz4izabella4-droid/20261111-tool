@@ -92,6 +92,15 @@ export function markHint(episode, lineId) {
   save();
 }
 
+// 聞き取りのつまずきの原因（word＝知らない単語、sound＝聞き取れない、meaning＝文の意味がつながらない）
+export function markCause(episode, lineId, cause) {
+  const e = ep(episode.id);
+  e.causes = e.causes || {};
+  e.causes[cause] = (e.causes[cause] || 0) + 1;
+  logEv('cause', { ep: episode.id, line: lineId, cause });
+  save();
+}
+
 export function startSession(episode) { ep(episode.id).sessionHints = []; }
 
 // 会話を最後まで聞いた（聞き流しでも参加でも）

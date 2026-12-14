@@ -121,3 +121,14 @@
 - 「今日の復習」は期限の来た問題を最大10問、単元名を出さずに混ぜる。「到達表」は単元ごとに まだ／練習中／定着中／身についた（`wk` が8割以上）。
 - 正しい英文は 🔊 で聞ける（`voice-clips.js`）。台詞は `tools/collect_addon_voices.py` が集めるので、Mac で build_voices を回せば前もって作った声になる。
 - 問題の英文は人の確認前。読み上げの音声はない。
+
+## 予定を決めよう `addons/plan-talk.html`（2026-12-15）
+- 相手（ミオ・ソラ）だけが知っている予定を英語で聞き出し、カレンダーと照らして曜日・時刻を決め、確認の一文を並べ替えで送る。5場面×3通り（毎回どれかが出る）。「Could you say that again?」で相手がゆっくり言い直す。字幕を出さない設定あり。
+- 教材は `tools/build_plan_talk.py` が `content/plan-talk.json` を作る（台詞は全部ここで書き出す）。保存 `hokagoEigo.planTalk`（保護者ページの保存・復元に含む）。
+- 確認：`node hokago-eigo/tests/stage2.cjs`
+
+## 会話の「？わからない」につまずきの原因（2026-12-15）
+- 「知らない単語」「聞き取れない」「意味がつながらない」を選ぶと、合う助け（ことば／ゆっくり＋区切り／意味）に案内し、`hokagoEigo.state` の `episodes[id].causes` に数える。「字幕を隠して、もう一度聞く」でその一文だけ英文を伏せて再生（`EV.noSubLine`）。
+
+## 単語クエストの向き（2026-12-15）
+- 「意味 → 英語（思い出す）」を選べる（`vocabQuest.dir`）。正解は `hokagoEigo.vocabQuest.v1` の `recalled` に入れ、「覚えた単語」とは別に数える。

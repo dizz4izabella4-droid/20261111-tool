@@ -175,6 +175,7 @@ function renderHome() {
       <h2 id="addon-title">追加レッスン</h2>
       <div class="row">
         <a class="btn s" href="addons/after-class.html">授業のあとに（単元の復習）</a>
+        <a class="btn s" href="addons/plan-talk.html">予定を決めよう（ミオ・ソラと会話）</a>
         <a class="btn s" href="addons/vocab-quest.html">単語クエスト</a>
         <a class="btn s" href="addons/vocab-listen.html">単語 聞き流し</a>
         <a class="btn s" href="addons/sentence-builder.html">語順パズル道場</a>
@@ -313,7 +314,7 @@ function renderLines() {
     const ch = D.catalog.characters[l.speaker];
     // 参加モードでは、あなたの番より後の台詞は選ぶまで伏せておく
     if (EV.mode === 'talk' && i > EV.k && !EV.choiceDone) return `<div class="line ${speakerSide(ep, l.speaker)} pending" id="line-${l.id}" data-i="${i}"><div class="who">${esc(ch?.name || l.speaker)}</div><div class="hidden-en">• • •</div></div>`;
-    const hideEn = subs === 'none' && !EV.revealed.has(l.id);
+    const hideEn = (subs === 'none' || EV.noSubLine === l.id) && !EV.revealed.has(l.id);
     const showJa = subs === 'enja' || EV.showJa.has(l.id);
     return `<div class="line ${speakerSide(ep, l.speaker)} ${i === EV.pos && EV.phase !== 'idle' ? 'cur' : ''}" id="line-${l.id}" data-i="${i}">
       <button class="who who-btn" data-act="char" data-char="${l.speaker}" title="${esc(ch?.name || l.speaker)}のプロフィール"><span class="dot" style="background:${esc(ch?.color || 'var(--known)')}"></span>${esc(ch?.name || l.speaker)} <span class="en">${esc(ch?.en || '')}</span></button>
@@ -382,6 +383,7 @@ function onBlocked(kind, i) { EV.pos = i; EV.phase = 'idle'; showBanner(kind); r
 // 再生の開始（タップの中で呼ぶ）
 function playFrom(i, opts = {}) {
   clearBanner();
+  if (EV.noSubLine) { EV.noSubLine = null; renderLines(); }
   { const af = $('#after'); if (af) af.innerHTML = ''; } // 会話の終わりの案内は、聞き終えたときに出し直す
   player.unlock();
   if (EV.ep.audio?.src && player.mode === 'tts' && S.get().settings.voice !== 'tts' && !EV.fellBack) {
@@ -547,14 +549,19 @@ function openHelp(i) {
   const html = `
     <div class="sheet-head"><h3>この一文の助け</h3><button class="x" data-act="close-sheet" aria-label="閉じる">×</button></div>
     <div class="sub">${esc(D.catalog.characters[l.speaker]?.name)}の台詞</div>
-    <div class="chunks" lang="en">${(h.chunks || [l.en]).map((c, k) => `${k ? '<span class="slash">/</span>' : ''}<button data-act="say" data-text="${esc(c)}" data-sp="${l.speaker}" aria-label="${esc(c)} を聞く">${esc(c)}</button>`).join('')}</div>
+    <div class="box cause"><h4>どこでつまずいた？（えらぶと、合う助けに進みます）</h4><div class="row">
+      <button class="btn s sm" data-act="cause" data-c="word" data-i="${i}">知らない単語がある</button>
+      <button class="btn s sm" data-act="cause" data-c="sound" data-i="${i}">知っている語なのに聞き取れない</button>
+      <button class="btn s sm" data-act="cause" data-c="meaning" data-i="${i}">単語はわかるが意味がつながらない</button>
+    </div><div id="cause-tip" class="sub" aria-live="polite"></div></div>
+    <div class="chunks" id="hb-chunks" lang="en">${(h.chunks || [l.en]).map((c, k) => `${k ? '<span class="slash">/</span>' : ''}<button data-act="say" data-text="${esc(c)}" data-sp="${l.speaker}" aria-label="${esc(c)} を聞く">${esc(c)}</button>`).join('')}</div>
     <div class="row">
       <button class="btn sm" data-act="line-slow" data-i="${i}">🐢 ゆっくり一文</button>
       <button class="btn s sm" data-act="line-play" data-i="${i}">▶ ふつうの速さ</button>
     </div>
-    <div class="box"><h4>意味</h4>${esc(l.ja)}</div>
+    <div class="box" id="hb-meaning"><h4>意味</h4>${esc(l.ja)}</div>
     ${h.note ? `<div class="box">${esc(h.note)}</div>` : ''}
-    ${h.words?.length ? `<div class="box"><h4>ことば</h4>${h.words.map(w => `<button class="btn s sm" data-act="say" data-text="${esc(w.en)}" data-sp="${l.speaker}" style="margin:2px">🔊 <span class="en">${esc(w.en)}</span></button> ${esc(w.ja)}`).join('<br>')}</div>` : ''}
+    ${h.words?.length ? `<div class="box" id="hb-words"><h4>ことば</h4>${h.words.map(w => `<button class="btn s sm" data-act="say" data-text="${esc(w.en)}" data-sp="${l.speaker}" style="margin:2px">🔊 <span class="en">${esc(w.en)}</span></button> ${esc(w.ja)}`).join('<br>')}</div>` : ''}
     ${h.refer ? `<div class="box"><h4>「${esc(h.refer.word)}」が指すもの</h4>
       <div class="en" lang="en" style="font-size:18px">${markedEn(l, h.refer.word)}</div>
       ${refLine ? `<div style="margin-top:6px">← 前の台詞：<span class="en" lang="en" style="font-weight:600">${markedEn(refLine, h.refer.phrase.split('（')[0])}</span></div>` : ''}
@@ -564,6 +571,7 @@ function openHelp(i) {
     ${h.omake ? `<div class="box"><h4>オマケ</h4><button class="btn s sm" data-act="omake" data-key="${h.omake}" data-i="${i}">文の形を見る（読まなくても会話はわかります）</button></div>` : ''}
     <div class="sheet-foot">
       ${inChoice ? `<button class="btn s" data-act="close-sheet">選択にもどる</button><button class="btn p" data-act="close-sheet">閉じる</button>` : `
+      <button class="btn s" data-act="help-nosub" data-i="${i}" style="grid-column:1 / -1">🙈 字幕を隠して、もう一度聞く</button>
       <button class="btn s" data-act="help-resume" data-i="${Math.max(0, i - 1)}">⏮ 前の台詞から聞き直す</button>
       <button class="btn p" data-act="help-resume" data-i="${i}">▶ この台詞から続ける</button>`}
     </div>`;
@@ -866,6 +874,23 @@ const ACTIONS = {
   'line-slow': d => { const i = +d.i; player.unlock(); EV.pos = i; player.play(i, i, { single: true, rate: 0.7 }); },
   'help-resume': d => { closeSheet(false); if (EV.phase === 'end') EV.phase = 'idle'; playFrom(+d.i); },
   help: d => openHelp(+d.i),
+  cause: d => {
+    const i = +d.i, l = EV.ep.lines[i];
+    S.markCause(EV.ep, l.id, d.c);
+    document.querySelectorAll('.sheet .focus').forEach(x => x.classList.remove('focus'));
+    const tips = {
+      word: ['hb-words', '知らない単語の意味を確かめよう。🔊で音も一緒に。わかったら下の「字幕を隠して、もう一度聞く」へ。'],
+      sound: ['hb-chunks', 'ゆっくり流します。区切りを一つずつ押して、音と文字を合わせよう。わかったら「字幕を隠して、もう一度聞く」へ。'],
+      meaning: ['hb-meaning', '日本語の意味と、区切りごとの意味を見比べよう。「だれが・何を」の順に読むとつながります。']
+    };
+    const [id, tip] = tips[d.c];
+    const box = document.getElementById(id) || document.getElementById('hb-meaning');
+    box.classList.add('focus'); box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (d.c === 'meaning') document.getElementById('hb-chunks')?.classList.add('focus');
+    document.getElementById('cause-tip').textContent = tip;
+    if (d.c === 'sound') { player.unlock(); player.play(i, i, { single: true, rate: 0.7 }); }
+  },
+  'help-nosub': d => { closeSheet(false); const i = +d.i; EV.noSubLine = EV.ep.lines[i].id; EV.revealed.delete(EV.noSubLine); renderLines(); player.unlock(); EV.phase = 'playing'; EV.pos = i; setCur(i); player.play(i, i, { single: true }); renderCtrl(); toast('字幕なしで聞こう。わかったら「• • • •」を押して確かめよう'); },
   ja: d => { EV.showJa.has(d.line) ? EV.showJa.delete(d.line) : EV.showJa.add(d.line); renderLines(); if (EV.phase === 'playing') setCur(EV.pos, false); },
   reveal: d => { EV.revealed.add(d.line); renderLines(); },
   resume: () => playFrom(EV.pos),

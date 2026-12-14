@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>放課後えいご｜予定を決めよう</title>
+<style>
+  :root { --bg:#f3f7ff; --card:#fff; --ink:#242636; --muted:#5c6078; --accent:#2563c9; --ok:#13803a; --oks:#e8f9ee; --ng:#c02222; --ngs:#feecec; --hint:#9a6700; --hints:#fff6dd; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  .wrap { max-width:760px; margin:0 auto; padding:16px 14px 48px; }
+  h1 { font-size:1.3rem; margin:8px 0; } h2 { font-size:1.05rem; margin:14px 0 8px; }
+  a { color:var(--accent); }
+  .sub { color:var(--muted); font-size:.88rem; }
+  .card { background:var(--card); border-radius:16px; padding:14px; box-shadow:0 6px 18px rgba(36,38,54,.08); margin:10px 0; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  button { font:inherit; font-weight:700; border:2px solid #d5e1f8; background:#fff; color:var(--ink); border-radius:12px; padding:10px 14px; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  button.main, button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .list button, .opts button { display:block; width:100%; text-align:left; margin:6px 0; }
+  .rec { display:block; font-weight:400; font-size:.8rem; color:var(--muted); }
+  .cal { display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:6px; }
+  .cal div { border:2px solid #d5e1f8; border-radius:10px; padding:6px 8px; font-size:.85rem; background:#fff; }
+  .cal .busy { background:#f1f1f5; color:#666; } .cal .got { border-color:var(--ok); background:var(--oks); }
+  .log { display:flex; flex-direction:column; gap:8px; }
+  .b { max-width:86%; padding:8px 12px; border-radius:14px; background:#fff; border:2px solid #e1e7f5; }
+  .b.me { align-self:flex-end; background:#e8f1ff; border-color:#c7dafa; }
+  .b .who { font-size:.75rem; color:var(--muted); }
+  .b .en { font-weight:700; overflow-wrap:anywhere; }
+  .b .ja { font-size:.85rem; color:var(--muted); }
+  .b button { padding:2px 8px; font-size:.8rem; margin-left:4px; }
+  .fb { padding:10px 12px; border-radius:12px; margin:8px 0; } .fb.ng { background:var(--ngs); border:2px solid var(--ng); } .fb.hint { background:var(--hints); border:2px solid var(--hint); } .fb.ok { background:var(--oks); border:2px solid var(--ok); }
+  .slots { min-height:52px; border:2px dashed #b9c9ea; border-radius:12px; padding:8px; margin:8px 0; }
+  .slots .fixed { border-color:var(--hint); background:var(--hints); }
+  img.face { width:56px; height:56px; border-radius:14px; object-fit:cover; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="../index.html">← 今日の会話へもどる</a>
+  <h1>予定を決めよう</h1>
+  <p class="sub">相手の予定は、英語で聞かないとわかりません。あなたのカレンダーを見ながら、二人とも空いている日と時間を決めて、最後に確認のメッセージを送ろう。聞き取れなかったら「Could you say that again?」で聞き返せます。</p>
+  <main id="view" aria-live="polite">読み込み中…</main>
+</div>
+<script src="voice-clips.js"></script>
+<script>
+"use strict";
+const KEY = 'hokagoEigo.planTalk';
+const view = document.getElementById('view');
+const NAME = { mio: 'ミオ', sora: 'ソラ' };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let D, rec = { v: 1, subs: true, scenes: {} }, R = null;
+try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && o.v === 1 && o.scenes) rec = Object.assign(rec, o); } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {} }
+function speak(sp, text, rate, done) { if (window.HokagoVoice) HokagoVoice.seq([{ speaker: sp, text }], rate || 0.92, done); else if (done) done(); }
+
+function home() {
+  R = null; if (window.HokagoVoice) HokagoVoice.stop();
+  let h = `<div class="row"><span class="sub">相手の英語の字幕</span><button data-subs="1" aria-pressed="${rec.subs}">出す</button><button data-subs="0" aria-pressed="${!rec.subs}">出さない（聞くだけ）</button></div><h2>場面をえらぶ</h2><div class="list">`;
+  h += D.scenes.map((s, i) => {
+    const r = rec.scenes[s.id];
+    const st = r ? `クリア ${r.n}回・いちばん少ないまちがい ${r.best}回・聞き返し ${r.rep || 0}回${r.noSub ? '・🎧字幕なしでクリア' : ''}` : 'まだ';
+    return `<button data-sc="${i}">${esc(NAME[s.partner])}：${esc(s.title)}<span class="rec">${st}</span></button>`;
+  }).join('') + '</div><p class="sub">同じ場面でも、相手とあなたの予定は毎回変わります。</p>';
+  view.innerHTML = h;
+}
+
+function start(i) {
+  const s = D.scenes[i], v = s.variants[Math.random() * s.variants.length | 0];
+  R = { s, si: i, v, log: [], step: 'open', asked: new Set(), day: null, miss: 0, rep: 0, last: null, fb: '', subsAtStart: rec.subs, fixed: 0 };
+  partner(s.open); go('askDay');
+}
+function partner(line) { R.log.push({ me: false, en: line.en, ja: line.ja, show: rec.subs, showJa: false }); R.last = line; speakLater(s => speak(R.s.partner, line.en)); }
+function me(en) { R.log.push({ me: true, en }); speakLater(() => speak('you', en)); }
+// 自分の台詞→相手の台詞の順に続けて鳴らす
+let queue = [], qt = null;
+function speakLater(f) { queue.push(f); clearTimeout(qt); qt = setTimeout(flush, 30); }
+function flush() {
+  const items = queue.splice(0); if (!window.HokagoVoice) return;
+  const seq = [];
+  for (const e of R ? R.log.slice(-items.length) : []) seq.push({ speaker: e.me ? 'you' : R.s.partner, text: e.en });
+  HokagoVoice.seq(seq, 0.92);
+}
+function go(step) { R.step = step; draw(); }
+
+function calHTML() {
+  const v = R.v;
+  const memo = d => R.asked.has(d.day) ? `<br><small>${esc(NAME[R.s.partner])}：${d.reply.free ? '空いている' : '用事あり'}</small>` : '';
+  return `<div class="card"><b>あなたのカレンダー</b><div class="cal">${v.days.map(d => d.you
+    ? `<div class="busy">${esc(d.ja)}<br>${esc(d.you.ja)}${memo(d)}</div>`
+    : `<div class="${R.agreedDay === d ? 'got' : ''}">${esc(d.ja)}<br>${esc(v.youFromJa)}から空き${memo(d)}</div>`).join('')}</div></div>`;
+}
+function logHTML() {
+  return `<div class="log">${R.log.map((e, k) => e.me
+    ? `<div class="b me"><div class="who">あなた</div><div class="en">${esc(e.en)}</div></div>`
+    : `<div class="b"><div class="who">${esc(NAME[R.s.partner])}</div><div class="en">${e.show ? esc(e.en) : '<span class="sub">（字幕なし）</span>'}<button data-say="${k}" aria-label="もう一度聞く">🔊</button>${e.show ? '' : `<button data-show="${k}">字幕</button>`}<button data-ja="${k}">訳</button></div>${e.showJa ? `<div class="ja">${esc(e.ja)}</div>` : ''}</div>`).join('')}</div>`;
+}
+function opts(list) { return `<div class="opts">${list.map((o, k) => `<button data-o="${k}" ${o.off ? 'disabled' : ''}>${esc(o.en)}</button>`).join('')}</div>`; }
+function draw() {
+  const { s, v } = R;
+  let h = `<p class="sub">${esc(s.intro)}</p>` + calHTML() + `<div class="card">${logHTML()}</div><div id="fb">${R.fb}</div>`;
+  R.opts = [];
+  if (R.step === 'askDay') R.opts = v.days.map(d => ({ en: d.ask, d, off: R.asked.has(d.day) }));
+  else if (R.step === 'decideDay') R.opts = shuffle([{ en: R.day.great, k: 'great' }, { en: R.day.sorry, k: 'sorry' }]);
+  else if (R.step === 'time') R.opts = v.timeOpts.map(t => ({ en: t.en, t: t.t }));
+  else if (R.step === 'agree') R.opts = shuffle([{ en: v.agreeOk, k: 'ok' }, { en: v.agreeNg, k: 'ng' }]);
+  if (R.step === 'final') {
+    h += `<div class="card"><b>確認のメッセージを送ろう</b><p>${esc(v.finalJa)}</p><div class="slots row">${R.picked.map((x, k) => `<button data-back="${k}" class="${k < R.fixed ? 'fixed' : ''}" ${k < R.fixed ? 'disabled' : ''}>${esc(x.w)}</button>`).join('')}</div>
+      <div class="row">${R.bank.map((x, k) => `<button data-word="${k}">${esc(x.w)}</button>`).join('')}</div><p><button class="main" data-send ${R.bank.length ? 'disabled' : ''}>送る</button></p></div>`;
+  } else if (R.step === 'done') {
+    h += `<div class="card fb ok" id="done"><b>予定が決まりました！</b><br>まちがい ${R.miss}回・聞き返し ${R.rep}回${R.subsAtStart ? '' : '・字幕なしでクリア'}</div><div class="row"><button class="main" data-sc="${R.si}">ちがう予定でもう一度</button><button data-home>場面をえらぶ</button></div>`;
+  } else {
+    h += `<div class="card"><b>あなたの番</b>${opts(R.opts)}</div>`;
+  }
+  if (R.step !== 'done') h += `<div class="row"><button data-repeat ${R.last ? '' : 'disabled'}>🔁 ${esc(D.repeat)}</button><button data-home>やめる</button></div>`;
+  view.innerHTML = h;
+  const lg = view.querySelector('.log'); if (lg && lg.lastElementChild) lg.lastElementChild.scrollIntoView({ block: 'nearest' });
+}
+function wrong(msg) { R.miss++; R.fb = `<div class="fb ng">${msg}</div>`; draw(); }
+
+function choose(o) {
+  const { s, v } = R; R.fb = '';
+  if (R.step === 'askDay') {
+    me(o.en); R.asked.add(o.d.day); R.day = o.d; partner(o.d.reply);
+    return go(o.d.reply.free ? 'decideDay' : 'askDay');
+  }
+  if (R.step === 'decideDay') {
+    const busy = !!R.day.you;
+    if ((o.k === 'great') === busy) return wrong(busy ? `カレンダーを見て！${esc(R.day.ja)}日は「${esc(R.day.you.ja)}」です。` : `カレンダーでは、${esc(R.day.ja)}日のあなたは空いています。`);
+    me(o.en);
+    if (o.k === 'sorry') { partner(s.okNo); R.day = null; return go('askDay'); }
+    R.agreedDay = R.day; partner(s.timeQ); return go('time');
+  }
+  if (R.step === 'time') {
+    if (o.t !== v.youFrom) return wrong(`カレンダーでは、${esc(v.youFromJa)}から空いています。`);
+    me(o.en); partner(v.timeReply);
+    if (v.agreeOk) return go('agree');
+    partner(s.meet); return startFinal();
+  }
+  if (R.step === 'agree') {
+    if (o.k !== 'ok') return wrong(`あなたは${esc(v.youFromJa)}からずっと空いているので、相手の言う時間でも行けます。`);
+    me(o.en); partner(s.meet); return startFinal();
+  }
+}
+function startFinal() {
+  const words = R.v.final.split(' ');
+  R.words = words; R.picked = []; R.fixed = 0;
+  R.bank = shuffle(words.map((w, n) => ({ w, n })));
+  if (R.bank.map(x => x.w).join(' ') === R.v.final) R.bank.reverse();
+  go('final');
+}
+function send() {
+  const ans = R.picked.map(x => x.w).join(' ');
+  if (ans !== R.v.final) {
+    R.miss++;
+    const first = R.picked.concat(R.bank).find(x => x.n === 0);
+    R.picked = [first]; R.bank = shuffle(R.picked.concat(R.bank).filter(x => x !== first)); R.fixed = 1;
+    R.fb = `<div class="fb hint"><b>ヒント</b>　「See you ＋ on 曜日 ＋ at 時刻 ＋ 場所」の順。最初の語を置きました。</div>`;
+    return draw();
+  }
+  R.fb = ''; me(R.v.final); partner(R.s.thanks);
+  const old = rec.scenes[R.s.id] || { n: 0, best: 99, rep: 0 };
+  rec.scenes[R.s.id] = { n: old.n + 1, best: Math.min(old.best, R.miss), rep: (old.rep || 0) + R.rep, noSub: old.noSub || !R.subsAtStart };
+  save(); go('done');
+}
+
+view.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  const d = b.dataset;
+  if (d.subs) { rec.subs = d.subs === '1'; save(); home(); }
+  else if (d.sc !== undefined) start(+d.sc);
+  else if ('home' in d) home();
+  else if (d.o !== undefined) choose(R.opts[+d.o]);
+  else if ('repeat' in d) {   // 聞き返し：相手がゆっくり言い直す
+    R.rep++; R.log.push({ me: true, en: D.repeat });
+    R.log.push({ me: false, en: R.last.en, ja: R.last.ja, show: rec.subs, showJa: false });
+    if (window.HokagoVoice) HokagoVoice.seq([{ speaker: 'you', text: D.repeat }, { speaker: R.s.partner, text: R.last.en }], 0.75);
+    draw();
+  }
+  else if (d.say !== undefined) { const x = R.log[+d.say]; speak(x.me ? 'you' : R.s.partner, x.en); }
+  else if (d.show !== undefined) { R.log[+d.show].show = true; draw(); }
+  else if (d.ja !== undefined) { const x = R.log[+d.ja]; x.showJa = !x.showJa; draw(); }
+  else if (d.word !== undefined) { R.picked.push(...R.bank.splice(+d.word, 1)); draw(); }
+  else if (d.back !== undefined) { R.bank.push(...R.picked.splice(+d.back, 1)); draw(); }
+  else if ('send' in d) send();
+});
+fetch('../content/plan-talk.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { D = d; home(); })
+  .catch(() => { view.textContent = '教材を読み込めませんでした。通信を確かめて、もう一度開いてください。'; });
+</script>
+</body>
+</html>

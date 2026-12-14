@@ -45,3 +45,20 @@ export function text(r) {
     ...r.episodes.map(x => `・${x.title}：聞いた${x.listens}回、ヒント${x.hints}台詞、参加${x.joined ? 'した' : 'まだ'}`), '', '【表現】',
     ...r.items.map(x => x.notYet ? `・${x.label}：まだ出会っていません` : `・${x.label}：聞いた${x.heard}・ヒント${x.hinted}・別場面で分かった${x.ctxOk}・次の出番 ${x.next || '—'}`)].join('\n');
 }
+
+// 授業のあとに（hokagoEigo.afterClass）の到達表と、回ごとの初回／1週間後の点
+export async function afterClass(base = '../') {
+  let R; try { R = JSON.parse(localStorage.getItem('hokagoEigo.afterClass')); } catch (x) {}
+  if (!R || !R.records) return '';
+  const r = await fetch(base + 'content/after-class.json'); if (!r.ok) return '';
+  const D = await r.json(), qs = R.qs || {};
+  const st = u => { const rs = u.questions.map(q => qs[q.id]).filter(Boolean); if (!rs.length) return 'none'; const wk = rs.filter(x => x.wk).length; return wk >= Math.ceil(u.questions.length * 0.8) ? 'done' : wk ? 'grow' : 'try'; };
+  const L = { none: 'まだ', try: '練習中', grow: '定着中', done: '身についた' };
+  let h = '<h3>授業のあと（単元の復習）</h3><p class="note">「身についた」は、1週間以上あけても自力で正解できた問題が単元の8割をこえたもの。</p><table><tr><th>学年</th><th>身についた</th><th>定着中</th><th>練習中</th><th>まだ</th></tr>';
+  for (const g of [1, 2, 3]) { const c = { none: 0, try: 0, grow: 0, done: 0 }; D.units.filter(u => u.grade === g).forEach(u => c[st(u)]++); h += `<tr><td>中${g}</td><td>${c.done}</td><td>${c.grow}</td><td>${c.try}</td><td>${c.none}</td></tr>`; }
+  h += '</table><table><tr><th>回</th><th>初回</th><th>1週間後</th><th>練習回数</th></tr>';
+  const K = { regular: '通常', summer: '夏期講習' };
+  for (const s of D.sessions) { const x = R.records[`${s.grade}-${s.kind}-${s.no}`]; if (!x) continue;
+    h += `<tr><td>${e(`中${s.grade} ${K[s.kind]}第${s.no}回 ${s.title}`)}</td><td>${x.first ? x.first.s + '/' + x.first.t : '—'}</td><td>${x.week ? x.week.s + '/' + x.week.t : '—'}</td><td>${x.tries}</td></tr>`; }
+  return h + '</table><p class="note">単元別：' + D.units.filter(u => st(u) !== 'none').map(u => e(`中${u.grade} ${u.title}（${L[st(u)]}）`)).join('、') + '</p>';
+}

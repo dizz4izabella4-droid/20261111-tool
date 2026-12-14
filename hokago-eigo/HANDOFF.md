@@ -116,5 +116,8 @@
 - 回の一覧は `tools/after_class_src/course.csv`（利用者側で公式サイトの表示から抽出・確認した公開表）。授業画面（POS）で題名が違う回は `pos_titles.csv` で上書きする（中1の第27・29〜31回）。問題は同じ場所の `base.json`・`g1〜g3.txt`、回と単元の対応は `tools/build_after_class.py` の `MAP`。
 - 直したら `python3 hokago-eigo/tools/build_after_class.py` → `python3 hokago-eigo/tools/check_after_class.py` → `node hokago-eigo/tests/after.cjs`。`content/after-class.json` は手で直さない。
 - 未対応：中3の作文・英検対策・読解とリスニングの回。
-- 保存キー `hokagoEigo.afterClass`（回ごと）。本体の記録とは別で、`addons/parent.html` の保存・復元には含まれない。
+- 保存キー `hokagoEigo.afterClass`：`records`（回ごと。`first`＝初回、`week`＝初回から7日以上あとの最初の点）、`qs`（問題ごと。`st` 段階・`due` 次の出番・`lastOk`・`wk`＝1週間以上あけて自力で正解）。`dayOffset` はテスト用。保護者ページの保存・復元（`backup.js` の `EXTRA`）と学習のようす（`report.js` の `afterClass`）に含まれる。
+- 復習の間隔は 1・3・7・14・30日（`INTERVALS`）。1回目でまちがえると答えは出さず、解説の正解語を伏せたヒント（語順は最初の語を置く）を出す。ヒント後の正解は点数・段階に入れず翌日に戻す。最後にまちがえた問題だけ見直しの周（点数外）。
+- 「今日の復習」は期限の来た問題を最大10問、単元名を出さずに混ぜる。「到達表」は単元ごとに まだ／練習中／定着中／身についた（`wk` が8割以上）。
+- 正しい英文は 🔊 で聞ける（`voice-clips.js`）。台詞は `tools/collect_addon_voices.py` が集めるので、Mac で build_voices を回せば前もって作った声になる。
 - 問題の英文は人の確認前。読み上げの音声はない。

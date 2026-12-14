@@ -95,6 +95,21 @@ def extract_lines():
         for k, u in sd.get('ui', {}).items():
             add('mio', u['en'], f'scene-drill:ui:{k}')
 
+    # 授業のあとに（content/after-class.json は tools/build_after_class.py が作る）。正しい英文をミオ、返事の問題は相手＝ミオ・答え＝you
+    ac_path = os.path.join(ROOT, 'content', 'after-class.json')
+    if os.path.isfile(ac_path):
+        for u in json.load(open(ac_path, encoding='utf-8'))['units']:
+            for q in u['questions']:
+                if q['t'] == 'order':
+                    add('mio', ' '.join(q['words']), 'after-class')
+                elif q['t'] == 'blank':
+                    add('mio', q['en'].replace('___', q['choices'][0]), 'after-class')
+                else:
+                    add('mio', q['en'], 'after-class:prompt')
+                    add('you', q['choices'][0], 'after-class:reply')
+                for p in q.get('voice', []):   # 読解・聞き取りの本文など（[話者, 英文]）
+                    add(p[0], p[1], 'after-class:passage')
+
     return items
 
 

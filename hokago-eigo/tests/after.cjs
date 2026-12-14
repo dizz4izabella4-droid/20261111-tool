@@ -11,24 +11,30 @@ const BASE = `http://localhost:${PORT}/hokago-eigo/`;
 let pass = 0, fail = 0;
 const ok = (c, n) => { if (c) { pass++; console.log('PASS', n); } else { fail++; console.log('FAIL', n); } };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const rx = w => new RegExp('^' + w.replace(/[.?*+^$()|[\]\\]/g, '\\$&') + '$');
+async function answer(pg, q, wrong) {
+  if (q.t === 'order') {
+    const fixed = await pg.locator('.slots .fixed').count();
+    const words = wrong ? q.words.slice().reverse() : q.words.slice(fixed);
+    for (const w of words) await pg.locator('[data-word]').filter({ hasText: rx(w) }).first().click();
+    await pg.click('[data-check]');
+  } else {
+    const all = await pg.locator('[data-choice]').allTextContents();
+    await pg.locator('[data-choice]').nth(all.indexOf(q.choices[wrong ? 1 : 0])).click();
+  }
+}
+// wrongFirst: 最初の問題で1回まちがえ、ヒントを見てから正解する。見直しの周も最後まで解く
 async function solve(pg, wrongFirst) {
   for (let i = 0; ; i++) {
     const q = Q[await pg.getAttribute('.card[data-q]', 'data-q')];
-    const wrong = wrongFirst && i === 0;
-    if (q.t === 'order') {
-      const words = wrong ? q.words.slice().reverse() : q.words;
-      for (const w of words) await pg.locator('[data-word]').filter({ hasText: new RegExp('^' + w.replace(/[.?*+^$()|[\]\\]/g, '\\$&') + '$') }).first().click();
-      await pg.click('[data-check]');
-    } else {
-      const want = q.choices[wrong ? 1 : 0];
-      const all = await pg.locator('[data-choice]').allTextContents();
-      await pg.locator('[data-choice]').nth(all.indexOf(want)).click();
-    }
+    if (wrongFirst && i === 0) { await answer(pg, q, true); await pg.waitForSelector('.fb.hint'); }
+    await answer(pg, q, false);
     const last = (await pg.textContent('[data-next]')) === '結果を見る';
     await pg.click('[data-next]');
     if (last) return pg.textContent('#result h2');
   }
 }
+const setDay = (pg, n) => pg.evaluate(n => { const r = JSON.parse(localStorage.getItem('hokagoEigo.afterClass')); r.dayOffset = n; localStorage.setItem('hokagoEigo.afterClass', JSON.stringify(r)); }, n);
 (async () => {
   const srv = spawn('python3', ['-m', 'http.server', String(PORT)], { cwd: ROOT, stdio: 'ignore' });
   await sleep(800);
@@ -64,7 +70,8 @@ async function solve(pg, wrongFirst) {
       }
       await pg.click('[data-grade="1"]'); await pg.click('[data-month="4"]');
       await pg.click(`[data-s="${sess(1, 'regular', 1)}"]`);
-      ok(/問中 \d+問 正解/.test(await solve(pg, true)), `${name}: まちがえても結果が出る`);
+      const r1 = await solve(pg, true);
+      ok(/^(\d+)問中 (\d+)問 正解$/.test(r1) && +r1.match(/中 (\d+)/)[1] === +r1.match(/^(\d+)/)[1] - 1, `${name}: ヒントで正解は点数に入らない ${r1}`);
       ok(await pg.locator('#result li').count() === 1, `${name}: 見直す文が出る`);
       await pg.reload(); await pg.waitForSelector('[data-s]');
       ok(/練習 2回/.test(await pg.textContent(`[data-s="${sess(1, 'regular', 1)}"]`)), `${name}: 再読込後も記録が残る`);
@@ -90,6 +97,44 @@ async function solve(pg, wrongFirst) {
       ok(['1-regular-1', '1-regular-27', '1-regular-29', '1-regular-30', '1-regular-31'].every(k => keys.includes(k)), `${name}: 再読込後も回ごとの記録が残る`);
       await pg.click('text=今日の会話へもどる'); await pg.waitForSelector('#addon-title');
       ok(errs.length === 0, `${name}: 本体に戻れる・エラーなし ${errs.join('|')}`);
+      await ctx.close();
+    }
+    // 間隔をあけた復習・1週間後の点・到達表・保護者ページ
+    {
+      const ctx = await b.newContext({ viewport: { width: 390, height: 800 } });
+      const pg = await ctx.newPage();
+      const errs = []; pg.on('pageerror', e => errs.push(String(e)));
+      await pg.goto(BASE + 'addons/after-class.html'); await pg.waitForSelector('#today');
+      ok(!(await pg.isVisible('[data-review]')), '復習：最初は今日の復習がない');
+      await pg.click('[data-month="4"]'); await pg.click(`[data-s="${sess(1, 'regular', 2)}"]`);
+      await solve(pg, false); await pg.click('#result [data-quit]');
+      ok(/明日/.test(await pg.textContent('#today')), '復習：次は明日と出る');
+      await setDay(pg, 1); await pg.reload(); await pg.waitForSelector('#today');
+      ok(await pg.isVisible('[data-review]'), '復習：翌日に今日の復習が出る');
+      ok(/復習日/.test(await pg.textContent(`[data-s="${sess(1, 'regular', 2)}"]`)), '復習：回に復習日の印');
+      await pg.click('[data-review]');
+      ok(/^今日の復習/.test(await pg.textContent('#view .sub')) && !/自分のこと|相手のこと/.test(await pg.textContent('#view .sub')), '復習：単元名を出さない');
+      ok(/問中 \d+問 正解/.test(await solve(pg, false)), '復習：解ける'); await pg.click('#result [data-quit]');
+      ok(/3日後/.test(await pg.textContent('#today')), '復習：正解すると次は3日後');
+      await setDay(pg, 8); await pg.reload(); await pg.waitForSelector('#today');
+      ok(/1週間後の確かめができます/.test(await pg.textContent(`[data-s="${sess(1, 'regular', 2)}"]`)), '1週間後：確かめの案内');
+      await pg.click(`[data-s="${sess(1, 'regular', 2)}"]`); await solve(pg, false); await pg.click('#result [data-quit]');
+      ok(/初回 4\/4・1週間後 4\/4/.test(await pg.textContent(`[data-s="${sess(1, 'regular', 2)}"]`)), '1週間後：初回と分けて記録');
+      await pg.click('[data-tab="map"]');
+      ok(/身についた/.test(await pg.textContent('[data-u="you"]')), '到達表：1週間あけて正解した単元が「身についた」');
+      ok(/中1　身についた 1／/.test(await pg.textContent('h3')), '到達表：学年ごとの数');
+      await pg.click('[data-u="be12"]'); ok((await pg.getAttribute('.card[data-q]', 'data-q')).startsWith('be12-'), '到達表：単元から練習できる');
+      await pg.click('[data-quit]');
+      // まちがえると翌日に戻る
+      await pg.click('[data-u="heshe"]'); await solve(pg, true);
+      ok(await pg.evaluate(() => Object.entries(JSON.parse(localStorage.getItem('hokagoEigo.afterClass')).qs).some(([k, v]) => k.startsWith('heshe') && v.n === 1 && v.ok === 0)), 'ヒントで正解した問題は正解扱いにしない');
+      // 保護者ページ（本体の記録があるときに表示）
+      await pg.evaluate(() => localStorage.setItem('hokagoEigo.state', JSON.stringify({ v: 1, settings: {}, episodes: {}, items: {}, flags: {}, aff: { points: 0 }, log: [] })));
+      await pg.goto(BASE + 'addons/parent.html'); await pg.click('#rep'); await pg.waitForSelector('#out table');
+      const out = await pg.textContent('#out');
+      ok(/授業のあと/.test(out) && /4\/4/.test(out), '保護者ページに授業のあとの記録');
+      ok(await pg.evaluate(async () => { const B = await import('./backup.js'); return !!JSON.parse(B.exportText()).extra['hokagoEigo.afterClass']; }), '保存ファイルに授業のあとの記録が入る');
+      ok(errs.length === 0, '復習まわり：エラーなし ' + errs.join('|'));
       await ctx.close();
     }
     // 全単元の全問が画面で解けること

@@ -18,7 +18,7 @@ $('#file').onchange = async ev => { const f = ev.target.files[0]; if (!f) return
   const r = B.importText(await f.text()); msg(r.ok ? '復元しました。放課後えいごを開き直してください' : '復元できません：' + r.why, r.ok); ev.target.value = ''; };
 $('#undo').onclick = () => msg(B.undoImport() ? '元に戻しました' : '戻せる記録がありません', B.hasSnapshot());
 $('#rep').onclick = async () => { const S = B.read(); if (!S) return msg('記録がまだありません', false);
-  try { const r = R.build(S, await R.load('../')); $('#out').innerHTML = R.html(r); TXT = R.text(r); msg(''); }
+  try { const r = R.build(S, await R.load('../')); $('#out').innerHTML = R.html(r) + await R.afterClass('../'); TXT = R.text(r); msg(''); }
   catch (e) { msg('教材を読めません。リポジトリ直下で python3 -m http.server 8000 を動かし、/hokago-eigo/addons/parent.html を開いてください', false); } };
 $('#pr').onclick = () => window.print();
 $('#cp').onclick = async () => { if (!TXT) return msg('先に「学習のようすを見る」を押してください', false); try { await navigator.clipboard.writeText(TXT); msg('コピーしました'); } catch (e) { msg('コピーできませんでした', false); } };

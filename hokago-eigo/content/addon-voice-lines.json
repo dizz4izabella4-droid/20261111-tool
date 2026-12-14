@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 6768,
+  "count": 7421,
   "lines": [
     {
       "speaker": "mio",
@@ -33841,6 +33841,3271 @@
       "speaker": "mio",
       "text": "Thank you for helping me with Japanese!",
       "source": "scene-drill:ui:jpend"
+    },
+    {
+      "speaker": "mio",
+      "text": "I am a junior high school student.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She is my friend.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "We are in the music room.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Is this your guitar?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I am not hungry now.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Are you a student here?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, I am.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "I play the guitar after school.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Mio likes music.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Do you eat breakfast?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He does not play tennis.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "What do you do on Sundays?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Do you have a pet?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, I do. I have a cat.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sora can play the drums.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I can't swim fast.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Can I play with you?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Can I open the window?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Sure. Go ahead.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Can you close the door?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "OK. No problem.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "I want to visit that museum.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "It is important to read the map.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I want to play on stage.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He went to the library to study English.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I want something to drink.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Why are you going to the library?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "To borrow some books.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "I like autumn better than summer.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is the brightest flashlight here.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "My brother is taller than me.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This book is more interesting than that one.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Mio runs as fast as Sora.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Which do you like better, rock or pop?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "I like rock better.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "It was made by my brother.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "English is spoken in many countries.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This room is cleaned every day.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "When was this picture taken?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Was this school built last year?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "No, it wasn't. It was built ten years ago.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "The girl playing the guitar is Mio.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is a picture taken by my brother.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Do you know the boy running over there?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is a car made in Japan.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Don't wake the sleeping baby.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I checked the languages spoken in Canada.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Do you know the girl who plays the guitar?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I have an uncle who lives in Tokyo.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is a song which makes me happy.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He has a friend who can sing well.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is the book that I bought yesterday.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Who is the boy?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "He is the student who sits next to me.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "If I had time, I could help you.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "If I were you, I would ask the teacher.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "If I were a bird, I could fly to you.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I wish I could play the piano.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I wish I were taller.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "What would you do if you had a million yen?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "I would travel around the world.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "I am Ken.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I like dogs.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I am from Kyoto.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I play tennis.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "You are kind.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "You sing well.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "You are a good player.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "You speak English.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Are you a student?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Do you play soccer?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I am not a teacher.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Are you from Osaka?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "No, I'm not.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "I don't eat natto.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Do you like music?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I do not have a bike.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Do you play the piano?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "No, I don't.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "I have three pens.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "They have two boxes.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I have a book.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "How many cats do you have?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Can I use this pen?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Can I borrow your eraser?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "mio",
+      "text": "Can you open the window?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is my bag.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "That is a school.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is my mother.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "That is an old temple.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Is that your bike?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is not my cap.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Is this a dictionary?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, it is.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "She is from Canada.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He is my brother.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She is a nurse.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Is he busy?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Who is that man?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "What is your favorite food?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Who is this girl?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "She is my sister.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "What is in this box?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "What do you do after school?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "What do you eat for breakfast?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "What do you want?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "What do you study on Mondays?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "I study math.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Be quiet.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Please open your book.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Wash your hands.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Write your name here.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's eat lunch together.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Don't run here.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's play tennis.",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, let's.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Don't be late for class.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Good morning. How are you?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "I'm fine, thank you.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Thank you very much.",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "You're welcome.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Nice to meet you.",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Nice to meet you, too.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "See you tomorrow.",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "mio",
+      "text": "He plays the piano.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "My sister goes to school at eight.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Ken has two brothers.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She studies English hard.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He doesn't eat fish.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She doesn't watch TV.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "My father does not drive a car.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This shop doesn't sell bread.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Does she have a dog?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Where does he live?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Does your brother play baseball?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, he does.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Does Tom speak Japanese?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "What time is it?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "It's seven thirty.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "What time do you get up?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "It's ten fifteen.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "What time is it now?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I get up at seven.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I play soccer on Sunday.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "My birthday is in May.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I study in the morning.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is a new computer.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "That flower is beautiful.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He has a big dog.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "How is the soup?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "It's hot.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "She sings well.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He runs fast.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Please speak slowly.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "We practice very hard.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I always get up at six.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He is sometimes late.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I never drink milk.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She often goes to the library.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I know him.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "They help us.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is her room.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Come with me.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Whose bag is this?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "It's mine.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Is this umbrella yours?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Whose pen is this?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "It's Ken's.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Where are my glasses?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Where do you play tennis?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Where is your mother?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "She is in the kitchen.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Where is he from?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The cat is in the box.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The book is on the desk.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The ball is under the chair.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He is standing by the window.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "When is your birthday?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "When do you study?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "When do you practice the piano?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "After dinner.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "When is the summer festival?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "How is the weather?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "It's rainy.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "How do you come to school?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "How are you today?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Great, thanks.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "How do you say \"sakura\" in English?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I go to school by bus.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I eat with chopsticks.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I write letters in English.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He goes to work by train.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "How old are you?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "I'm thirteen.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "How much is this shirt?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "How much is it?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "It's 500 yen.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "How old is your brother?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Which is your bike?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Which do you want, tea or coffee?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Which color do you like, red or blue?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "I like blue.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Which book is yours?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I played tennis yesterday.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He studied last night.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The bus stopped at the station.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "We visited Kyoto last week.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I went to the park yesterday.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She saw a rainbow.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I ate bread for breakfast.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "My father bought me a bag.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I was busy yesterday.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "They were in the library.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The movie was interesting.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "We were in the same class.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Were you at home yesterday?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The book wasn't expensive.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Was it sunny yesterday?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "No, it wasn't.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Where were you then?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I want to be a doctor.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He likes to sing.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "My dream is to travel around the world.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She began to play the piano.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I enjoy listening to music.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He finished doing his homework.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Swimming is fun.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "My hobby is taking pictures.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I am reading a book now.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "They are dancing.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She is cooking dinner.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The dog is running.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "What are you doing?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Is he sleeping?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Are you watching TV?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "mio",
+      "text": "I am not studying now.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I was watching TV then.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The children were swimming.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He was writing a letter.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "It was snowing.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "What were you doing then?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Was she cooking?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Were you sleeping at ten?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, I was.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "We were not talking.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I will help him tomorrow.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He will come tomorrow.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "What will you study next year?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I won't go.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "It will be sunny tomorrow.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I will be fourteen next month.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Will he be at home this afternoon?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She will be fine soon.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I am going to see a movie.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She is going to visit her grandmother.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "What are you going to do?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "They are going to play tennis.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "How beautiful!",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "How cute this dog is!",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "How fast he runs!",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "How kind you are!",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "What a big house!",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "What a nice day!",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "What an interesting story!",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "What tall boys!",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "What day is it today?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "It's Monday.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "What's the date today?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "It's June 10th.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "It's April first.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The day after Wednesday is Thursday.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "My name is Yuki.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I'm from Osaka.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I'm on the basketball team.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "My favorite subject is music.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "What do you like to do?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "I like drawing pictures.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Where is the bookstore?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Go straight. It's on your left.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Go straight down this street.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Turn right at the second corner.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The shop is next to the bank.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "You will see it on your right.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Thank you for your help.",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "mio",
+      "text": "May I help you?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Can I have a hamburger, please?",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "I'd like an orange juice, please.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "A small French fries, please.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Anything else?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "No, that's all.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "I went to the aquarium to see fish.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He went to the library to borrow books.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Why did you get up early?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "To practice tennis.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "I am studying to be a nurse.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I'm glad to see you.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She was sad to hear the news.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I am happy to see you again.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He was surprised to see the picture.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I want a book to read.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I have a lot of homework to do today.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Give me something to eat.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "It is time to go to bed.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "It is fun to learn English.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "It is hard for me to get up early.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "It is easy to swim.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "It is important to make friends.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I know how to swim.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Please tell me how to use this machine.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He learned how to cook curry.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Do you know how to play this game?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes. I'll show you.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "I don't know what to say.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Tell me where to get on the bus.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I asked him when to start.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I can't decide what to wear.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "There is a book on the desk.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "There are three children in the park.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Is there a library in this town?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "There are no balls in the box.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I think that he is kind.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I think that she will come.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I don't think this book is interesting.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "What do you think about this song?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "I think it's great.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "I'm sure that you will win.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I'm glad that you are here.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I'm sorry that I am late.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He is sure that he is right.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I have a dog and a cat.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He got up and washed his face.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I like singing and dancing.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She is kind and smart.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I was tired, but I studied.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This car is old but runs well.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I like meat, but I don't like fish.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Can you come to my house?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "I'd like to, but I can't.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "When I got home, my mother was cooking.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "When I was a child, I couldn't swim.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Please call me when you are free.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "We'll start when he comes.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "If it rains tomorrow, I'll stay home.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "If you are free, please help me.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Go to bed if you are tired.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "If you hurry, you can catch the bus.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I stayed home because it was rainy.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I'm sleepy because I stayed up late.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Why do you like summer?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Because I can swim.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "He was absent because he was sick.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Brush your teeth before you go to bed.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I watched TV after I finished my homework.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Wash your hands before you eat.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "It began to rain after he left.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "May I come in?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "May I have your name?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "May I use your phone?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "mio",
+      "text": "You may go home now.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "We must follow the school rules.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He has to get up early.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "You must do your homework today.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I have to take care of my brother.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "You must not swim here.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "You don't have to get up early on Sunday.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He doesn't have to wear a uniform.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "You must not use phones in class.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "You look tired. You should rest.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "You should see a doctor.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "You shouldn't stay up so late.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I have a test tomorrow.",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "You should go to bed early.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Shall I carry your bag?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, please. Thank you.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Shall we dance?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "mio",
+      "text": "Shall I open the window?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Shall we meet at the station?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Would you close the door?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Would you say that again?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Would you help me?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Sure. I'd be glad to.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Would you wait a minute?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Dear Emily,",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "You got a mail from a friend. What do you write first?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Thank you for your e-mail.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "I am looking forward to your reply.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "See you soon, Ken",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "What time does the festival start?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "At ten.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "How much are the books?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "They are 100 yen each.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Do I have to pay for the concert?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "No. It's free.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Admission is free.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I went to the sea with my family last week.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "We had a great time.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "You should go there.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is a picture I took there.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "A cup of coffee, please.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I drank two glasses of water.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Give me a piece of paper.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I bought a pair of shoes.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I ate an apple.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He ran for an hour.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Close the window, please.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She plays the piano.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I lost my pen. I need to buy one.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This cap is small. Do you have a big one?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Which bag would you like?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "The red one, please.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "I want a new one.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Would you like another cup of tea?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "One is red, and the other is blue.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Where are the other people?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Please show me another one.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Why are you so happy?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Because I passed the test.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Why were you late?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Why did he go there?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Why don't you come with us?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "How far is it to the station?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "How often do you play tennis?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Twice a week.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "How tall are you?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Birds fly in the sky.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She walked to the station.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The baby smiled.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He looks tired.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She became a teacher.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The soup smells good.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The sky got dark.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I drink milk every morning.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "We played soccer in the park.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She discussed our town.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I showed him a picture.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "My mother made me lunch.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He gave me a book.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Please tell me the way.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "We call him Ken.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The news made her happy.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I named my dog Pochi.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This song makes me cheerful.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I gave a book to him.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "My father bought a bag for me.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She showed the picture to me.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "My mother made a cake for me.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He has many books.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "There isn't much water.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "How much money do you need?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "How many students are there?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "There are a few eggs.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Add a little sugar.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He has few friends.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "We have little time.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I'll go, too.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I don't like it, either.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He drives carefully.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I really thank you.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I visited it during the summer vacation.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I studied for three hours.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I'll wait here until five.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Hand it in by Friday.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's meet in front of the station.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "There is a cat behind the tree.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "My house is next to the bank.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The post office is between the bookstore and the park.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "It's a nice day, isn't it?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "You can't swim, can you?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Don't you like dogs?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, I do.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "He lives here, doesn't he?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I am older than you.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Today is hotter than yesterday.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This river is longer than that one.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He gets up earlier than I do.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He is the tallest in his class.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She is the fastest of the three.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Mt. Fuji is the highest mountain in Japan.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Today is the coldest day of the year.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This flower is more beautiful than that one.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is the most interesting book.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Math is more difficult than English.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She is the most popular singer.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He cooks better than me.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I like spring the best.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This idea is better than that one.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "What subject do you like the best?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I am as tall as my brother.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Today is not as cold as yesterday.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This dog is as big as that one.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Please come as soon as possible.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Which is larger, the moon or the earth?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Which do you like better, meat or fish?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Which is faster, a car or a bike?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "A car is.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Which season do you like the best?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This room is used every day.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The song is loved by many people.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This temple is visited by many people.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "These cars are made in Japan.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Is this language spoken in Australia?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Was this window broken by Ken?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Is this room cleaned every day?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "mio",
+      "text": "Where was it made?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This letter was written by my grandfather.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This picture was painted by a famous artist.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The cake was made by her.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He is liked by everyone.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This house was built fifty years ago.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Many stars were seen.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The key was found in the park.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This book was written last year.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Stars can be seen at night.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This work must be done today.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "A new school will be built next year.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This room must not be used.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I am interested in history.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The mountain is covered with snow.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The singer is known to everyone.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I was surprised at the news.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I have lived here for three years.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He has been busy since this morning.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "How long have you known him?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She has worked here for a long time.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Have you ever climbed Mt. Fuji?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I have never made sushi.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He has been to Okinawa twice.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Have you ever seen a koala?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "No, I haven't.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "I have just finished my homework.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Have you had lunch yet?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The train hasn't arrived yet.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He has already left home.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I have been studying for two hours.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "It has been raining since this morning.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He has been playing the game.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "How long have you been waiting?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Look at the sleeping cat.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The girl dancing over there is my sister.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The man standing by the window is a teacher.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I know the boy running in the park.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is a letter written in English.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He bought a used car.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is a chair made by my father.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Be careful of the broken window.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He told me that he was busy.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She told me that she couldn't come.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This result shows us that exercise is important.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "My mother said that it would rain.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I want you to help me.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "My mother wants me to clean my room.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The teacher told us to be quiet.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He asked me to wait.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let me introduce myself.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "My father let me use the car.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let him go.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Please let me know.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He helped me do my homework.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I helped my mother cook.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This book helps you understand English.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's help her carry this box.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I have a friend who is a doctor.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The boy who can swim well is Tom.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is the woman who helped me.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The boy who plays the piano is his brother.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is the bus which goes to the station.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He has a dog which has long ears.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I want a room which has an ocean view.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is a book which is popular.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He is the only student that solved the problem.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is the movie that made me cry.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "We found a shop that sells good bread.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I want to see a car that flies.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is the book which I read yesterday.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is the watch which my grandmother gave me.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The pictures which he took are beautiful.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The shoes which I want are expensive.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is the only song that I know.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The man that I met was kind.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The cake that she made was delicious.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Is there anything that I can do?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is the song I like.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The movie I saw yesterday was fun.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He is a person I respect.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "「彼が使うコンピューター」はどれ？",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "the computer he uses",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "I know who he is.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Do you know where she lives?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Please tell me what this is.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Can you tell me where the station is?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I don't know what time he came.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I don't know why he was crying.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Guess how heavy this box is.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Do you know what she likes?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Call me when you get to the station.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Let's get on the bus.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I have a cold.",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "I hope you get well soon.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "I take care of my dog.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He took part in the contest.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Please take off your shoes.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Could you take a picture of us?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Sure. Say cheese!",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "This tea is too hot to drink.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He was so tired that he couldn't walk.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I was too sleepy to study.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This book is so easy that I can read it.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He speaks not only English but also French.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She is not only kind but also smart.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I can not only sing but also dance.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This restaurant is not only cheap but also good.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He is old enough to travel alone.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She is strong enough to carry the box.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "It is warm enough to swim today.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I have enough money to buy it.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This box is twice as big as that one.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This bridge is three times as long as that one.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He has three times as many books as I do.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I finished it in half the time.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Hurry up, and you'll be in time.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Hurry up, or you'll be late.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Push this button, and the door will open.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Wear a coat, or you will catch a cold.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He is taller than any other student.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Mt. Fuji is higher than any other mountain in Japan.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She is faster than any other girl in her class.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This book is more interesting than any other book.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The movie made me cry.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "My mother made me clean my room.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "His joke made everyone laugh.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He made his brother wait.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I had my hair cut.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I got him to help me.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I had my brother fix my bike.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I had this picture taken.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I saw him cross the street.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I heard her singing.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I saw a bird flying.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I heard someone call my name.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I felt the house shake.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I noticed someone looking at me.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I found the book easy.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I found the box empty.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He said that he was tired.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "She said that she liked tennis.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Ken said to me, \"I will call you.\"",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Ken told me that he would call me.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Mom said to me, \"Study hard.\"",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Mom told me to study hard.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "He said to me, \"Are you free?\"",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "He asked me if I was free.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "She asked me where I lived.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He asked me to open the window.",
+      "source": "after-class"
     }
   ]
 }

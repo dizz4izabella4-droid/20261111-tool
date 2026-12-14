@@ -1,0 +1,79 @@
+"""「授業のあとに」の対応表（sansu/after-class-data.js）を、資料CSVから作り直す。
+
+使い方（リポジトリ直下で）:  python3 sansu/data/build_after_data.py
+- 元データ: sansu/data/toshin-catalog.csv（Dots作成・東進の公開年間表＋POS照合。並びが授業順）
+- 回のID: 中学は 学年・区分・回番号（例 chu1-regular-29 / chu1-summer-4）、小6は 学年・月・月内の回（例 sho6-m4-1）
+- 問題を割り当てる回は GEN に書いた回だけ。ほかの回は「問題準備中」として一覧に出す
+- 一度使った ID は変えない（学習記録のキーになる）。古い ID は LEGACY で新しい ID に移し替える
+"""
+import csv, json, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(HERE, "toshin-catalog.csv")
+OUT = os.path.join(HERE, "..", "after-class-data.js")
+
+GRADE = {"小6": ("sho6", "toshin-sho6-sansu"), "中1": ("chu1", "toshin-chu1-math"), "中2": ("chu2", "toshin-chu2-math"), "中3": ("chu3", "toshin-chu3-math")}
+
+# 回ID → after-class-gen.js の出題。単元に正確に合うものだけ（2026-12-14 時点）
+GEN = {
+    "chu1-regular-22": "kihon",     # 方程式の解き方
+    "chu1-regular-23": "shobun",    # 小数・分数をふくむ方程式
+    "chu1-regular-24": "daikin",    # 代金に関する問題
+    "chu1-regular-25": "kabusoku",  # 過不足に関する問題
+    "chu1-regular-26": "nenrei",    # 年齢に関する問題
+    "chu1-regular-27": "hayasa",    # 速さに関する問題
+    "chu1-regular-28": "hirei",     # 比と比例式
+    "chu1-summer-1": "seifu",       # 正負の数の四則計算（POS）
+    "chu1-summer-2": "moji",        # 文字式（POS）
+    "chu1-summer-3": "kihon",       # 一次方程式の解法（POS）
+    "chu1-summer-4": "kakko",       # かっこ・小数をふくむ一次方程式（POS。公開表とは単元差）
+    "chu1-summer-5": "bunsu",       # 分数をふくむ一次方程式（POS。公開表とは単元差）
+    "chu1-regular-29": "iroiro",    # 一次方程式といろいろな問題
+    "chu1-regular-30": "matome",    # 一次方程式のまとめ
+    "chu1-regular-31": "tomonau",   # ともなって変わる量
+}
+
+# 2026-12-14 に公開した最初の6講の記録キー → 新しいキー
+LEGACY = {
+    "toshin-chu1-math#2026-08-kaki02": "toshin-chu1-math#chu1-summer-2",
+    "toshin-chu1-math#2026-08-kaki04": "toshin-chu1-math#chu1-summer-4",
+    "toshin-chu1-math#2026-08-kaki05": "toshin-chu1-math#chu1-summer-5",
+    "toshin-chu1-math#2026-08-dai29": "toshin-chu1-math#chu1-regular-29",
+    "toshin-chu1-math#2026-08-dai30": "toshin-chu1-math#chu1-regular-30",
+    "toshin-chu1-math#2026-08-dai31": "toshin-chu1-math#chu1-regular-31",
+}
+
+rows = list(csv.DictReader(open(SRC, encoding="utf-8")))
+courses, seen = {}, set()
+for r in rows:
+    g = r["学年"]
+    if g not in GRADE: sys.exit("知らない学年: " + g)
+    code, cid = GRADE[g]
+    m, kubun, no = int(r["月"]), r["区分"], int(r["回番号"])
+    if code == "sho6":
+        lid = f"sho6-m{m}-{no}"
+        label = f"夏期講習{'①②③④⑤⑥⑦⑧'[no - 1]}" if kubun == "summer" else f"{m}月 第{no}回"
+    else:
+        lid = f"{code}-{kubun}-{no}"
+        label = f"夏期{no}回" if kubun == "summer" else f"第{no}回"
+    if lid in seen: sys.exit("IDの重複: " + lid)
+    seen.add(lid)
+    pub, pos = r["公開表の単元"].strip(), r["POSの単元"].strip()
+    les = {"id": lid, "month": f"{m}月", "kubun": kubun, "no": no, "label": label,
+           "title": pos or pub, "status": r["照合状態"]}
+    if pos and pos != pub: les["pubTitle"] = pub
+    if lid in GEN: les["gen"] = GEN[lid]; les["count"] = 10
+    c = courses.setdefault(cid, {"id": cid, "course": f"{g} {r['教科']}", "grade": g, "subject": r["教科"], "url": r["出典"], "lessons": []})
+    c["lessons"].append(les)
+
+for k in GEN:
+    if k not in seen: sys.exit("GEN の回が資料にない: " + k)
+data = {"updated": "2026-12-14", "source": "Dots作成の資料（東進の公開年間表 4月〜翌3月、中1数学7・8月はPOSと照合）。動画内の説明順・確認テストは未照合",
+        "legacy": LEGACY, "courses": list(courses.values())}
+head = """// さんすう：「授業のあとに」の対応表（自動生成：sansu/data/build_after_data.py。直接書きかえない）
+// 元データ: sansu/data/toshin-catalog.csv。公開表と実際の授業表示がちがうときは実際の表示（POS）を優先。
+// 出題（gen）は after-class-gen.js の「単元に合わせた自作問題」。授業動画の説明順・確認テストとは照合していない。
+// アプリには東進のログイン・動画・成績・生徒情報を持たせない。
+"""
+open(OUT, "w", encoding="utf-8").write(head + "window.AFTER_CLASS = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n")
+print({c["grade"]: len(c["lessons"]) for c in courses.values()}, "問題あり", sum(1 for c in courses.values() for l in c["lessons"] if "gen" in l))

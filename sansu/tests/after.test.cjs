@@ -13,9 +13,15 @@ for (const name of Object.keys(G)) {
     const p = G[name]();
     if (!p || typeof p.q !== "string" || !p.h || !p.e) fail(name + " 欠け " + JSON.stringify(p));
     if (!Number.isFinite(p.a)) fail(name + " 答えが数でない " + p.q);
-    if (!["alg", "func"].includes(p.k) || p.L !== 1) fail(name + " k/L " + p.q);
+    if (!["alg", "func", "calc"].includes(p.k) || p.L !== 1) fail(name + " k/L " + p.q);
     if (/NaN|undefined|Infinity|\+ −|− −|\+ \+| 1x|\(1x|−1x|= 1x|\+ 0(?![.\d])|− 0(?![.\d])|x\/1\b|\/1 /.test(p.q + p.e)) fail(name + " 表記 " + p.q + "\n" + p.e);
     if (Math.abs(p.a) > 1e6) fail(name + " 大きすぎ " + p.q);
+    if (/ = \?$/.test(p.q)) { // 計算問題（正負の数）：式を計算して答えと比べる
+      const js = p.q.replace(/ = \?$/, "").replace(/−/g, "-").replace(/×/g, "*").replace(/÷/g, "/").replace(/\)²/g, ")**2").replace(/\)³/g, ")**3").replace(/(\d+)²/g, "($1**2)").replace(/(\d+)³/g, "($1**3)");
+      const v = new Function("return " + js)();
+      if (Math.abs(v - p.a) > 1e-9) fail(name + " 計算ずれ " + p.q + " → " + v + " / " + p.a);
+      eqChecked++;
+    }
     if (/^[^。?]*=[^?]*$/.test(p.q) && !/のとき|比例式/.test(p.q)) { // 純粋な方程式
       const [l, r] = p.q.split("=").map(toJs);
       const f = new Function("x", "return [" + l + "," + r + "]"), [L, Rr] = f(p.a);
@@ -26,15 +32,23 @@ for (const name of Object.keys(G)) {
   }
 }
 if (eqChecked < 1000) fail("方程式の検算が少ない " + eqChecked);
-// 対応表：例示データが入っていない・gen が存在する・必須項目
+// 対応表：資料CSVと件数が合う・IDが重ならない・gen が存在する・必須項目・旧IDの移し先がある
+const csvRows = fs.readFileSync(path.join(__dirname, "../data/toshin-catalog.csv"), "utf8").trim().split("\n").slice(1);
+const want = {}; csvRows.forEach(r => { const g = r.split(",")[0].replace(/"/g, ""); want[g] = (want[g] || 0) + 1 });
+const allIds = new Set(); let withGen = 0;
 for (const c of data.courses) {
   if (!c.id || !c.grade || !c.subject || !c.course) fail("講座の項目 " + JSON.stringify(c));
-  const ids = new Set();
+  if (c.lessons.length !== want[c.grade]) fail(c.grade + " の件数 " + c.lessons.length + " / 資料 " + want[c.grade]);
   for (const l of c.lessons) {
-    if (!l.id || !l.label || !l.title || !l.month) fail("回の項目 " + JSON.stringify(l));
-    if (ids.has(l.id)) fail("回idの重複 " + l.id); ids.add(l.id);
-    if (l.gen && !G[l.gen]) fail("gen がない " + l.gen);
+    if (!l.id || !l.label || !l.title || !l.month || !l.status) fail("回の項目 " + JSON.stringify(l));
+    const key = c.id + "#" + l.id;
+    if (allIds.has(key)) fail("回idの重複 " + key); allIds.add(key);
+    if (l.gen) { if (!G[l.gen]) fail("gen がない " + l.gen); withGen++ }
     if (l.videoChecked || l.check) fail("未確認の動画連動・確認テストが入っている " + l.id);
+    if (c.grade === "小6" && l.kubun === "summer" && l.gen) fail("小6の夏期講習に問題が割り当てられている " + l.id);
   }
 }
+if (allIds.size !== csvRows.length) fail("総件数 " + allIds.size + " / 資料 " + csvRows.length);
+for (const [o, n] of Object.entries(data.legacy || {})) if (!allIds.has(n)) fail("旧IDの移し先がない " + o + " → " + n);
+console.log("件数: " + data.courses.map(c => c.grade + " " + c.lessons.length).join("・") + " ／ 問題あり " + withGen + "回");
 console.log(`PASS: 授業のあとに 自作問題 ${Object.keys(G).length}種×${N}問（方程式の検算 ${eqChecked}件）・対応表の項目`);

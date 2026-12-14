@@ -60,12 +60,12 @@
   }
 
   /* ---------- 夏期4回 かっこ・小数をふくむ一次方程式 ---------- */
-  function kakko() {
-    const t = R(0, 2);
+  function kakko(T) {
+    const t = T ?? R(0, 2);
     if (t === 0) { // m(x + b) = cx + d
       const m = pick([-4, -3, -2, 2, 3, 4, 5]), b = nz(-6, 6), x = nz(-6, 7);
       let c = nz(-5, 6); while (c === m) c = nz(-5, 6);
-      const d = m * (x + b) - c * x; if (!d) return kakko();
+      const d = m * (x + b) - c * x; if (!d) return kakko(T);
       return mk("alg", 1, { q: `${m < 0 ? "−" + (-m) : m}(x${tm(b)}) = ${cx(c)}${tm(d)}`, a: x,
         h: "まずかっこを外す（分配法則）。そのあと移項して ax = b の形に。",
         e: ex([`かっこを外す。${cx(m)}${tm(m * b)} = ${cx(c)}${tm(d)}。`, `x の項を左辺、数の項を右辺へ移項する。${cx(m)}${tcx(-c)} = ${ms(d)}${tm(-m * b)}。`, `整理する。${cx(m - c)} = ${ms(d - m * b)}。`, `両辺を ${ms(m - c)} でわる。x = ${ms(x)}。`, `確かめ: 左辺 ${ms(m * (x + b))}、右辺 ${ms(c * x + d)} ✓`], "かっこの前の数は、かっこの中の全部の項にかける。前が負の数なら符号に注意。") });
@@ -73,27 +73,27 @@
     if (t === 1) { // m(x + b) = n(x + e)
       const m = pick([2, 3, 4, 5, -2, -3]), b = nz(-5, 5), x = nz(-6, 6);
       let n = pick([2, 3, 4, 5, -2, -3]); while (n === m) n = pick([2, 3, 4, 5, -2, -3]);
-      const rhs = m * (x + b) - n * x; if (rhs % n !== 0) return kakko();
-      const e = rhs / n; if (!e) return kakko();
+      const rhs = m * (x + b) - n * x; if (rhs % n !== 0) return kakko(T);
+      const e = rhs / n; if (!e) return kakko(T);
       return mk("alg", 1, { q: `${m < 0 ? "−" + (-m) : m}(x${tm(b)}) = ${n < 0 ? "−" + (-n) : n}(x${tm(e)})`, a: x,
         h: "両辺のかっこを外してから移項する。",
         e: ex([`両辺のかっこを外す。${cx(m)}${tm(m * b)} = ${cx(n)}${tm(n * e)}。`, `移項する。${cx(m)}${tcx(-n)} = ${ms(n * e)}${tm(-m * b)}。`, `整理する。${cx(m - n)} = ${ms(n * e - m * b)}。`, `両辺を ${ms(m - n)} でわる。x = ${ms(x)}。`], "かっこを外す → 移項 → まとめる → わる、の順番で。") });
     }
     // 小数：p x + q = r x + s（十分の一単位）
     let p = R(1, 25), r = R(1, 25); while (r === p || p % 10 === 0 || r % 10 === 0) { p = R(1, 25); r = R(1, 25) }
-    const x = nz(-8, 8), q = nz(-30, 30), s = p * x + q - r * x; if (!s || s % 10 === 0 && q % 10 === 0) return kakko();
+    const x = nz(-8, 8), q = nz(-30, 30), s = p * x + q - r * x; if (!s || s % 10 === 0 && q % 10 === 0) return kakko(T);
     return mk("alg", 1, { q: `${D(p)}x${tD(q)} = ${D(r)}x${tD(s)}`, a: x,
       h: "両辺を10倍して、小数を整数にしてから解く。",
       e: ex([`両辺に10をかけて小数をなくす。${cx(p)}${tm(q)} = ${cx(r)}${tm(s)}。`, `移項する。${cx(p)}${tcx(-r)} = ${ms(s)}${tm(-q)}。`, `整理する。${cx(p - r)} = ${ms(s - q)}。`, `両辺を ${ms(p - r)} でわる。x = ${ms(x)}。`], "10倍するときは、x の項も数の項も、両辺の全部の項にかける。かけ忘れに注意。") });
   }
 
   /* ---------- 夏期5回 分数をふくむ一次方程式 ---------- */
-  function bunsu() {
-    const t = R(0, 2);
+  function bunsu(T) {
+    const t = T ?? R(0, 2);
     if (t === 0) { // x/a − x/b = c  or  x/a + x/b = c
       let a = pick([2, 3, 4, 5, 6]), b = pick([2, 3, 4, 5, 6]); while (a === b) b = pick([2, 3, 4, 5, 6]);
       const l = lcm(a, b), x = l * nz(-4, 5), plus = Math.random() < .5, c = plus ? x / a + x / b : x / a - x / b;
-      if (!c) return bunsu();
+      if (!c) return bunsu(T);
       const A = l / a, B = l / b;
       return mk("alg", 1, { q: `x/${a} ${plus ? "+" : "−"} x/${b} = ${ms(c)}`, a: x,
         h: `両辺に分母の最小公倍数 ${l} をかけて、分母をはらう。`,
@@ -102,7 +102,7 @@
     if (t === 1) { // (x + p)/a = (x + q)/b
       let a = pick([2, 3, 4, 5, 6]), b = pick([2, 3, 4, 5, 6]); while (a === b) b = pick([2, 3, 4, 5, 6]);
       const m = nz(-4, 4), x = nz(-6, 8), p = a * m - x, q = b * m - x;
-      if (!p || !q || p === q) return bunsu();
+      if (!p || !q || p === q) return bunsu(T);
       const l = lcm(a, b), A = l / a, B = l / b;
       return mk("alg", 1, { q: `(x${tm(p)})/${a} = (x${tm(q)})/${b}`, a: x,
         h: `両辺に ${l} をかける。分子はかっこのまま残すのがコツ。`,
@@ -117,8 +117,8 @@
   }
 
   /* ---------- 第29回 一次方程式といろいろな問題 ---------- */
-  function iroiro() {
-    const t = R(0, 5);
+  function iroiro(T) {
+    const t = T ?? R(0, 5);
     if (t === 0) { // ある数
       const m = R(3, 7), n = R(2, m - 1), x = R(2, 12), dd = m - n; const a = R(1, x * dd - 1), b = x * dd - a;
       return mk("alg", 1, { q: `ある数の${m}倍から${a}をひいた数は、ある数の${n}倍に${b}をたした数と等しい。ある数は?`, a: x,
@@ -127,7 +127,7 @@
     }
     if (t === 1) { // 過不足
       const a = R(2, 5), c = a + R(1, 3), n = R(5, 15), b = R(1, 9), d = c * n - a * n - b;
-      if (d <= 0) return iroiro();
+      if (d <= 0) return iroiro(T);
       return mk("alg", 1, { q: `何人かの子どもにあめを配る。1人に${a}個ずつ配ると${b}個余り、${c}個ずつ配ると${d}個たりない。子どもは何人?`, a: n, s: n + "人",
         h: `子どもの人数を x 人とおく。あめの数を2通りに表すと ${a}x + ${b} = ${c}x − ${d}`,
         e: ex([`子どもの人数を x 人とおく。`, `あめの数は「${a}x + ${b}」個とも「${c}x − ${d}」個とも表せる。`, `${a}x + ${b} = ${c}x − ${d}。`, `移項する。${a}x − ${c}x = −${d} − ${b} → −${c - a === 1 ? "" : c - a}x = −${b + d}。`, `x = ${n}（人）。確かめ: あめは ${a * n + b} 個。`], "過不足の問題は、「全体の数（あめの数）」を2通りの式で表して、= でつなぐ。") });
@@ -148,20 +148,20 @@
     }
     if (t === 4) { // 年齢
       const k = R(2, 4), b = R(3, 12), x = R(1, 15), a = k * (b + x) - x;
-      if (a < 26 || a > 60) return iroiro();
+      if (a < 26 || a > 60) return iroiro(T);
       return mk("alg", 1, { q: `いま、父は${a}歳、子は${b}歳です。父の年齢が子の年齢の${k}倍になるのは何年後?`, a: x, s: x + "年後",
         h: `x 年後とすると、父は (${a} + x) 歳、子は (${b} + x) 歳。`,
         e: ex([`x 年後とおく。父は (${a} + x) 歳、子は (${b} + x) 歳。`, `「父が子の${k}倍」: ${a} + x = ${k}(${b} + x)。`, `かっこを外す。${a} + x = ${k * b} + ${k}x。`, `移項する。x − ${k}x = ${k * b} − ${a} → −${k - 1 === 1 ? "" : k - 1}x = −${a - k * b}。x = ${x}（年後）。`], "年齢の問題では、何年たっても2人とも同じだけ年をとる。") });
     }
     // 比例式
-    const a = R(2, 9), c = R(2, 9), m = R(1, 6), b = c * m; const x = a * b / c;
+    const a = R(2, 9), c = R(2, 9), m = R(2, 6), b = c * m; const x = a * b / c;
     return mk("alg", 1, { q: `比例式 x : ${a} = ${b} : ${c} の x は?`, a: x,
       h: "比例式 a : b = c : d では、ad = bc（外側の積 = 内側の積）。",
       e: ex([`外側の積と内側の積は等しい。x × ${c} = ${a} × ${b}。`, `${c}x = ${a * b}。`, `x = ${x}。`], "比例式の性質 a : b = c : d ならば ad = bc を使うと、一次方程式になる。") });
   }
 
   /* ---------- 第30回 一次方程式のまとめ ---------- */
-  function matome() { return pick([kakko, kakko, bunsu, bunsu, iroiro, iroiro])() }
+  function matome() { return pick([kihon, kakko, kakko, bunsu, bunsu, iroiro, iroiro])() }
 
   /* ---------- 第31回 ともなって変わる量 ---------- */
   function tomonau() {
@@ -198,5 +198,115 @@
       e: ex([`y は x に比例するので y = ax とおく。`, `x = ${ms(x)}、y = ${ms(a * x)} を代入する。${ms(a * x)} = a × (${ms(x)})。`, `a = ${ms(a * x)} ÷ (${ms(x)}) = ${ms(a)}。`], "比例定数は負の数になることもある。そのときは x が増えると y は減る。") });
   }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau };
+
+  /* ---------- 中1 7月・夏期：方程式の解き方（基本の形） ---------- */
+  function kihon() {
+    const t = R(0, 2);
+    if (t === 0) { // ax + b = c
+      const a = pick([-6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7]), x = nz(-9, 9), b = nz(-12, 12), c = a * x + b;
+      return mk("alg", 1, { q: `${cx(a)}${tm(b)} = ${ms(c)}`, a: x,
+        h: "数の項を右辺に移項して、ax = □ の形にする。",
+        e: ex([`${ms(b)} を右辺に移項する（符号が変わる）。${cx(a)} = ${ms(c)}${tm(-b)}。`, `右辺を計算する。${cx(a)} = ${ms(c - b)}。`, `両辺を ${ms(a)} でわる。x = ${ms(x)}。`, `確かめ: ${ms(a)} × (${ms(x)})${tm(b)} = ${ms(c)} ✓`], "移項は「等式の両辺から同じ数をひく（たす）」を短く書いたもの。移した項は符号が変わる。") });
+    }
+    if (t === 1) { // ax + b = cx + d
+      const a = R(2, 9), x = nz(-8, 8); let c = nz(-6, 8); while (c === a) c = nz(-6, 8);
+      const b = nz(-12, 12), d = a * x + b - c * x; if (!d) return kihon();
+      return mk("alg", 1, { q: `${cx(a)}${tm(b)} = ${cx(c)}${tm(d)}`, a: x,
+        h: "x の項を左辺、数の項を右辺に集める。",
+        e: ex([`x の項を左辺、数の項を右辺へ移項する。${cx(a)}${tcx(-c)} = ${ms(d)}${tm(-b)}。`, `整理する。${cx(a - c)} = ${ms(d - b)}。`, `両辺を ${ms(a - c)} でわる。x = ${ms(x)}。`], "x の項と数の項を、等号の左右に分けて集めるのが基本の流れ。") });
+    }
+    // b − ax = c（x の係数が負）
+    const a = R(2, 8), x = nz(-8, 8), b = nz(-12, 12), c = b - a * x;
+    return mk("alg", 1, { q: `${ms(b)} − ${cx(a)} = ${ms(c)}`, a: x,
+      h: "x の項の符号に注意。−ax の形のまま移項してから、両辺を −a でわる。",
+      e: ex([`${ms(b)} を右辺へ移項する。−${cx(a)} = ${ms(c)}${tm(-b)}。`, `右辺を計算する。−${cx(a)} = ${ms(c - b)}。`, `両辺を −${a} でわる。x = ${ms(x)}。`], "x の係数が負のときは、最後に負の数でわる。答えの符号に注意。") });
+  }
+
+  /* ---------- 中1 7月：小数・分数をふくむ方程式 ---------- */
+  function shobun() { return Math.random() < .5 ? kakko(2) : bunsu() }
+
+  /* ---------- 中1 7月：文章題を単元ごとに（いろいろな問題の種類を取り出す＋別の形） ---------- */
+  function daikin() {
+    if (Math.random() < .5) return iroiro(2);
+    const x = pick([80, 90, 110, 120, 130, 140, 150, 160]), n = R(3, 8), T = Math.ceil((n * x + 1) / 500) * 500 + pick([0, 500]), c = T - n * x;
+    return mk("alg", 1, { q: `同じノートを${n}冊買って${T}円出したら、おつりは${c}円だった。ノート1冊のねだんは何円?`, a: x, s: x + "円",
+      h: `ノート1冊を x 円とおく。代金 + おつり = 出したお金。`,
+      e: ex([`ノート1冊を x 円とおく。代金は ${n}x 円。`, `代金 + おつり = 出したお金 なので ${n}x + ${c} = ${T}。`, `移項する。${n}x = ${T - c}。`, `x = ${x}（円）。`], "「出したお金 − 代金 = おつり」も、移項すれば同じ式になる。") });
+  }
+  function kabusoku() {
+    if (Math.random() < .5) return iroiro(1);
+    const a = R(3, 5), c = a + R(1, 3), x = R(6, 15), e = R(1, 3), b = c * (x - e) - a * x;
+    if (b <= 0 || b > 30) return kabusoku();
+    return mk("alg", 1, { q: `長いすに${a}人ずつ座ると${b}人が座れない。${c}人ずつ座ると、長いすがちょうど${e}脚余る。長いすは何脚?`, a: x, s: x + "脚",
+      h: `長いすを x 脚とおく。人数を2通りに表す: ${a}x + ${b} と ${c}(x − ${e})`,
+      e: ex([`長いすを x 脚とおく。`, `${a}人ずつ → 人数は ${a}x + ${b}（人）。${c}人ずつで${e}脚余る → 使うのは (x − ${e}) 脚なので人数は ${c}(x − ${e})（人）。`, `${a}x + ${b} = ${c}(x − ${e})。かっこを外して ${a}x + ${b} = ${c}x − ${c * e}。`, `移項する。${a}x − ${c}x = −${c * e} − ${b} → −${c - a === 1 ? "" : c - a}x = −${c * e + b}。x = ${x}（脚）。確かめ: 人数は ${a * x + b} 人。`], "過不足の問題は、変わらないもの（ここでは人数）を2通りの式で表す。") });
+  }
+  function nenrei() {
+    if (Math.random() < .5) return iroiro(4);
+    const k = R(3, 5), x = R(1, 8), b = R(x + 2, 15), a = k * (b - x) + x;
+    if (a < 26 || a > 60) return nenrei();
+    return mk("alg", 1, { q: `いま、母は${a}歳、子は${b}歳です。母の年齢が子の年齢の${k}倍だったのは何年前?`, a: x, s: x + "年前",
+      h: `x 年前とすると、母は (${a} − x) 歳、子は (${b} − x) 歳。`,
+      e: ex([`x 年前とおく。母は (${a} − x) 歳、子は (${b} − x) 歳。`, `「母が子の${k}倍」: ${a} − x = ${k}(${b} − x)。`, `かっこを外す。${a} − x = ${k * b} − ${k}x。`, `移項する。−x + ${k}x = ${k * b} − ${a} → ${k - 1}x = ${k * b - a}。x = ${x}（年前）。`], "「何年前」は、2人とも同じだけ年をひいて考える。") });
+  }
+  function hayasa() {
+    if (Math.random() < .5) return iroiro(3);
+    const cand = [];
+    for (const a of [40, 50, 60, 70, 80]) for (const b of [60, 70, 80, 90, 100, 120]) if (b > a) for (let c = 2; c <= 10; c++) { const x = c * a * b / (b - a); if (Number.isInteger(x) && x <= 3000 && x % 10 === 0) cand.push([a, b, c, x]) }
+    const [a, b, c, x] = pick(cand);
+    return mk("alg", 1, { q: `家から駅まで、分速${a}mで歩くと、分速${b}mで歩くより${c}分多くかかる。家から駅までの道のりは何m?`, a: x, s: x + "m",
+      h: `道のりを x m とおく。時間 = 道のり ÷ 速さ。x/${a} − x/${b} = ${c}`,
+      e: ex([`道のりを x m とおく。かかる時間は、分速${a}mだと x/${a} 分、分速${b}mだと x/${b} 分。`, `差が${c}分なので x/${a} − x/${b} = ${c}。`, `両辺に ${lcm(a, b)} をかけて分母をはらう。${cx(lcm(a, b) / a)} − ${cx(lcm(a, b) / b)} = ${c * lcm(a, b)}。`, `${cx(lcm(a, b) / a - lcm(a, b) / b)} = ${c * lcm(a, b)}。x = ${x}（m）。`], "速さの問題は「道のり・速さ・時間」のどれを x にするかを先に決め、残りの関係で式を作る。") });
+  }
+  function hirei() {
+    const t = R(0, 2);
+    if (t === 0) return iroiro(5);
+    if (t === 1) { // 比の値
+      let a = R(1, 12), b = R(2, 12); while (a === b) b = R(2, 12);
+      const g = gcd(a, b), s = (a / g) + "/" + (b / g);
+      return mk("alg", 1, { q: `${a} : ${b} の比の値は?（分数で答える）`, a: a / b, s: b / g === 1 ? String(a / g) : s,
+        h: "a : b の比の値は a ÷ b。分数で表して約分する。",
+        e: ex([`比の値 = 前の数 ÷ 後ろの数 = ${a} ÷ ${b}。`, `分数にすると ${a}/${b}。`, g > 1 ? `約分して ${s}。` : `これ以上約分できないので ${s}。`], "比の値が等しい2つの比は「等しい比」。比例式はこの性質を使う。") });
+    }
+    // (x + p) : a = x : b
+    const cand = [];
+    for (let b = 2; b <= 6; b++) for (let d = 1; d <= 4; d++) for (let p = 1; p <= 9; p++) if (b * p % d === 0) cand.push([b + d, b, p, b * p / d]);
+    const [a, b, p, x] = pick(cand);
+    return mk("alg", 1, { q: `比例式 (x + ${p}) : ${a} = x : ${b} の x は?`, a: x,
+      h: "外側の積 = 内側の積。(x + p) × b = a × x",
+      e: ex([`外側の積と内側の積は等しい。(x + ${p}) × ${b} = ${a} × x。`, `かっこを外す。${b}x + ${b * p} = ${a}x。`, `移項する。${b}x − ${a}x = −${b * p} → −${a - b === 1 ? "" : a - b}x = −${b * p}。`, `x = ${x}。`], "比例式は、外側の積と内側の積を = で結ぶと一次方程式になる。") });
+  }
+
+  /* ---------- 中1 夏期1回：正負の数の四則計算 ---------- */
+  function seifu() {
+    const t = R(0, 3), P = n => n < 0 ? "(−" + (-n) + ")" : String(n), Pp = n => n < 0 ? "(−" + (-n) + ")" : "(+" + n + ")";
+    if (t === 0) { // 加減（3項）
+      const a = nz(-12, 12), b = nz(-12, 12), c = nz(-12, 12), o1 = pick(["+", "−"]), o2 = pick(["+", "−"]);
+      const v = a + (o1 === "+" ? b : -b) + (o2 === "+" ? c : -c);
+      return mk("calc", 1, { q: `${ms(a)} ${o1} ${Pp(b)} ${o2} ${Pp(c)} = ?`, a: v,
+        h: "ひき算は「符号を変えてたす」に直す。そのあと正の数どうし、負の数どうしを集める。",
+        e: ex([`ひき算をたし算に直す。${ms(a)} + ${Pp(o1 === "+" ? b : -b)} + ${Pp(o2 === "+" ? c : -c)}。`, `かっこを外して項を並べる。${ms(a)}${tm(o1 === "+" ? b : -b)}${tm(o2 === "+" ? c : -c)}。`, `計算して ${ms(v)}。`], "「−(−3)」は「+3」。ひく数の符号を変えて、たし算だけの式にするとミスが減る。") });
+    }
+    if (t === 1) { // 乗除
+      const b = nz(-6, 6), c = pick([-4, -3, -2, 2, 3, 4]), k = nz(-5, 5), a = k * c;
+      const v = a * b / c;
+      return mk("calc", 1, { q: `${P(a)} × ${P(b)} ÷ ${P(c)} = ?`, a: v,
+        h: "先に符号を決める（負の数が奇数個なら −、偶数個なら +）。そのあと絶対値を計算。",
+        e: ex([`負の数の個数を数える。${[a, b, c].filter(n => n < 0).length}個なので、答えの符号は ${[a, b, c].filter(n => n < 0).length % 2 ? "−" : "+"}。`, `絶対値で計算する。${Math.abs(a)} × ${Math.abs(b)} ÷ ${Math.abs(c)} = ${Math.abs(v)}。`, `答えは ${ms(v)}。`], "かけ算・わり算だけの式は、符号を先に決めてから数の計算をする。") });
+    }
+    if (t === 2) { // 累乗
+      const a = R(2, 5), kind = R(0, 2), e = kind === 2 ? 3 : 2, b = nz(-9, 9);
+      const base = kind === 1 ? -(a ** e) : (-a) ** e, v = base + b, q = kind === 1 ? `−${a}${e === 2 ? "²" : "³"}` : `(−${a})${e === 2 ? "²" : "³"}`;
+      return mk("calc", 1, { q: `${q}${tm(b)} = ?`, a: v,
+        h: "(−3)² は (−3)×(−3)、−3² は −(3×3)。どこまでが2乗されるかに注意。",
+        e: ex([kind === 1 ? `${q} は ${a} だけを${e}乗して − をつける。−(${Array(e).fill(a).join("×")}) = ${ms(base)}。` : `${q} は (−${a}) を${e}回かける。${Array(e).fill("(−" + a + ")").join("×")} = ${ms(base)}。`, `${ms(base)}${tm(b)} = ${ms(v)}。`], "累乗は、かっこの有無で答えの符号が変わる。") });
+    }
+    // 四則混合
+    const a = nz(-12, 12), b = nz(-6, 6), c = nz(-6, 6), v = a - b * c;
+    return mk("calc", 1, { q: `${ms(a)} − ${P(b)} × ${P(c)} = ?`, a: v,
+      h: "かけ算を先に計算してから、ひき算。",
+      e: ex([`かけ算を先に。${P(b)} × ${P(c)} = ${ms(b * c)}。`, `${ms(a)} − ${P(b * c)} = ${ms(a)}${tm(-b * c)} = ${ms(v)}。`], "四則の混じった計算は「累乗・かっこ → かけ算・わり算 → たし算・ひき算」の順。") });
+  }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu };
 })();

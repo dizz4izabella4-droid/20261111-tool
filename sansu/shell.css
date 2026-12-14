@@ -125,3 +125,16 @@ body.dock .sxmemo .bar2 span{display:none}
 /* 授業のあとに からドリル中：一覧の代わりにドリルを出す（単元の左欄は出さない） */
 body.afrun[data-view="after"] #vAfter{display:none}
 body.afrun[data-view="after"] #work{display:block;max-width:760px}
+/* 授業のあとに：学年タブ・月の折りたたみ・問題準備中 */
+.atabs{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+.atab{display:flex;flex-direction:column;align-items:center;min-width:84px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.atab b{font-size:16px}.atab small{font-size:11px;color:var(--sub)}
+.atab.on{border-color:var(--acc);background:var(--accbg)}.atab.on b{color:var(--acc)}
+.aonly{display:inline-flex;align-items:center;gap:6px;font-size:13px;margin:4px 0 6px;cursor:pointer}
+.amon{border-top:1px solid var(--line)}
+.amon>summary{display:flex;gap:12px;align-items:baseline;padding:10px 6px;cursor:pointer;list-style:none}
+.amon>summary::-webkit-details-marker{display:none}
+.amon>summary:before{content:"▸";color:var(--sub);font-size:12px}.amon[open]>summary:before{content:"▾"}
+.amon>summary b{font-size:15px}.amon>summary span{font-size:12px;color:var(--sub)}
+.arow.none{opacity:.55}.arow.none .ano{color:var(--sub)}
+.arow button:disabled{cursor:default;border-color:var(--line);color:var(--sub)}

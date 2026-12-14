@@ -159,50 +159,82 @@
   const afSave = () => { try { localStorage.setItem(AKEY, JSON.stringify(AF)) } catch (e) { } };
   if (typeof SANSU_KEYS !== "undefined" && !SANSU_KEYS.includes(AKEY)) SANSU_KEYS.push(AKEY);
   if ($("rs")) $("rs").addEventListener("click", () => { if (typeof RC !== "undefined" && RC === 0) { AF = { done: {} }; try { localStorage.removeItem(AKEY) } catch (e) { } } });
+  // 旧ID（最初に公開した6講）の記録を新しいIDへ移す。自己ベスト（sansu.drillBest の after: キー）も一緒に
+  (function migrate() {
+    const L = (window.AFTER_CLASS && AFTER_CLASS.legacy) || {};
+    let moved = false;
+    for (const [o, n] of Object.entries(L)) {
+      if (AF.done[o]) { if (!AF.done[n]) AF.done[n] = AF.done[o]; delete AF.done[o]; moved = true }
+      try {
+        for (const k of Object.keys(DB)) if (k.endsWith("|after:" + o)) { const nk = k.slice(0, -o.length) + n; if (!DB[nk]) DB[nk] = DB[k]; delete DB[k]; localStorage.setItem("sansu.drillBest", JSON.stringify(DB)) }
+      } catch (e) { }
+    }
+    if (moved) afSave();
+  })();
 
   const dt = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") };
   const lid = (c, l) => c.id + "#" + (l.id || l.no);
   const lab = l => l.label || ("第" + l.no + "講");
-  const modName = k => { const m = MODS.find(x => x[0] === k); return m ? m[1] : k };
   const OWN = "単元に合わせた自作問題";
   const lessonKind = l => l.videoChecked ? "授業の内容に合わせた問題" : OWN;
   const lessonCount = l => l.problems && l.problems.length ? l.problems.length : (l.count || 10);
-
+  const hasQ = l => !!((l.problems && l.problems.length) || (l.gen && window.AFTER_GEN && AFTER_GEN[l.gen]) || (l.drill && l.drill.length));
+  const courses = () => (window.AFTER_CLASS && AFTER_CLASS.courses) || [];
+  // 学年：選んだものを覚える。なければ記録の多い学年、なければ中1
+  function curCourse() {
+    const cs = courses(); if (!cs.length) return null;
+    let c = cs.find(x => x.grade === AF.grade);
+    if (!c) { let best = -1; cs.forEach(x => { const n = x.lessons.filter(l => AF.done[lid(x, l)]).length; if (n > best) { best = n; c = x } }); if (best <= 0) c = cs.find(x => x.grade === "中1") || cs[0] }
+    return c;
+  }
+  // 次にやる回：最後に終えた回より後ろで、問題があってまだの回（なければ最初から探す）
+  function nextLesson(c) {
+    const ls = c.lessons; let last = -1;
+    ls.forEach((l, i) => { if (AF.done[lid(c, l)]) last = i });
+    for (let k = 1; k <= ls.length; k++) { const l = ls[(last + k) % ls.length]; if (hasQ(l) && !AF.done[lid(c, l)]) return l }
+    return null;
+  }
+  const openMonths = {};
   function renderAfter() {
-    const data = window.AFTER_CLASS || { courses: [] };
+    const cs = courses();
     vAfter.innerHTML = "";
     vAfter.append(h("div", { class: "vtitle" }, "🎬 授業のあとに"),
       h("p", { class: "vlead" }, "東進の授業を見終わったら、その回を押してください。その単元の練習ドリルが始まります。"));
-    if (!data.courses || !data.courses.length) {
-      vAfter.append(h("div", { class: "card empty" },
-        h("b", {}, "まだ講座が入っていません"),
-        h("p", {}, "確認できた講座資料（学年・教科・月・回・単元名）から、回ごとに追加していきます。それまでは「じっくり学ぶ」のドリルや「えらんで練習」を使ってください。"),
-        h("div", { class: "row" },
-          h("button", { type: "button", class: "s", onclick: () => go("learn") }, "📖 じっくり学ぶへ"),
-          h("button", { type: "button", class: "s", onclick: () => go("practice") }, "🎯 えらんで練習へ"))));
+    if (!cs.length) {
+      vAfter.append(h("div", { class: "card empty" }, h("b", {}, "まだ講座が入っていません")));
       return;
     }
-    data.courses.forEach(c => {
-      const ls = c.lessons || [];
-      const nextL = ls.find(l => !AF.done[lid(c, l)]);
-      const card = h("div", { class: "card acourse" },
-        h("div", { class: "meta" }, h("span", {}, [c.grade, c.subject].filter(Boolean).join(" ") + " ・ 登録 " + ls.length + "回"), h("span", {}, ls.filter(l => AF.done[lid(c, l)]).length + "回 済み")),
-        h("div", { class: "vsub" }, c.course),
-        h("p", { class: "anote" }, "問題は、単元名に合わせて作った自作問題です（授業動画の説明や確認テストとは照合していません）。" + (c.source ? "登録した回：" + c.source : "")));
-      const list = h("div", { class: "alist" });
-      let month = null;
-      ls.forEach(l => {
-        if (l.month && l.month !== month) { month = l.month; list.append(h("div", { class: "amonth" }, l.month)) }
-        const d = AF.done[lid(c, l)], isNext = l === nextL;
-        list.append(h("div", { class: "arow" + (d ? " done" : "") + (isNext ? " next" : "") },
+    const c = curCourse();
+    vAfter.append(h("div", { class: "atabs", role: "tablist" }, cs.map(x => h("button", { type: "button", role: "tab", class: "atab" + (x === c ? " on" : ""), "aria-selected": x === c ? "true" : "false", onclick: () => { AF.grade = x.grade; afSave(); renderAfter() } },
+      h("b", {}, x.grade), h("small", {}, x.lessons.filter(hasQ).length + "/" + x.lessons.length)))));
+    const ls = c.lessons, nx = nextLesson(c), nQ = ls.filter(hasQ).length, nDone = ls.filter(l => AF.done[lid(c, l)]).length;
+    const onlyQ = !!AF.onlyQ;
+    const card = h("div", { class: "card acourse" },
+      h("div", { class: "meta" }, h("span", {}, c.course + " ・ 全" + ls.length + "回 ・ 問題あり " + nQ + "回"), h("span", {}, nDone + "回 済み")),
+      h("p", { class: "anote" }, "問題は単元名に合わせて作った自作問題です（授業動画の説明や確認テストとは照合していません）。「問題準備中」の回はまだ問題がありません。単元名は東進の公開年間表。中1数学7・8月は受講画面（POS）と照合した名前です。"),
+      h("label", { class: "aonly" }, (() => { const cb = h("input", { type: "checkbox" }); cb.checked = onlyQ; cb.onchange = () => { AF.onlyQ = cb.checked; afSave(); renderAfter() }; return cb })(), " 問題がある回だけ表示"));
+    // 月ごと（並びは資料の授業順）
+    const groups = [];
+    ls.forEach(l => { let g = groups[groups.length - 1]; if (!g || g.m !== l.month) groups.push(g = { m: l.month, ls: [] }); g.ls.push(l) });
+    groups.forEach(g => {
+      const show = onlyQ ? g.ls.filter(hasQ) : g.ls; if (!show.length) return;
+      const q = g.ls.filter(hasQ).length, d = g.ls.filter(l => AF.done[lid(c, l)]).length;
+      const key = c.id + g.m, open = key in openMonths ? openMonths[key] : (g.ls.includes(nx) || (!nx && q > 0));
+      const det = h("details", { class: "amon" }, h("summary", {}, h("b", {}, g.m), h("span", {}, g.ls.length + "回" + (q ? " ・ 問題あり " + q : " ・ 問題準備中") + (d ? " ・ 済み " + d : ""))));
+      det.open = open; det.ontoggle = () => { openMonths[key] = det.open };
+      show.forEach(l => {
+        const dn = AF.done[lid(c, l)], ok = hasQ(l), isNext = l === nx;
+        det.append(h("div", { class: "arow" + (dn ? " done" : "") + (isNext ? " next" : "") + (ok ? "" : " none") },
           h("span", { class: "ano" }, lab(l)),
-          h("span", { class: "att" }, h("b", {}, l.title), h("small", {}, lessonKind(l))),
-          h("span", { class: "ast" }, d ? "✓ " + d.d.slice(5).replace("-", "/") + " " + d.ok + "/" + d.n + "問" : isNext ? "次はここ" : ""),
-          h("button", { type: "button", class: d ? "s" : "p", onclick: () => startAfter(c, l) }, (d ? "もう一度" : "ドリル") + "（" + lessonCount(l) + "問）")));
+          h("span", { class: "att" }, h("b", {}, l.title),
+            h("small", {}, [ok ? lessonKind(l) : "問題準備中", l.status, l.pubTitle ? "公開表：" + l.pubTitle : ""].filter(Boolean).join(" ・ "))),
+          h("span", { class: "ast" }, dn ? "✓ " + dn.d.slice(5).replace("-", "/") + " " + dn.ok + "/" + dn.n + "問" : isNext ? "次はここ" : ""),
+          ok ? h("button", { type: "button", class: dn ? "s" : "p", onclick: () => startAfter(c, l) }, (dn ? "もう一度" : "ドリル") + "（" + lessonCount(l) + "問）")
+            : h("button", { type: "button", class: "s", disabled: "", "aria-disabled": "true" }, "問題準備中")));
       });
-      card.append(list);
-      vAfter.append(card);
+      card.append(det);
     });
+    vAfter.append(card);
   }
 
   let AF_RUN = null;
@@ -271,10 +303,9 @@
     const box = h("div", { class: "hnext" }, h("div", { class: "meta" }, h("span", {}, "つぎにやること")));
     const btn = (ic, name, sub, fn, done) => h("button", { type: "button", class: "hbtn" + (done ? " done" : ""), onclick: fn }, h("span", { class: "hi" }, ic), h("span", {}, h("b", {}, name), h("small", {}, sub)));
     const data = window.AFTER_CLASS || { courses: [] };
-    let nx = null;
-    (data.courses || []).some(c => (c.lessons || []).some(l => { if (!AF.done[lid(c, l)]) { nx = { c, l }; return true } return false }));
-    if (nx) box.append(btn("🎬", "授業のあとに：" + lab(nx.l) + " " + nx.l.title, nx.c.course + " ・ " + OWN, () => startAfter(nx.c, nx.l)));
-    else box.append(btn("🎬", "授業のあとに", (data.courses || []).length ? "登録した回はすべて済み" : "講座の登録待ち（入ったらここに次の回が出ます）", () => go("after")));
+    const cc = curCourse(), nl = cc && nextLesson(cc);
+    if (nl) box.append(btn("🎬", "授業のあとに：" + cc.grade + " " + lab(nl) + " " + nl.title, OWN + " ・ ほかの回は「授業のあとに」から", () => startAfter(cc, nl)));
+    else box.append(btn("🎬", "授業のあとに", (data.courses || []).length ? "問題のある回はすべて済み" : "講座の登録待ち", () => go("after")));
     let dn = false; try { dn = !!(HB.daily[dstr(0)] && HB.daily[dstr(0)].done) } catch (e) { }
     box.append(btn("📅", "今日の一問", dn ? "クリア済み" : "毎日1問、いろいろな単元から", () => { setMode("D"); drawDaily() }, dn));
     let n = 0; try { n = REV.length } catch (e) { }
@@ -289,4 +320,5 @@
   setView(MODE_VIEW(typeof MODE === "string" ? MODE : "K"));
   syncDock();
   refreshStat();
+  homeNext();
 })();

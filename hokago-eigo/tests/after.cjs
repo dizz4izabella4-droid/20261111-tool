@@ -13,6 +13,12 @@ const ok = (c, n) => { if (c) { pass++; console.log('PASS', n); } else { fail++;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const rx = w => new RegExp('^' + w.replace(/[.?*+^$()|[\]\\]/g, '\\$&') + '$');
 async function answer(pg, q, wrong) {
+  if (q.t === 'write') {
+    await pg.fill('#wr', 'I like the school festival.'); await pg.click('[data-compare]');
+    const boxes = pg.locator('[data-chk]'); const n = await boxes.count();
+    for (let k = 0; k < n; k++) if (!(wrong && k === 0)) await boxes.nth(k).check();
+    await pg.click('[data-wdone]'); return;
+  }
   if (q.t === 'order') {
     const fixed = await pg.locator('.slots .fixed').count();
     const words = wrong ? q.words.slice().reverse() : q.words.slice(fixed);
@@ -27,8 +33,8 @@ async function answer(pg, q, wrong) {
 async function solve(pg, wrongFirst) {
   for (let i = 0; ; i++) {
     const q = Q[await pg.getAttribute('.card[data-q]', 'data-q')];
-    if (wrongFirst && i === 0) { await answer(pg, q, true); await pg.waitForSelector('.fb.hint'); }
-    await answer(pg, q, false);
+    if (wrongFirst && i === 0 && q.t !== 'write') { await answer(pg, q, true); await pg.waitForSelector('.fb.hint'); }
+    if (!(await pg.isVisible('[data-next]'))) await answer(pg, q, false);
     const last = (await pg.textContent('[data-next]')) === '結果を見る';
     await pg.click('[data-next]');
     if (last) return pg.textContent('#result h2');
@@ -137,13 +143,42 @@ const setDay = (pg, n) => pg.evaluate(n => { const r = JSON.parse(localStorage.g
       ok(errs.length === 0, '復習まわり：エラーなし ' + errs.join('|'));
       await ctx.close();
     }
+    // 中3：作文・英検・読解＆リスニングの回
+    {
+      const pg = await b.newPage({ viewport: { width: 375, height: 700 } }); const errs = []; pg.on('pageerror', e => errs.push(String(e)));
+      await pg.addInitScript(() => { window.__said = []; const v = { seq(items) { window.__said.push(items.map(x => x.speaker + '|' + x.text)); }, play() {}, stop() {} }; Object.defineProperty(window, 'HokagoVoice', { get: () => v, set() {} }); });
+      await pg.goto(BASE + 'addons/after-class.html'); await pg.waitForSelector('[data-grade]');
+      await pg.click('[data-grade="3"]');
+      for (const m of [8, 9, 12, 1, 2]) { await pg.click(`[data-month="${m}"]`); ok(await pg.locator('.list button:disabled').count() === 0, `中3 ${m}月：未対応の回がない`); }
+      for (const [m, no] of [[8, 29], [9, 32], [9, 36], [9, 38], [12, 55], [2, 73]]) {
+        await pg.click(`[data-month="${m}"]`); await pg.click(`[data-s="${sess(3, 'regular', no)}"]`);
+        const r = await solve(pg, true);
+        ok(/問中 \d+問 正解/.test(r), `中3 第${no}回 ${r}`); await pg.click('#result [data-quit]');
+      }
+      // 聞き取り：最初は英文を出さず、音を流す。まちがえると英文が出る
+      await pg.click('[data-month="9"]'); await pg.click(`[data-s="${sess(3, 'regular', 37)}"]`);
+      ok(/英文は、ヒントか答えのあとで出ます/.test(await pg.textContent('.passage')) && (await pg.evaluate(() => __said.length)) >= 1, '聞き取り：英文を伏せて音を流す');
+      const q = Q[await pg.getAttribute('.card[data-q]', 'data-q')];
+      await answer(pg, q, true); await pg.waitForSelector('.fb.hint');
+      ok(/Question|Mio|Sora|Ms\. Brown|Sorry|Did|The|You/.test(await pg.textContent('.passage')) && !/英文は、ヒント/.test(await pg.textContent('.passage')), '聞き取り：ヒントで英文が出る');
+      await pg.click('[data-quit]');
+      // 作文：チェックが足りないと「もう少し」で、点数に入らない
+      await pg.click('[data-month="8"]'); await pg.click(`[data-s="${sess(3, 'regular', 30)}"]`);
+      for (;;) { const qq = Q[await pg.getAttribute('.card[data-q]', 'data-q')]; if (qq.t === 'write') { await answer(pg, qq, true); break; } await answer(pg, qq, false); await pg.click('[data-next]'); }
+      ok(/もう少し/.test(await pg.textContent('#fb')), '作文：チェックが足りないと「もう少し」');
+      await pg.fill('#wr', 'x').catch(() => {}); ok(await pg.getAttribute('#wr', 'readonly') !== null, '作文：くらべたあとは書いた文が残る');
+      ok(errs.length === 0, '中3の新しい形：エラーなし ' + errs.join('|'));
+      await pg.close();
+    }
     // 全単元の全問が画面で解けること
     const pg = await b.newPage(); await pg.goto(BASE + 'addons/after-class.html'); await pg.waitForSelector('[data-s]');
     const bad = await pg.evaluate(() => {
       const out = [];
       for (const u of D.units) for (const q of u.questions) {
         run = { s: 0, id: 't', label: '', qs: [q], i: 0, ok: 0, miss: [] }; ask();
-        if (q.t === 'order') {
+        if (q.t === 'write') {
+          view.querySelector('[data-compare]').click(); view.querySelectorAll('[data-chk]').forEach(c => { c.checked = true; }); view.querySelector('[data-wdone]').click();
+        } else if (q.t === 'order') {
           for (const w of q.words) [...view.querySelectorAll('[data-word]')].find(b => b.textContent === w).click();
           view.querySelector('[data-check]').click();
         } else [...view.querySelectorAll('[data-choice]')].find(b => b.textContent === q.choices[0]).click();

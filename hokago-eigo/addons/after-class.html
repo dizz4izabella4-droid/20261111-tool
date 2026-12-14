@@ -31,6 +31,9 @@
   .mark { font-weight:400; font-size:.75rem; margin-left:4px; }
   .bar { height:10px; background:#e5eaf5; border-radius:6px; overflow:hidden; margin:4px 0 2px; } .bar i { display:block; height:100%; background:#3a9a5b; }
   .say { padding:4px 10px; font-size:.85rem; margin-left:6px; }
+  .passage p { margin:6px 0; } .passage .who { font-weight:700; color:var(--muted); font-size:.85rem; }
+  textarea { width:100%; font:inherit; font-size:1.05rem; border:2px solid #d5e1f8; border-radius:12px; padding:10px; }
+  .checks label { display:block; margin:6px 0; } .model { font-weight:700; margin:6px 0; overflow-wrap:anywhere; }
 </style>
 </head>
 <body>
@@ -60,9 +63,21 @@ const dateOf = n => { const d = new Date(n * 86400000); return `${d.getUTCMonth(
 const dayText = n => { const k = n - today(); return k <= 0 ? '今日' : k === 1 ? '明日' : `${k}日後（${dateOf(n)}）`; };
 const sid = s => `${s.grade}-${s.kind}-${s.no}`;
 const unitOf = q => U[q.id.slice(0, q.id.lastIndexOf('-'))];
-const fullEn = q => q.t === 'order' ? q.words.join(' ') : q.t === 'blank' ? q.en.replace('___', q.choices[0]) : q.choices[0];
-function say(items) { if (window.HokagoVoice) HokagoVoice.seq(items, 0.92); }
-const sayQ = q => q.t === 'reply' ? [{ speaker: 'mio', text: q.en }, { speaker: 'you', text: q.choices[0] }] : [{ speaker: 'mio', text: fullEn(q) }];
+const fullEn = q => q.t === 'order' ? q.words.join(' ') : q.t === 'blank' ? q.en.replace('___', q.choices[0]) : q.t === 'write' ? q.model[0] : q.choices[0];
+const shown = q => q.t === 'reply' ? q.en + ' — ' + q.choices[0] : q.t === 'read' || q.t === 'listen' ? q.ja + ' — ' + q.choices[0] : q.t === 'write' ? q.model[0] : fullEn(q);
+function say(items, rate) { if (window.HokagoVoice) HokagoVoice.seq(items, rate || 0.92); }
+const WHO = { mio: 'ミオ', sora: 'ソラ', brown: 'ブラウン先生', you: 'あなた' };
+const passage = q => unitOf(q).passages[q.p];
+const sayP = q => passage(q).lines.map(([speaker, text]) => ({ speaker, text }));
+const sayQ = q => q.t === 'reply' ? [{ speaker: 'mio', text: q.en }, { speaker: 'you', text: q.choices[0] }]
+  : q.t === 'read' || q.t === 'listen' ? sayP(q) : q.t === 'write' ? [{ speaker: 'you', text: q.model[0] }] : [{ speaker: 'mio', text: fullEn(q) }];
+function passageHTML(q) {
+  const p = passage(q), story = p.lines.every(l => l[0] === 'brown');
+  const text = p.lines.map(([sp, en]) => `<p lang="en">${story ? '' : `<span class="who">${esc(WHO[sp] || sp)}：</span>`}${esc(en)}</p>`).join('');
+  if (q.t === 'read') return `<div class="card passage"><b>${esc(p.title)}</b><button class="say" data-sayp aria-label="本文を聞く">🔊</button>${text}${run.done ? `<p class="sub">訳：${esc(p.ja)}</p>` : ''}</div>`;
+  return `<div class="card passage"><b>${esc(p.title)}（聞き取り）</b><p><button class="main" data-sayp>▶ 聞く</button>　<span class="sub">聞いた回数 ${run.plays}回</span></p>
+    ${run.showScript || run.done ? text + `<p class="sub">訳：${esc(p.ja)}</p>` : '<p class="sub">英文は、ヒントか答えのあとで出ます。まずは音だけで。</p>'}</div>`;
+}
 
 // ---- 問題ごとの記録（間隔をあけた復習）----
 // st: 正解が続いた段階（-1＝まちがえた）、due: 次の出番、lastOk: 最後に自力で正解した日、wk: 1週間以上あけても自力で正解できた
@@ -154,17 +169,27 @@ function start(i) {
 }
 function ask() {
   const q = run.qs[run.i];
-  run.done = false; run.tries = 0; run.picked = []; run.fixed = 0; run.off = [];
+  run.done = false; run.tries = 0; run.picked = []; run.fixed = 0; run.off = []; run.plays = 0; run.showScript = false; run.text = ''; run.compared = false; run.checks = [];
   run.bank = q.t === 'order' ? shuffle(q.words.map((w, n) => ({ w, n }))) : null;
   if (run.bank && run.bank.map(x => x.w).join(' ') === q.words.join(' ')) run.bank.reverse();
   run.choices = q.choices ? shuffle(q.choices) : null;
   draw();
+  if (q.t === 'listen') { run.plays++; draw(); say(sayP(q)); }
 }
 function draw(fb = '') {
   const q = run.qs[run.i];
   const head = run.retry ? `見直し：まちがえた問題をもう一度（点数には入りません）　${run.i + 1} / ${run.qs.length}` : `${run.i + 1} / ${run.qs.length}問`;
   let h = `<p class="sub">${run.label}<br>${head}</p><div class="card" data-q="${q.id}">`;
-  if (q.t === 'order') {
+  if (q.t === 'write') {
+    h += `<div class="sub">英語で書いてみよう（つづりのまちがいは気にしなくてOK）</div><p>${esc(q.ja)}</p><textarea id="wr" rows="4" lang="en" autocapitalize="sentences" ${run.compared ? 'readonly' : ''}>${esc(run.text)}</textarea>`;
+    if (!run.compared) h += `<p><button class="main" data-compare>お手本とくらべる</button></p>`;
+    else h += `<div class="sub">お手本（一例）</div>${q.model.map(m => `<div class="model" lang="en">${esc(m)}<button class="say" data-saym="${esc(m)}" aria-label="お手本を聞く">🔊</button></div>`).join('')}
+      <div class="checks"><div class="sub">自分の文を確かめよう</div>${q.check.map((c, k) => `<label><input type="checkbox" data-chk="${k}" ${(run.checks || [])[k] ? 'checked' : ''} ${run.done ? 'disabled' : ''}> ${esc(c)}</label>`).join('')}</div>
+      ${run.done ? '' : `<p><button class="main" data-wdone>確かめた</button></p>`}`;
+  } else if (q.t === 'read' || q.t === 'listen') {
+    h = h.replace(`<div class="card" data-q="${q.id}">`, passageHTML(q) + `<div class="card" data-q="${q.id}">`);
+    h += `<div class="en" style="font-size:1.05rem">${esc(q.ja)}</div><div class="choices">${run.choices.map((c, k) => `<button data-choice="${k}" ${run.done || run.off.includes(c) ? 'disabled' : ''}>${esc(c)}</button>`).join('')}</div>`;
+  } else if (q.t === 'order') {
     h += `<div class="sub">語をならべて英文にしよう</div><p>${esc(q.ja)}</p><div class="slots row">${run.picked.map((x, k) => `<button data-back="${k}" class="${k < run.fixed ? 'fixed' : ''}" ${k < run.fixed || run.done ? 'disabled' : ''}>${esc(x.w)}</button>`).join('')}</div>
       <div class="row">${run.bank.map((x, k) => `<button data-word="${k}" ${run.done ? 'disabled' : ''}>${esc(x.w)}</button>`).join('')}</div>
       <p><button class="main" data-check ${run.bank.length || run.done ? 'disabled' : ''}>答え合わせ</button></p>`;
@@ -188,9 +213,10 @@ function hintText(q) {
 function judge(ans) {
   if (run.done) return;
   const q = run.qs[run.i];
-  const right = q.t === 'order' ? q.words.join(' ') : q.choices[0];
-  const ok = ans === right || (q.alt || []).includes(ans);
-  if (!ok && run.tries === 0) {             // 1回目のまちがい：答えは出さずにヒントを1段
+  const right = q.t === 'order' ? q.words.join(' ') : q.t === 'write' ? true : q.choices[0];
+  // 作文は自分で確かめる：チェックが全部ついたら正解、足りない所があれば「ヒントで正解」と同じあつかい（翌日もう一度）
+  const ok = q.t === 'write' ? true : ans === right || (q.alt || []).includes(ans);
+  if (!ok && run.tries === 0 && q.t !== 'write') {             // 1回目のまちがい：答えは出さずにヒントを1段
     run.tries = 1;
     if (q.t === 'order') {                  // 最初の語を置いて、残りはやり直し
       const all = run.picked.concat(run.bank);
@@ -198,20 +224,21 @@ function judge(ans) {
       run.picked = [first]; run.bank = shuffle(all.filter(x => x !== first)); run.fixed = 1;
       if (run.bank.length > 1 && run.bank.map(x => x.w).join(' ') === q.words.slice(1).join(' ')) run.bank.reverse();
     } else run.off.push(ans);
-    draw(`<div class="card fb hint"><b>ヒント</b>　${esc(hintText(q))}${q.t === 'order' ? '<br>最初の語を置きました。' : ''}<br>もう一度えらんでみよう。</div>`);
+    if (q.t === 'listen') run.showScript = true;
+    draw(`<div class="card fb hint"><b>ヒント</b>　${q.t === 'listen' ? '英文を出しました。音と文字を合わせて、もう一度聞いてみよう。' : esc(hintText(q))}${q.t === 'order' ? '<br>最初の語を置きました。' : ''}<br>もう一度えらんでみよう。</div>`);
     return;
   }
   run.done = true;
-  const first = run.tries === 0;
+  const first = q.t === 'write' ? ans === true : run.tries === 0;
   if (!run.retry) {
     if (ok && first) run.ok++; else run.miss.push(q);
     srs(q, ok ? (first ? 'ok' : 'hint') : 'ng'); save();
   }
   draw();
-  document.getElementById('fb').innerHTML = `<div class="card fb ${ok ? 'ok' : 'ng'}"><b>${ok ? (first ? '○ 正解' : '○ ヒントで正解') : '× 正解はこちら'}</b>
-    <div class="en">${esc(q.t === 'reply' ? q.en + ' — ' + right : fullEn(q))}<button class="say" data-sayfb aria-label="正しい英文を聞く">🔊</button></div><div>${esc(q.exp)}</div>
+  document.getElementById('fb').innerHTML = `<div class="card fb ${ok ? 'ok' : 'ng'}"><b>${q.t === 'write' ? (first ? '○ よく書けました' : '△ もう少し') : ok ? (first ? '○ 正解' : '○ ヒントで正解') : '× 正解はこちら'}</b>
+    <div class="en">${esc(q.t === 'write' ? (first ? '全部できました' : 'チェックできなかった所を、お手本で確かめよう') : shown(q))}${q.t === 'write' ? '' : '<button class="say" data-sayfb aria-label="正しい英文を聞く">🔊</button>'}</div><div>${esc(q.exp)}</div>
     <p><button class="main" data-next>${run.i + 1 < run.qs.length || (!run.retry && run.miss.length) ? '次へ' : '結果を見る'}</button></p></div>`;
-  say(sayQ(q));
+  if (q.t !== 'listen' && q.t !== 'read' && q.t !== 'write') say(sayQ(q));
 }
 function next() {
   if (++run.i < run.qs.length) return ask();
@@ -232,9 +259,10 @@ function result() {
   const again = run.kind === 'session' ? `<button class="main" data-s="${run.s}">もう一度</button>` : run.kind === 'unit' ? `<button class="main" data-u="${run.uid}">もう一度</button>` : '';
   view.innerHTML = `<div class="card" id="result"><p class="sub">${run.label}</p><h2>${n}問中 ${run.ok}問 正解</h2>
     <p class="sub">1回目で正解した数です。${saveOk ? '練習記録に保存しました。' : 'この端末では記録を保存できません。'}${next ? `次の復習は${dayText(next)}です。` : ''}</p>
-    ${run.miss.length ? '<b>見直す文</b><ul>' + run.miss.map(q => `<li>${esc(q.t === 'reply' ? q.en + ' — ' + q.choices[0] : fullEn(q))}</li>`).join('') + '</ul>' : ''}
+    ${run.miss.length ? '<b>見直す文</b><ul>' + run.miss.map(q => `<li>${esc(shown(q))}</li>`).join('') + '</ul>' : ''}
     <div class="row">${again}<button data-quit>一覧へ</button></div></div>`;
 }
+view.addEventListener('input', e => { if (e.target.id === 'wr' && run) run.text = e.target.value; });
 view.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
   const s = b.dataset;
@@ -251,6 +279,10 @@ view.addEventListener('click', e => {
   else if (s.choice !== undefined) judge(run.choices[+s.choice]);
   else if ('sayq' in s) say([{ speaker: 'mio', text: run.qs[run.i].en }]);
   else if ('sayfb' in s) say(sayQ(run.qs[run.i]));
+  else if ('sayp' in s) { const q = run.qs[run.i]; if (q.t === 'listen' && !run.done) { run.plays++; draw(document.getElementById('fb').innerHTML); } say(sayP(q)); }
+  else if (s.saym) say([{ speaker: 'you', text: s.saym }]);
+  else if ('compare' in s) { run.text = (document.getElementById('wr') || {}).value || ''; run.compared = true; draw(); }
+  else if ('wdone' in s) { const c = [...view.querySelectorAll('[data-chk]')]; run.checks = c.map(x => x.checked); judge(c.every(x => x.checked)); }
   else if ('next' in s) next();
 });
 fetch('../content/after-class.json').then(r => { if (!r.ok) throw 0; return r.json(); })

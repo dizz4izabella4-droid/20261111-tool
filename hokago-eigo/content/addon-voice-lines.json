@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 7562,
+  "count": 7717,
   "lines": [
     {
       "speaker": "mio",
@@ -37105,6 +37105,781 @@
     {
       "speaker": "mio",
       "text": "He asked me to open the window.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "you",
+      "text": "I like the school festival the best. It is held in October. I like it because I can make a café with my classmates.",
+      "source": "after-class:write"
+    },
+    {
+      "speaker": "you",
+      "text": "My favorite subject is science. I like it because experiments are interesting.",
+      "source": "after-class:write"
+    },
+    {
+      "speaker": "you",
+      "text": "I am on the basketball team. We practice after school four days a week. I want to be a better player.",
+      "source": "after-class:write"
+    },
+    {
+      "speaker": "mio",
+      "text": "There are 300 students in our school.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I like eating lunch with my friends.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "you",
+      "text": "I want to be a nurse in the future. I want to help sick people. So I will study science hard.",
+      "source": "after-class:write"
+    },
+    {
+      "speaker": "you",
+      "text": "I want to visit Italy someday. I want to eat real pizza and see old buildings there.",
+      "source": "after-class:write"
+    },
+    {
+      "speaker": "you",
+      "text": "In high school, I want to join the music club. I also want to study English harder.",
+      "source": "after-class:write"
+    },
+    {
+      "speaker": "mio",
+      "text": "I want to be a teacher in the future.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "you",
+      "text": "I think junior high school students should have smartphones. They can contact their family easily. For example, they can call their parents when they are late.",
+      "source": "after-class:write"
+    },
+    {
+      "speaker": "you",
+      "text": "I don't think junior high school students should have smartphones. They may spend too much time on games.",
+      "source": "after-class:write"
+    },
+    {
+      "speaker": "you",
+      "text": "I like summer better than winter. I can swim in the sea. Also, summer vacation is long.",
+      "source": "after-class:write"
+    },
+    {
+      "speaker": "you",
+      "text": "I think we should eat breakfast every day. It gives us energy for the morning. We can study better.",
+      "source": "after-class:write"
+    },
+    {
+      "speaker": "mio",
+      "text": "I think it is a good idea.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "For example, we can write letters in English.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "Is there any milk in the refrigerator?",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I have to clean my room.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "He is a very famous singer.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I am interested in Japanese history.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "They talked to each other in the park.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "The window was broken by Ken.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I have lived in this town for five years.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "This is the book which I bought yesterday.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "How was your trip to Kyoto?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "It was great. I saw many temples.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Can I help you?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes. I'm looking for a T-shirt.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Have you finished your homework?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Not yet. I'll do it after dinner.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Hello. May I speak to Emma?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Sorry, she's out now.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Why were you late this morning?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Because I missed the bus.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Shall we go to the movies this weekend?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Sounds good. How about Saturday?",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "brown",
+      "text": "Hi Kenta,",
+      "source": "after-class:passage:mail"
+    },
+    {
+      "speaker": "brown",
+      "text": "My brother's band will have a concert at the city hall next Sunday at two o'clock. Would you like to come with me? The tickets are free.",
+      "source": "after-class:passage:mail"
+    },
+    {
+      "speaker": "brown",
+      "text": "Let's meet at the station at one thirty. I'll bring something to drink.",
+      "source": "after-class:passage:mail"
+    },
+    {
+      "speaker": "brown",
+      "text": "Your friend, Mike",
+      "source": "after-class:passage:mail"
+    },
+    {
+      "speaker": "brown",
+      "text": "One Saturday morning, Yuki was walking in the park. Then she found a small dog under a bench. It looked tired and hungry.",
+      "source": "after-class:passage:story"
+    },
+    {
+      "speaker": "brown",
+      "text": "Yuki gave it some water. She saw a name on its collar: \"Choco.\" There was also a phone number.",
+      "source": "after-class:passage:story"
+    },
+    {
+      "speaker": "brown",
+      "text": "Yuki called the number. An old man came to the park ten minutes later. \"Choco! Thank you so much,\" he said. He was very happy because he looked for Choco all night.",
+      "source": "after-class:passage:story"
+    },
+    {
+      "speaker": "brown",
+      "text": "That day, Yuki decided to volunteer at an animal shelter in her town.",
+      "source": "after-class:passage:story"
+    },
+    {
+      "speaker": "you",
+      "text": "I like to play soccer with my friends on weekends. I have two reasons. First, it is good for my health. Second, I can talk with my friends a lot.",
+      "source": "after-class:write"
+    },
+    {
+      "speaker": "you",
+      "text": "I like winter better than summer. First, I like skiing with my family. Second, I can eat hot food like nabe. It is delicious.",
+      "source": "after-class:write"
+    },
+    {
+      "speaker": "you",
+      "text": "My favorite place is the river near my house. I often walk there with my dog. In spring, the cherry blossoms are beautiful.",
+      "source": "after-class:write"
+    },
+    {
+      "speaker": "mio",
+      "text": "I have two reasons.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "First, it is good for my health.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "sora",
+      "text": "Oh no, I forgot my eraser.",
+      "source": "after-class:passage:l1a"
+    },
+    {
+      "speaker": "mio",
+      "text": "What's wrong, Sora?",
+      "source": "after-class:passage:l1a"
+    },
+    {
+      "speaker": "sora",
+      "text": "Can I borrow yours?",
+      "source": "after-class:passage:l1a"
+    },
+    {
+      "speaker": "mio",
+      "text": "I finished this book yesterday.",
+      "source": "after-class:passage:l1b"
+    },
+    {
+      "speaker": "sora",
+      "text": "Is it interesting?",
+      "source": "after-class:passage:l1b"
+    },
+    {
+      "speaker": "mio",
+      "text": "Yes. You should read it.",
+      "source": "after-class:passage:l1b"
+    },
+    {
+      "speaker": "sora",
+      "text": "Where did you get it?",
+      "source": "after-class:passage:l1b"
+    },
+    {
+      "speaker": "brown",
+      "text": "Good morning, Mio. You look tired.",
+      "source": "after-class:passage:l1c"
+    },
+    {
+      "speaker": "mio",
+      "text": "Good morning, Ms. Brown. I have a cold.",
+      "source": "after-class:passage:l1c"
+    },
+    {
+      "speaker": "sora",
+      "text": "I practiced the drums yesterday.",
+      "source": "after-class:passage:l1d"
+    },
+    {
+      "speaker": "mio",
+      "text": "Really? How long did you practice?",
+      "source": "after-class:passage:l1d"
+    },
+    {
+      "speaker": "sora",
+      "text": "Mio, do you want to play tennis on Sunday?",
+      "source": "after-class:passage:l2a"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sorry, I'm going shopping with my mother on Sunday. How about Saturday?",
+      "source": "after-class:passage:l2a"
+    },
+    {
+      "speaker": "sora",
+      "text": "OK. Saturday is fine.",
+      "source": "after-class:passage:l2a"
+    },
+    {
+      "speaker": "mio",
+      "text": "Did you come to school by bike today, Sora?",
+      "source": "after-class:passage:l2b"
+    },
+    {
+      "speaker": "sora",
+      "text": "No. It was raining, so I took the bus.",
+      "source": "after-class:passage:l2b"
+    },
+    {
+      "speaker": "sora",
+      "text": "The movie starts at six, right?",
+      "source": "after-class:passage:l2c"
+    },
+    {
+      "speaker": "mio",
+      "text": "No, at six fifteen. Let's meet at five fifty.",
+      "source": "after-class:passage:l2c"
+    },
+    {
+      "speaker": "mio",
+      "text": "You look happy, Ms. Brown.",
+      "source": "after-class:passage:l2d"
+    },
+    {
+      "speaker": "brown",
+      "text": "Yes! My sister is coming to Japan next week. I haven't seen her for two years.",
+      "source": "after-class:passage:l2d"
+    },
+    {
+      "speaker": "mio",
+      "text": "What do you usually do after school?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "I usually practice the guitar.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "Have you ever been to a zoo?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Yes, I have. I went to Ueno Zoo last year.",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "mio",
+      "text": "What kind of animals do you like?",
+      "source": "after-class:prompt"
+    },
+    {
+      "speaker": "you",
+      "text": "Pardon?",
+      "source": "after-class:reply"
+    },
+    {
+      "speaker": "brown",
+      "text": "The city zoo is a popular place. Many people like it because they can see animals from many countries. Some families have lunch together there on weekends.",
+      "source": "after-class:passage:card"
+    },
+    {
+      "speaker": "brown",
+      "text": "Last summer, I joined a volunteer activity at the beach near my town. We picked up a lot of plastic bottles and bags.",
+      "source": "after-class:passage:s1"
+    },
+    {
+      "speaker": "brown",
+      "text": "At first, I thought it was boring. But an old man told me, \"Many sea animals eat plastic and die.\" I was shocked.",
+      "source": "after-class:passage:s1"
+    },
+    {
+      "speaker": "brown",
+      "text": "Now I always carry my own bag and bottle. Small actions can change the world.",
+      "source": "after-class:passage:s1"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sora, are you going to the library after school?",
+      "source": "after-class:passage:k1"
+    },
+    {
+      "speaker": "sora",
+      "text": "Yes. I have to return two books. Why?",
+      "source": "after-class:passage:k1"
+    },
+    {
+      "speaker": "mio",
+      "text": "Can you return this one for me, too? I have piano practice today.",
+      "source": "after-class:passage:k1"
+    },
+    {
+      "speaker": "sora",
+      "text": "Sure. No problem.",
+      "source": "after-class:passage:k1"
+    },
+    {
+      "speaker": "brown",
+      "text": "We asked 40 students in our class, \"Which season do you like the best?\"",
+      "source": "after-class:passage:s2"
+    },
+    {
+      "speaker": "brown",
+      "text": "Summer was the most popular. Fifteen students chose it. Spring was second with twelve students. Ten students chose autumn, and only three students chose winter.",
+      "source": "after-class:passage:s2"
+    },
+    {
+      "speaker": "brown",
+      "text": "Many students like summer because they can swim and enjoy summer festivals.",
+      "source": "after-class:passage:s2"
+    },
+    {
+      "speaker": "brown",
+      "text": "Attention, please. Tomorrow's sports day will start at nine. Please come to school by eight thirty.",
+      "source": "after-class:passage:k2"
+    },
+    {
+      "speaker": "brown",
+      "text": "If it rains, we will have classes as usual. Bring your lunch.",
+      "source": "after-class:passage:k2"
+    },
+    {
+      "speaker": "brown",
+      "text": "Hi Aya, thank you for showing me around Kyoto last week. The temples were beautiful, and the tofu lunch was delicious.",
+      "source": "after-class:passage:s3"
+    },
+    {
+      "speaker": "brown",
+      "text": "I took many pictures. I'll send some of them to you.",
+      "source": "after-class:passage:s3"
+    },
+    {
+      "speaker": "brown",
+      "text": "Next time, please come to London. I want to show you my favorite museum.",
+      "source": "after-class:passage:s3"
+    },
+    {
+      "speaker": "you",
+      "text": "Excuse me. How can I get to the city museum?",
+      "source": "after-class:passage:k3"
+    },
+    {
+      "speaker": "mio",
+      "text": "Take the green line and get off at the third station. It's next to the station.",
+      "source": "after-class:passage:k3"
+    },
+    {
+      "speaker": "brown",
+      "text": "Taku was the captain of the soccer team. Before the last game, he hurt his leg and could not play.",
+      "source": "after-class:passage:s4"
+    },
+    {
+      "speaker": "brown",
+      "text": "He was sad, but he did not stop going to practice. He carried water and talked to the younger players.",
+      "source": "after-class:passage:s4"
+    },
+    {
+      "speaker": "brown",
+      "text": "On the day of the game, the team won. The players said, \"We won because Taku helped us.\" Taku learned that there are many ways to help a team.",
+      "source": "after-class:passage:s4"
+    },
+    {
+      "speaker": "sora",
+      "text": "Mio, what are you going to do this weekend?",
+      "source": "after-class:passage:k4"
+    },
+    {
+      "speaker": "mio",
+      "text": "I'm going to visit my grandmother in Nagano. We're going to make soba together.",
+      "source": "after-class:passage:k4"
+    },
+    {
+      "speaker": "sora",
+      "text": "That sounds fun!",
+      "source": "after-class:passage:k4"
+    },
+    {
+      "speaker": "brown",
+      "text": "Summer English Camp for junior high school students!",
+      "source": "after-class:passage:s5"
+    },
+    {
+      "speaker": "brown",
+      "text": "Date: August 3 to August 5. Place: Green Hill Park. Price: 5,000 yen (lunch included).",
+      "source": "after-class:passage:s5"
+    },
+    {
+      "speaker": "brown",
+      "text": "You will cook, play games, and talk with teachers from five countries. Please sign up by July 20 at the school office.",
+      "source": "after-class:passage:s5"
+    },
+    {
+      "speaker": "mio",
+      "text": "Excuse me. I'd like two tickets for the concert.",
+      "source": "after-class:passage:k5"
+    },
+    {
+      "speaker": "brown",
+      "text": "Adult or student?",
+      "source": "after-class:passage:k5"
+    },
+    {
+      "speaker": "mio",
+      "text": "Students, please.",
+      "source": "after-class:passage:k5"
+    },
+    {
+      "speaker": "brown",
+      "text": "That's 800 yen each, so 1,600 yen in total.",
+      "source": "after-class:passage:k5"
+    },
+    {
+      "speaker": "brown",
+      "text": "My grandfather is eighty years old, but he works in his rice field every day.",
+      "source": "after-class:passage:s6"
+    },
+    {
+      "speaker": "brown",
+      "text": "He says, \"Working is my health.\" Last fall, I helped him with the rice harvest. It was very hard work.",
+      "source": "after-class:passage:s6"
+    },
+    {
+      "speaker": "brown",
+      "text": "After that, I started to leave no rice in my bowl. I understand how hard farmers work.",
+      "source": "after-class:passage:s6"
+    },
+    {
+      "speaker": "brown",
+      "text": "Good morning, everyone. Today's weather: it will be sunny in the morning, but it will start raining around three in the afternoon. Don't forget your umbrella.",
+      "source": "after-class:passage:k6"
+    },
+    {
+      "speaker": "brown",
+      "text": "Mio: Sora, I want to buy a birthday present for Ms. Brown. Do you have any ideas?",
+      "source": "after-class:passage:s7"
+    },
+    {
+      "speaker": "brown",
+      "text": "Sora: How about flowers? She likes plants. She has many in the teachers' room.",
+      "source": "after-class:passage:s7"
+    },
+    {
+      "speaker": "brown",
+      "text": "Mio: Good idea! But flowers don't last long. A small plant may be better.",
+      "source": "after-class:passage:s7"
+    },
+    {
+      "speaker": "brown",
+      "text": "Sora: You're right. Let's go to the flower shop near the station after school.",
+      "source": "after-class:passage:s7"
+    },
+    {
+      "speaker": "sora",
+      "text": "Hello, this is Sora. Is Mio there?",
+      "source": "after-class:passage:k7"
+    },
+    {
+      "speaker": "brown",
+      "text": "Sorry, she's taking a bath now. Shall I take a message?",
+      "source": "after-class:passage:k7"
+    },
+    {
+      "speaker": "sora",
+      "text": "Yes, please. Please tell her to bring her guitar tomorrow.",
+      "source": "after-class:passage:k7"
+    },
+    {
+      "speaker": "brown",
+      "text": "Sleep is very important for young people. Doctors say junior high school students need about nine hours of sleep.",
+      "source": "after-class:passage:s8"
+    },
+    {
+      "speaker": "brown",
+      "text": "However, many students go to bed late because they use smartphones at night.",
+      "source": "after-class:passage:s8"
+    },
+    {
+      "speaker": "brown",
+      "text": "The light from screens makes it hard to sleep. So, it is a good idea to stop using smartphones one hour before bed.",
+      "source": "after-class:passage:s8"
+    },
+    {
+      "speaker": "mio",
+      "text": "Which bus goes to the stadium?",
+      "source": "after-class:passage:k8"
+    },
+    {
+      "speaker": "sora",
+      "text": "Bus number five. But it only comes every thirty minutes. The next one is at two forty.",
+      "source": "after-class:passage:k8"
+    },
+    {
+      "speaker": "brown",
+      "text": "Last year, I studied in Australia for three weeks. I stayed with a host family.",
+      "source": "after-class:passage:s9"
+    },
+    {
+      "speaker": "brown",
+      "text": "At first, I couldn't understand their English. But my host mother always spoke slowly and used gestures.",
+      "source": "after-class:passage:s9"
+    },
+    {
+      "speaker": "brown",
+      "text": "By the end of my stay, I could talk about many things with them. I learned that we don't have to be perfect to communicate.",
+      "source": "after-class:passage:s9"
+    },
+    {
+      "speaker": "brown",
+      "text": "Class, please open your textbooks to page forty-two. We will read the story about the old bridge. Then, please answer the questions in your notebook.",
+      "source": "after-class:passage:k9"
+    },
+    {
+      "speaker": "brown",
+      "text": "Japanese food is popular around the world now. You can find sushi restaurants in many cities in America and Europe.",
+      "source": "after-class:passage:s10"
+    },
+    {
+      "speaker": "brown",
+      "text": "But some dishes have changed. For example, the \"California roll\" was made in America. It has avocado in it.",
+      "source": "after-class:passage:s10"
+    },
+    {
+      "speaker": "brown",
+      "text": "Food changes when it travels to new places. That is one of the interesting things about food culture.",
+      "source": "after-class:passage:s10"
+    },
+    {
+      "speaker": "sora",
+      "text": "I'm going to the bookstore. Do you need anything?",
+      "source": "after-class:passage:k10"
+    },
+    {
+      "speaker": "mio",
+      "text": "Yes. Could you buy a notebook for me? A blue one, please.",
+      "source": "after-class:passage:k10"
+    },
+    {
+      "speaker": "sora",
+      "text": "OK. A blue notebook.",
+      "source": "after-class:passage:k10"
+    },
+    {
+      "speaker": "brown",
+      "text": "Every morning, a man cleans the street in front of our school. I passed him many times, but I never talked to him.",
+      "source": "after-class:passage:s11"
+    },
+    {
+      "speaker": "brown",
+      "text": "One day, I said, \"Thank you for cleaning.\" He smiled and said, \"You made my day.\"",
+      "source": "after-class:passage:s11"
+    },
+    {
+      "speaker": "brown",
+      "text": "Since then, we say hello every morning. A few words can make people happy.",
+      "source": "after-class:passage:s11"
+    },
+    {
+      "speaker": "mio",
+      "text": "Sora, how was the math test?",
+      "source": "after-class:passage:k11"
+    },
+    {
+      "speaker": "sora",
+      "text": "Not bad. I got seventy-five. Last time I got sixty, so I'm happy.",
+      "source": "after-class:passage:k11"
+    },
+    {
+      "speaker": "brown",
+      "text": "In the Netherlands, there are more bicycles than people. Many people ride bikes to work and school.",
+      "source": "after-class:passage:s12"
+    },
+    {
+      "speaker": "brown",
+      "text": "The country is flat, so riding a bike is easy. There are also many bike roads, which are safe.",
+      "source": "after-class:passage:s12"
+    },
+    {
+      "speaker": "brown",
+      "text": "Riding bikes is good for health and for the environment. Some cities in Japan are trying to learn from the Netherlands.",
+      "source": "after-class:passage:s12"
+    },
+    {
+      "speaker": "brown",
+      "text": "Here is some information about the school trip. We will leave school at seven a.m. on Monday and come back on Wednesday evening. Please bring a jacket because it will be cold in the mountains.",
+      "source": "after-class:passage:k12"
+    },
+    {
+      "speaker": "you",
+      "text": "I think our school should have a big library. We can read many kinds of books there. Also, we can study quietly after school.",
+      "source": "after-class:write"
+    },
+    {
+      "speaker": "mio",
+      "text": "There are two reasons for that.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "First, it is interesting.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "you",
+      "text": "You should visit Sakura Park. It has a lot of cherry trees. In April, many people enjoy picnics there.",
+      "source": "after-class:write"
+    },
+    {
+      "speaker": "mio",
+      "text": "Also, it is useful.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "So I think it is good.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "you",
+      "text": "I like paper books better. I can easily write notes in them. Also, my eyes don't get tired.",
+      "source": "after-class:write"
+    },
+    {
+      "speaker": "mio",
+      "text": "I agree with the idea.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "I disagree with the idea.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "you",
+      "text": "The best memory of my junior high school life is the chorus contest. We practiced hard every day. We didn't win, but I was proud of my class.",
+      "source": "after-class:write"
+    },
+    {
+      "speaker": "mio",
+      "text": "In my opinion, going to bed early is important.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "For example, you can listen to English songs every day.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "you",
+      "text": "I think listening to English songs is a good way. You can learn new words naturally. Also, it is fun.",
+      "source": "after-class:write"
+    },
+    {
+      "speaker": "mio",
+      "text": "On the other hand, it costs some money.",
+      "source": "after-class"
+    },
+    {
+      "speaker": "mio",
+      "text": "In conclusion, I recommend it.",
       "source": "after-class"
     },
     {

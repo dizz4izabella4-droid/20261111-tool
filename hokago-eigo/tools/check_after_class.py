@@ -16,7 +16,10 @@ for u in d['units']:
             if len(q['words']) < 2: err.append(q['id'] + ': 語が足りない')
             for a in q.get('alt', []):
                 if sorted(a.lower().rstrip('.?!').split()) != sorted(' '.join(q['words']).lower().rstrip('.?!').split()): err.append(q['id'] + ': alt の語が合わない')
+        elif q['t'] == 'write':
+            if not q.get('model') or not q.get('check'): err.append(q['id'] + ': お手本かチェック項目がない')
         else:
+            if q['t'] in ('read', 'listen') and q.get('p') not in u.get('passages', {}): err.append(q['id'] + ': 本文がない')
             if len(q['choices']) != 3 or len(set(q['choices'])) != 3: err.append(q['id'] + ': 選択肢は異なる3つ')
             if q['t'] == 'blank' and q['en'].count('___') != 1: err.append(q['id'] + ': ___ は1か所')
 rows = list(csv.DictReader((ROOT / 'tools/after_class_src/course.csv').open(encoding='utf-8')))

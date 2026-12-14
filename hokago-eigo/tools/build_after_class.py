@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """content/after-class.json を作る（JSONは手で直さない）。 python3 hokago-eigo/tools/build_after_class.py
 元データは tools/after_class_src/：course.csv（回の一覧）、base.json と g1〜g3.txt（問題）。回と単元の対応は下の MAP。"""
-import csv, json, pathlib, re
+import csv, json, pathlib, re, runpy
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / 'tools/after_class_src'
 
@@ -22,7 +22,8 @@ S5:must+should+may 29:mail 30:flyer 31:blog 32:cup 33:article 34:one 35:another 
 17:indir 18:indir2 19:get 20:take 22:tooso 23:notonly 24:enough 25:times 26:andor 27:anyother S1:g3-part S2:let+help S3:g3-rel
 S4:g3-subj S5:indir+indir2 40:rpast+will+prog+ppe 41:g1-can+may+must+should 42:where+when+how+which 43:adj+adv+freq
 44:ptime+pplace+means+period 45:infn+infp+ger 46:whenc+ifc+because 47:comper+super+asas 48:passive+passby 49:sv2+sv4+sv5
-50:ppc+ppe+ppd 51:g3-part 52:who+whichs+thato 74:make+let 75:haveget 76:see 77:notice 78:speech 79:speech2""",
+50:ppc+ppe+ppd 51:g3-part 52:who+whichs+thato 29:comp-school 30:comp-future 31:comp-opinion 32:eiken-r1 33:eiken-r2
+34:eiken-r3 35:eiken-w 36:eiken-l1 37:eiken-l2 38:eiken-s 39:rpast+will+prog+ppe+comper+passive 74:make+let 75:haveget 76:see 77:notice 78:speech 79:speech2""",
 }
 def why_not(title):
     if '作文' in title: return '自分で書く作文の回は、まだドリルにしていません'
@@ -47,6 +48,10 @@ for g in (1, 2, 3):
         u = units[-1]
         u['questions'].append({'id': f"{u['id']}-{len(u['questions']) + 1}", **parse(line, line[0], rule)})
 
+# 中3の作文・英検・入試（総合）の単元（長文・聞き取り・作文）
+for u in runpy.run_path(str(SRC / 'long.py'))['UNITS']:
+    u['questions'] = [{'id': f"{u['id']}-{n + 1}", **q} for n, q in enumerate(u['questions'])]
+    units.append(u)
 table = {g: {t.split(':')[0]: t.split(':')[1].split('+') for t in s.split()} for g, s in MAP.items()}
 rows = list(csv.DictReader((SRC / 'course.csv').open(encoding='utf-8')))
 # 授業画面（POS）の題名が公開表と違う回。回IDは変えず、題名と単元だけ POS に合わせる
@@ -59,6 +64,9 @@ for r in rows:
     k = (r['grade'], r['block'], r['lesson'])
     if k in pos: s['title'], s['publicTitle'] = pos[k], title
     rng = re.match(r'第(\d+|[０-９]+)[～〜](\d+)回のまとめ', title)
+    if g == 3 and 53 <= no <= 73:   # 高校入試対策（総合）：読解＆リスニング12組を順に。英作文つきの回は英作文も
+        s['units'] = [f'sogo{(no - 53) % 12 + 1}']
+        if '英作文' in title: s['units'].append(f"sogo-w{[55, 59, 62, 66, 69].index(no) + 1}")
     if rng:
         a, b = int(rng[1]), int(rng[2])
         for n in range(a, b + 1):

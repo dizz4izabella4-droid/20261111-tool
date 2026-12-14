@@ -84,12 +84,11 @@ function kHome() {
 <div class="bar"><i style="width:${Math.min(100, d.sets / g * 100)}%"></i></div>
 <div class="row" style="margin-top:14px"><button class="${len === 60 ? "p" : "s"}" id="kL60" style="flex:1">60秒で何問?</button><button class="${len === 10 ? "p" : "s"}" id="kL10" style="flex:1">10問で何秒?</button></div>
 <button class="p kgo" id="kGo">稽古を始める</button>
-${bnHomeHtml()}
-${kWeekHtml()}
 <p class="knote" style="margin-top:8px">いま育てている技能を中心に、復習とつぎの技能を少しずつ混ぜて出します。セット中はヒントも解説も出しません（結果画面でまとめて見られます）。</p>
-</div><div class="kmap"><div class="meta"><span>技能マップ（押すと、その技能だけ練習）</span></div>
-${kMapHtml(false)}
-<p class="knote">★は下がりません。🟤 = さびつき（しばらく正答率が落ちています。稽古で多めに出ます）</p></div></div>`;
+${kWeekHtml()}
+</div><div class="kside">
+${bnHomeHtml()}
+</div></div>`;
   $("kL60").onclick = () => { V4.opt.setLen = 60; v4save(); kHome() };
   $("kL10").onclick = () => { V4.opt.setLen = 10; v4save(); kHome() };
   $("kGo").onclick = () => kStart({});
@@ -104,7 +103,8 @@ function kPick() {
   kStop();
   $("keiko").innerHTML = `<div class="meta"><span>🎯 えらんで練習 ・ ${TIER}学生の範囲</span><span>★${starTotal()}</span></div>
 <p class="knote" style="margin-top:4px">技能を1つ選んで、その技能だけを練習します。★の判定にも入ります。まだ稽古に出ていない技能も練習できます。</p>
-<div class="kmap kpick">${kMapHtml(true)}</div>`;
+<div class="kmap kpick">${kMapHtml(true)}</div>
+<p class="knote">★は下がりません。🟤 = さびつき（しばらく正答率が落ちています。稽古で多めに出ます）</p>`;
   kMapWire();
 }
 

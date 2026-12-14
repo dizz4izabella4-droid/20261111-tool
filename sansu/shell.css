@@ -1,0 +1,127 @@
+/* さんすう：画面の骨組み（shell.js）2026-12-14 再編成。PC前提、幅959px以下は上にメニューを並べた1列 */
+:root{--navw:236px}
+body{padding-left:var(--navw)}
+#head{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#modes,#day{display:none!important}
+
+/* 左メニュー */
+#nav{position:fixed;left:0;top:0;bottom:0;width:var(--navw);z-index:50;display:flex;flex-direction:column;gap:6px;padding:18px 12px;background:var(--card);border-right:1px solid var(--line);overflow-y:auto}
+#nav .brand{font-size:24px;font-weight:800;color:var(--acc);padding:0 8px;letter-spacing:.04em}
+#nav .nstat{display:flex;flex-wrap:wrap;gap:4px 10px;padding:4px 8px 10px;font-size:13px;color:var(--sub);border-bottom:1px solid var(--line)}
+#nav .nstat b{width:100%;font-size:15px;color:var(--ink)}
+#nav .nlist{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.nv{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-left:3px solid transparent;border-radius:10px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.nv:hover{background:var(--bg)}
+.nv.on{background:var(--accbg);border-left-color:var(--acc)}
+.nv .ni{font-size:20px;width:26px;text-align:center;flex:none}
+.nv .nt b{display:block;font-size:15px;line-height:1.3}.nv .nt small{display:block;font-size:11px;color:var(--sub);line-height:1.35}
+#nav .nfoot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.nlab{font-size:11px;color:var(--sub);margin:6px 2px 4px}
+#nav #tiers{margin:0!important}#nav #tiers button{padding:6px 4px;font-size:13px}
+
+/* 本文 */
+main{max-width:1120px;margin:0 auto;padding:26px 32px 64px}
+.view{display:none}
+body[data-view="after"] #vAfter,body[data-view="tools"] #vTools,body[data-view="rec"] #vRec{display:block}
+body[data-view="after"] #work,body[data-view="tools"] #work,body[data-view="rec"] #work{display:none}
+body:not([data-view="learn"]) #side{display:none}
+body:not([data-view="home"]) #cheer,body.kplaying #cheer{display:none!important}
+body:not([data-view="learn"]) #learningRecommendations{display:none!important}
+#work>.card:first-child,#work>.cheer+.card{margin-top:0}
+.vtitle{font-size:22px;font-weight:800;margin:0 0 6px}
+.vsub{font-size:16px;font-weight:700;margin:0 0 6px}
+.vlead{font-size:14px;color:var(--sub);margin:0 0 14px}
+.card .vlead{margin-bottom:10px}
+
+/* じっくり学ぶ：左に単元・右に問題 */
+body[data-view="learn"] main{display:grid;grid-template-columns:270px minmax(0,1fr);column-gap:24px;align-items:start}
+body[data-view="learn"] #side{position:sticky;top:20px}
+#side .vtitle{margin-bottom:10px}
+#jmodes{display:flex!important;flex-wrap:wrap;gap:6px}#jmodes button{flex:1 1 calc(50% - 6px)!important;padding:7px 4px;font-size:13px}
+#side #mods{grid-template-columns:1fr;gap:6px}
+#side .mod{padding:8px 12px}#side .mod b{font-size:14px}#side .mod span{font-size:11px}
+.shrv{flex-wrap:wrap}.shrv button{flex:1 1 auto;font-size:13px;padding:8px 10px}
+
+/* ホーム・練習 */
+#keiko{margin-top:0}
+.kside .kbonus:first-child,.kside>*:first-child{margin-top:0}
+
+/* 問題の文字はPCで大きく */
+@media (min-width:960px){
+.q{font-size:30px;min-height:2.2em}input{font-size:22px}.card{padding:22px}.kh{display:block}
+#use{font-size:15px}.use ul{font-size:15px}
+}
+
+/* 道具 */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.tcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.tcard:hover{border-color:var(--acc)}
+.tcard .ti{font-size:30px}.tcard b{font-size:17px}.tcard small{font-size:13px;color:var(--sub);line-height:1.5}
+
+/* 記録 */
+#vRec #hab{padding:16px 20px!important}
+#vRec #foot .lead{font-size:12px}
+#vRec .card .row{flex-wrap:wrap}
+
+/* 授業のあとに */
+.acourse .vsub{font-size:18px;margin-top:4px}
+.alist{display:flex;flex-direction:column;margin-top:8px}
+.arow{display:grid;grid-template-columns:76px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 6px;border-top:1px solid var(--line)}
+.arow .ano{font-weight:700;color:var(--acc);font-size:14px}
+.arow .att b{display:block;font-size:15px}.arow .att small{display:block;font-size:12px;color:var(--sub)}
+.arow .ast{font-size:13px;color:var(--sub);white-space:nowrap}
+.arow.done .ast{color:var(--ok)}
+.arow.next{background:var(--accbg);border-radius:10px}.arow.next .ast{color:var(--acc);font-weight:700}
+.arow button{padding:8px 14px;font-size:14px;white-space:nowrap}
+.card.empty b{font-size:16px}.card.empty p{font-size:14px;color:var(--sub)}
+
+/* 計算メモを右に固定（幅1280px以上・問題を解く画面） */
+@media (min-width:1280px){
+body.dock{padding-right:340px}
+body.dock .sxmemo{display:flex;position:fixed;top:0;bottom:0;right:0;left:auto;width:340px;height:auto;border-radius:0;box-shadow:none;border-left:1px solid var(--line);z-index:40}
+body.dock .sxmemo .bar2 button.p,body.dock .sxmemo .bar2 button:nth-child(4){display:none}
+body.dock .sxfab{display:none!important}
+}
+
+/* 幅959px以下：メニューを上に横並び */
+@media (max-width:959px){
+:root{--navw:0px}
+#nav{position:sticky;top:0;bottom:auto;width:auto;flex-direction:row;align-items:center;gap:8px;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden}
+#nav .brand{font-size:17px;padding:0 4px;flex:none}
+#nav .nstat{display:none}
+#nav .nlist{flex-direction:row;margin:0;gap:2px}
+.nv{width:auto;flex:none;padding:6px 8px;border-left:0;border-bottom:3px solid transparent;border-radius:8px}
+.nv.on{border-bottom-color:var(--acc)}
+.nv .nt small{display:none}.nv .nt b{font-size:13px;white-space:nowrap}.nv .ni{font-size:16px;width:auto}
+#nav .nfoot{margin:0;padding:0;border:0;flex:none}#nav .nlab{display:none}
+#nav #tiers button{padding:4px 8px;font-size:12px}
+body.kplaying #nav{display:none}
+main{padding:14px 12px 48px}
+body[data-view="learn"] main{display:block}
+body[data-view="learn"] #side{position:static;margin-bottom:14px}
+#side #mods{grid-template-columns:1fr 1fr}
+.arow{grid-template-columns:52px minmax(0,1fr);}
+.arow .ast{grid-column:2}.arow button{grid-column:1/-1}
+}
+@media print{#nav{display:none!important}body{padding:0!important}}
+
+/* えらんで練習：PCでは単元ごとに Lv を横に並べる */
+@media (min-width:960px){
+.kpick .krow{display:grid;grid-template-columns:170px repeat(auto-fill,minmax(170px,1fr));gap:8px;align-items:stretch;padding:10px 0}
+.kpick .krow>b{align-self:center;margin:0}
+.kpick .kcell{margin:0!important;height:100%}
+}
+body.dock .sxmemo .bar2 span{display:none}
+
+/* ホーム右側：つぎにやること */
+.hnext{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.hnext .meta{margin-bottom:2px}
+.hbtn{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.hbtn:hover{border-color:var(--acc)}
+.hbtn .hi{font-size:22px;flex:none}.hbtn b{display:block;font-size:15px}.hbtn small{display:block;font-size:12px;color:var(--sub)}
+.hbtn.done{opacity:.6}
+.anote{font-size:12px;color:var(--sub);margin:2px 0 4px}
+.amonth{font-size:12px;font-weight:700;color:var(--sub);padding:10px 6px 2px}
+/* 授業のあとに からドリル中：一覧の代わりにドリルを出す（単元の左欄は出さない） */
+body.afrun[data-view="after"] #vAfter{display:none}
+body.afrun[data-view="after"] #work{display:block;max-width:760px}

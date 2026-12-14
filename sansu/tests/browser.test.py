@@ -140,6 +140,7 @@ with sync_playwright() as pw:
  out=Path(os.environ.get('SANSU_TEST_OUTPUT','/tmp/sansu-test-output'));out.mkdir(parents=True,exist_ok=True);page.screenshot(path=str(out/'mobile-ai.png'),full_page=True)
  page.keyboard.press('Escape');check('AIから支援へ戻る',dlg().is_visible() and '短いつまずき確認' in dlg().inner_text());page.keyboard.press('Escape');check('支援をEscapeで終了',not dlg().is_visible())
  # New / old export-import through the actual file controls; cancel is non-destructive.
+ ev("SansuShell.go('rec')")  # 2026-12-14 再編成：記録の書き出し・読み込み・リセットは「記録」画面
  with page.expect_download() as download:page.locator('#exB').click()
  exported=json.loads(Path(download.value.path()).read_text());check('新バックアップに支援記録を同梱','sansu.learning' in exported['keys'])
  base=existing();support=ev('localStorage.getItem("sansu.learning")')
@@ -150,7 +151,7 @@ with sync_playwright() as pw:
  check('旧バックアップは支援キーなしでも起動',ev('LearningStore.candidates().length')==0 and page.locator('#kGo').is_visible())
  for bad in ['{bad','null',json.dumps({'schemaVersion':1,'templates':{'unknown':{'params':{}}},'recent':[None,{},'bad']})]:
   page.evaluate('(x)=>localStorage.setItem("sansu.learning",x)',bad);page.reload();check('破損・未知の支援記録でも起動',page.locator('#kGo').is_visible())
- fixture('frac');ev('LearningStore.record({p:P,k:cur,L:3},{kind:"explanation",outcome:"needs_check"})');page.locator('#rs').click();page.locator('#rs').click();check('リセットに支援履歴も含む',ev('localStorage.getItem("sansu.learning")') is None and not ev('LearningStore.snapshot().recent'))
+ fixture('frac');ev('LearningStore.record({p:P,k:cur,L:3},{kind:"explanation",outcome:"needs_check"})');ev("SansuShell.go('rec')");page.locator('#rs').click();page.locator('#rs').click();check('リセットに支援履歴も含む',ev('localStorage.getItem("sansu.learning")') is None and not ev('LearningStore.snapshot().recent'))
  check('全操作でJavaScript実行エラーなし',not errors)
  (out/'browser-results.json').write_text(json.dumps({'checks':checks,'errors':errors,'browser':browser.version,'headless':not bool(os.environ.get('SANSU_HEADED'))},ensure_ascii=False,indent=2))
  print(f'PASS {len(checks)} / FAIL 0',flush=True);browser.close()

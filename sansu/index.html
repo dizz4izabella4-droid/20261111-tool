@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>考える算数</title>
+<title>さんすう</title>
 <link rel="stylesheet" href="learning.css">
 <style>
 :root{--bg:#faf8f3;--card:#fff;--ink:#23262b;--sub:#6a6f78;--line:#e4e0d6;--acc:#2f6f5e;--accbg:#e3f1ec;--ok:#2f7d4f;--ng:#b3412f;--ngbg:#fbebe7;
@@ -45,31 +45,13 @@ button.p{background:var(--acc);color:var(--bg)}button.s{background:none;color:va
 .pls{animation:pls .55s ease}@keyframes pls{0%{box-shadow:0 0 0 0 rgba(47,111,94,.45)}100%{box-shadow:0 0 0 16px rgba(47,111,94,0)}}
 @media (prefers-reduced-motion:reduce){.fxb,.toast{display:none}.pls{animation:none}}
 .cheer{align-items:flex-start;gap:10px;padding:12px 14px;margin-top:16px;border-radius:14px;background:var(--accbg);color:var(--ink);font-size:14px;line-height:1.6}.cheer span:nth-child(2){flex:1}
-#work>.cheer{margin-top:0}@media (min-width:960px){.cheer{grid-column:1/-1}}
+#work>.cheer{margin-top:0}
 .hbx{display:block}.calg{max-width:300px}
 @media (min-width:960px){#hab{grid-column:1/-1}.hbx{display:grid;grid-template-columns:1fr 1fr;gap:20px}.calg{max-width:none}.cal{aspect-ratio:auto;height:24px}}
 #hab summary{cursor:pointer;font-weight:700;font-size:14px}.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal{aspect-ratio:1;border-radius:7px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff}.cal.on{background:var(--accbg)}.cal.gd{background:var(--acc)}.cal.td{outline:2px solid var(--acc);outline-offset:1px}
 .chip{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;margin:3px 4px 3px 0;background:var(--bg)}
 .kh{display:none;margin-top:8px;font-size:12px;color:var(--sub)}
 @media (hover:hover){.mod:hover{border-color:var(--acc)}}
-/* PCレイアウト(ソフィア作成 2026-12-01): 幅960px以上のみ。左=単元とモード / 右=問題・ミニ授業・活きる場面 */
-@media (min-width:960px){
-main{max-width:1180px;padding:28px 32px 48px;display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-areas:"head head" "side work" "foot work";column-gap:28px;align-items:start}
-#head{grid-area:head;margin-bottom:16px}#head h1{font-size:30px}#head .lead{max-width:780px;font-size:14px}
-#side{grid-area:side;padding:2px}
-#work{grid-area:work;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
-#work>.card{margin-top:0}
-#qcard,#drill{grid-column:1/-1}
-#drill{max-width:680px;justify-self:center;width:100%}
-#foot{grid-area:foot;margin-top:8px}
-.q{font-size:30px;min-height:2.2em}
-input{font-size:22px}
-#qcard .meta,#drill .meta{font-size:13px}
-.card{padding:22px}
-.kh{display:block}
-#use{font-size:15px}.use ul{font-size:15px}
-}
-@media (min-width:1280px){main{max-width:1280px;grid-template-columns:380px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.it,.bar i{transition:none}}
 /* 今日の稽古(keiko.js) */
 #modes #mK{flex-basis:100%!important;font-weight:700}
@@ -91,8 +73,6 @@ button.kcell{background:none;border:1px solid transparent;border-radius:8px;font
 .kup{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--accbg);font-size:14px}
 .kneed{font-size:13px;padding:4px 0;border-top:1px solid var(--line)}.kneed i{font-style:normal;color:#d9962b}.kneed span{display:block;color:var(--sub)}
 .kmiss{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-top:8px;font-size:14px;background:var(--bg)}.kmiss summary{cursor:pointer}.kmiss .ng{color:var(--ng)}
-@media (max-width:959px){body.kmode main{display:flex;flex-direction:column}body.kmode #work{order:1;display:flex;flex-direction:column}body.kmode #keiko{order:-1;margin-top:0}body.kmode #side{order:2;margin-top:16px}body.kmode #foot{order:3}}
-body.kplaying #side,body.kplaying #head,body.kplaying #hab,body.kplaying #cheer,body.kplaying #foot{display:none!important}
 .kq.long{font-size:21px;font-weight:600}
 @media (min-width:960px){body.kmode #keiko{order:-1}#keiko{grid-column:1/-1}.kgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.kmap{margin-top:0}.kplay,.kres{max-width:560px;margin:0 auto}}
 /* ごほうび(bonus.js) */
@@ -114,13 +94,11 @@ body.kplaying #side,body.kplaying #head,body.kplaying #hab,body.kplaying #cheer,
 .kgain{margin-top:12px;padding:10px 12px;border:1px solid #d9962b;border-radius:12px;font-size:13px}.kgain .meta b{font-size:18px;color:#b97a10}.kgain>div:not(.meta){display:flex;justify-content:space-between}.kgchest{margin-top:4px;font-weight:700;justify-content:center!important}
 @media (prefers-reduced-motion:reduce){.kbox,.kstamp .now,.kchest{animation:none}}
 </style>
+<link rel="stylesheet" href="shell.css">
 </head>
 <body>
 <main>
-<header id="head">
-<h1>考える算数</h1>
-<p class="lead">大人の学び直し向け。「小学生」「中学生」を切りかえて使えます。<b>今日の稽古</b>は60秒で何問解けるかの短いセット。技能ごとの★(0〜5)を集めると段位が上がります。<b>えらんで練習</b>では技能を1つ選んで集中練習。<b>じっくり学ぶ</b>には、先生のミニ授業・理解度チェック・実生活の応用問題・苦手克服・ドリルがあります。</p>
-</header>
+<header id="head"><h1>さんすう</h1></header>
 <!-- PCレイアウト: ソフィア作成(2026-12-01)。幅960px以上で左に単元・右に作業エリアの2カラム。スマホ表示は従来どおり -->
 <aside id="side">
 <!-- ドリルモード: ソフィア作成(2026-12-01) -->
@@ -194,7 +172,7 @@ function check(){if(done)return;const v=$("in").value.trim().replace(/[０-９�
  const pv=s=>{const m=s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);if(m)return m[1]/m[2];return/^-?(\d+\.?\d*|\.\d+)$/.test(s)?Number(s):NaN};
 if(isNaN(pv(v))){$("fb").className="fb ng";$("fb").textContent="数字(分数は 3/4 の形)で入力してね。";return}const s=S[cur],ok=Math.abs(pv(v)-P.a)<1e-6;done=true;LAnswerStatus="answered";rec(P,cur,s.L,ok,HU);if(!HU&&!RM)recordAnswer(skId(cur,s.L),ok,null,typeKeyOf(skId(cur,s.L),P.q));s.t=(s.t||0)+1;if(ok){if(RM)REV.shift()}else{if(RM)REV.push(REV.shift());else addRev()}saveRev();touchDay();
  if(ok){s.n++;s.st++;let msg="正解! 🎉\n考え方: "+P.e+"\n\n"+cm(1)+encl("ok");const sid=skId(cur,s.L);if(s.st>=3&&s.L<3&&starOf(sid)>=2){s.L++;s.st=0;msg+="\n\nレベルアップ! レベル"+s.L+"に進むよ。"}else if(s.st>=3&&s.L<3){s.st=0;msg+="\n\n3問連続正解! このレベルの★が2つになると、次のレベルに進めます(いま"+starStr(starOf(sid))+"・"+kNeed(sid)+")。"}else if(s.st>=3){s.st=0;msg+="\n\n最高レベルを3問連続クリア。すごい!"}
-  $("fb").className="fb ok";$("fb").textContent=msg;{const lu=msg.includes("レベルアップ");sfx(lu?"level":"ok");fx(lu?44:14,$("fb"));pulse($("fb"));if(lu)toast("🎉 レベルアップ!")}if(s.n%4===0||msg.includes("レベルアップ"))showQuote()}
+  $("fb").className="fb ok";$("fb").textContent=msg;window.SansuChara&&SansuChara.correct();{const lu=msg.includes("レベルアップ");sfx(lu?"level":"ok");fx(lu?44:14,$("fb"));pulse($("fb"));if(lu)toast("🎉 レベルアップ!")}if(s.n%4===0||msg.includes("レベルアップ"))showQuote()}
  else{s.st=0;sfx("soft");useProb();$("fb").className="fb ng";$("fb").textContent=`おしい。答えは ${P.s||P.a}。\n考え方: ${P.e}\n\nどこで考えがずれたか、見くらべてみよう。下の「先生のミニ授業」で、しくみを動きで確認できますよ。\n\n${cm(0)}${encl("ng")}`}
  save();stat();drawMods();$("in").disabled=true;$("go").style.display="none";$("nx").style.display="";learningSingle(true)}
 $("go").onclick=check;$("nx").onclick=next;
@@ -327,7 +305,7 @@ function drawCQ(){const it=CS.list[CS.i],q=it.q,um=MODS.find(m=>m[0]===it.k),n=C
 function cPick(j,b){if(CS.shown)return;const c=CS.ch[j];CS.list[CS.i].answers.push(c.t);
  if(c.ok)cReveal(CS.bad===0?2:1,true);
  else{CS.bad++;sfx("soft");b.disabled=true;b.style.opacity=".45";$("cFb").style.display="block";$("cFb").style.background="var(--accbg)";$("cFb").style.color="var(--ink)";$("cFb").textContent="おしい!その考え方も、よく出てくるものです。ほかの選択肢も見てみよう。迷ったら「自信がない・答えを見る」でも大丈夫です。";learningCheck()}}
-function cReveal(sc,ok){if(!ok)CS.list[CS.i].passed=true;CS.shown=true;CS.sc.push(sc);sfx(ok?"ok":"soft");if(ok)fx(sc===2?16:8,$("cFb"));const it=CS.list[CS.i];
+function cReveal(sc,ok){if(!ok)CS.list[CS.i].passed=true;CS.shown=true;CS.sc.push(sc);sfx(ok?"ok":"soft");if(ok){fx(sc===2?16:8,$("cFb"));window.SansuChara&&SansuChara.correct();}const it=CS.list[CS.i];
  document.querySelectorAll(".cc").forEach((b,j)=>{b.disabled=true;if(CS.ch[j].ok){b.style.opacity="1";b.style.background="var(--accbg)";b.style.borderColor="var(--acc)"}});
  const f=$("cFb");f.className="fb ok";f.style.cssText="";f.textContent=(ok?(sc===2?"そのとおり!":"たどりつけましたね!"):"大丈夫、ここからいっしょに確認しよう。")+"\n考え方: "+it.q[4];
  $("cDk").style.display="none";$("cNx").style.display="";learningCheck(true)}
@@ -388,7 +366,7 @@ function drawDaily(pre){dStop();const p=dailyProb(),um=MODS.find(m=>m[0]===p.k),
  $("dyGo").onclick=()=>dyAns(p,false);$("dyDk").onclick=()=>dyAns(p,true);$("dyHb").onclick=()=>{p.hu=true;$("dyHint").textContent="ヒント: "+p.h;$("dyHint").style.display="block";LearningUI.mount("drill",dailyContext,{observe:true})};
  $("dyIn").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();dyAns(p,false)}};if(matchMedia("(pointer:fine)").matches)$("dyIn").focus()}
 function dyAns(p,give){let ok=false;if(!give){const v=$("dyIn").value.trim();if(v==="")return;const x=dParse(v);if(isNaN(x)){$("dyFb").textContent="数字(分数は 3/4 の形)で入力してね。";return}ok=Math.abs(x-p.a)<1e-6}
- rec(p,p.k,p.L,ok,!!p.hu);const st=S[p.k];st.t=(st.t||0)+1;if(ok)st.n++;save();
+ rec(p,p.k,p.L,ok,!!p.hu);const st=S[p.k];st.t=(st.t||0)+1;if(ok){st.n++;window.SansuChara&&SansuChara.correct();}save();
  if(!ok&&!REV.some(x=>x.q===p.q)){REV.push({...p});REV=REV.slice(-10);saveRev();stat()}
  HB.daily[dstr(0)]={done:true,ok,answer:$("dyIn").value,passed:give};saveHB();touchDay();drawMods();
  sfx(ok?"fan":"jingle");fx(ok?36:16,$("drill"));toast(ok?"⭐ 今日の一問 正解!":"⭐ 今日の一問 クリア!");
@@ -465,7 +443,7 @@ function apAns(){if(AS.fin)return;const p=AS.list[AS.i],f=$("apFb");let v=$("apI
  else{sfx("soft");soft(pick(["おしい!もう一度どうぞ。ヒントも時間で出てきます。","惜しいです。式を見直してみよう。単位や0の数も確認!","もう少し!「いますぐヒント」を使ってもOKです。"])+(AS.tries>=3?"\n「答えを見る」で解説に進むこともできます。":""))}}
 function apFin(kind){AS.fin=true;apStop();const p=AS.list[AS.i],sec=Math.round((Date.now()-AS.t0)/1000),ok=kind==="ok",ans=p.s||(p.a.toLocaleString("ja-JP")+p.unit);
  AS.res.push({p,kind,hn:AS.hn,sec,v:$("apIn").value});
- if(ok){const d=AP.done[p.sid]||(AP.done[p.sid]={n:0,nh:0});d.n++;if(AS.hn===0)d.nh++;apSave();touchDay();sfx(AS.hn===0?"fan":"ok");fx(AS.hn===0?36:16,$("apFb"))}else sfx("soft");
+ if(ok){const d=AP.done[p.sid]||(AP.done[p.sid]={n:0,nh:0});d.n++;if(AS.hn===0)d.nh++;apSave();touchDay();sfx(AS.hn===0?"fan":"ok");fx(AS.hn===0?36:16,$("apFb"));window.SansuChara&&SansuChara.correct();}else sfx("soft");
  const f=$("apFb");f.className="fb ok";f.style.cssText="";
  f.textContent=(ok?(AS.hn===0?"正解!ヒントなしで解けました。すばらしい!":`正解!ヒントを${AS.hn}個使いましたが、立派です。`):"答えを見るのも大事な一歩。いっしょに確認しよう。")+`\n答え: ${ans}\n考え方: ${p.e}\n\n🌍 現実での使いどころ: ${p.u}`;
  $("apIn").disabled=true;$("apGo").style.display="none";$("apHb").style.display="none";$("apPk").style.display="none";$("apNx").textContent="";
@@ -490,5 +468,9 @@ function learningAppliedContext(r){return {p:r.p,label:"応用問題 ・ "+r.p.t
 <script src="life.js"></script>
 <script src="report.js"></script>
 <script>LearningUI.init();</script>
+<script src="after-class-gen.js"></script>
+<script src="after-class-data.js"></script>
+<script src="chara.js"></script>
+<script src="shell.js"></script>
 </body>
 </html>

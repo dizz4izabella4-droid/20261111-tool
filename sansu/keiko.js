@@ -325,7 +325,7 @@ $("imF").onchange = () => {
   r.onload = () => {
     let d = null; try { d = JSON.parse(r.result) } catch (e) { }
     $("imF").value = "";
-    if (!d || d.app !== "sansu" || !d.keys) { $("imMsg").textContent = "さんすうの記録ファイルではないようです。"; return }
+    if (!d || d.app !== "sansu" || !d.keys) { $("imMsg").textContent = "放課後さんすうの記録ファイルではないようです。"; return }
     const tot = (() => { try { const v = JSON.parse(d.keys["sansu.v4"] || "{}"); return Object.values(v.skills || {}).reduce((a, s) => a + (s.star || 0), 0) } catch (e) { return 0 } })();
     bnModal(`<p style="font-weight:700;margin:0 0 6px">記録を読み込みますか?</p><p class="knote">${esc(String(d.date || "").slice(0, 10))} に書き出した記録(★${tot})。いまこの端末にある記録は、読み込んだ記録で置きかわります。</p>
 <div class="row" style="margin-top:12px"><button class="p" id="imOk" style="flex:1">読み込む</button><button class="s" id="imNo" style="flex:1">やめる</button></div>`);

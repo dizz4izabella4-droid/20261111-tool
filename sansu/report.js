@@ -41,7 +41,7 @@
   }
 
   function toText(r) {
-    const L = ["【さんすう 1週間のようす】" + r.days[0].d + " 〜 " + r.days[6].d,
+    const L = ["【放課後さんすう 1週間のようす】" + r.days[0].d + " 〜 " + r.days[6].d,
       "解いた問題：" + r.all + "問（前の週 " + r.prev + "問）／解いた日：" + r.active + "日",
       "この1週間の稽古：" + r.sets + "セット・正答率 " + pct(r.ok, r.q) + "（" + r.ok + "/" + r.q + "）",
       "★の合計：" + r.total + "（" + r.rk.name + (r.rk.next ? "、次の" + r.rk.next + "まで★あと" + r.rk.need : "") + "）"];

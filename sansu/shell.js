@@ -29,7 +29,7 @@
   const navBtns = {};
   const stat = h("div", { class: "nstat", id: "navStat" });
   const nav = h("nav", { id: "nav", "aria-label": "メニュー" },
-    h("div", { class: "brand" }, "さんすう"),
+    h("div", { class: "brand" }, "放課後さんすう"),
     stat,
     h("div", { class: "nlist" }, VIEWS.map(([v, ic, name, sub]) => navBtns[v] = h("button", { type: "button", class: "nv", "data-v": v, onclick: () => go(v) },
       h("span", { class: "ni" }, ic), h("span", { class: "nt" }, h("b", {}, name), h("small", {}, sub))))),

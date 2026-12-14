@@ -119,7 +119,7 @@ body.kplaying .sxfab{display:none}
     const m = MODS.find(x => x[0] === selK.value), L = +selL.value, n = +selN.value, set = makeSet(m[0], L, n);
     sheet.textContent = "";
     const d = new Date().toLocaleDateString("ja-JP");
-    sheet.append(h("h2", {}, "さんすう プリント「" + m[1] + "」Lv" + L), h("div", { class: "nm" }, h("span", {}, "なまえ："), h("span", {}, d)));
+    sheet.append(h("h2", {}, "放課後さんすう プリント「" + m[1] + "」Lv" + L), h("div", { class: "nm" }, h("span", {}, "なまえ："), h("span", {}, d)));
     const ql = h("div", { class: "ql" });
     set.forEach((p, i) => ql.append(h("div", { class: "qi" }, h("b", {}, (i + 1) + "."), p.q, h("span", { class: "an" }, "答え："))));
     sheet.append(ql);

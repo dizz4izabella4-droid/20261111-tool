@@ -72,6 +72,23 @@ async function solve(pg, wrongFirst) {
       ok(await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name}: 横にはみ出さない`);
       ok(await pg.evaluate(() => localStorage.getItem('hokagoEigo.state')) === before, `${name}: 本体の記録は変わらない`);
       await pg.click('text=今日の会話へもどる'); await pg.waitForSelector('#addon-title');
+      // POS題名の4回：回IDはそのまま、題名と問題が題材に合い、以前の記録も残る
+      await pg.click('a[href="addons/after-class.html"]'); await pg.waitForSelector('[data-grade]');
+      await pg.evaluate(() => { const r = JSON.parse(localStorage.getItem('hokagoEigo.afterClass')); r.records['1-regular-29'] = { tries: 3, last: 2, best: 4, total: 4, date: '2026/12/14' }; localStorage.setItem('hokagoEigo.afterClass', JSON.stringify(r)); });
+      await pg.reload(); await pg.waitForSelector('[data-grade]');
+      for (const [month, no, unit, word] of [[7, 27, 'date', '曜日・日付'], [8, 29, 'intro', '自己紹介'], [8, 30, 'shop', 'お店の場所'], [8, 31, 'order', '注文']]) {
+        await pg.click('[data-grade="1"]'); await pg.click(`[data-month="${month}"]`);
+        const btn = `[data-s="${sess(1, 'regular', no)}"]`;
+        const text = await pg.textContent(btn);
+        ok(text.includes(word) && (no !== 29 || text.includes('練習 3回')), `${name}: 第${no}回の題名${no === 29 ? 'と以前の記録' : ''}`);
+        await pg.click(btn);
+        ok((await pg.getAttribute('.card[data-q]', 'data-q')).startsWith(unit + '-'), `${name}: 第${no}回は ${unit} の問題`);
+        await solve(pg, false); await pg.click('#result [data-quit]');
+      }
+      await pg.reload(); await pg.waitForSelector('[data-s]');
+      const keys = await pg.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('hokagoEigo.afterClass')).records));
+      ok(['1-regular-1', '1-regular-27', '1-regular-29', '1-regular-30', '1-regular-31'].every(k => keys.includes(k)), `${name}: 再読込後も回ごとの記録が残る`);
+      await pg.click('text=今日の会話へもどる'); await pg.waitForSelector('#addon-title');
       ok(errs.length === 0, `${name}: 本体に戻れる・エラーなし ${errs.join('|')}`);
       await ctx.close();
     }

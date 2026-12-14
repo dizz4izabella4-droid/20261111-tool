@@ -232,3 +232,30 @@ b|なんて大きな家でしょう！|___ a big house!|What|How|Which
 o|なんてすてきな日でしょう。|What a nice day!
 b|なんておもしろい話でしょう！|What ___ interesting story!|an|a|the
 o|なんて背の高い少年たちでしょう。|What tall boys!
+@date 1 曜日・日付 | 曜日は What day、日付は What's the date でたずね、It's ～. で答える。
+r|曜日を聞かれた|What day is it today?|It's Monday.|It's May 3rd.|It's seven o'clock.
+r|日付を聞かれた|What's the date today?|It's June 10th.|It's Friday.|It's sunny.
+o|今日は何曜日ですか。|What day is it today?
+b|今日は4月1日です。|It's April ___.|first|one day|once
+b|水曜日の次の日は何曜日？|The day after Wednesday is ___.|Thursday|Tuesday|Saturday|水曜日（Wednesday）の次は木曜日（Thursday）。
+@intro 1 自己紹介をする | 名前は I'm ～、出身は I'm from ～、好きなものは I like ～。
+o|はじめまして。|Nice to meet you.
+b|私の名前はユキです。|My name ___ Yuki.|is|am|are
+b|私は大阪の出身です。|I'm ___ Osaka.|from|in|of
+b|私はバスケットボール部に入っています。|I'm ___ the basketball team.|on|at|to|部やチームの一員は on the ～ team。
+o|私の好きな教科は音楽です。|My favorite subject is music.
+r|自己紹介のあとに聞かれた|What do you like to do?|I like drawing pictures.|I'm thirteen.|Yes, I do.
+@shop 1 お店の場所を教える | go straight（まっすぐ）・turn left / right（曲がる）・on your left / right（左手・右手）。
+r|道で聞かれた|Where is the bookstore?|Go straight. It's on your left.|It's 500 yen.|I like books.
+o|この道をまっすぐ行ってください。|Go straight down this street.
+b|2つ目の角を右に曲がってください。|Turn right ___ the second corner.|at|in|of
+b|その店は銀行の隣です。|The shop is ___ to the bank.|next|near of|beside of
+o|右手に見えますよ。|You will see it on your right.
+r|お礼を言われた|Thank you for your help.|You're welcome.|Go straight.|Excuse me.
+@order 1 ファーストフード店で注文する | 注文は I'd like ～ / Can I have ～?。持ち帰りは to go。
+r|店員に聞かれた|May I help you?|Can I have a hamburger, please?|Yes, you may help.|I'm a student.
+r|店員に聞かれた|For here or to go?|To go, please.|At noon.|Yes, I am.
+o|オレンジジュースを一つください。|I'd like an orange juice, please.
+b|Sサイズのポテトをください。|A ___ French fries, please.|small|few|short
+r|店員に聞かれた|Anything else?|No, that's all.|No, I'm not else.|Yes, it's anything.
+o|いくらですか。|How much is it?

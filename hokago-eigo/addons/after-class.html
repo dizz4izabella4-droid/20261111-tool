@@ -56,11 +56,11 @@ function home() {
   h += `<h2>② 月</h2><div class="row">${months.map(m => `<button data-month="${m}" aria-pressed="${m === rec.month}">${m}月</button>`).join('')}</div><h2>③ 回・単元</h2><div class="list">`;
   h += D.sessions.map((s, i) => {
     if (s.grade !== g || s.month !== rec.month) return '';
-    const label = `${KIND[s.kind]} 第${s.no}回　${esc(s.title)}`;
+    const label = `${KIND[s.kind]} 第${s.no}回　${esc(s.title)}` + (s.publicTitle ? `<span class="rec">公開表では「${esc(s.publicTitle)}」。授業画面の題名に合わせています。</span>` : '');
     return s.units.length ? `<button data-s="${i}">${label}<span class="rec">${recText(sid(s))}</span></button>`
                           : `<button disabled>${label}<span class="rec">未対応：${esc(s.why)}</span></button>`;
   }).join('') + '</div>';
-  h += `<p class="sub">回の順と単元名は<a href="${D.source.url}" target="_blank" rel="noopener">${esc(D.source.title)}</a>の公開表をもとにした短いラベルです（${D.source.received} 時点の書き出し）。授業動画の中身とは照合していません。</p>`;
+  h += `<p class="sub">回の順と単元名は<a href="${D.source.url}" target="_blank" rel="noopener">${esc(D.source.title)}</a>の公開表をもとにした短いラベルです（${D.source.received} 時点）。一部は授業画面の題名に合わせています。授業動画と確認テストの中身は確認していません。</p>`;
   if (!saveOk) h += `<p class="sub">この端末では記録を保存できません。</p>`;
   view.innerHTML = h;
 }

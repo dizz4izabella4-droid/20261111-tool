@@ -8,7 +8,7 @@ SRC = ROOT / 'tools/after_class_src'
 # 回番号:単元（+ で複数）。S は夏期講習。ここに無い回は「未対応」。まとめの回は題名の範囲から自動で作る。
 MAP = {
 1: """1:be12 2:you 3:beq 4:vq 5:plural 6:plural 8:g1-can 9:g1-can 10:g1-can 11:perm 12:this 13:thisq 15:heshe 16:heshe
-17:whatis 18:whatdo 19:imp 20:lets 22:greet 23:s3 24:s3neg 25:s3q 26:clock 27:ptime S1:g1-be S2:g1-verb S3:g1-can S4:imp S5:clock
+17:whatis 18:whatdo 19:imp 20:lets 22:greet 23:s3 24:s3neg 25:s3q 26:clock 27:date 29:intro 30:shop 31:order S1:g1-be S2:g1-verb S3:g1-can S4:imp S5:clock
 32:adj 33:adv 34:freq 35:pron 36:pron 37:whose 39:where 40:pplace 41:when 42:ptime 43:how 44:means 46:howold 47:which
 48:rpast 49:rpast 50:ipast 51:ipast 53:was 54:wasq 55:infn 56:infn 57:infn 58:infn 60:ger 61:ger 62:prog 63:progq 64:pprog
 65:pprogq 67:will 68:willbe 69:going 70:going 71:howx 72:whatx 74:rpast+ipast 75:was+wasq 76:prog+pprog 77:howold 78:pron+whose 79:infn 80:ger""",
@@ -24,8 +24,7 @@ S4:g3-subj S5:indir+indir2 40:rpast+will+prog+ppe 41:g1-can+may+must+should 42:w
 44:ptime+pplace+means+period 45:infn+infp+ger 46:whenc+ifc+because 47:comper+super+asas 48:passive+passby 49:sv2+sv4+sv5
 50:ppc+ppe+ppd 51:g3-part 52:who+whichs+thato 74:make+let 75:haveget 76:see 77:notice 78:speech 79:speech2""",
 }
-def why_not(g, m, kind, no, title):
-    if g == 1 and m == 8 and kind == 'regular': return '公開表と授業画面で題名が違うため、保留しています'
+def why_not(title):
     if '作文' in title: return '自分で書く作文の回は、まだドリルにしていません'
     if '英検' in title: return '英検の読解・作文・聞き取り・面接の対策は、まだ用意していません'
     if '読解' in title: return '長文読解・リスニングの練習は、まだ用意していません'
@@ -50,22 +49,26 @@ for g in (1, 2, 3):
 
 table = {g: {t.split(':')[0]: t.split(':')[1].split('+') for t in s.split()} for g, s in MAP.items()}
 rows = list(csv.DictReader((SRC / 'course.csv').open(encoding='utf-8')))
+# 授業画面（POS）の題名が公開表と違う回。回IDは変えず、題名と単元だけ POS に合わせる
+pos = {(r['grade'], r['block'], r['lesson']): r['pos_topic'] for r in csv.DictReader((SRC / 'pos_titles.csv').open(encoding='utf-8'))}
 sessions = []
 for r in rows:
     g, m, no, kind, title = int(r['grade']), int(r['month']), int(r['lesson']), r['block'], r['topic']
     key = ('S' if kind == 'summer' else '') + str(no)
     s = {'grade': g, 'month': m, 'kind': kind, 'no': no, 'title': title, 'units': list(table[g].get(key, []))}
+    k = (r['grade'], r['block'], r['lesson'])
+    if k in pos: s['title'], s['publicTitle'] = pos[k], title
     rng = re.match(r'第(\d+|[０-９]+)[～〜](\d+)回のまとめ', title)
     if rng:
         a, b = int(rng[1]), int(rng[2])
         for n in range(a, b + 1):
             s['units'] += [u for u in table[g].get(str(n), []) if u not in s['units']]
-    if not s['units']: s['why'] = why_not(g, m, kind, no, title)
+    if not s['units']: s['why'] = why_not(title)
     sessions.append(s)
 
 out = {'v': 1,
     'source': {'url': 'https://www.toshin-online.com/chugaku/hyojun.php', 'title': '東進オンライン学校 中学部 標準講座（英・数）',
-               'received': '2026-12-14', 'note': '回の一覧と単元名は、利用者が公開ページの表示から書き出したもの（短いラベル）。作成者は公開ページと直接照合できていない。授業動画の中身は未確認。'},
+               'received': '2026-12-14', 'note': '回の一覧は、利用者側で公式サイトの学年タブの表示から抽出・確認したもの。4件は利用者がログイン後の授業カレンダーで題名を確認し、そちらに合わせた。授業動画と確認テストの中身は未確認。'},
     'totals': {str(g): sum(1 for s in sessions if s['grade'] == g) for g in (1, 2, 3)},
     'sessions': sessions, 'units': units}
 (ROOT / 'content/after-class.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('{"id":', '\n{"id":').replace('{"grade":', '\n{"grade":') + '\n', encoding='utf-8')

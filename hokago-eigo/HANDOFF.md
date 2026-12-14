@@ -113,8 +113,8 @@
 
 ## 授業のあとに `addons/after-class.html`（2026-12-14）
 - 塾の授業動画（東進オンライン学校 標準講座・英語 中1〜中3）を見たあとの単元別復習。学年→月→回で5問前後（まとめの回は6〜8問）。
-- 回の一覧は `tools/after_class_src/course.csv`（利用者が公開ページの表示から書き出したもの。公開ページとの直接照合はしていない）。問題は同じ場所の `base.json`・`g1〜g3.txt`、回と単元の対応は `tools/build_after_class.py` の `MAP`。
+- 回の一覧は `tools/after_class_src/course.csv`（利用者側で公式サイトの表示から抽出・確認した公開表）。授業画面（POS）で題名が違う回は `pos_titles.csv` で上書きする（中1の第27・29〜31回）。問題は同じ場所の `base.json`・`g1〜g3.txt`、回と単元の対応は `tools/build_after_class.py` の `MAP`。
 - 直したら `python3 hokago-eigo/tools/build_after_class.py` → `python3 hokago-eigo/tools/check_after_class.py` → `node hokago-eigo/tests/after.cjs`。`content/after-class.json` は手で直さない。
-- 未対応：中1の8月第29〜31回（公開表と授業画面の題名が違う）、中3の作文・英検対策・読解とリスニングの回。
+- 未対応：中3の作文・英検対策・読解とリスニングの回。
 - 保存キー `hokagoEigo.afterClass`（回ごと）。本体の記録とは別で、`addons/parent.html` の保存・復元には含まれない。
 - 問題の英文は人の確認前。読み上げの音声はない。

@@ -20,7 +20,8 @@ for u in d['units']:
             if len(q['choices']) != 3 or len(set(q['choices'])) != 3: err.append(q['id'] + ': 選択肢は異なる3つ')
             if q['t'] == 'blank' and q['en'].count('___') != 1: err.append(q['id'] + ': ___ は1か所')
 rows = list(csv.DictReader((ROOT / 'tools/after_class_src/course.csv').open(encoding='utf-8')))
-if [(int(r['grade']), int(r['month']), r['block'], int(r['lesson']), r['topic']) for r in rows] != [(s['grade'], s['month'], s['kind'], s['no'], s['title']) for s in d['sessions']]:
+pos = {(r['grade'], r['block'], r['lesson']): r['pos_topic'] for r in csv.DictReader((ROOT / 'tools/after_class_src/pos_titles.csv').open(encoding='utf-8'))}
+if [(int(r['grade']), int(r['month']), r['block'], int(r['lesson']), pos.get((r['grade'], r['block'], r['lesson']), r['topic'])) for r in rows] != [(s['grade'], s['month'], s['kind'], s['no'], s['title']) for s in d['sessions']]:
     err.append('回の一覧が course.csv と一致しない（順番も含む）')
 seen, used = set(), set()
 for s in d['sessions']:

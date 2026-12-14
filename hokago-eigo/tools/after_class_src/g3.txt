@@ -1,0 +1,140 @@
+@presp 3 現在分詞 | ～ing で「～している」名詞を説明する。
+b|眠っている猫を見て。|Look at the ___ cat.|sleeping|slept|sleep
+b|あそこで踊っている女の子は私の妹です。|The girl ___ over there is my sister.|dancing|danced|dances
+o|窓のそばに立っている男性は先生です。|The man standing by the window is a teacher.
+o|公園で走っている少年を知っています。|I know the boy running in the park.
+@pastp 3 過去分詞 | 過去分詞で「～された」名詞を説明する。
+b|これは英語で書かれた手紙です。|This is a letter ___ in English.|written|writing|wrote
+b|彼は中古車を買いました。|He bought a ___ car.|used|using|use to
+o|これは父が作ったいすです。|This is a chair made by my father.
+o|割れた窓に気をつけて。|Be careful of the broken window.
+@tellthat 3 人に that 以下を伝える | tell / show ＋ 人 ＋ that ＋ 主語＋動詞。say は人を直接とらない。
+b|彼は私に忙しいと言いました。|He ___ me that he was busy.|told|said|spoke
+o|彼女は私に来られないと言いました。|She told me that she couldn't come.
+o|この結果は私たちに運動は大切だと示しています。|This result shows us that exercise is important.
+b|母は、雨になると言いました。|My mother ___ that it would rain.|said|told|talked
+@wantp 3 want 人 to ～ | 「人に～してほしい」。tell / ask ＋ 人 ＋ to も同じ形。
+b|あなたに手伝ってほしい。|I want ___ to help me.|you|your|that you
+o|母は私に部屋をそうじしてほしいと思っています。|My mother wants me to clean my room.
+o|先生は私たちに静かにするように言いました。|The teacher told us to be quiet.
+b|彼は私に待つように頼みました。|He asked me ___.|to wait|wait|waiting for
+@let 3 使役動詞 let | let ＋ 人 ＋ 原形で「～させてあげる」。
+b|自己紹介させてください。|Let me ___ myself.|introduce|to introduce|introducing
+o|父は私にその車を使わせてくれました。|My father let me use the car.
+b|彼を行かせてあげて。|Let ___ go.|him|he|his
+o|分かったら知らせてください。|Please let me know.
+@help 3 help ＋ 人 ＋ 原形 | 「人が～するのを手伝う」。help 人 to でもよい。
+b|彼は私が宿題をするのを手伝ってくれた。|He helped me ___ my homework.|do|doing|did
+o|私は母が料理するのを手伝いました。|I helped my mother cook.
+o|この本は英語を理解するのに役立ちます。|This book helps you understand English.
+b|彼女を手伝ってこの箱を運びましょう。|Let's help ___ carry this box.|her|she|hers
+@who 3 関係代名詞 主格 who | 人 ＋ who ＋ 動詞。
+b|私には医者をしている友だちがいます。|I have a friend ___ is a doctor.|who|which|he
+b|上手に泳げる男の子はトムです。|The boy who ___ swim well is Tom.|can|cans|to
+o|これは私を助けてくれた女性です。|This is the woman who helped me.
+o|ピアノを弾くあの少年は彼の弟です。|The boy who plays the piano is his brother.
+@whichs 3 関係代名詞 主格 which | 物・動物 ＋ which ＋ 動詞。
+b|これは駅へ行くバスです。|This is the bus ___ goes to the station.|which|who|it
+o|彼は長い耳を持つ犬を飼っています。|He has a dog which has long ears.
+o|私は海が見える部屋がほしいです。|I want a room which has an ocean view.
+b|これは人気のある本です。|This is a book which ___ popular.|is|are|be
+@thats 3 関係代名詞 主格 that | 人にも物にも使える。最上級・only・all の後でよく使う。
+b|彼はその問題を解けた唯一の生徒です。|He is the only student ___ solved the problem.|that|which|he
+o|これは私を泣かせた映画です。|This is the movie that made me cry.
+o|私たちはおいしいパンを売る店を見つけました。|We found a shop that sells good bread.
+b|空を飛ぶ車を見たい。|I want to see a car that ___.|flies|fly|flying it
+@whicho 3 関係代名詞 目的格 which | 物 ＋ which ＋ 主語＋動詞。
+b|これは私が昨日読んだ本です。|This is the book ___ I read yesterday.|which|who|what
+o|これは祖母がくれた時計です。|This is the watch which my grandmother gave me.
+o|彼が撮った写真は美しいです。|The pictures which he took are beautiful.
+b|私がほしい靴は高いです。|The shoes which I want ___ expensive.|are|is|be
+@thato 3 関係代名詞 目的格 that | 名詞 ＋ that ＋ 主語＋動詞。
+o|これは私が知っている唯一の歌です。|This is the only song that I know.
+o|私が会った人は親切でした。|The man that I met was kind.
+b|彼女が作ったケーキはおいしかった。|The cake ___ she made was delicious.|that|who|what
+o|何か私にできることはありますか。|Is there anything that I can do?
+@omit 3 関係代名詞の省略 | 目的格は省略でき、名詞の直後に 主語＋動詞 が続く。
+o|これは私が好きな歌です。|This is the song I like.
+o|昨日見た映画はおもしろかった。|The movie I saw yesterday was fun.
+o|彼は私が尊敬する人です。|He is a person I respect.
+r|意味が正しい文を選ぶ|「彼が使うコンピューター」はどれ？|the computer he uses|the computer uses he|he uses computer the
+@indir 3 間接疑問文（疑問詞＋主語＋動詞） | 文の中に入ると、疑問詞のあとは 主語＋動詞 の順。
+b|彼がだれか知っています。|I know who ___.|he is|is he|he
+o|彼女がどこに住んでいるか知っていますか。|Do you know where she lives?
+o|これが何か教えてください。|Please tell me what this is.
+b|駅がどこか分かりますか。|Can you tell me where ___?|the station is|is the station|the station
+@indir2 3 間接疑問文（時制・いろいろな疑問詞） | does / did は使わず、動詞を主語に合わせる。
+b|彼が何時に来たか知りません。|I don't know what time he ___.|came|did come he|does came
+o|彼がなぜ泣いていたのか分かりません。|I don't know why he was crying.
+o|この箱がどのくらい重いか当ててみて。|Guess how heavy this box is.
+b|彼女が何を好きか知っていますか。|Do you know what she ___?|likes|does like she|like does
+@get 3 連語 get | get up（起きる）・get to（着く）・get on（乗る）・get well（よくなる）。
+b|7時に起きます。|I get ___ at seven.|up|to|on
+b|駅に着いたら電話して。|Call me when you get ___ the station.|to|up|at to
+b|バスに乗りましょう。|Let's get ___ the bus.|on|up|to of
+r|病気の友だちへ|I have a cold.|I hope you get well soon.|I hope you get up cold.|Get on well a cold.
+@take 3 連語 take | take care of（世話）・take part in（参加）・take off（脱ぐ）・take a picture（撮る）。
+b|私は犬の世話をします。|I take ___ of my dog.|care|part|off
+b|彼は大会に参加しました。|He took ___ in the contest.|part|care|place of
+b|くつを脱いでください。|Please take ___ your shoes.|off|on|up to
+r|観光客に頼まれた|Could you take a picture of us?|Sure. Say cheese!|Yes, you took.|No, take care of.
+@tooso 3 too ～ to / so ～ that | too ～ to は「～すぎて…できない」＝ so ～ that 人 can't。
+b|このお茶は熱すぎて飲めません。|This tea is ___ hot to drink.|too|so|very
+b|彼はとても疲れていて歩けなかった。|He was ___ tired that he couldn't walk.|so|too|such a
+o|私は眠すぎて勉強できませんでした。|I was too sleepy to study.
+o|この本はとてもやさしいので私でも読めます。|This book is so easy that I can read it.
+@notonly 3 not only A but also B | 「AだけでなくBも」。
+b|彼は英語だけでなくフランス語も話します。|He speaks not only English ___ also French.|but|and|or
+o|彼女は親切なだけでなく賢いです。|She is not only kind but also smart.
+b|私は歌うだけでなく踊ることもできます。|I can ___ only sing but also dance.|not|no|never to
+o|この店は安いだけでなくおいしいです。|This restaurant is not only cheap but also good.
+@enough 3 enough to ～ | 形容詞 ＋ enough to ～ で「～できるほど十分…」。
+b|彼は一人で旅行できる年齢です。|He is old ___ to travel alone.|enough|too|so
+o|彼女はその箱を運べるほど強いです。|She is strong enough to carry the box.
+o|今日は泳げるほど暖かいです。|It is warm enough to swim today.
+b|それを買うのに十分なお金があります。|I have ___ money to buy it.|enough|too|so
+@times 3 倍の言い方 | twice / three times ＋ as ～ as。
+b|この箱はあれの2倍の大きさです。|This box is ___ as big as that one.|twice|two time|double of
+o|この橋はあの橋の3倍の長さです。|This bridge is three times as long as that one.
+b|彼は私の3倍の本を持っています。|He has three times as ___ books as I do.|many|much|more
+o|半分の時間で終わりました。|I finished it in half the time.
+@andor 3 命令文, and / or | 命令文, and ～ は「そうすれば」、or ～ は「さもないと」。
+b|急ぎなさい、そうすれば間に合います。|Hurry up, ___ you'll be in time.|and|or|but
+b|急ぎなさい、さもないと遅れます。|Hurry up, ___ you'll be late.|or|and|so that
+o|このボタンを押せばドアが開きます。|Push this button, and the door will open.
+o|コートを着ないと風邪をひきますよ。|Wear a coat, or you will catch a cold.
+@anyother 3 比較級 than any other ～ | 「他のどの～よりも」。other の後は単数形。
+b|彼は他のどの生徒よりも背が高い。|He is taller than any other ___.|student|students|of student
+o|富士山は日本の他のどの山よりも高い。|Mt. Fuji is higher than any other mountain in Japan.
+b|彼女はクラスの他のだれよりも速い。|She is ___ than any other girl in her class.|faster|fastest|more fast
+o|この本は他のどの本よりもおもしろいです。|This book is more interesting than any other book.
+@make 3 誰かに何かをさせる（make） | make ＋ 人 ＋ 原形で「～させる」。
+b|その映画は私を泣かせた。|The movie made me ___.|cry|to cry|cried
+o|母は私に部屋をそうじさせました。|My mother made me clean my room.
+o|彼の冗談はみんなを笑わせました。|His joke made everyone laugh.
+b|彼は弟を待たせました。|He made his brother ___.|wait|to wait|waited
+@haveget 3 誰かにしてもらう（have / get） | have 人 ＋ 原形／get 人 to ～／have 物 ＋ 過去分詞。
+b|私は髪を切ってもらいました。|I had my hair ___.|cut|to cut|cutting
+b|彼に手伝ってもらいました。|I got him ___ me.|to help|helped|help to
+b|兄に自転車を直してもらいました。|I had my brother ___ my bike.|fix|to fix|fixed
+o|私はこの写真を撮ってもらいました。|I had this picture taken.
+@see 3 知覚動詞（目撃する・聞く） | see / hear ＋ 人 ＋ 原形（最後まで）・～ing（している最中）。
+b|彼が道を渡るのを見ました。|I saw him ___ the street.|cross|to cross|crossed
+b|彼女が歌っているのが聞こえました。|I heard her ___.|singing|to sing|sang
+o|私は鳥が飛んでいるのを見ました。|I saw a bird flying.
+o|だれかが私の名前を呼ぶのが聞こえました。|I heard someone call my name.
+@notice 3 気づく・感じる | notice / feel ＋ 目的語 ＋ 原形・～ing、find ＋ 目的語 ＋ 状態。
+b|家が揺れるのを感じました。|I felt the house ___.|shake|to shake|shook
+b|誰かが見ているのに気づきました。|I noticed someone ___ at me.|looking|to looking|looked
+o|その本は簡単だと分かりました。|I found the book easy.
+o|箱が空だと気づきました。|I found the box empty.
+@speech 3 話法（自分の言葉で伝える） | 引用の "I" は he / she に、時制は過去にそろえる。
+b|彼は「疲れた」と言った。|He said that ___ was tired.|he|I am|him
+b|直接：She said, "I like tennis."|She said that she ___ tennis.|liked|like|liking
+o|彼は忙しいと私に言いました。|He told me that he was busy.
+r|言いかえを選ぶ|Ken said to me, "I will call you."|Ken told me that he would call me.|Ken said me that I will call you.|Ken told that me he call.
+@speech2 3 話法（話し手を変えて伝える） | 命令や依頼は tell / ask 人 to ～、疑問は ask 人 if / 疑問詞 ～。
+r|言いかえを選ぶ|Mom said to me, "Study hard."|Mom told me to study hard.|Mom said me study hard.|Mom told to me studying hard.
+r|言いかえを選ぶ|He said to me, "Are you free?"|He asked me if I was free.|He asked me that are you free.|He said me if was I free.
+b|彼女は私にどこに住んでいるか尋ねた。|She asked me where I ___.|lived|did live|do I live
+o|彼は私に窓を開けるように頼みました。|He asked me to open the window.

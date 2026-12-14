@@ -1,0 +1,290 @@
+@infp 2 不定詞の副詞的用法（目的） | to ＋ 原形で「～するために」。
+b|魚を見るために水族館へ行きました。|I went to the aquarium ___ fish.|to see|saw|seeing to
+o|彼は本を借りるために図書館へ行きました。|He went to the library to borrow books.
+r|理由を聞かれた|Why did you get up early?|To practice tennis.|Because to practice.|Yes, I did.
+o|私は看護師になるために勉強しています。|I am studying to be a nurse.
+@infc 2 不定詞の副詞的用法（感情の原因） | happy / glad / sad ＋ to ～ で「～してうれしい・悲しい」。
+b|お会いできてうれしいです。|I'm glad ___ you.|to see|see|saw
+o|彼女はその知らせを聞いて悲しかった。|She was sad to hear the news.
+o|私はまた会えてうれしいです。|I am happy to see you again.
+b|彼はその絵を見て驚きました。|He was surprised ___ the picture.|to see|sees|to saw
+@infa 2 不定詞の形容詞的用法 | 名詞 ＋ to ～ で「～するための・～すべき」。
+o|私は読む本がほしいです。|I want a book to read.
+o|今日はやるべき宿題がたくさんあります。|I have a lot of homework to do today.
+b|何か食べ物をください。|Give me something ___.|to eat|eating to|ate
+o|寝る時間です。|It is time to go to bed.
+@itto 2 It is ～ to … | 「…することは～だ」。It は to 以下を指す。
+o|英語を学ぶことは楽しいです。|It is fun to learn English.
+o|早起きすることは私には難しいです。|It is hard for me to get up early.
+b|泳ぐことは簡単です。|It is easy ___.|to swim|swim|swam
+b|友だちをつくることは大切です。|___ is important to make friends.|It|That's|He
+@howto 2 how to ～ | 「～の仕方」。
+o|私は泳ぎ方を知っています。|I know how to swim.
+o|この機械の使い方を教えてください。|Please tell me how to use this machine.
+b|彼はカレーの作り方を学びました。|He learned how ___ curry.|to cook|cooking|cooked
+r|使い方を聞かれた|Do you know how to play this game?|Yes. I'll show you.|Yes, it is.|By this game.
+@whto 2 疑問詞＋不定詞 | what to ～（何を）・where to ～（どこで・へ）・when to ～（いつ）。
+b|何を言えばいいか分かりません。|I don't know ___ to say.|what|where|who is
+b|どこでバスに乗ればいいか教えてください。|Tell me ___ to get on the bus.|where|what|which it
+o|いつ出発すればいいか彼に聞きました。|I asked him when to start.
+o|何を着るべきか決められません。|I can't decide what to wear.
+@there 2 There is / are ～ | 「～がある・いる」。一つは is、二つ以上は are。
+b|机の上に本が一冊あります。|There ___ a book on the desk.|is|are|have
+b|公園に子どもが3人います。|There ___ three children in the park.|are|is|be
+o|この町には図書館がありますか。|Is there a library in this town?
+o|箱の中にはボールが一つもありません。|There are no balls in the box.
+@think 2 I think that ～ | 「～だと思う」。that のあとは主語＋動詞（that は省略できる）。
+o|私は彼が親切だと思います。|I think that he is kind.
+b|彼女は来ると思います。|I think that she ___ come.|will|is|to
+o|私はこの本はおもしろいと思いません。|I don't think this book is interesting.
+r|意見を聞かれた|What do you think about this song?|I think it's great.|Yes, I think.|I think to great.
+@bethat 2 be動詞 ＋ that（気持ち） | I'm sure / glad / sorry that ～。
+o|きっとあなたは勝つと思います。|I'm sure that you will win.
+b|あなたがここにいてうれしいです。|I'm glad ___ you are here.|that|to|of
+o|遅れてすみません。|I'm sorry that I am late.
+b|彼は自分が正しいと確信しています。|He is ___ that he is right.|sure|sorry to|think
+@and 2 接続詞 and | 同じ向きの内容をつなぐ「～と・そして」。
+b|私は犬と猫を飼っています。|I have a dog ___ a cat.|and|but|or not
+o|彼は起きて顔を洗いました。|He got up and washed his face.
+o|私は歌うこととおどることが好きです。|I like singing and dancing.
+b|彼女は親切で、そして賢い。|She is kind ___ smart.|and|but|because
+@but 2 接続詞 but | 反対の内容をつなぐ「しかし」。
+b|疲れていたが、勉強しました。|I was tired, ___ I studied.|but|and so|or
+o|この車は古いがよく走ります。|This car is old but runs well.
+b|私は肉は好きですが、魚は好きではありません。|I like meat, ___ I don't like fish.|but|so|because
+r|誘いを断る|Can you come to my house?|I'd like to, but I can't.|Yes, but no come.|I can, but I can't.
+@whenc 2 when（～するとき） | when ＋ 主語＋動詞 で時を表す。
+o|私が帰宅したとき、母は料理をしていました。|When I got home, my mother was cooking.
+b|子どものとき、私は泳げませんでした。|___ I was a child, I couldn't swim.|When|But|Or
+o|ひまなときは私に電話してください。|Please call me when you are free.
+b|彼が来たら始めます。|We'll start when he ___.|comes|will come|coming
+@ifc 2 if（もし～なら） | if の中は、未来のことでも現在形。
+b|明日雨なら、家にいます。|If it ___ tomorrow, I'll stay home.|rains|will rain|rained
+o|もしひまなら、手伝ってください。|If you are free, please help me.
+b|疲れているなら寝なさい。|Go to bed ___ you are tired.|if|but|than
+o|急げばバスに間に合います。|If you hurry, you can catch the bus.
+@because 2 because（なぜなら） | because ＋ 主語＋動詞 で理由。
+o|雨だったので、私は家にいました。|I stayed home because it was rainy.
+b|眠いです。昨夜遅くまで起きていたからです。|I'm sleepy ___ I stayed up late.|because|but|if
+r|理由を聞かれた|Why do you like summer?|Because I can swim.|So I can swim.|Yes, I like it.
+o|彼は病気だったので欠席しました。|He was absent because he was sick.
+@befaft 2 before / after | 「～する前に」「～した後で」。
+b|寝る前に歯をみがきなさい。|Brush your teeth ___ you go to bed.|before|after|but
+b|宿題を終えた後でテレビを見ました。|I watched TV ___ I finished my homework.|after|before|if
+o|食べる前に手を洗いなさい。|Wash your hands before you eat.
+o|彼が去った後で雨が降り始めました。|It began to rain after he left.
+@may 2 may（許可） | May I ～? は丁寧に許可をもらう言い方。
+o|入ってもよろしいですか。|May I come in?
+o|お名前をうかがってもよろしいですか。|May I have your name?
+r|許可を求められた|May I use your phone?|Sure. Go ahead.|Yes, you must.|No, I may.
+b|もう帰ってもよいです。|You ___ go home now.|may|are|have
+@must 2 must / have to（義務） | 「～しなければならない」。主語が三人称単数なら has to。
+b|私たちは校則を守らなければなりません。|We ___ follow the school rules.|must|may to|are
+b|彼は早く起きなければなりません。|He ___ get up early.|has to|have to|musts
+o|あなたは今日宿題をしなければなりません。|You must do your homework today.
+o|私は弟の世話をしなければなりません。|I have to take care of my brother.
+@mustnot 2 must not / don't have to | must not は禁止、don't have to は「しなくてよい」。
+b|ここで泳いではいけません。|You ___ swim here.|must not|don't have to|are not
+b|日曜は早起きしなくてよい。|You ___ get up early on Sunday.|don't have to|must not|aren't
+o|彼は制服を着る必要はありません。|He doesn't have to wear a uniform.
+o|授業中に電話を使ってはいけません。|You must not use phones in class.
+@should 2 should（忠告） | 「～した方がよい・すべき」。
+b|疲れているようです。休んだ方がいいですよ。|You look tired. You ___ rest.|should|mustn't|are
+o|あなたは医者にみてもらうべきです。|You should see a doctor.
+o|そんなに夜ふかししない方がいい。|You shouldn't stay up so late.
+r|相談された|I have a test tomorrow.|You should go to bed early.|You should forget it's Monday.|Should I you study.
+@shall 2 Shall I ～? / Shall we ～? | 申し出は Shall I、誘いは Shall we。
+r|重いかばんを持っていたら聞かれた|Shall I carry your bag?|Yes, please. Thank you.|Yes, you are.|Yes, I shall.
+r|誘われた|Shall we dance?|Yes, let's.|Yes, you are.|No, I don't have.
+o|窓を開けましょうか。|Shall I open the window?
+o|駅で会いましょうか。|Shall we meet at the station?
+@would 2 Would you ～?（丁寧な依頼） | Would you ～? は Will you より丁寧。
+o|ドアを閉めていただけますか。|Would you close the door?
+o|もう一度言っていただけますか。|Would you say that again?
+r|丁寧に頼まれた|Would you help me?|Sure. I'd be glad to.|Yes, I would you.|No, you wouldn't.
+b|少し待っていただけますか。|___ you wait a minute?|Would|Are|Shall
+@mail 2 メールの書き方 | 宛名→あいさつ→用件→結びの順に書く。
+b|（書き出し）親愛なるエミリーへ|___ Emily,|Dear|From|Bye
+r|返事のメールの書き出し|You got a mail from a friend. What do you write first?|Thank you for your e-mail.|See you later.|The end.
+o|お返事を楽しみにしています。|I am looking forward to your reply.
+b|（結び）それではまた。ケンより|___ you soon, Ken|See|Look|Meet with
+@flyer 2 チラシの読み方 | 日時・場所・料金を読み取る。
+r|チラシ：School Festival  Oct. 3, 10:00-15:00  Gym|What time does the festival start?|At ten.|On October third.|In the gym.
+r|チラシ：Book Sale  Every Saturday  All books 100 yen|How much are the books?|They are 100 yen each.|On Saturday.|Every week.
+r|チラシ：Concert  Free!  Music Room  4 p.m.|Do I have to pay for the concert?|No. It's free.|Yes. It's four yen.|Yes. It's in the music room.
+b|入場無料|Admission is ___.|free|sold|closed
+@blog 2 ブログの書き方 | いつ・何をした・どう感じた、の順で書く。
+o|先週、家族で海へ行きました。|I went to the sea with my family last week.
+b|とても楽しかったです。|We had a great ___.|time|fun time of|happy
+b|みなさんもぜひ行ってみてください。|You ___ go there.|should|are|to
+o|これはそこで撮った写真です。|This is a picture I took there.
+@cup 2 a cup of などの数え方 | 液体などは容器や単位で数える。
+b|コーヒーを一杯ください。|A ___ of coffee, please.|cup|sheet|pair
+b|水を2杯飲みました。|I drank two ___ of water.|glasses|glass|pieces of glass
+b|紙を一枚ください。|Give me a ___ of paper.|piece|cup|pair
+b|くつを一足買いました。|I bought a ___ of shoes.|pair|piece|glass
+@article 2 冠詞 a・an・the | 母音の音の前は an。何を指すか決まっていれば the。
+b|りんごを1個食べました。|I ate ___ apple.|an|a|the an
+b|彼は1時間走りました。|He ran for ___ hour.|an|a|one a
+b|（開いている窓を指して）窓を閉めて。|Close ___ window, please.|the|an|a an
+b|彼女はピアノを弾きます。|She plays ___ piano.|the|an|x a
+@one 2 不定代名詞 one | 前に出た名詞と同じ種類の「一つ」。
+b|ペンをなくしました。一本買わなければ。|I lost my pen. I need to buy ___.|one|it|them
+b|この帽子は小さいです。大きいのはありますか。|This cap is small. Do you have a big ___?|one|it|that
+r|店で聞かれた|Which bag would you like?|The red one, please.|The red it, please.|A red, one please it.
+o|私は新しいのがほしいです。|I want a new one.
+@another 2 another / other | another は「もう一つ」、the other は「残りの一方」。
+b|もう一杯お茶はいかがですか。|Would you like ___ cup of tea?|another|other|the others
+b|一つは赤で、もう一方は青です。|One is red, and ___ is blue.|the other|another one of|others
+b|他の人たちはどこですか。|Where are the ___ people?|other|another|others
+o|別のものを見せてください。|Please show me another one.
+@why 2 Why ～?（理由） | Why で聞き、Because / To ～ で答える。
+r|理由を聞かれた|Why are you so happy?|Because I passed the test.|At home.|Yes, I am.
+o|あなたはなぜ遅れたのですか。|Why were you late?
+o|彼はなぜそこへ行ったのですか。|Why did he go there?
+b|いっしょに来ませんか。|___ don't you come with us?|Why|How|What
+@howv 2 How を使う疑問文 | How long（期間・長さ）・How far（距離）・How often（頻度）・How many（数）。
+b|どのくらいの期間滞在しますか。|How ___ will you stay?|long|far|often
+b|駅までどのくらいの距離ですか。|How ___ is it to the station?|far|long time|many
+r|頻度を聞かれた|How often do you play tennis?|Twice a week.|For two hours.|Two rackets.
+o|身長はどのくらいですか。|How tall are you?
+@sv1 2 第1文型（主語＋動詞） | SV。場所や時は後ろに加える。
+o|鳥は空を飛びます。|Birds fly in the sky.
+o|太陽は東からのぼります。|The sun rises in the east.
+o|彼女は駅まで歩きました。|She walked to the station.
+b|赤ちゃんが笑いました。|The baby ___.|smiled|smiled it|was smile
+@sv2 2 第2文型（主語＋動詞＋補語） | be・look・become・get のあとで主語を説明する。
+b|彼は疲れて見えます。|He ___ tired.|looks|looks at|sees
+b|彼女は先生になりました。|She ___ a teacher.|became|became to|looked
+o|そのスープはいいにおいがします。|The soup smells good.
+o|空が暗くなりました。|The sky got dark.
+@sv3 2 第3文型（主語＋動詞＋目的語） | SVO。「だれが・する・何を」。
+o|私は毎朝牛乳を飲みます。|I drink milk every morning.
+o|彼は大きな犬を飼っています。|He has a big dog.
+o|私たちは公園でサッカーをしました。|We played soccer in the park.
+b|彼女は私たちの町について論じました。|She ___ our town.|discussed|discussed about|talked
+@sv4 2 第4文型（人に物を） | give / show / tell ＋ 人 ＋ 物。
+o|私は彼に写真を見せました。|I showed him a picture.
+o|母は私にお弁当を作ってくれました。|My mother made me lunch.
+b|彼は私に本をくれました。|He gave ___ a book.|me|I|to me
+o|道を教えてください。|Please tell me the way.
+@sv5 2 第5文型（人・物を～と呼ぶ／する） | call / make / name ＋ 目的語 ＋ 補語。目的語＝補語。
+o|私たちは彼をケンと呼びます。|We call him Ken.
+o|その知らせは彼女をうれしくさせました。|The news made her happy.
+o|私は犬をポチと名づけました。|I named my dog Pochi.
+b|この歌は私を元気にします。|This song makes ___ cheerful.|me|I|my
+@rewrite 2 文型の書き換え | 人＋物 は 物 to / for 人 に書き換えられる（give は to、make・buy は for）。
+b|私は彼に本をあげた。|I gave a book ___ him.|to|for|of
+b|父は私にかばんを買ってくれた。|My father bought a bag ___ me.|for|to|at
+b|彼女は私に写真を見せた。|She showed the picture ___ me.|to|for|with
+o|母は私のためにケーキを作りました。|My mother made a cake for me.
+@many 2 many / much | 数えられる名詞は many、数えられない名詞は much。
+b|彼は本をたくさん持っています。|He has ___ books.|many|much|a much
+b|あまり水がありません。|There isn't ___ water.|much|many|a few
+b|お金はいくら必要ですか。|How ___ money do you need?|much|many|long
+b|何人の生徒がいますか。|How ___ students are there?|many|much|old
+@few 2 a few / a little | 「少しある」。数えられる名詞は a few、数えられない名詞は a little。
+b|卵が2、3個あります。|There are ___ eggs.|a few|a little|much
+b|砂糖を少し入れて。|Add ___ sugar.|a little|a few|many
+b|彼には友だちがほとんどいません。|He has ___ friends.|few|a little|little
+b|時間はほとんどありません。|We have ___ time.|little|few|a few
+@adv2 2 副詞のはたらき | 動詞・形容詞を説明する。too・either・also・enough など。
+b|私も行きます。（肯定文の文末）|I'll go, ___.|too|either|yet not
+b|私もそれは好きではありません。|I don't like it, ___.|either|too|also
+b|彼は注意深く運転します。|He drives ___.|carefully|careful|care
+o|私は本当にあなたに感謝しています。|I really thank you.
+@period 2 期間の前置詞 | during（～の間に）・for（長さ）・until（～までずっと）・by（～までに）。
+b|夏休みの間にそこを訪れました。|I visited it ___ the summer vacation.|during|while I|until of
+b|3時間勉強しました。|I studied ___ three hours.|for|during|until
+b|5時までここで待ちます。|I'll wait here ___ five.|until|by|during
+b|金曜日までに提出しなさい。|Hand it in ___ Friday.|by|until|for
+@place2 2 場所を表す前置詞（句） | in front of（前）・behind（後ろ）・next to（隣）・between A and B（間）。
+b|駅の前で会いましょう。|Let's meet ___ the station.|in front of|between|in front
+b|木の後ろに猫がいます。|There is a cat ___ the tree.|behind|between|next of
+b|私の家は銀行の隣です。|My house is ___ to the bank.|next|near of|front
+b|郵便局は本屋と公園の間にあります。|The post office is ___ the bookstore and the park.|between|among of|behind to
+@tag 2 付加疑問文・否定疑問文 | 肯定文には否定のタグ、否定文には肯定のタグ。答えは事実が肯定なら Yes。
+b|いい天気ですね。|It's a nice day, ___ it?|isn't|doesn't|is
+b|あなたは泳げませんよね。|You can't swim, ___ you?|can|can't|do
+r|「好きじゃないの？」と聞かれた（本当は好き）|Don't you like dogs?|Yes, I do.|No, I do.|Yes, I don't.
+b|彼はここに住んでいますよね。|He lives here, ___ he?|doesn't|isn't|don't
+@comper 2 比較級 | 形容詞・副詞 ＋ er ＋ than。
+b|私はあなたより年上です。|I am ___ than you.|older|old|oldest
+b|今日は昨日より暑い。|Today is ___ than yesterday.|hotter|hoter|hottest
+o|この川はあの川より長いです。|This river is longer than that one.
+b|彼は私より早く起きます。|He gets up ___ than I do.|earlier|more early|earliest
+@super 2 最上級 | the ＋ ～est ＋ in（範囲）／ of（複数のもの）。
+b|彼はクラスでいちばん背が高い。|He is the ___ in his class.|tallest|taller|most tall
+b|3人の中で彼女がいちばん速い。|She is the fastest ___ the three.|of|in|than
+o|富士山は日本でいちばん高い山です。|Mt. Fuji is the highest mountain in Japan.
+b|今日は一年でいちばん寒い日です。|Today is the ___ day of the year.|coldest|colder|most cold
+@more 2 more / most | 長い語は前に more・the most を置く。
+b|この花はあの花より美しい。|This flower is ___ beautiful than that one.|more|most|much of
+b|これはいちばんおもしろい本です。|This is the ___ interesting book.|most|more|best of
+o|数学は英語より難しいです。|Math is more difficult than English.
+o|彼女はいちばん人気のある歌手です。|She is the most popular singer.
+@better 2 better / best | good・well は better・best と変化する。
+b|彼は私より上手に料理します。|He cooks ___ than me.|better|gooder|more well
+b|私は春がいちばん好きです。|I like spring the ___.|best|better|goodest
+o|この考えはあの考えより良いです。|This idea is better than that one.
+o|あなたはどの教科がいちばん好きですか。|What subject do you like the best?
+@asas 2 原級（as ～ as） | as ＋ もとの形 ＋ as で「同じくらい」。not as ～ as は「ほど～ない」。
+b|私は兄と同じくらいの背です。|I am as ___ as my brother.|tall|taller|tallest
+b|今日は昨日ほど寒くない。|Today is not as cold ___ yesterday.|as|than|of
+o|この犬はあの犬と同じくらい大きいです。|This dog is as big as that one.
+o|できるだけ早く来てください。|Please come as soon as possible.
+@whichc 2 Which ～? の比較 | Which is ＋ 比較級, A or B? で選んでもらう。
+o|月と地球ではどちらが大きいですか。|Which is larger, the moon or the earth?
+b|肉と魚ではどちらが好きですか。|Which do you like ___, meat or fish?|better|good|more well
+r|聞かれた|Which is faster, a car or a bike?|A car is.|Yes, it is.|Faster than.
+o|どの季節がいちばん好きですか。|Which season do you like the best?
+@passive 2 受動態の基本 | be動詞 ＋ 過去分詞で「～される」。
+b|この部屋は毎日使われます。|This room is ___ every day.|used|using|use
+b|その歌は多くの人に愛されています。|The song is ___ by many people.|loved|loving|love to
+o|この寺は多くの人に訪れられます。|This temple is visited by many people.
+b|これらの車は日本で作られます。|These cars ___ made in Japan.|are|is|do
+@passq 2 受動態の疑問文 | be動詞を前に出し、be動詞で答える。
+o|この言葉はオーストラリアで話されていますか。|Is this language spoken in Australia?
+b|この窓はケンが割ったのですか。|___ this window broken by Ken?|Was|Did|Does
+r|聞かれた|Is this room cleaned every day?|Yes, it is.|Yes, it does.|Yes, I do.
+o|それはどこで作られましたか。|Where was it made?
+@passby 2 受動態と by | 「だれによって」は by ～。
+o|この手紙は祖父が書きました。|This letter was written by my grandfather.
+b|この絵は有名な画家に描かれました。|This picture was painted ___ a famous artist.|by|from|of
+b|そのケーキは彼女が作りました。|The cake was made by ___.|her|she|hers
+o|彼はみんなに好かれています。|He is liked by everyone.
+@passp 2 受動態の過去形 | was / were ＋ 過去分詞。
+b|この家は50年前に建てられました。|This house ___ built fifty years ago.|was|is|did
+b|たくさんの星が見られました。|Many stars ___ seen.|were|was|did
+o|そのかぎは公園で見つかりました。|The key was found in the park.
+b|この本は去年書かれました。|This book was ___ last year.|written|wrote|write
+@modpass 2 助動詞＋受動態 | 助動詞 ＋ be ＋ 過去分詞。
+b|星は夜に見ることができます。|Stars can ___ seen at night.|be|is|been
+b|この仕事は今日やらなければならない。|This work must be ___ today.|done|did|do
+o|新しい学校が来年建てられる予定です。|A new school will be built next year.
+o|この部屋は使ってはいけません。|This room must not be used.
+@spass 2 by 以外を使う受動態 | be known to／be interested in／be covered with／be surprised at。
+b|私は歴史に興味があります。|I am interested ___ history.|in|by|at
+b|山は雪でおおわれています。|The mountain is covered ___ snow.|with|by of|in to
+b|その歌手はみんなに知られています。|The singer is known ___ everyone.|to|at|with
+b|私はその知らせに驚きました。|I was surprised ___ the news.|at|in|to
+@ppc 2 現在完了（継続） | have / has ＋ 過去分詞。for（期間）・since（起点）。
+b|私は3年間ここに住んでいます。|I have lived here ___ three years.|for|since|from
+b|彼は今朝からずっと忙しい。|He has been busy ___ this morning.|since|for|during
+o|あなたはどのくらい彼を知っていますか。|How long have you known him?
+b|彼女はここで長い間働いています。|She ___ worked here for a long time.|has|is|have
+@ppe 2 現在完了（経験） | ever（今までに）・never（一度も）・回数。
+o|あなたは今までに富士山に登ったことがありますか。|Have you ever climbed Mt. Fuji?
+b|私はすしを作ったことが一度もありません。|I have ___ made sushi.|never|ever|yet
+b|彼は沖縄へ2回行ったことがあります。|He has ___ to Okinawa twice.|been|gone|went
+r|経験を聞かれた|Have you ever seen a koala?|No, I haven't.|No, I didn't have.|No, I'm not.
+@ppd 2 現在完了（完了） | just（ちょうど）・already（もう）・yet（疑問：もう／否定：まだ）。
+b|ちょうど宿題を終えたところです。|I have ___ finished my homework.|just|yet|ago
+b|もう昼食を食べましたか。|Have you had lunch ___?|yet|just now ago|since
+b|電車はまだ着いていません。|The train hasn't arrived ___.|yet|already|just
+o|彼はすでに家を出ました。|He has already left home.
+@ppcont 2 現在完了進行形 | have / has been ＋ ～ing で「ずっと～し続けている」。
+b|私は2時間ずっと勉強しています。|I have been ___ for two hours.|studying|studied|study
+b|朝からずっと雨です。|It ___ been raining since this morning.|has|is|have
+o|彼はずっとゲームをしています。|He has been playing the game.
+o|あなたはどのくらい待っているのですか。|How long have you been waiting?

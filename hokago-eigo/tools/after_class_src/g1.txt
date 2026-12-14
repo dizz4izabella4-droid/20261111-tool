@@ -1,0 +1,234 @@
+# 書式  @id 学年 単元名 | その単元の解説
+#   o|日本語|英文               （語順）
+#   b|日本語|英文___|正解|誤り|誤り[|解説]
+#   r|場面|相手の英文|正しい返事|誤り|誤り[|解説]
+@be12 1 自分のことを話す（I am / I＋動詞） | 「～です」は I am、動作や好みは I ＋ 一般動詞。
+b|私はケンです。|I ___ Ken.|am|is|like
+b|私は犬が好きです。|I ___ dogs.|like|am|am like
+o|私は京都の出身です。|I am from Kyoto.
+o|私はテニスをします。|I play tennis.
+@you 1 相手のことを話す（You are / You＋動詞） | 相手には You are か You ＋ 一般動詞。
+b|あなたは親切です。|You ___ kind.|are|am|is
+b|あなたは上手に歌います。|You ___ well.|sing|are sing|sings
+o|あなたは良い選手です。|You are a good player.
+o|あなたは英語を話します。|You speak English.
+@beq 1 be動詞と一般動詞（相手に聞く・打ち消す） | be動詞は前に出す・not を後ろに。一般動詞は do を使う。
+b|あなたは学生ですか。|___ you a student?|Are|Do|Is
+b|あなたはサッカーをしますか。|___ you play soccer?|Do|Are|Does
+o|私は先生ではありません。|I am not a teacher.
+r|相手に聞かれた|Are you from Osaka?|No, I'm not.|No, I don't.|No, you aren't.|Are you ～? には be動詞で答える。
+@vq 1 一般動詞の疑問・否定 | 疑問は Do ～?、否定は don't ＋ 原形。
+b|私は納豆を食べません。|I ___ eat natto.|don't|am not|not
+o|あなたは音楽が好きですか。|Do you like music?
+o|私は自転車を持っていません。|I do not have a bike.
+r|友だちに聞かれた|Do you play the piano?|No, I don't.|No, I'm not.|No, you don't.
+@plural 1 複数形 | 二つ以上は名詞に s / es。数をたずねるのは How many ＋ 複数形。
+b|私はペンを3本持っています。|I have three ___.|pens|pen|a pen
+b|彼らは箱を2つ持っています。|They have two ___.|boxes|boxs|box
+b|私は本を1冊持っています。|I have ___ book.|a|two|many
+o|あなたは何匹の猫を飼っていますか。|How many cats do you have?
+@perm 1 許可をもらう・依頼する | 許可は Can I ～?、依頼は Can you ～?。
+o|このペンを使ってもいいですか。|Can I use this pen?
+o|手伝ってくれますか。|Can you help me?
+r|借りたいと言われた|Can I borrow your eraser?|Sure. Here you are.|Yes, you do.|No, I'm not.
+b|窓を開けてくれますか。|___ you open the window?|Can|Are|Am
+@this 1 This is / That is | 近くは this、離れたものは that。
+b|（手に持って）これは私のかばんです。|___ is my bag.|This|I|You
+b|（遠くを指して）あれは学校です。|___ is a school.|That|This|Are
+o|こちらは私の母です。|This is my mother.
+o|あれは古いお寺です。|That is an old temple.
+@thisq 1 This / That の疑問・否定 | Is this ～? と聞き、it で答える。否定は is not。
+o|あれはあなたの自転車ですか。|Is that your bike?
+o|これは私の帽子ではありません。|This is not my cap.
+r|指さして聞かれた|Is this a dictionary?|Yes, it is.|Yes, this does.|Yes, I am.
+b|あれは何ですか。|What ___ that?|is|are|do
+@heshe 1 He is / She is | 男の人は he、女の人は she。be動詞は is。
+b|こちらはエマです。彼女はカナダ出身です。|___ is from Canada.|She|He|It
+b|彼は私の兄です。|He ___ my brother.|is|are|am
+o|彼女は看護師です。|She is a nurse.
+o|彼は忙しいですか。|Is he busy?
+@whatis 1 What / Who is ～? | 物は What、人は Who でたずねる。
+b|あの男の人はだれですか。|___ is that man?|Who|What|Where
+b|あなたの好きな食べ物は何ですか。|___ is your favorite food?|What|Who|How many
+r|写真を見て聞かれた|Who is this girl?|She is my sister.|It is a camera.|Yes, she is.
+o|この箱の中身は何ですか。|What is in this box?
+@whatdo 1 What do you ～? | What ＋ do you ＋ 動詞の原形。
+o|あなたは放課後に何をしますか。|What do you do after school?
+o|あなたは朝食に何を食べますか。|What do you eat for breakfast?
+b|あなたは何がほしいですか。|What ___ you want?|do|are|is
+r|友だちに聞かれた|What do you study on Mondays?|I study math.|Yes, I do.|On Monday.
+@imp 1 命令文 | 主語を省き、動詞の原形で始める。please で丁寧に。
+b|静かにしなさい。|___ quiet.|Be|Are|Do
+o|本を開いてください。|Please open your book.
+o|手を洗いなさい。|Wash your hands.
+b|ここに名前を書きなさい。|___ your name here.|Write|Writes|Writing
+@lets 1 Let's / Don't | 誘うのは Let's ＋ 原形、禁止は Don't ＋ 原形。
+o|いっしょに昼食を食べよう。|Let's eat lunch together.
+b|ここで走ってはいけません。|___ run here.|Don't|Not|Aren't
+r|誘われた|Let's play tennis.|Yes, let's.|Yes, I am.|No, it isn't.
+o|授業に遅れてはいけません。|Don't be late for class.
+@greet 1 日常のあいさつ | 場面に合う決まった言い方を選ぶ。
+r|朝、先生に会った|Good morning. How are you?|I'm fine, thank you.|Good night.|You're welcome.
+r|お礼を言われた|Thank you very much.|You're welcome.|I'm sorry.|Nice to meet you.
+r|初めて会った|Nice to meet you.|Nice to meet you, too.|See you.|Here you are.
+r|帰り道で別れる|See you tomorrow.|See you.|Good morning.|How do you do it?
+@s3 1 三人称単数現在 | he・she・it・一人の名前が主語なら動詞に s / es。
+b|彼はピアノを弾きます。|He ___ the piano.|plays|play|playing
+b|姉は8時に学校へ行きます。|My sister ___ to school at eight.|goes|go|gos
+b|ケンは兄弟が2人います。|Ken ___ two brothers.|has|have|haves
+o|彼女は英語を熱心に勉強します。|She studies English hard.
+@s3neg 1 三単現の否定文 | doesn't ＋ 動詞の原形。
+b|彼は魚を食べません。|He ___ eat fish.|doesn't|don't|isn't
+b|彼女はテレビを見ません。|She doesn't ___ TV.|watch|watches|watching
+o|父は車を運転しません。|My father does not drive a car.
+o|この店はパンを売っていません。|This shop doesn't sell bread.
+@s3q 1 三単現の疑問文 | Does ＋ 主語 ＋ 動詞の原形?
+b|彼女は犬を飼っていますか。|___ she have a dog?|Does|Do|Is
+o|彼はどこに住んでいますか。|Where does he live?
+r|弟について聞かれた|Does your brother play baseball?|Yes, he does.|Yes, he is.|Yes, I do.
+b|トムは日本語を話しますか。|Does Tom ___ Japanese?|speak|speaks|speaking
+@clock 1 時刻 | 時刻は It's ～。たずねるのは What time。
+r|時間を聞かれた|What time is it?|It's seven thirty.|It's Monday.|It's sunny.
+o|あなたは何時に起きますか。|What time do you get up?
+b|10時15分です。|It's ten ___.|fifteen|fifty|five
+b|今は何時ですか。|What ___ is it now?|time|day|hour
+@ptime 1 時を表す前置詞（at・on・in） | 時刻は at、曜日・日付は on、月・季節・午前午後は in。
+b|7時に起きます。|I get up ___ seven.|at|on|in
+b|日曜日にサッカーをします。|I play soccer ___ Sunday.|on|at|in
+b|私の誕生日は5月です。|My birthday is ___ May.|in|on|at
+b|午前中に勉強します。|I study ___ the morning.|in|on|at
+@adj 1 形容詞 | 名詞の前か、be動詞の後ろで様子を表す。
+o|これは新しいコンピューターです。|This is a new computer.
+o|あの花は美しい。|That flower is beautiful.
+b|彼は大きな犬を飼っています。|He has a ___ dog.|big|bigly|very
+r|様子を聞かれた|How is the soup?|It's hot.|It's a spoon.|Yes, it is.
+@adv 1 副詞 | 動詞などを説明する。「上手に」well、「速く」fast。
+b|彼女は上手に歌います。|She sings ___.|well|good|nice
+b|彼は速く走ります。|He runs ___.|fast|fastly|a fast
+b|ゆっくり話してください。|Please speak ___.|slowly|slow voice|a slowly
+o|私たちは一生懸命に練習します。|We practice very hard.
+@freq 1 頻度を表す副詞 | always・usually・often・sometimes・never。一般動詞の前、be動詞の後ろ。
+o|私はいつも6時に起きます。|I always get up at six.
+b|彼は時々遅刻します。|He is ___ late.|sometimes|sometime ago|some
+b|私は決して牛乳を飲みません。|I ___ drink milk.|never|always|often
+o|彼女はよく図書館へ行きます。|She often goes to the library.
+@pron 1 人称代名詞 | 主語は I・he・she・we・they、動詞や前置詞の後は me・him・her・us・them。
+b|私は彼を知っています。|I know ___.|him|he|his
+b|彼らは私たちを手伝います。|They help ___.|us|we|our
+b|こちらは彼女の部屋です。|This is ___ room.|her|she|hers
+b|私といっしょに来て。|Come with ___.|me|I|my
+@whose 1 誰のもの？ | Whose でたずね、mine・yours・his・hers で答える。
+o|これは誰のかばんですか。|Whose bag is this?
+b|それは私のものです。|It's ___.|mine|my|me
+b|この傘はあなたのものですか。|Is this umbrella ___?|yours|your|you
+r|持ち主を聞かれた|Whose pen is this?|It's Ken's.|It's Ken.|He is a pen.
+@where 1 Where ～? | 場所をたずねる。
+o|私のめがねはどこですか。|Where are my glasses?
+o|あなたはどこでテニスをしますか。|Where do you play tennis?
+r|居場所を聞かれた|Where is your mother?|She is in the kitchen.|She is a teacher.|At seven.
+b|彼はどこの出身ですか。|___ is he from?|Where|What time|Who
+@pplace 1 場所を表す前置詞 | in（中）・on（上に接して）・under（下）・by（そば）。
+b|猫は箱の中にいます。|The cat is ___ the box.|in|on|under
+b|本は机の上にあります。|The book is ___ the desk.|on|in|under
+b|ボールはいすの下にあります。|The ball is ___ the chair.|under|on|over
+b|彼は窓のそばに立っています。|He is standing ___ the window.|by|in|under
+@when 1 When ～? | 時をたずねる。
+o|あなたの誕生日はいつですか。|When is your birthday?
+o|あなたはいつ勉強しますか。|When do you study?
+r|予定を聞かれた|When do you practice the piano?|After dinner.|In my room.|The piano.
+b|夏祭りはいつですか。|___ is the summer festival?|When|Where|Who
+@how 1 How ～? | 様子・方法をたずねる。
+r|天気を聞かれた|How is the weather?|It's rainy.|It's Friday.|By umbrella.
+o|あなたはどうやって学校へ来ますか。|How do you come to school?
+r|調子を聞かれた|How are you today?|Great, thanks.|I'm thirteen.|By bus.
+b|「桜」は英語でどう言いますか。|___ do you say "sakura" in English?|How|What time|Where
+@means 1 手段を表す前置詞 | by ＋ 乗り物（a をつけない）、with ＋ 道具、in ＋ 言語。
+b|私はバスで通学します。|I go to school ___ bus.|by|with|in
+b|はしで食べます。|I eat ___ chopsticks.|with|by|in
+b|英語で手紙を書きます。|I write letters ___ English.|in|by|with
+o|彼は電車で通勤します。|He goes to work by train.
+@howold 1 How old / How much | 年齢は How old、値段は How much。
+r|年を聞かれた|How old are you?|I'm thirteen.|I'm fine.|It's 300 yen.
+o|このシャツはいくらですか。|How much is this shirt?
+r|店で値段を聞いた|How much is it?|It's 500 yen.|It's five o'clock.|I have five.
+b|あなたのお兄さんは何歳ですか。|How ___ is your brother?|old|much|many
+@which 1 Which ～? | 限られた中から「どちら・どれ」。
+o|どちらがあなたの自転車ですか。|Which is your bike?
+b|紅茶とコーヒーのどちらがほしいですか。|___ do you want, tea or coffee?|Which|Where|Who
+r|選ぶように聞かれた|Which color do you like, red or blue?|I like blue.|Yes, I do.|No, it isn't.
+o|どの本があなたのものですか。|Which book is yours?
+@rpast 1 規則動詞の過去形 | 動詞に ed / d（study→studied、stop→stopped）。
+b|私は昨日テニスをしました。|I ___ tennis yesterday.|played|play|plays
+b|彼は昨夜勉強しました。|He ___ last night.|studied|studyed|studies
+b|バスは駅で止まりました。|The bus ___ at the station.|stopped|stoped|stops
+o|私たちは先週京都を訪れました。|We visited Kyoto last week.
+@ipast 1 不規則動詞の過去形 | go→went、see→saw、eat→ate、have→had など。
+b|昨日公園へ行きました。|I ___ to the park yesterday.|went|goed|go
+b|彼女は虹を見ました。|She ___ a rainbow.|saw|seed|seen
+b|朝食にパンを食べました。|I ___ bread for breakfast.|ate|eated|eat
+o|父は私にかばんを買ってくれました。|My father bought me a bag.
+@was 1 be動詞の過去形 | am・is は was、are は were。
+b|私は昨日忙しかった。|I ___ busy yesterday.|was|were|am
+b|彼らは図書館にいました。|They ___ in the library.|were|was|are
+o|その映画はおもしろかった。|The movie was interesting.
+o|私たちは同じクラスでした。|We were in the same class.
+@wasq 1 be動詞の過去の疑問・否定 | Was / Were を前に出す。否定は wasn't / weren't。
+b|あなたは昨日家にいましたか。|___ you at home yesterday?|Were|Was|Did
+b|その本は高くなかった。|The book ___ expensive.|wasn't|weren't|didn't
+r|天気を聞かれた|Was it sunny yesterday?|No, it wasn't.|No, it didn't.|No, it isn't.
+o|あなたはそのときどこにいましたか。|Where were you then?
+@infn 1 不定詞の名詞的用法 | to ＋ 動詞の原形で「～すること」。
+b|私は医者になりたい。|I want ___ a doctor.|to be|be|to am
+o|彼は歌うことが好きです。|He likes to sing.
+o|私の夢は世界を旅することです。|My dream is to travel around the world.
+b|彼女はピアノを弾き始めました。|She began ___ the piano.|to play|play|played
+@ger 1 動名詞 | 動詞の ing 形で「～すること」。enjoy・finish の後は ing。
+b|私は音楽を聞いて楽しみます。|I enjoy ___ to music.|listening|to listen|listen
+b|彼は宿題を終えました。|He finished ___ his homework.|doing|to do|do
+o|泳ぐことは楽しい。|Swimming is fun.
+o|私の趣味は写真を撮ることです。|My hobby is taking pictures.
+@prog 1 現在進行形 | am / is / are ＋ ～ing で「今～している」。
+b|私は今、本を読んでいます。|I am ___ a book now.|reading|read|reads
+b|彼らは踊っています。|They ___ dancing.|are|is|do
+o|彼女は夕食を作っています。|She is cooking dinner.
+b|犬が走っています。|The dog is ___.|running|runing|runs
+@progq 1 現在進行形の疑問・否定 | be動詞を前に出す。否定は be動詞 ＋ not。
+o|あなたは何をしていますか。|What are you doing?
+b|彼は眠っていますか。|___ he sleeping?|Is|Does|Are
+r|聞かれた|Are you watching TV?|No, I'm not.|No, I don't.|No, I wasn't.
+o|私は今、勉強していません。|I am not studying now.
+@pprog 1 過去進行形 | was / were ＋ ～ing で「～していた」。
+b|私はそのときテレビを見ていました。|I ___ watching TV then.|was|am|did
+b|子どもたちは泳いでいました。|The children ___ swimming.|were|was|are
+o|彼は手紙を書いていました。|He was writing a letter.
+b|雪が降っていました。|It was ___.|snowing|snowed|snows
+@pprogq 1 過去進行形の疑問・否定 | Was / Were を前に。否定は was not / were not。
+o|あなたはそのとき何をしていましたか。|What were you doing then?
+b|彼女は料理をしていましたか。|___ she cooking?|Was|Did|Were
+r|聞かれた|Were you sleeping at ten?|Yes, I was.|Yes, I did.|Yes, I am.
+o|私たちは話していませんでした。|We were not talking.
+@will 1 未来の will（一般動詞） | will ＋ 動詞の原形。否定は won't。
+b|明日は彼を手伝います。|I ___ help him tomorrow.|will|did|am
+b|彼は明日来るでしょう。|He will ___ tomorrow.|come|comes|came
+o|あなたは来年何を勉強しますか。|What will you study next year?
+b|私は行きません。|I ___ go.|won't|don't will|not will
+@willbe 1 未来の will be | 「～になる・でしょう」は will be。
+b|明日は晴れるでしょう。|It will ___ sunny tomorrow.|be|is|being
+o|私は来月14歳になります。|I will be fourteen next month.
+o|彼は今日の午後は家にいますか。|Will he be at home this afternoon?
+b|彼女はすぐ元気になるでしょう。|She ___ be fine soon.|will|is|does
+@going 1 未来の be going to | be動詞 ＋ going to ＋ 原形で「～する予定」。
+b|私は映画を見る予定です。|I ___ going to see a movie.|am|will|do
+o|彼女は祖母を訪ねる予定です。|She is going to visit her grandmother.
+o|あなたは何をする予定ですか。|What are you going to do?
+b|彼らはテニスをする予定です。|They are going ___ tennis.|to play|play|playing
+@howx 1 感嘆文 How ～! | How ＋ 形容詞・副詞（名詞が続かない）。
+b|なんて美しいのでしょう！|___ beautiful!|How|What|Which
+o|この犬はなんてかわいいのでしょう。|How cute this dog is!
+b|彼はなんて速く走るのでしょう！|___ fast he runs!|How|What|What a
+o|あなたはなんて親切なのでしょう。|How kind you are!
+@whatx 1 感嘆文 What ～! | What (a / an) ＋ 形容詞 ＋ 名詞。
+b|なんて大きな家でしょう！|___ a big house!|What|How|Which
+o|なんてすてきな日でしょう。|What a nice day!
+b|なんておもしろい話でしょう！|What ___ interesting story!|an|a|the
+o|なんて背の高い少年たちでしょう。|What tall boys!

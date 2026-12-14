@@ -174,6 +174,7 @@ function renderHome() {
     <section aria-labelledby="addon-title">
       <h2 id="addon-title">追加レッスン</h2>
       <div class="row">
+        <a class="btn s" href="addons/after-class.html">授業のあとに（単元の復習）</a>
         <a class="btn s" href="addons/vocab-quest.html">単語クエスト</a>
         <a class="btn s" href="addons/vocab-listen.html">単語 聞き流し</a>
         <a class="btn s" href="addons/sentence-builder.html">語順パズル道場</a>

@@ -1,0 +1,764 @@
+[
+ {
+  "id": "g1-be",
+  "grade": 1,
+  "title": "be動詞（am・is・are）",
+  "questions": [
+   {
+    "id": "g1-be-1",
+    "t": "blank",
+    "ja": "私は中学生です。",
+    "en": "I ___ a junior high school student.",
+    "choices": [
+     "am",
+     "is",
+     "are"
+    ],
+    "exp": "主語が I のときは am。"
+   },
+   {
+    "id": "g1-be-2",
+    "t": "blank",
+    "ja": "彼女は私の友だちです。",
+    "en": "She ___ my friend.",
+    "choices": [
+     "is",
+     "am",
+     "are"
+    ],
+    "exp": "he・she・it など一人・一つのときは is。"
+   },
+   {
+    "id": "g1-be-3",
+    "t": "blank",
+    "ja": "私たちは音楽室にいます。",
+    "en": "We ___ in the music room.",
+    "choices": [
+     "are",
+     "is",
+     "am"
+    ],
+    "exp": "we・you・they には are。「いる」も be動詞。"
+   },
+   {
+    "id": "g1-be-4",
+    "t": "order",
+    "ja": "これはあなたのギターですか。",
+    "words": [
+     "Is",
+     "this",
+     "your",
+     "guitar?"
+    ],
+    "exp": "疑問文は be動詞を主語の前に出す。"
+   },
+   {
+    "id": "g1-be-5",
+    "t": "order",
+    "ja": "私は今、おなかがすいていません。",
+    "words": [
+     "I",
+     "am",
+     "not",
+     "hungry",
+     "now."
+    ],
+    "exp": "否定文は be動詞のあとに not。"
+   },
+   {
+    "id": "g1-be-6",
+    "t": "reply",
+    "ja": "初めて会った人に聞かれた",
+    "en": "Are you a student here?",
+    "choices": [
+     "Yes, I am.",
+     "Yes, I do.",
+     "Yes, you are."
+    ],
+    "exp": "Are you ～? には am / am not で答える。"
+   }
+  ]
+ },
+ {
+  "id": "g1-verb",
+  "grade": 1,
+  "title": "一般動詞",
+  "questions": [
+   {
+    "id": "g1-verb-1",
+    "t": "blank",
+    "ja": "私は放課後にギターを弾きます。",
+    "en": "I ___ the guitar after school.",
+    "choices": [
+     "play",
+     "am play",
+     "plays"
+    ],
+    "exp": "一般動詞の文に be動詞は入れない。主語が I なら s はつけない。"
+   },
+   {
+    "id": "g1-verb-2",
+    "t": "blank",
+    "ja": "ミオは音楽が好きです。",
+    "en": "Mio ___ music.",
+    "choices": [
+     "likes",
+     "like",
+     "is like"
+    ],
+    "exp": "主語が三人称単数の現在の文は、動詞に s がつく。"
+   },
+   {
+    "id": "g1-verb-3",
+    "t": "blank",
+    "ja": "あなたは朝ごはんを食べますか。",
+    "en": "___ you eat breakfast?",
+    "choices": [
+     "Do",
+     "Are",
+     "Does"
+    ],
+    "exp": "一般動詞の疑問文は Do / Does を前に置く。you には Do。"
+   },
+   {
+    "id": "g1-verb-4",
+    "t": "order",
+    "ja": "彼はテニスをしません。",
+    "words": [
+     "He",
+     "does",
+     "not",
+     "play",
+     "tennis."
+    ],
+    "exp": "否定文は does not ＋ 動詞の原形。"
+   },
+   {
+    "id": "g1-verb-5",
+    "t": "order",
+    "ja": "あなたは日曜日に何をしますか。",
+    "words": [
+     "What",
+     "do",
+     "you",
+     "do",
+     "on",
+     "Sundays?"
+    ],
+    "exp": "疑問詞 ＋ do ＋ 主語 ＋ 動詞。あとの do は「する」という一般動詞。",
+    "alt": [
+     "On Sundays what do you do?"
+    ]
+   },
+   {
+    "id": "g1-verb-6",
+    "t": "reply",
+    "ja": "友だちに聞かれた",
+    "en": "Do you have a pet?",
+    "choices": [
+     "Yes, I do. I have a cat.",
+     "Yes, I am.",
+     "Yes, it does."
+    ],
+    "exp": "Do you ～? には do / don't で答える。"
+   }
+  ]
+ },
+ {
+  "id": "g1-can",
+  "grade": 1,
+  "title": "can（できる・してもいい？）",
+  "questions": [
+   {
+    "id": "g1-can-1",
+    "t": "order",
+    "ja": "私はギターを弾くことができます。",
+    "words": [
+     "I",
+     "can",
+     "play",
+     "the",
+     "guitar."
+    ],
+    "exp": "can のあとは動詞の原形。",
+    "src": "語順パズル道場 s01"
+   },
+   {
+    "id": "g1-can-2",
+    "t": "blank",
+    "ja": "ソラはドラムをたたくことができます。",
+    "en": "Sora can ___ the drums.",
+    "choices": [
+     "play",
+     "plays",
+     "playing"
+    ],
+    "exp": "can のあとは、主語が何でも原形。"
+   },
+   {
+    "id": "g1-can-3",
+    "t": "blank",
+    "ja": "私は速く泳げません。",
+    "en": "I ___ swim fast.",
+    "choices": [
+     "can't",
+     "don't can",
+     "am not can"
+    ],
+    "exp": "「できない」は can't（cannot）。"
+   },
+   {
+    "id": "g1-can-4",
+    "t": "order",
+    "ja": "一緒に弾いてもいい？",
+    "words": [
+     "Can",
+     "I",
+     "play",
+     "with",
+     "you?"
+    ],
+    "exp": "Can I ～? は「～してもいい？」と許可を求める。",
+    "src": "会話「放課後、一緒にギターを弾く」"
+   },
+   {
+    "id": "g1-can-5",
+    "t": "reply",
+    "ja": "暑いので窓を閉め切った部屋で友だちが聞いた",
+    "en": "Can I open the window?",
+    "choices": [
+     "Sure. Go ahead.",
+     "Yes, you are.",
+     "No, I don't."
+    ],
+    "exp": "許可を求められたら Sure. / Go ahead. などで答える。"
+   },
+   {
+    "id": "g1-can-6",
+    "t": "reply",
+    "ja": "ドアを閉めてほしいと頼まれた",
+    "en": "Can you close the door?",
+    "choices": [
+     "OK. No problem.",
+     "Yes, you can.",
+     "I like doors."
+    ],
+    "exp": "Can you ～? は依頼。引き受けるときは OK. / Sure."
+   }
+  ]
+ },
+ {
+  "id": "g2-inf",
+  "grade": 2,
+  "title": "不定詞（to ＋ 動詞の原形）",
+  "questions": [
+   {
+    "id": "g2-inf-1",
+    "t": "order",
+    "ja": "私はその博物館を訪れたいです。",
+    "words": [
+     "I",
+     "want",
+     "to",
+     "visit",
+     "that",
+     "museum."
+    ],
+    "exp": "want to ～ で「～したい」。",
+    "src": "語順パズル道場 s08"
+   },
+   {
+    "id": "g2-inf-2",
+    "t": "order",
+    "ja": "地図を読むことはとても大切です。",
+    "words": [
+     "It",
+     "is",
+     "important",
+     "to",
+     "read",
+     "the",
+     "map."
+    ],
+    "exp": "It is ～ to … で「…することは～だ」。",
+    "src": "語順パズル道場 s16"
+   },
+   {
+    "id": "g2-inf-3",
+    "t": "blank",
+    "ja": "私はステージで演奏したいです。",
+    "en": "I want ___ on stage.",
+    "choices": [
+     "to play",
+     "play",
+     "playing to"
+    ],
+    "exp": "want のあとは to ＋ 原形。"
+   },
+   {
+    "id": "g2-inf-4",
+    "t": "blank",
+    "ja": "彼は英語を勉強するために図書館へ行きました。",
+    "en": "He went to the library ___ English.",
+    "choices": [
+     "to study",
+     "studies",
+     "studied"
+    ],
+    "exp": "「～するために」は to ＋ 原形（副詞的用法）。"
+   },
+   {
+    "id": "g2-inf-5",
+    "t": "blank",
+    "ja": "何か飲むものがほしいです。",
+    "en": "I want something ___.",
+    "choices": [
+     "to drink",
+     "drinking to",
+     "drank"
+    ],
+    "exp": "something to drink で「飲むための何か」（形容詞的用法）。"
+   },
+   {
+    "id": "g2-inf-6",
+    "t": "reply",
+    "ja": "図書館へ行くという友だちに理由を聞いた",
+    "en": "Why are you going to the library?",
+    "choices": [
+     "To borrow some books.",
+     "Because to borrow.",
+     "Yes, I am going."
+    ],
+    "exp": "Why ～? には To ＋ 原形「～するためです」でも答えられる。"
+   }
+  ]
+ },
+ {
+  "id": "g2-comp",
+  "grade": 2,
+  "title": "比較（比較級・最上級・as ～ as）",
+  "questions": [
+   {
+    "id": "g2-comp-1",
+    "t": "order",
+    "ja": "私は夏より秋の方が好きです。",
+    "words": [
+     "I",
+     "like",
+     "autumn",
+     "better",
+     "than",
+     "summer."
+    ],
+    "exp": "like A better than B で「BよりAが好き」。",
+    "src": "語順パズル道場 s12"
+   },
+   {
+    "id": "g2-comp-2",
+    "t": "order",
+    "ja": "これはここで一番明るい懐中電灯です。",
+    "words": [
+     "This",
+     "is",
+     "the",
+     "brightest",
+     "flashlight",
+     "here."
+    ],
+    "exp": "the ＋ 最上級 ＋ 名詞。",
+    "src": "語順パズル道場 s18"
+   },
+   {
+    "id": "g2-comp-3",
+    "t": "blank",
+    "ja": "私の兄は私より背が高いです。",
+    "en": "My brother is ___ than me.",
+    "choices": [
+     "taller",
+     "tall",
+     "tallest"
+    ],
+    "exp": "than があるときは比較級（-er）。"
+   },
+   {
+    "id": "g2-comp-4",
+    "t": "blank",
+    "ja": "この本はあの本よりおもしろいです。",
+    "en": "This book is ___ interesting than that one.",
+    "choices": [
+     "more",
+     "much",
+     "most"
+    ],
+    "exp": "長い形容詞の比較級は more ～。"
+   },
+   {
+    "id": "g2-comp-5",
+    "t": "blank",
+    "ja": "ミオはソラと同じくらい速く走ります。",
+    "en": "Mio runs as ___ as Sora.",
+    "choices": [
+     "fast",
+     "faster",
+     "fastest"
+    ],
+    "exp": "as ～ as の間はもとの形。"
+   },
+   {
+    "id": "g2-comp-6",
+    "t": "reply",
+    "ja": "好みを聞かれた",
+    "en": "Which do you like better, rock or pop?",
+    "choices": [
+     "I like rock better.",
+     "Yes, I do.",
+     "I like better than."
+    ],
+    "exp": "Which ～, A or B? には、どちらかを答える。"
+   }
+  ]
+ },
+ {
+  "id": "g2-pass",
+  "grade": 2,
+  "title": "受動態（be動詞 ＋ 過去分詞）",
+  "questions": [
+   {
+    "id": "g2-pass-1",
+    "t": "order",
+    "ja": "この絵はミオによって描かれました。",
+    "words": [
+     "This",
+     "picture",
+     "was",
+     "drawn",
+     "by",
+     "Mio."
+    ],
+    "exp": "be動詞 ＋ 過去分詞 ＋ by ～。",
+    "src": "語順パズル道場 s14"
+   },
+   {
+    "id": "g2-pass-2",
+    "t": "order",
+    "ja": "その曲は私の兄が作りました。",
+    "words": [
+     "It",
+     "was",
+     "made",
+     "by",
+     "my",
+     "brother."
+    ],
+    "exp": "「作られた」は was made。作った人は by ～。",
+    "src": "会話「この曲、だれが作ったの？」"
+   },
+   {
+    "id": "g2-pass-3",
+    "t": "blank",
+    "ja": "英語は多くの国で話されています。",
+    "en": "English is ___ in many countries.",
+    "choices": [
+     "spoken",
+     "speaking",
+     "spoke"
+    ],
+    "exp": "受動態は be動詞 ＋ 過去分詞。speak - spoke - spoken。"
+   },
+   {
+    "id": "g2-pass-4",
+    "t": "blank",
+    "ja": "この部屋は毎日そうじされます。",
+    "en": "This room ___ cleaned every day.",
+    "choices": [
+     "is",
+     "does",
+     "has"
+    ],
+    "exp": "「～される」は be動詞 ＋ 過去分詞。"
+   },
+   {
+    "id": "g2-pass-5",
+    "t": "order",
+    "ja": "この写真はいつ撮られましたか。",
+    "words": [
+     "When",
+     "was",
+     "this",
+     "picture",
+     "taken?"
+    ],
+    "exp": "疑問詞 ＋ be動詞 ＋ 主語 ＋ 過去分詞。"
+   },
+   {
+    "id": "g2-pass-6",
+    "t": "reply",
+    "ja": "校舎を見て聞かれた",
+    "en": "Was this school built last year?",
+    "choices": [
+     "No, it wasn't. It was built ten years ago.",
+     "No, it didn't.",
+     "No, I wasn't built."
+    ],
+    "exp": "Was ～? には was / wasn't で答える。"
+   }
+  ]
+ },
+ {
+  "id": "g3-part",
+  "grade": 3,
+  "title": "分詞（～している・～された）",
+  "questions": [
+   {
+    "id": "g3-part-1",
+    "t": "order",
+    "ja": "ギターを弾いているあの女の子はミオです。",
+    "words": [
+     "The",
+     "girl",
+     "playing",
+     "the",
+     "guitar",
+     "is",
+     "Mio."
+    ],
+    "exp": "名詞 ＋ ～ing ＋ 語句で「～している名詞」。"
+   },
+   {
+    "id": "g3-part-2",
+    "t": "blank",
+    "ja": "これは兄が撮った写真です。",
+    "en": "This is a picture ___ by my brother.",
+    "choices": [
+     "taken",
+     "taking",
+     "took"
+    ],
+    "exp": "「撮られた写真」なので過去分詞。"
+   },
+   {
+    "id": "g3-part-3",
+    "t": "blank",
+    "ja": "あそこで走っている男の子を知っていますか。",
+    "en": "Do you know the boy ___ over there?",
+    "choices": [
+     "running",
+     "run",
+     "ran"
+    ],
+    "exp": "「走っている男の子」は現在分詞 running。"
+   },
+   {
+    "id": "g3-part-4",
+    "t": "blank",
+    "ja": "これは日本製の車です。",
+    "en": "This is a car ___ in Japan.",
+    "choices": [
+     "made",
+     "making",
+     "makes"
+    ],
+    "exp": "車は「作られる」側なので過去分詞 made。"
+   },
+   {
+    "id": "g3-part-5",
+    "t": "blank",
+    "ja": "眠っている赤ちゃんを起こさないで。",
+    "en": "Don't wake the ___ baby.",
+    "choices": [
+     "sleeping",
+     "slept",
+     "sleep"
+    ],
+    "exp": "一語だけの分詞は名詞の前に置く。"
+   },
+   {
+    "id": "g3-part-6",
+    "t": "order",
+    "ja": "私はカナダで話されている言語を調べました。",
+    "words": [
+     "I",
+     "checked",
+     "the",
+     "languages",
+     "spoken",
+     "in",
+     "Canada."
+    ],
+    "exp": "languages ＋ spoken in Canada で「カナダで話されている言語」。"
+   }
+  ]
+ },
+ {
+  "id": "g3-rel",
+  "grade": 3,
+  "title": "関係代名詞（who・which・that）",
+  "questions": [
+   {
+    "id": "g3-rel-1",
+    "t": "order",
+    "ja": "ギターを弾くあの女の子を知っていますか。",
+    "words": [
+     "Do",
+     "you",
+     "know",
+     "the",
+     "girl",
+     "who",
+     "plays",
+     "the",
+     "guitar?"
+    ],
+    "exp": "人を説明するときは who。",
+    "src": "会話「ギターを弾く、あの子」"
+   },
+   {
+    "id": "g3-rel-2",
+    "t": "blank",
+    "ja": "私には東京に住んでいるおじがいます。",
+    "en": "I have an uncle ___ lives in Tokyo.",
+    "choices": [
+     "who",
+     "which",
+     "he"
+    ],
+    "exp": "先行詞が人で、あとに動詞が続くときは who。"
+   },
+   {
+    "id": "g3-rel-3",
+    "t": "blank",
+    "ja": "これは私を幸せにしてくれる歌です。",
+    "en": "This is a song ___ makes me happy.",
+    "choices": [
+     "which",
+     "who",
+     "it"
+    ],
+    "exp": "先行詞が物なら which（または that）。"
+   },
+   {
+    "id": "g3-rel-4",
+    "t": "blank",
+    "ja": "彼には上手に歌える友だちがいます。",
+    "en": "He has a friend who ___ sing well.",
+    "choices": [
+     "can",
+     "cans",
+     "to"
+    ],
+    "exp": "who のあとは ふつうの文と同じ形。can は変化しない。"
+   },
+   {
+    "id": "g3-rel-5",
+    "t": "order",
+    "ja": "これは私がきのう買った本です。",
+    "words": [
+     "This",
+     "is",
+     "the",
+     "book",
+     "that",
+     "I",
+     "bought",
+     "yesterday."
+    ],
+    "exp": "目的格の that。that のあとは「主語 ＋ 動詞」。"
+   },
+   {
+    "id": "g3-rel-6",
+    "t": "reply",
+    "ja": "写真を見ながら聞かれた",
+    "en": "Who is the boy?",
+    "choices": [
+     "He is the student who sits next to me.",
+     "He is the student which sits next to me.",
+     "He is the student sits next to me."
+    ],
+    "exp": "人には who。関係代名詞（主格）は省略できない。"
+   }
+  ]
+ },
+ {
+  "id": "g3-subj",
+  "grade": 3,
+  "title": "仮定法（もし～なら）",
+  "questions": [
+   {
+    "id": "g3-subj-1",
+    "t": "blank",
+    "ja": "もし時間があれば、手伝えるのに。",
+    "en": "If I ___ time, I could help you.",
+    "choices": [
+     "had",
+     "have",
+     "will have"
+    ],
+    "exp": "今の事実と違う仮定は、過去形を使う。"
+   },
+   {
+    "id": "g3-subj-2",
+    "t": "blank",
+    "ja": "もし私があなたなら、先生に聞くでしょう。",
+    "en": "If I ___ you, I would ask the teacher.",
+    "choices": [
+     "were",
+     "am",
+     "will be"
+    ],
+    "exp": "仮定法の be動詞は were がよく使われる。"
+   },
+   {
+    "id": "g3-subj-3",
+    "t": "blank",
+    "ja": "鳥なら、あなたのところへ飛んでいけるのに。",
+    "en": "If I were a bird, I ___ fly to you.",
+    "choices": [
+     "could",
+     "can",
+     "am able to"
+    ],
+    "exp": "「～できるのに」は could ＋ 原形。"
+   },
+   {
+    "id": "g3-subj-4",
+    "t": "order",
+    "ja": "ピアノが弾けたらいいのに。",
+    "words": [
+     "I",
+     "wish",
+     "I",
+     "could",
+     "play",
+     "the",
+     "piano."
+    ],
+    "exp": "I wish ＋ 主語 ＋ 過去形・could で、今はできないことへの願い。"
+   },
+   {
+    "id": "g3-subj-5",
+    "t": "order",
+    "ja": "もっと背が高ければいいのに。",
+    "words": [
+     "I",
+     "wish",
+     "I",
+     "were",
+     "taller."
+    ],
+    "exp": "今の事実と違う願いは I wish I were ～。"
+   },
+   {
+    "id": "g3-subj-6",
+    "t": "reply",
+    "ja": "友だちに聞かれた（実際には持っていない）",
+    "en": "What would you do if you had a million yen?",
+    "choices": [
+     "I would travel around the world.",
+     "I will travel around the world.",
+     "I traveled around the world."
+    ],
+    "exp": "If ＋ 過去形への答えは would ＋ 原形。"
+   }
+  ]
+ }
+]

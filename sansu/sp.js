@@ -65,6 +65,20 @@
     const V = window.SP_VOICE; if (!sndOn() || !V || !V.files || !V.files[key]) return;
     try { if (VO) VO.pause(); VO = new Audio(V.base + V.files[key]); VO.play().catch(() => { }) } catch (e) { }
   }
+  // 問題・ヒントの読み上げ（端末の日本語音声。文字を読むのが苦手な子のために）
+  function yomi(t) {
+    return String(t).replace(/（[^）]*）/g, "")
+      .replace(/([\dx□]+)\/(\d+)/g, (m, a, b) => b + "ぶんの" + a)
+      .replace(/\(−(\d+(?:\.\d+)?)\)/g, "マイナス$1").replace(/\(\+(\d+(?:\.\d+)?)\)/g, "プラス$1")
+      .replace(/ − /g, " ひく ").replace(/ \+ /g, " たす ").replace(/−/g, "マイナス")
+      .replace(/×/g, "かける").replace(/÷/g, "わる").replace(/²/g, "の2乗").replace(/³/g, "の3乗")
+      .replace(/ = \?/g, " は？").replace(/=/g, "は").replace(/□/g, "しかく").replace(/x/g, "エックス").replace(/%/g, "パーセント").replace(/[#]/g, "なに");
+  }
+  function speak(t) {
+    if (!sndOn() || !window.speechSynthesis) return;
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(yomi(t)); u.lang = "ja-JP"; u.rate = .95; speechSynthesis.speak(u) } catch (e) { }
+  }
+  const sayBtn = t => h("button", { type: "button", class: "spsay", title: "読み上げ", "aria-label": "読み上げ", onclick: () => speak(t) }, "🔊");
   const cheer = often => { if (window.SansuChara) SansuChara.correct({ often }) };
   const show = k => { if (window.SansuChara) SansuChara.show(k) };
   const confetti = (n, el) => { if (typeof fx === "function") try { fx(n, el) } catch (e) { } };
@@ -207,7 +221,8 @@
         h("div", {}, h("b", {}, "④ ふりかえり"), h("span", {}, "迷ったところを1つ"))),
       h("button", { type: "button", class: "p spgo", onclick: () => startSession() }, td ? "▶ もう1回やる（約15分）" : "▶ 今日の学習をはじめる（約15分）"),
       td ? h("p", { class: "knote" }, `今日は ${td.n} 問 ・ 正解 ${td.ok} 問`) : null,
-      h("label", { class: "sppaper" }, (() => { const c = h("input", { type: "checkbox" }); c.checked = !!ST.paper; c.onchange = () => { ST.paper = c.checked; save(); if (c.checked) voice("paper_on") }; return c })(), " 📝 紙とペンモード（途中式を紙に書いて、答えだけ入れる）"));
+      h("label", { class: "sppaper" }, (() => { const c = h("input", { type: "checkbox" }); c.checked = !!ST.paper; c.onchange = () => { ST.paper = c.checked; save(); if (c.checked) voice("paper_on") }; return c })(), " 📝 紙とペンモード（途中式を紙に書いて、答えだけ入れる）"),
+      h("label", { class: "sppaper" }, (() => { const c = h("input", { type: "checkbox" }); c.checked = !!ST.read; c.onchange = () => { ST.read = c.checked; save(); if (c.checked) speak("例題の手順を読み上げます") }; return c })(), " 🔊 例題の手順を読み上げる（問題・ヒントは 🔊 ボタンでいつでも）"));
     root.append(card);
     if (cur) root.append(h("div", { class: "card spcard" }, h("div", { class: "meta" }, h("span", {}, "「" + SK[cur].name + "」の合格まで")), gateList(cur)));
     root.append(h("div", { class: "spfoot" }, h("button", { type: "button", class: "s", onclick: () => { if (confirm("スタート地点さがしをやり直しますか？（今までの記録は残ります）")) { ST.start = null; save(); render() } } }, "🔎 スタート地点をさがし直す")));
@@ -271,13 +286,14 @@
   function drawExample(card, it) {
     const p = SK[it.sk].gen(), vis = makeVis(p.vis);
     card.append(h("div", { class: "spskill" }, (it.k === "scaf" ? "1段下：" : "") + SK[it.sk].name), h("p", { class: "knote" }, "まずは読むだけ。「つぎへ」で1行ずつ出てくるよ。"),
-      h("div", { class: "spq" }, p.q), vis ? vis.el : null);
+      h("div", { class: "spq" }, p.q, sayBtn(p.q)), vis ? vis.el : null);
     const ol = h("ol", { class: "spsteps" }); card.append(ol);
     let k = 0;
     const btn = h("button", { type: "button", class: "p spgo" }, "つぎへ ▶");
     const go = () => {
       if (k < p.steps.length) {
         const s = p.steps[k]; ol.append(h("li", { class: "spin" }, stepText(s)));
+        if (ST.read) speak(s.t.replace(/#/g, fmt(s.b ?? "")));
         if (vis) vis.frame(s.vs != null ? s.vs : k + 1); S_.tick(); k++;
         if (k === p.steps.length) { ol.append(h("li", { class: "spans spin" }, "答え：" + (p.s || fmt(p.a)))); btn.textContent = "わかった！ ▶" }
       } else { rec(it.sk).ex = 1; save(); nextItem() }
@@ -289,7 +305,7 @@
   /* ---------- 一手の理由 ---------- */
   function drawWhyQ(card, it) {
     const w = SK[it.sk].why, order = shuffle(w.c.map((c, i) => i));
-    card.append(h("div", { class: "spskill" }, SK[it.sk].name), h("div", { class: "spq2" }, "🤔 " + w.q));
+    card.append(h("div", { class: "spskill" }, SK[it.sk].name), h("div", { class: "spq2" }, "🤔 " + w.q, sayBtn(w.q)));
     const fb = h("div", { class: "spfb" });
     let miss = 0;
     const box = h("div", { class: "spchoices" }, order.map(i => { const b = h("button", { type: "button", class: "s spch" }, w.c[i]); b.onclick = () => {
@@ -354,7 +370,7 @@
     const paper = ST.paper && !o.single;
     window.__sp = { p, blank: null }; // 確認用（テストが答えを読む）
     const vis = makeVis(p.vis);
-    const q = h("div", { class: "spq" }, p.q);
+    const q = h("div", { class: "spq" }, p.q, sayBtn(p.q));
     card.append(q);
     if (paper) card.append(h("p", { class: "sppapern" }, "📝 紙に問題を写して、途中式を書いてから、答えだけ入れよう。"));
     const visBox = h("div", { class: "spvisbox" }); card.append(visBox);
@@ -369,8 +385,8 @@
     let hl = 0, tries = 0, over = false;
     btnH.onclick = () => {
       if (hl >= 4) return; const i = hl++;
-      hintBox.append(h("div", { class: "sphint spin" }, h("b", {}, HL[i]), " ", p.hints[i]));
-      if (i === 1 && vis && !visBox.firstChild) { visBox.append(vis.el); vis.frame(1) }
+      hintBox.append(h("div", { class: "sphint spin" }, h("b", {}, HL[i]), " ", p.hints[i], sayBtn(p.hints[i])));
+      if (i === 1 && vis && !visBox.firstChild) { visBox.append(vis.el); vis.frame(0) } // 図そのものがヒント（一手めはまだ見せない）
       btnH.textContent = hl >= 4 ? "💡 ヒント（全部見た）" : `💡 ヒント（${hl}/4）`; S_.tick(); voice("hint" + (i + 1));
     };
     const finish = (r) => {

@@ -270,7 +270,18 @@
   window.SansuAfter = { start: (cid, id) => { const c = (window.AFTER_CLASS.courses || []).find(x => x.id === cid), l = c && c.lessons.find(x => x.id === id); if (c && l) startAfter(c, l) } };
   // ドリルを1問進めるたびに見出しを授業の回に、終わったら記録
   const origDrawQ = window.drawQ;
-  window.drawQ = function () { origDrawQ(); if (AF_RUN) { const t = document.querySelector("#drill .meta span"); if (t) t.textContent = "🎬 " + AF_RUN.title } };
+  window.drawQ = function () {
+    origDrawQ(); if (!AF_RUN) return;
+    const t = document.querySelector("#drill .meta span"); if (t) t.textContent = "🎬 " + AF_RUN.title;
+    // 授業のあとに：ヒントを3段（注目点 → 最初の一手 → 解説）。使うとその問題は「ヒントあり」として記録
+    const p = DR.list[DR.i], pass = $("dPass"), hb = $("dHint"); if (!pass || !hb || $("dHb")) return;
+    const lines = String(p.e || "").split("【ポイント】")[0].split("\n").filter(l => /^[①-⑧]/.test(l));
+    const H = [["👀 注目点", p.h], ["👣 最初の一手", lines[0] ? lines[0].replace(/^[①-⑧]\s*/, "") : p.h], ["📖 解説", String(p.e || "")]];
+    let k = 0;
+    const btn = h("button", { type: "button", class: "s", id: "dHb2" }, "💡 ヒント");
+    btn.onclick = () => { if (k >= H.length) return; p.hu = true; hb.style.display = "block"; hb.textContent = H.slice(0, k + 1).map(x => x[0] + "　" + x[1]).join("\n"); k++; btn.textContent = k >= H.length ? "💡 ヒント（全部）" : "💡 ヒント（" + k + "/3）" };
+    pass.parentNode.insertBefore(btn, pass);
+  };
   const origDrillEnd = window.drillEnd;
   window.drillEnd = function () {
     const run = AF_RUN, r = DR ? { ok: DR.ok, n: DR.list.length } : null;

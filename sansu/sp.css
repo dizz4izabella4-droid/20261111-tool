@@ -118,3 +118,6 @@ body:not([data-view="home"]) #spHero,body.kplaying #spHero{display:none}
 @media (prefers-reduced-motion:reduce){.spin,.spshake,.spcombo,.spbal .beam.wob{animation:none}.spline .dot,.spbar .bb i,.spblocks i{transition:none}}
 @media (max-width:959px){.spplan{grid-template-columns:1fr 1fr}.spq{font-size:23px}.spgate{grid-template-columns:1fr}.spmrow{grid-template-columns:30px minmax(0,1fr) 60px}.spmrow .mn{display:none}.spgrid{grid-template-columns:1fr}}
 .spline .dl{font-size:16px;font-weight:800;fill:#b97a10;text-anchor:middle;transition:x .6s cubic-bezier(.3,1.4,.5,1)}
+.spsay{margin-left:8px;padding:2px 8px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:15px;cursor:pointer;vertical-align:middle;line-height:1.4}
+.spsay:hover{border-color:var(--acc)}
+.sphint .spsay{font-size:12px;padding:0 6px}

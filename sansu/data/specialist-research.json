@@ -1,0 +1,304 @@
+{
+  "title": "中学校数学を極めるための国際調査データ",
+  "language": "ja",
+  "scope": {
+    "base": "日本の中学1〜3年の数学",
+    "target": "標準問題を正確に解き、単元名や解法の指定がない初見問題で、表現・方針・根拠を自分で選び、答えを検証できる",
+    "extension": "現実の問題を数学で扱う力と、競技数学の発想力を追加する",
+    "evidence_rule": "国や機関の評価枠組みは到達目標を整理する資料として使う。学習法の効果は比較研究・メタ分析・実践ガイドから判断する"
+  },
+  "ai_request": [
+    "このデータを使い、日本の中学数学を学ぶ人向けの診断、解説、練習問題、復習計画を設計する",
+    "学年や現在地が不明なら、各領域から基礎問題と初見問題を出し、誤答の原因から開始地点を決める",
+    "各技能に、完成例題、途中穴埋め、自力問題、単元名を伏せた混合問題、表面設定を変えた転移問題を用意する",
+    "初見問題では、解く前に何に注目したか、解いた後に根拠と検算を短く答えさせる",
+    "ヒントは注目点、図や表の着手、最初の一手、解説の順に必要な段階だけ出す",
+    "公開問題はリンクで案内し、新規教材には下記の技能と作問パターンを使ったオリジナル問題を作る",
+    "研究上の結果と、この資料で提案する運用ルールを区別する"
+  ],
+  "international_frameworks": [
+    {
+      "id": "JP",
+      "framework": "文部科学省・中学校学習指導要領 数学",
+      "focus": ["数と式", "図形", "関数", "データの活用"],
+      "use": "中学3年間の範囲と前後関係を決める",
+      "sources": ["S01", "S02"]
+    },
+    {
+      "id": "TIMSS",
+      "framework": "IEA TIMSS 2023 Grade 8 Mathematics",
+      "cognitive_target_percent": {"knowing": 35, "applying": 40, "reasoning": 25},
+      "use": "同じ単元を、知識・技能、適用、推論の3種類で出題する。配分値はTIMSSの設計値",
+      "sources": ["S03", "S04"]
+    },
+    {
+      "id": "PISA",
+      "framework": "OECD PISA 2022 数学的リテラシー",
+      "focus": ["数学的推論", "状況を数学化する", "数学を使って解く", "結果を元の状況に戻して解釈・評価する"],
+      "use": "必要な情報、変数、仮定を選ばせる。単位、端数、実現可能性、モデルの限界まで問う",
+      "sources": ["S05", "S06", "S07"]
+    },
+    {
+      "id": "SG",
+      "framework": "シンガポール教育省 Secondary Mathematics Syllabuses",
+      "focus": ["概念", "技能", "数学的過程", "メタ認知", "態度"],
+      "use": "問題解決を中心に置き、図示、表、逆向き、規則発見、振り返りを指導する",
+      "sources": ["S08"]
+    },
+    {
+      "id": "GAISE",
+      "framework": "米国統計学会 GAISE II",
+      "focus": ["調べる問いを立てる", "データを集める・吟味する", "分析する", "結果を解釈する"],
+      "use": "平均やグラフの計算に加え、誰のデータか、ばらつきはどうか、何が言えるかを問う",
+      "sources": ["S09"]
+    }
+  ],
+  "curriculum_connections": [
+    {
+      "domain": "数と式",
+      "sequence": ["分数・負数の意味", "文字で数量を表す", "一次方程式", "連立方程式", "展開・因数分解・平方根", "二次方程式"],
+      "mastery_check": "式の変形を説明し、文章から式を作り、得られた解を元の条件に戻して確認できる"
+    },
+    {
+      "domain": "関数",
+      "sequence": ["比例・反比例", "一次関数", "y=ax^2"],
+      "mastery_check": "文章・表・式・グラフを行き来し、比例かどうか、何が一定か、交点や傾きが何を表すかを説明できる"
+    },
+    {
+      "domain": "図形",
+      "sequence": ["平面図形・空間図形", "角と合同", "証明", "相似・円周角・三平方の定理"],
+      "mastery_check": "与えられた条件を図に記し、使う定理の成立条件と結論を順につなげられる"
+    },
+    {
+      "domain": "データの活用",
+      "sequence": ["分布・代表値・相対度数", "確率の考え方", "四分位範囲・箱ひげ図", "標本調査"],
+      "mastery_check": "目的に合う指標を選び、分布とばらつきを説明し、標本の取り方から結論の範囲を判断できる"
+    }
+  ],
+  "transferable_skills": [
+    {
+      "id": "T01",
+      "skill": "図・表・式・グラフを切り替える",
+      "trigger": "文章の条件が多い、数量の関係がつかめない",
+      "move": "大小や部分と全体は線分図、順序と差は数直線、共に変わる2量は表やグラフに移す",
+      "mastery_check": "使った表現で何が見えるようになったか説明できる",
+      "sources": ["S10", "S11"]
+    },
+    {
+      "id": "T02",
+      "skill": "割合の基準量を特定する",
+      "trigger": "割合、割引、増減、速度、密度、縮尺がある",
+      "move": "何を100%または1単位とするか書き、必要なら倍率か単位量を使う",
+      "example": "20%引きの後に20%値上げすると、元の価格の0.8×1.2=0.96倍"
+    },
+    {
+      "id": "T03",
+      "skill": "式の構造を読む",
+      "trigger": "同じ式の塊が繰り返される、両辺に共通部分がある",
+      "move": "式の塊をひとまとまりとして扱い、展開・因数分解・両辺の操作から適切な一手を選ぶ",
+      "example": "7(x-2)=3(x-2)+20 では、両辺から3(x-2)を引くと4(x-2)=20",
+      "sources": ["S12", "S13"]
+    },
+    {
+      "id": "T04",
+      "skill": "小さい場合から規則を見つけて一般化する",
+      "trigger": "図形が増える、操作を繰り返す、個数がnで指定される",
+      "move": "n=1,2,3を調べ、差または図形の増え方から式を予想し、任意のnで成立する理由を示す",
+      "example": "n×nの正方形に右と下の1列を足すと、重なる角を1回だけ数えて2n+1個増える"
+    },
+    {
+      "id": "T05",
+      "skill": "ゴールから逆に考える",
+      "trigger": "結論は分かるが、どの条件を使えばよいか見えない",
+      "move": "結論が成り立つ直前の条件を考える。その条件を仮定から導けるか調べ、答案は仮定から結論の順に書く",
+      "domains": ["方程式", "図形の証明", "パズル"],
+      "sources": ["S08", "S17"]
+    },
+    {
+      "id": "T06",
+      "skill": "場合を漏れなく重複なく数える",
+      "trigger": "組合せや確率で列挙に自信がない",
+      "move": "最初の選択で場合を分け、表・樹形図・規則的なリストを使う。確率を個数の比で求める際は各結果が同様に確からしいか確認する"
+    },
+    {
+      "id": "T07",
+      "skill": "反例と境界を探す",
+      "trigger": "必ず、すべて、最大、最小、ちょうど、以上、未満と書いてある",
+      "move": "0、負数、分数、等号の場合、最小の整数、極端なデータを試す。反例1個で全称命題を否定できる",
+      "example": "x^2>x がすべての実数で成り立つという主張は、x=1/2で反例が得られる",
+      "sources": ["S18"]
+    },
+    {
+      "id": "T08",
+      "skill": "図形の証明を条件と結論で組み立てる",
+      "trigger": "長さ・角度・面積の等しさや比を証明する",
+      "move": "図に既知の条件を記し、合同・相似・面積などの候補を考える。補助線は必要な条件を作れる場所に引く",
+      "mastery_check": "図から等しく見える量について、等しい根拠を書ける"
+    },
+    {
+      "id": "T09",
+      "skill": "現実の条件を数式に移して戻す",
+      "trigger": "料金、移動、箱詰め、面積など現実の判断が必要",
+      "move": "求める量と単位を決め、変数と仮定を置き、計算後に整数条件、上限、端数処理、現実性を点検する",
+      "sources": ["S05", "S06"]
+    },
+    {
+      "id": "T10",
+      "skill": "データを比較して主張を検討する",
+      "trigger": "平均、割合、ランキング、グラフで優劣が主張されている",
+      "move": "比較対象・分母・期間・標本の取り方を確認し、代表値とばらつきの両方を見る",
+      "example": "[10,10,10,10,10]と[2,6,10,14,18]は平均が同じだが、観測値の散らばりが異なる",
+      "sources": ["S09", "S18"]
+    },
+    {
+      "id": "T11",
+      "skill": "概算・代入・別表現で検算する",
+      "trigger": "答えが出た",
+      "move": "符号・桁・単位を概算し、元の式に代入する。文章題では問題の条件も満たすか確かめる",
+      "sources": ["S05", "S10"]
+    },
+    {
+      "id": "T12",
+      "skill": "操作で変わらない量を見つける",
+      "level": "発展・競技",
+      "trigger": "ゲームや操作を繰り返し、ある状態に到達できるか問われる",
+      "move": "偶奇、余り、総和、色分けの個数差が1回の操作で変わるか調べる",
+      "example": "初期値が奇数で毎回2を足すか引くなら、偶奇が保たれるため0には到達しない",
+      "sources": ["S19", "S20"]
+    }
+  ],
+  "study_methods": [
+    {
+      "id": "M01",
+      "name": "完成例題を使った導入",
+      "practice": "途中式つきの例題を読み、主要な一手の目的と根拠を確認する。次に途中穴埋め、最後に解説を閉じて類題を解く",
+      "evidence": "数学の完成例題を対象にした2023年メタ分析は55研究で平均g=0.48。対象は初等教育から高等教育まで。穴埋めを含むここでの順序は教材設計案",
+      "sources": ["S14"]
+    },
+    {
+      "id": "M02",
+      "name": "分散学習",
+      "practice": "同じ技能を複数日に分けて解く。運用例は翌日・3日後・7日後・14日後。正答と方針説明が安定すれば間隔を延ばす",
+      "evidence": "2025年の数学限定メタ分析で集中練習に対する平均効果g=0.28、27研究。運用例の日程は最適値の主張を含まない",
+      "sources": ["S15"]
+    },
+    {
+      "id": "M03",
+      "name": "交互練習・混合演習",
+      "practice": "各解法を一通り使える段階で、似た見た目でも方法が異なる問題を単元名なしで混ぜ、最初に方法を選ばせる",
+      "example": "比例、初期値のある一次関数、反比例を同じ種類の表から判別する",
+      "evidence": "米国の第7学年787人を対象としたクラス単位の無作為化試験で、研究者作成テストの平均は混合練習群62.17、比較群37.60。交互学習のメタ分析の数学課題では平均g=0.34",
+      "sources": ["S16", "S21"]
+    },
+    {
+      "id": "M04",
+      "name": "解法比較",
+      "practice": "同じ問題の2解法を横に並べ、共通する一手、計算量、適用条件、間違いやすい部分を比較する",
+      "evidence": "第7学年70人の一次方程式の実験で、解法比較群は手続きの知識と解法の柔軟性の伸びが大きく、概念理解の伸びは比較群と同程度",
+      "sources": ["S12", "S13"]
+    },
+    {
+      "id": "M05",
+      "name": "白紙再現・検索練習",
+      "practice": "解説を閉じて、公式だけでなく、最初の一手と根拠を再現する。その後、正答で照合し、日を変えて別問題で再確認する",
+      "evidence": "2025年の数学限定メタ分析では、再読に対する検索練習の平均g=0.18、7研究で95%信頼区間は0をまたぐ。この計画では再現の可否を診断する用途に使う",
+      "sources": ["S15"]
+    },
+    {
+      "id": "M06",
+      "name": "解き方の点検・誤答修正",
+      "practice": "読むときは求める量、途中は方針が条件に合うか、最後は答えの妥当性を点検する。誤答は最初に判断を誤った箇所と修正を1行ずつ記録する",
+      "evidence": "米国WWCの第4〜8学年向けガイドでは、問題解決の点検と振り返り、視覚表現の指導をそれぞれStrong Evidenceと評価",
+      "sources": ["S10", "S11"]
+    }
+  ],
+  "diagnostic_rules": {
+    "mistake_types": [
+      {"type": "prerequisite", "symptom": "負数・分数・割合の基本操作で止まる", "action": "元単元の前に該当する基本技能に戻り、数直線や具体例で意味を確認する"},
+      {"type": "representation", "symptom": "計算はできるが、文章題で式が立たない", "action": "求める量、既知の量、関係を記入するだけの練習を入れる"},
+      {"type": "strategy_choice", "symptom": "単元名が付くと解けるが、混ぜると方法を選べない", "action": "似た問題を並べ、解法を分ける条件を説明させる"},
+      {"type": "execution", "symptom": "方針は合っているが途中式で崩れる", "action": "誤りが出る操作だけを短く練習し、元の問題を解き直す"},
+      {"type": "justification", "symptom": "答えは合うが理由が例示や図の見た目に頼る", "action": "使った定義・定理と、それを適用できる条件を一文で書かせる"},
+      {"type": "interpretation", "symptom": "計算は合うが単位、端数、条件の読み戻しで誤る", "action": "数値を元の問題に代入し、意味を文章で答え直す"}
+    ],
+    "mastery_gate": ["ヒントなしの基本問題を解く", "単元名のない混合問題で方法を選ぶ", "主要な一手の理由を説明する", "1週間程度後に別設定の問題を解く"],
+    "measurement": ["正答", "方針選択", "根拠", "検算・解釈", "ヒントの段階", "遅延後の再現"],
+    "status": "到達判定は教材設計案。日数や合格基準は学習者の現在地に合わせて調整する"
+  },
+  "original_problem_examples": [
+    {
+      "domain": "数と式・割合",
+      "prompt": "定価5000円の商品を20%引きにし、その価格をさらに20%上げる。最終価格は定価の何%か。定価に戻すには割引後の価格を何%上げるか",
+      "answer": "96%。定価に戻すには25%上げる",
+      "check": "値下げ率と値上げ率の基準額の違いを説明させる"
+    },
+    {
+      "domain": "関数・現実への適用",
+      "prompt": "1回ごとに250円払うプランAと、月額800円に加えて1回ごとに150円払うプランBがある。利用回数が月に何回なら同額か。Bが安くなる最小回数は何回か",
+      "answer": "8回で同額。Bが安くなる最小回数は9回",
+      "check": "表と式の両方を作り、8回と9回で結論が異なる理由を説明させる"
+    },
+    {
+      "domain": "図形・証明",
+      "prompt": "三角形ABCでDは辺BCの中点。三角形ABDとACDの面積が等しいことを示す。次に、Dが中点でない場合の面積比を求める",
+      "answer": "高さが共通でBD=DCなので面積は等しい。一般に面積比はBD:DC",
+      "check": "BC上の底辺を選べるか、2つの高さが等しい根拠を書けるか"
+    },
+    {
+      "domain": "確率・誤答修正",
+      "prompt": "公平なサイコロ2個を振る。和が2〜12の11通りだから、和が7になる確率は1/11という説明を直す",
+      "answer": "和の11種類は同様に確からしくない。順序付きの36通りのうち和が7となる組は6通りなので1/6",
+      "check": "和の種類と、同様に確からしい結果の単位を区別できるか"
+    },
+    {
+      "domain": "データ・標本調査",
+      "prompt": "新しい給食メニューを希望する生徒の割合を、料理部員20人だけに質問して推定した。全校の希望割合を推定できるか。調査方法を改善せよ",
+      "answer": "学内の特定の集団だけで、全校への一般化には根拠が不足する。全校名簿から無作為に選ぶなど、調査対象の選び方を改善する",
+      "check": "回答人数だけでなく標本を選ぶ方法に注目できるか"
+    }
+  ],
+  "study_schedule_example": {
+    "daily_30_minutes": [
+      {"minutes": 5, "task": "前に学んだ問題を解説なしで1〜2問"},
+      {"minutes": 10, "task": "今日の完成例題、根拠確認、途中穴埋め"},
+      {"minutes": 10, "task": "単元名のない混合問題または設定を変えた問題"},
+      {"minutes": 5, "task": "最初に迷った判断を修正し、再出題日を決める"}
+    ],
+    "progression": ["基礎技能が不足する箇所を修正", "同じ構造を表・式・図で扱う", "似た問題から解法を選ぶ", "初見の応用・証明・データ問題に移る"],
+    "weekly": "PISA型の現実問題かNRICH型の根拠説明を1題。競技数学を伸ばしたい場合はGaussやJJMOの問題を追加する",
+    "status": "時間配分と頻度は実践例"
+  },
+  "practice_resources": [
+    {"source": "S02", "use": "日本語で基礎・活用・説明の現在地を診断。調査問題、正答例、解説資料がある"},
+    {"source": "S04", "use": "日本語でTIMSSの中2公開問題例を解く"},
+    {"source": "S06", "use": "PISA公開問題の日本語版。三角形の模様、太陽系など。出題意図と正答条件も確認する"},
+    {"source": "S07", "use": "OECD公式のインタラクティブ問題。Moving Truck、Triangular Pattern、Forested Areasなど"},
+    {"source": "S17", "use": "ケンブリッジ大学NRICH。11〜14歳を中心に、単元別に探索型課題を選ぶ"},
+    {"source": "S18", "use": "NRICH Statistical Shorts。常に成り立つ・場合による・成り立たないを、例と根拠で判定する"},
+    {"source": "S19", "use": "カナダ・ウォータールー大学Gauss。Grade 7・8向けの競技入門と過去問"},
+    {"source": "S20", "use": "日本ジュニア数学オリンピック。整数、図形、組合せ、ゲームの発展演習"}
+  ],
+  "sources": {
+    "S01": {"name": "文部科学省 中学校学習指導要領解説", "url": "https://www.mext.go.jp/a_menu/shotou/new-cs/1387016.htm"},
+    "S02": {"name": "国立教育政策研究所 令和8年度全国学力・学習状況調査", "url": "https://www.nier.go.jp/26chousa/26chousa.html"},
+    "S03": {"name": "IEA TIMSS 2023 Mathematics Framework", "url": "https://timss.bc.edu/timss2023/frameworks/pdf/T23_Frameworks_Ch1_Mathematics.pdf"},
+    "S04": {"name": "文部科学省 TIMSS 2023結果概要・公開問題例", "url": "https://www.mext.go.jp/content/20250129-mext_kyoiku01-000040017_15.pdf"},
+    "S05": {"name": "OECD PISA 2022 Mathematics Framework", "url": "https://www.oecd.org/en/publications/pisa-2022-assessment-and-analytical-framework_dfe0bf9c-en/full-report/component-3.html"},
+    "S06": {"name": "国立教育政策研究所 PISA 2022 数学的リテラシー公開問題", "url": "https://www.nier.go.jp/05_kenkyu_seika/pisa/pdf/2022/02_example_2.pdf"},
+    "S07": {"name": "OECD PISA Test", "url": "https://www.oecd.org/en/about/programmes/pisa/pisa-test.html"},
+    "S08": {"name": "Singapore MOE Secondary Mathematics Syllabuses", "url": "https://www.moe.gov.sg/-/media/files/secondary/syllabuses/maths/2020-express_na-maths_syllabuses.ashx"},
+    "S09": {"name": "American Statistical Association GAISE IIに基づく統計的問題解決教材", "url": "https://www.amstat.org/docs/default-source/amstat-documents/SDSTeacherBook-highres.pdf"},
+    "S10": {"name": "IES WWC Improving Mathematical Problem Solving in Grades 4 Through 8", "url": "https://ies.ed.gov/ncee/wwc/practiceguide/16"},
+    "S11": {"name": "EEF Improving Mathematics in Key Stages 2 and 3", "url": "https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/Maths-ks-2-3"},
+    "S12": {"name": "IES WWC Teaching Strategies for Improving Algebra Knowledge", "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/20"},
+    "S13": {"name": "Rittle-Johnson & Star 2007 解法比較の実験", "url": "https://doi.org/10.1037/0022-0663.99.3.561"},
+    "S14": {"name": "Barbieri et al. 2023 数学の完成例題のメタ分析", "url": "https://doi.org/10.1007/s10648-023-09745-1"},
+    "S15": {"name": "Murray et al. 2025 数学の分散学習・検索練習のメタ分析", "url": "https://www.aidanhorner.org/papers/Murrayetal_EdPsychReview_2025.pdf"},
+    "S16": {"name": "IES WWC Rohrer et al. 2020 数学の交互練習の無作為化試験レビュー", "url": "https://ies.ed.gov/ncee/WWC/Study/88770"},
+    "S17": {"name": "University of Cambridge NRICH Secondary Curriculum Map", "url": "https://nrich.maths.org/curriculum-maps/secondary"},
+    "S18": {"name": "University of Cambridge NRICH Statistical Shorts", "url": "https://nrich.maths.org/problems/statistical-shorts"},
+    "S19": {"name": "University of Waterloo CEMC Gauss Contests", "url": "https://cemc.uwaterloo.ca/contests/gauss"},
+    "S20": {"name": "数学オリンピック財団 日本ジュニア数学オリンピック", "url": "https://www.imojp.org/domestic/jjmo_overview.html"},
+    "S21": {"name": "Brunmair & Richter 2019 交互学習のメタ分析", "url": "https://www.uni-wuerzburg.de/fileadmin/06020400/2019/Brunmair_Richter_in_press__2019_META-ANALYSIS_OF_INTERLEAVED_LEARNING.pdf"}
+  }
+}

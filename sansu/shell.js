@@ -20,6 +20,7 @@
   /* ---------- 左メニュー ---------- */
   const VIEWS = [
     ["home", "🏠", "ホーム", "段位・今日のノルマ・稽古"],
+    ["study", "📘", "今日の学習", "苦手でも大丈夫・約15分"],
     ["after", "🎬", "授業のあとに", "見た動画の回からドリルへ"],
     ["practice", "🎯", "えらんで練習", "技能マップから1つ選ぶ"],
     ["learn", "📖", "じっくり学ぶ", "ミニ授業・チェック・ドリル"],
@@ -90,7 +91,7 @@
   const dockWide = matchMedia("(min-width:1280px)");
   function dockWanted() {
     const v = document.body.dataset.view;
-    return dockWide.matches && (v === "learn" || v === "after" || document.body.classList.contains("kplaying"));
+    return dockWide.matches && (v === "learn" || v === "after" || v === "study" || document.body.classList.contains("kplaying"));
   }
   let docked = false;
   function syncDock() {
@@ -135,6 +136,7 @@
       // 走っている稽古・ドリルを止めてから別の画面へ
       if (document.body.classList.contains("kplaying") || document.body.classList.contains("learning-timed")) setMode("K");
       if (v === "after") renderAfter();
+      if (v === "study" && window.SansuSP) SansuSP.open();
       if (v === "rec") { try { renderHab(); hab.open = true } catch (e) { } }
       setView(v);
     }

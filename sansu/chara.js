@@ -106,11 +106,12 @@
   }
 
   // 正解したときに呼ぶ。毎回は出さない（だいたい3〜4問に1回。続けて出ない・5問空いたら出る）
-  function correct() {
+  function correct(o) {
     if (timing()) return;
     since++;
-    if (since < 2) return;
-    if (since >= 5 || Math.random() < 0.3) { since = 0; show() }
+    const often = o && o.often; // 「今日の学習」では多めに（苦手な子ほど、小さな成功を見逃さない）
+    if (since < (often ? 1 : 2)) return;
+    if (since >= (often ? 3 : 5) || Math.random() < (often ? 0.45 : 0.3)) { since = 0; show() }
   }
 
   window.SansuChara = { correct, show, hide, chars: Object.keys(CHARS) };

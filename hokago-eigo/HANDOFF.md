@@ -141,5 +141,6 @@
 ## 制作支援ツール（2026-12-15。アプリは読み込まない）
 - `tools/word_level/`：問題の英文を学年つき単語表と突き合わせる（`python3 hokago-eigo/tools/word_level/word_level.py hokago-eigo/content/after-class.json --words <単語表.txt>`）。**学年別の実単語表は未制作**（同梱は架空サンプルのみ）。
 - `tools/lesson_map/`：「授業のあとに」の回と単元の対応を表にする（`node hokago-eigo/tools/lesson_map/eigo_lesson_map.mjs --eigo hokago-eigo`）。誤りが 0 件・警告なしのときだけ終了コード 0。
+- **必ず使うものではありません。** 授業のあとにの回・単元を増やしたり直したりして対応表が心配なとき（`lesson_map`）、問題の英文の学年が気になるとき（`word_level`。学年別単語表ができてから）に、必要に応じて使ってください。普段の確認は `check_after_class.py`。
 - どちらも読むだけ（`--out` が入力と同じ場所なら止まる）。使い方・見る範囲・自己テストは各フォルダーの `README.md`。`content/after-class.json` は引き続き `build_after_class.py` で作り、検査は `check_after_class.py` を使う（この2つは別物）。
 - 同じ内容を実験の `eigo-dev/` で ZIP 配布している（架空サンプルのみ同梱）。

@@ -51,6 +51,8 @@ function parseArgs(argv) {
   return { recordPath: positional[0], sansuDir, outPath };
 }
 
+const JST_OFFSET_MS = 9 * 60 * 60 * 1000;
+
 function parseBaseDate(dateValue) {
   if (typeof dateValue !== "string" || dateValue.length < 10) {
     return null;
@@ -70,6 +72,19 @@ function parseBaseDate(dateValue) {
     dt.getUTCDate() !== day
   ) {
     return null;
+  }
+  // 書き出しの日時は UTC（…Z）。アプリの日別記録は端末の日付（日本時間）なので、日本時間（UTC+9）の日付に直す
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(dateValue)) {
+    const ms = Date.parse(dateValue);
+    if (Number.isFinite(ms)) {
+      const jst = new Date(ms + JST_OFFSET_MS);
+      return {
+        dateStr: formatUtcDate(jst),
+        year: jst.getUTCFullYear(),
+        month: jst.getUTCMonth() + 1,
+        day: jst.getUTCDate(),
+      };
+    }
   }
   return { dateStr, year, month, day };
 }

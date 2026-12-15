@@ -522,6 +522,7 @@
     return out;
   }
 
+  const MAX_INT_RANGE = 100000;
   function parseBlock(blockLines, okIds) {
     const rawErrors = [];
     let seq = 0;
@@ -644,6 +645,12 @@
 
       if (item.kind === "var_int") {
         const values = [];
+        if (item.hi - item.lo + 1 > MAX_INT_RANGE) {
+          addErr(item.line, "範囲が大きすぎます（" + item.name + "：最大 " + MAX_INT_RANGE + " 個まで）");
+          definedNames.add(item.name);
+          compiledVars.push({ name: item.name, values });
+          continue;
+        }
         for (let v = item.lo; v <= item.hi; v++) {
           if (!item.notSet.has(v)) values.push(v);
         }

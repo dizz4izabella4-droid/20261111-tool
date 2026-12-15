@@ -8,3 +8,4 @@
 node record_summary.mjs sample/kiroku.json --sansu sample/sansu | diff - sample_report.md
 node record_summary.mjs sample/kiroku_noafter.json | tail -3
 ```
+注意：書き出しの日時（UTC）は日本時間（UTC+9）の日付に直して、「最近 14 日」や「復習」の基準にします。

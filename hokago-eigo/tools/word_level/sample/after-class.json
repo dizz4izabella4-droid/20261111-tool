@@ -1,0 +1,108 @@
+{
+ "units": [
+  {
+   "id": "g1-a",
+   "grade": 1,
+   "title": "1年の復習",
+   "questions": [
+    {
+     "id": "g1-a-1",
+     "t": "blank",
+     "en": "I ___ a student.",
+     "choices": [
+      "am",
+      "is",
+      "are"
+     ]
+    },
+    {
+     "id": "g1-a-2",
+     "t": "order",
+     "words": [
+      "I",
+      "played",
+      "the",
+      "guitar",
+      "yesterday."
+     ]
+    },
+    {
+     "id": "g1-a-3",
+     "t": "blank",
+     "en": "Ken went to school."
+    },
+    {
+     "id": "g1-a-4",
+     "t": "blank",
+     "en": "He can't swim fast."
+    },
+    {
+     "id": "g1-a-5",
+     "t": "write",
+     "model": [
+      "I don't like it, Mary. It is happier now."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2-b",
+   "grade": 2,
+   "title": "2年の復習",
+   "questions": [
+    {
+     "id": "g2-b-6",
+     "t": "order",
+     "words": [
+      "He",
+      "is",
+      "running",
+      "fast."
+     ]
+    },
+    {
+     "id": "g2-b-7",
+     "t": "blank",
+     "en": "They stopped ___.",
+     "choices": [
+      "swimming",
+      "to swim"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3-c",
+   "grade": 3,
+   "title": "3年の読解（架空）",
+   "passages": {
+    "mail": {
+     "title": "架空のメール",
+     "kind": "read",
+     "lines": [
+      [
+       "ken",
+       "I practiced the guitar yesterday."
+      ],
+      [
+       "mio",
+       "Quantum music is fast."
+      ]
+     ]
+    }
+   },
+   "questions": [
+    {
+     "id": "g3-c-1",
+     "t": "read",
+     "p": "mail",
+     "ja": "What did Ken practice?",
+     "choices": [
+      "The guitar.",
+      "The drums."
+     ]
+    }
+   ]
+  }
+ ]
+}

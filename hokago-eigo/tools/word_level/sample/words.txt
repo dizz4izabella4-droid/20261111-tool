@@ -1,0 +1,24 @@
+# 見出し語|学年|変化形
+i|1
+be|1|am,is,are,was,were
+a|1
+student|1
+play|1
+the|1
+guitar|1
+go|1|went,gone
+to|1
+school|1
+swim|2|swam,swum
+happy|2
+stop|1
+do|1|does,did
+like|1
+it|1
+yesterday|1
+fast|3
+run|1|ran
+he|1
+ken|外
+what|1
+drum|1

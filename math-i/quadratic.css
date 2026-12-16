@@ -1,5 +1,5 @@
 /* この教材だけに適用する。既存の .fig / 会話演出から独立。 */
-.mathi-quadratic{box-sizing:border-box;min-width:0;margin:16px 0;padding:16px;border:2px solid var(--ac);border-radius:16px;background:var(--card);color:var(--fg);font-size:1rem;line-height:1.8;scroll-margin-top:12px;overflow-wrap:anywhere}
+.mathi-quadratic{box-sizing:border-box;min-width:0;max-width:860px;margin:0 auto;padding:0;border:0;border-radius:0;background:none;color:var(--fg);font-size:1rem;line-height:1.8;scroll-margin-top:12px;overflow-wrap:anywhere}
 .mathi-quadratic *{box-sizing:border-box}
 .mathi-quadratic.q-entry{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-width:1px}
 .mathi-quadratic.q-entry:empty{display:none}
@@ -29,7 +29,7 @@
 .mathi-quadratic legend{padding:0 6px;font-weight:700}
 .mathi-quadratic .q-prediction label{display:block;padding:6px 0;min-height:40px}
 .mathi-quadratic .q-prediction input{accent-color:var(--ac);width:20px;height:20px;vertical-align:middle}
-.mathi-quadratic .q-visual{margin:12px 0;border:1px solid var(--ln);border-radius:12px;padding:10px 4px;overflow:hidden;transition:border-color .4s}
+.mathi-quadratic .q-visual{margin:12px 0;border:1px solid transparent;background:var(--card);border-radius:16px;padding:10px 4px;overflow:hidden;transition:border-color .4s}
 .mathi-quadratic .q-visual p{padding-inline:6px}
 .mathi-quadratic .q-visual svg{display:block;width:100%;max-width:480px;margin:auto;overflow:visible}
 .mathi-quadratic .q-visual svg text{font-size:16px;text-anchor:middle;fill:var(--fg);font-family:inherit}
@@ -81,3 +81,20 @@
 .mathi-quadratic .q-footer>button:last-child{margin-left:auto;background:var(--ac);color:var(--bg)}
 @media(max-width:420px){.mathi-quadratic{padding:10px}.mathi-quadratic .q-header{display:block}.mathi-quadratic .q-header>button{max-width:100%;margin-top:6px}.mathi-quadratic .q-extrema{grid-template-columns:1fr}.mathi-quadratic .q-extrema dd{margin-left:12px}}
 @media(prefers-reduced-motion:reduce){.mathi-quadratic *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* 2026-12 画面作り直し：戻るボタンを見出しの上・左に置く */
+.mathi-quadratic .q-header{flex-direction:column-reverse;align-items:flex-start;gap:6px}
+.mathi-quadratic .q-header>button{max-width:100%;border:0;background:none;padding:0;min-height:32px;color:var(--mu)}
+.mathi-quadratic #q-heading:focus{outline:none}
+/* 広い画面：図と操作を左、会話と問題を右。前へ・つづきは画面下に固定 */
+.mathi-quadratic:not(.q-entry){padding-bottom:96px}
+.mathi-quadratic .q-footer{position:fixed;left:260px;right:0;bottom:0;z-index:5;margin:0;padding:12px 24px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--ln);align-items:center}
+.mathi-quadratic .q-footer>button{min-width:120px;text-align:center;border:0;background:var(--card)}
+.mathi-quadratic .q-footer>button:last-child{min-width:220px;font-weight:700}
+@media(max-width:1099px){.mathi-quadratic .q-footer{left:0}}
+@media(min-width:1000px){
+ .mathi-quadratic:not(.q-entry){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:36px;max-width:1240px;align-items:start}
+ .mathi-quadratic:not(.q-entry)>*{grid-column:2}
+ .mathi-quadratic .q-left{grid-column:1;grid-row:1 / span 30;position:sticky;top:calc(var(--top,56px) + 20px);max-height:calc(100vh - 160px);overflow:auto}
+ .mathi-quadratic .q-left .q-visual{margin-top:0}
+}

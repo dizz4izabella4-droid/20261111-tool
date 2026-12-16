@@ -17,6 +17,9 @@
     "classroomBrown": "scenes/classroomBrown.webp",
     "classroomFirstDay": "scenes/classroomFirstDay.webp",
     "musicRoomMeet": "scenes/musicRoomMeet.webp",
-    "musicRoomStorage": "scenes/musicRoomStorage.webp"
+    "musicRoomStorage": "scenes/musicRoomStorage.webp",
+    "musicShop": "scenes/musicShop.webp",
+    "schoolGateRain": "scenes/schoolGateRain.webp",
+    "stageFestival": "scenes/stageFestival.webp"
   }
 }

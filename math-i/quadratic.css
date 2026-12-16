@@ -98,3 +98,28 @@
  .mathi-quadratic .q-left{grid-column:1;grid-row:1 / span 30;position:sticky;top:calc(var(--top,56px) + 20px);max-height:calc(100vh - 160px);overflow:auto}
  .mathi-quadratic .q-left .q-visual{margin-top:0}
 }
+/* スマホ：図を上に固定し、会話・操作・問題だけが下を流れる。操作帯は1段 */
+@media(max-width:700px){
+ .mathi-quadratic:not(.q-entry){display:flex;flex-direction:column;padding:0 0 84px}
+ .mathi-quadratic:not(.q-entry)>*{order:4}
+ .mathi-quadratic .q-header{order:0;display:flex;gap:0;padding-top:4px}
+ .mathi-quadratic .q-header>button{margin:0;min-height:40px}
+ .mathi-quadratic .q-header h2{margin:0 0 6px;font-size:1.1rem}
+ .mathi-quadratic .q-eyebrow,.mathi-quadratic:not(.q-entry)>.q-goal,.mathi-quadratic .q-conversation>[data-action="next"]{display:none}
+ .mathi-quadratic .q-left{display:contents}
+ .mathi-quadratic .q-visual{order:1;position:sticky;top:var(--top,56px);z-index:3;margin:0 -16px 12px;padding:4px 12px;border:0;border-bottom:1px solid var(--ln);border-radius:0;max-height:52vh;max-height:52svh;overflow:auto;font-size:.875rem;line-height:1.5}
+ .mathi-quadratic .q-visual svg{max-height:26vh;max-height:26svh}
+ .mathi-quadratic .q-visual p{margin:2px 0}
+ .mathi-quadratic .q-visual table{font-size:.8125rem}
+ .mathi-quadratic .q-visual td,.mathi-quadratic .q-visual th{padding:0 1px}
+ .mathi-quadratic .q-visual caption{display:none}
+ .mathi-quadratic .q-conversation{order:2;padding:8px 12px}
+ .mathi-quadratic .q-conversation .q-progress{float:right;margin:0}
+ .mathi-quadratic .q-conversation .q-line{margin:4px 0;line-height:1.7}
+ .mathi-quadratic .q-controls{order:3}
+ .mathi-quadratic .q-scenes{order:5}
+ .mathi-quadratic .q-save-note{order:6}
+ .mathi-quadratic .q-footer{flex-wrap:nowrap;padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px))}
+ .mathi-quadratic .q-footer>button{min-width:0;flex:none;min-height:50px;white-space:nowrap}
+ .mathi-quadratic .q-footer>button:last-child{min-width:0;flex:1}
+}

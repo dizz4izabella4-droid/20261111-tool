@@ -143,24 +143,54 @@ body.q-open .stage,body.q-open #bar{display:none}
  .homev{grid-template-columns:minmax(0,1fr) 280px;gap:32px}
 }
 @media(max-width:700px){
- .stage{grid-template-columns:minmax(0,1fr);gap:18px}
- .figcol{position:static;max-width:520px;width:100%;margin:0 auto}
- .txt{max-width:none}
+ :root{--bar:68px}
+ .lb{display:none}
+ .stage{grid-template-columns:minmax(0,1fr);gap:0}
+ /* 図は上に固定し、文だけが下を流れる。つまみと教材の入口は文のあとに置く */
+ .figcol:not(:empty){display:contents}
+ /* 横からの出現は画面幅を広げ、下の帯が画面外へずれるので使わない */
+ #v{--dx:0px!important}
+ .fig{animation:none;position:sticky;top:var(--top);z-index:3;margin:0 -16px 16px;padding:6px 12px;border-radius:0;border-bottom:1px solid var(--ln)}
+ .fig svg{max-height:min(225px,32vh);max-height:min(225px,32svh)}
+ .txt{max-width:none;order:1}
+ .ctl{order:2;padding:8px 0 4px}
+ .ctl input{height:40px}
+ #q-entry-slot{order:3}
+ #v{padding:0 16px calc(var(--bar) + env(safe-area-inset-bottom,0px) + 32px)}
+ .txt .kind,.homev{padding-top:16px}
+ .fig~.txt .kind,.figcol:not(:empty)+.txt .kind{padding-top:0}
+ .txt h2{font-size:21px;margin:2px 0 14px}
+ .ln{margin-bottom:12px;padding-left:14px;line-height:1.8}
+ .ln.old{color:var(--fg);color:color-mix(in srgb,var(--fg) 78%,var(--bg))}
  .homev{grid-template-columns:minmax(0,1fr)}
  #hl{display:none}
- #v{padding:18px 16px calc(var(--bar) + 32px)}
- #top{padding:0 12px;gap:10px}
- #hm small{display:none}
- #bar{padding:0 12px env(safe-area-inset-bottom,0px);gap:8px}
- #bar .next{min-width:0;flex:1}
- #bar .mid{flex:none}#bar .dots{display:none}
- .txt h2{font-size:22px}
+ #top{padding:0 8px;gap:8px}
+ #toc{font-size:20px;min-width:40px;min-height:44px}
+ #hm{font-size:16px}#hm small{display:none}
+ #sb{gap:0}#sb button{font-size:16px;padding:0;width:34px;height:44px}
+ /* 操作帯は1段：← ↻ つづき。進み具合は帯の上の線で示す */
+ #bar{height:calc(var(--bar) + env(safe-area-inset-bottom,0px));padding:0 12px env(safe-area-inset-bottom,0px);gap:8px}
+ #bar .prev,#bar .ghost{flex:none;width:48px;height:48px;padding:0;font-size:20px;background:var(--pane)}
+ #bar .mid{display:contents}#pos{display:none}
+ #bar .dots{position:absolute;left:0;right:0;top:-1px;gap:2px}
+ #bar .dots i{flex:1;width:auto;height:3px;border-radius:0}
+ #bar .dots i,#bar .dots i.on{background:var(--ln)}
+ #bar .dots i.cur,#bar .dots i:has(~ .cur){background:var(--ac);outline:0}
+ #bar .next{flex:1;min-width:0;min-height:50px;padding:4px 12px;white-space:nowrap}
+}
+/* スマホ横向き：図が高さに収まるようにする */
+@media(min-width:701px) and (max-height:500px){
+ #v{padding-top:12px;--dx:0px!important}
+ .figcol{top:calc(var(--top) + 8px)}
+ .txt{padding-bottom:64px}
+ .fig{padding:6px}.fig svg{max-height:42vh}
+ #bar .dots{display:none}#bar .mid{white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
 <link rel="stylesheet" href="./quadratic.css">
 </head><body class="home">
-<header id="top"><button id="toc" onclick="document.body.classList.toggle('toc')" aria-label="目次を開く">☰ 目次</button><button id="hm" onclick="SFX.tab();home=1;draw()" title="単元の一覧へ">数学I<small>偉人と学ぶ</small></button><div id="where"></div><span id="hl"></span><span id="sb"><button id="bt" onclick="tb()" title="アシスタントのミミ" aria-label="アシスタントのミミ">🐰</button><button id="mu" onclick="tg()" title="効果音" aria-label="効果音">🔊</button><button id="bm" onclick="bg()" title="BGM" aria-label="BGM" style="opacity:.45">🎵</button></span></header>
+<header id="top"><button id="toc" onclick="document.body.classList.toggle('toc')" aria-label="目次を開く">☰<span class="lb"> 目次</span></button><button id="hm" onclick="SFX.tab();home=1;draw()" title="単元の一覧へ">数学I<small>偉人と学ぶ</small></button><div id="where"></div><span id="hl"></span><span id="sb"><button id="bt" onclick="tb()" title="アシスタントのミミ" aria-label="アシスタントのミミ">🐰</button><button id="mu" onclick="tg()" title="効果音" aria-label="効果音">🔊</button><button id="bm" onclick="bg()" title="BGM" aria-label="BGM" style="opacity:.45">🎵</button></span></header>
 <div id="app"><nav id="tabs" aria-label="単元とステップ"></nav><main id="v"></main></div>
 <div id="bar"></div>
 <script src="../study-hub/study-log.js"></script>
@@ -327,9 +357,9 @@ const sideHTML=()=>{const l=L[li];return `<button class="back" onclick="SFX.tab(
 function draw(k){MathIQuadratic.beforeDraw();document.body.classList.remove('q-open','toc');if(home){hm();return}document.body.classList.remove('home');
  const l=L[li],s=l.s[si],g=l.g,w=wf(),kd=KIND(s,si),la=li==L.length-1&&si==l.s.length-1;
  tabs.innerHTML=sideHTML();
- document.getElementById('where').innerHTML=`${li+1}. ${l.n}　›　<b>${s[0].replace(' ✔','')}</b>`;
+ document.getElementById('where').innerHTML=`${li+1}. ${l.n}<span class="lb">　›　<b>${s[0].replace(' ✔','')}</b></span>`;
  v.innerHTML=`<div class="stage"><div class="figcol">${s[2]||w?`<div class="fig" onclick="rp()" title="クリックでもう一度動かす">${w?w.f(...w.c.map(c=>c[4]))[0]:s[2]}</div>`:''}${w?ctl(w):''}${s[2]||w?'<div id="q-entry-slot"></div>':''}</div><article class="txt"><p class="kind">${kd[1]} ${kd[0]}　${si+1} / ${l.s.length}</p><h2>${s[0].replace(' ✔','')}</h2>${LNS(s)}${s[0]=='まとめ ✔'?qz(li):''}${s[2]||w?'':'<div id="q-entry-slot"></div>'}</article></div>`;
- bar.innerHTML=`<button class="prev" ${si+li==0?'disabled':''} onclick="go(-1)">← 前のステップ</button><div class="mid"><span class="dots">${l.s.map((x,j)=>`<i class="${seen[li]&&seen[li].has(j)||j==si?'on':''}${j==si?' cur':''}"></i>`).join('')}</span><span id="pos"></span><button class="ghost" onclick="rp()" title="このステップを最初から">↻ 最初から</button></div><button id="nx" class="next" onclick="adv()">つづき ▶</button>`;
+ bar.innerHTML=`<button class="prev" ${si+li==0?'disabled':''} onclick="go(-1)" aria-label="前のステップ">←<span class="lb"> 前のステップ</span></button><div class="mid"><span class="dots">${l.s.map((x,j)=>`<i class="${seen[li]&&seen[li].has(j)||j==si?'on':''}${j==si?' cur':''}"></i>`).join('')}</span><span id="pos"></span><button class="ghost" onclick="rp()" title="このステップを最初から" aria-label="このステップを最初から">↻<span class="lb"> 最初から</span></button></div><button id="nx" class="next" onclick="adv()">つづき ▶</button>`;
  if(!k)window.scrollTo(0,0);fx();if(w)upd(1);MathIQuadratic.mount({chapter:li,step:si,heading:s[0],mimi:!!bn,home:false})}
 function go(d){dir=d;d>0?SFX.next():SFX.prev();si+=d;if(si<0){li--;si=L[li].s.length-1}else if(si>=L[li].s.length){li++;si=0}draw()}
 const sg=n=>(n=+n.toFixed(2))<0?'−'+(-n):'＋'+n;
@@ -502,7 +532,10 @@ const EX={
 };
 let NL=1,ln=0,FG=[];
 const LNS=s=>{const h=ZB[s[0]]||s[1],a=h.split(/<\/?p>|<br\s*\/?>/).map(t=>t.trim()).filter(Boolean).map(t=>[t,'']),r=RV[s[0]],b=bn&&BN[s[0]];if(b){const p=a.length>=3?2:a.length;a.splice(p,0,["<span class='ai'>🐰</span>"+b[0],' as']);if(b[1])a.splice(p+1,0,["<span class='ai'>"+L[li].g[2]+'</span>'+b[1],' tr'])}{const xe=EX[s[0]=='まとめ ✔'?'M'+li:s[0]];if(xe){const m=[];if(xe[0])m.push(["<span class='ai'>🐰</span>ミミ「"+xe[0]+'」',' as']);m.push(["<span class='ai'>"+L[li].g[2]+'</span>先生「'+xe[1]+'」',' tr']);const z=a.length?a[a.length-1][0].replace(/<[^>]*>/g,''):'',k=/^(🕹|さて|図の|図を|わからない)/.test(z)?a.length-1:a.length;a.splice(k,0,...m)}}NL=a.length;return `<div id='lines' onclick='if(ln<NL-1)adv()'>${a.map(t=>`<div class='ln off${t[1]}'>${t[0]}</div>`).join('')}</div>`+(r?`<div id='rvw' style='display:none'><details class='rv'><summary>📚 おさらい：${r[0]}（覚えていれば飛ばしてOK）</summary>${r[1]}</details></div>`:'')};
-function show(k){ln=k;const ls=document.querySelectorAll('#lines .ln');ls.forEach((d,i)=>{d.classList.toggle('off',i>k);d.classList.toggle('old',i<k)});const av=document.querySelector('#tabs .av');if(av){av.classList.remove('talk');void av.offsetWidth;av.classList.add('talk')}const cu=ls[k];cu&&cu.classList.contains('as')?SFX.mimi():SFX.say();if(cu&&k>0)cu.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});let c=0;FG.forEach(e=>{if(!e.dataset.d&&+e.dataset.g<=k){e.dataset.d=1;e.classList.remove('hid');if((e.tagName=='path'||e.tagName=='line')&&!e.hasAttribute('stroke-dasharray')){e.setAttribute('pathLength',1);e.classList.add('dw');if(!c++)SFX.draw(0)}else{e.classList.add('pp');e.style.animationDelay=c*.12+'s';if(c<4)SFX.pop(c,c*.12);c++}}});const nx=document.getElementById('nx'),la=li==L.length-1&&si==L[li].s.length-1,ps=document.getElementById('pos');if(ps)ps.textContent=`ステップ ${si+1} / ${L[li].s.length}`;if(nx){nx.disabled=k>=NL-1&&la;nx.innerHTML=k<NL-1?`つづきを読む ▶<small>あと ${NL-1-k} 文</small>`:la?'おしまい':si==L[li].s.length-1?'次の単元へ →':'次のステップへ →'}document.getElementById('lines')?.classList.toggle('all',k>=NL-1);if(k>=NL-1){const c2=document.querySelector('.ctl'),r=document.getElementById('rvw');if(c2)c2.classList.add('on');{const z=document.querySelector('.txt .qz');if(z)z.classList.add('on')}if(r)r.style.display='';if(si==L[li].s.length-1)burst()}}
+function show(k){ln=k;const ls=document.querySelectorAll('#lines .ln');ls.forEach((d,i)=>{d.classList.toggle('off',i>k);d.classList.toggle('old',i<k)});const av=document.querySelector('#tabs .av');if(av){av.classList.remove('talk');void av.offsetWidth;av.classList.add('talk')}const cu=ls[k];cu&&cu.classList.contains('as')?SFX.mimi():SFX.say();if(cu&&k>0&&!PH.matches)cu.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});let c=0;FG.forEach(e=>{if(!e.dataset.d&&+e.dataset.g<=k){e.dataset.d=1;e.classList.remove('hid');if((e.tagName=='path'||e.tagName=='line')&&!e.hasAttribute('stroke-dasharray')){e.setAttribute('pathLength',1);e.classList.add('dw');if(!c++)SFX.draw(0)}else{e.classList.add('pp');e.style.animationDelay=c*.12+'s';if(c<4)SFX.pop(c,c*.12);c++}}});const nx=document.getElementById('nx'),la=li==L.length-1&&si==L[li].s.length-1,ps=document.getElementById('pos');if(ps)ps.textContent=`ステップ ${si+1} / ${L[li].s.length}`;if(nx){nx.disabled=k>=NL-1&&la;nx.innerHTML=k<NL-1?`つづきを読む ▶<small>あと ${NL-1-k} 文</small>`:la?'おしまい':si==L[li].s.length-1?'次の単元へ →':'次のステップへ →'}document.getElementById('lines')?.classList.toggle('all',k>=NL-1);if(k>=NL-1){const c2=document.querySelector('.ctl'),r=document.getElementById('rvw');if(c2)c2.classList.add('on');{const z=document.querySelector('.txt .qz');if(z)z.classList.add('on')}if(r)r.style.display='';if(si==L[li].s.length-1)burst()}if(cu&&k>0&&PH.matches)reveal(cu,k)}
+/* スマホ：固定した図と下の操作帯のあいだに、いまの文を収める。最後の文では、動かすつまみや確認問題も入るところまで送る */
+const PH=matchMedia('(max-width:700px)');
+function reveal(cu,k){const f=document.querySelector('.fig'),t=(f||document.getElementById('top')).getBoundingClientRect().bottom+12,b=bar.getBoundingClientRect().top-12,c=k>=NL-1&&document.querySelector('.ctl'),r=cu.getBoundingClientRect(),e=c?c.getBoundingClientRect().bottom:r.bottom;const d=r.top<t?r.top-t:Math.min(Math.max(0,e-b),r.top-t);if(Math.abs(d)>1)window.scrollBy({top:d,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 function adv(){if(home)return;if(ln<NL-1)show(ln+1);else if(!(li==L.length-1&&si==L[li].s.length-1))go(1)}
 function fx(){(seen[li]=seen[li]||new Set()).add(si);sv();hb.pos={li,si};act('s'+li+'.'+si);v.style.setProperty('--dx',dir*28+'px');FG=[...v.querySelectorAll('.fig svg > *')];const M=FG.length;FG.forEach((e,i)=>{e.classList.add('hid');e.dataset.g=Math.floor(i*NL/M)});show(0)}
 document.addEventListener('keydown',e=>{if(e.target.closest('.mathi-quadratic')||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)||(e.key==' '&&e.target.tagName=='BUTTON')||home||document.body.classList.contains('q-open'))return;if(e.key=='ArrowRight'||e.key==' '){e.preventDefault();adv()}if(e.key=='ArrowLeft')go(-1)});

@@ -783,6 +783,12 @@ function next(){
   const i=MAIN.indexOf(state.scene);if(i>=0&&i<MAIN.length-1){chooseScene(MAIN[i+1]);return;}
  }
  persist();render();
+ // スマホでは、固定した図のすぐ下に新しい発言を出す
+ if(root.matchMedia?.('(max-width:700px)').matches){
+  const talk=host.querySelector('.q-conversation'),fig=host.querySelector('.q-visual');
+  const bar=doc.getElementById('top').getBoundingClientRect().bottom,f=fig.getBoundingClientRect();
+  root.scrollBy({top:f.top>bar+1?f.top-bar:talk.getBoundingClientRect().top-f.bottom-12,behavior:'instant'});
+ }
 }
 function focusQuestion(id){
  const v=state.values;

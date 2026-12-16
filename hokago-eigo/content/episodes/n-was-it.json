@@ -1,0 +1,220 @@
+{
+  "id": "n-was-it",
+  "title": "小さな演奏会のあとで",
+  "titleEn": "Was it fun?",
+  "place": "演奏会後の音楽室",
+  "scene": {
+    "ja": "小さな演奏会のあと、アオイとブラウン先生が感想を話す。",
+    "art": "musicRoomStage",
+    "objects": {
+      "brown": "ブラウン先生",
+      "you": "あなた",
+      "aoi": "アオイ"
+    }
+  },
+  "canDoToday": "演奏会が楽しかったか聞くことができた",
+  "focus": {
+    "new": [
+      "b1_was_it",
+      "b1_i_was"
+    ],
+    "known": [
+      "be_happy"
+    ],
+    "set": [],
+    "review": []
+  },
+  "preHear": [
+    {
+      "en": "Was it fun?",
+      "ja": "楽しかったですか？",
+      "speaker": "brown",
+      "item": "b1_was_it"
+    },
+    {
+      "en": "Good job! I was nervous, too.",
+      "ja": "二人とも上手ですよ！ 私も緊張していました。",
+      "speaker": "brown",
+      "item": "b1_i_was"
+    }
+  ],
+  "unlock": {
+    "after": [
+      "n-went"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "brown",
+      "en": "Was it fun?",
+      "ja": "楽しかったですか？",
+      "items": {
+        "new": [
+          "b1_was_it"
+        ]
+      },
+      "marks": [
+        {
+          "text": "Was it",
+          "item": "b1_was_it"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Was it",
+          "fun?"
+        ],
+        "note": "Was it は過去のことを聞く形です。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "you",
+      "en": "Was it fun?",
+      "ja": "楽しかった？",
+      "items": {
+        "new": [
+          "b1_was_it"
+        ]
+      },
+      "marks": [
+        {
+          "text": "Was it",
+          "item": "b1_was_it"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Was it",
+          "fun?"
+        ],
+        "note": "was を最初に置いて質問します。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "aoi",
+      "en": "Was it fun?",
+      "ja": "楽しかった、ですか？",
+      "items": {
+        "new": [
+          "b1_was_it"
+        ]
+      },
+      "marks": [
+        {
+          "text": "Was it",
+          "item": "b1_was_it"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Was it",
+          "fun?"
+        ],
+        "note": "アオイも同じ文を練習しています。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "brown",
+      "en": "Good job! I was nervous, too.",
+      "ja": "二人とも上手ですよ！ 私も緊張していました。",
+      "items": {
+        "new": [
+          "b1_i_was"
+        ]
+      },
+      "marks": [
+        {
+          "text": "I was",
+          "item": "b1_i_was"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Good job!",
+          "I was",
+          "nervous, too."
+        ],
+        "note": "I was は過去の自分の状態を表します。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "aoi",
+      "en": "I was nervous.",
+      "ja": "わたし、緊張してました。",
+      "items": {
+        "new": [
+          "b1_i_was"
+        ]
+      },
+      "marks": [
+        {
+          "text": "I was",
+          "item": "b1_i_was"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I was",
+          "nervous."
+        ],
+        "note": "nervous は「緊張している」の意味です。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "brown",
+      "en": "I'm happy now.",
+      "ja": "今はうれしいですよ。",
+      "items": {
+        "known": [
+          "be_happy"
+        ]
+      },
+      "marks": [
+        {
+          "text": "I'm happy",
+          "item": "be_happy"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I'm happy",
+          "now."
+        ],
+        "note": "I'm は今の状態です。I was と区別しよう。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l2",
+    "prompt": "演奏会が楽しかったか聞く練習をしよう。",
+    "options": [
+      {
+        "en": "Was it fun?",
+        "ja": "楽しかった？",
+        "kind": "target",
+        "note": "目標の表現を言えました。"
+      },
+      {
+        "en": "Do you like music?",
+        "ja": "音楽は好き？",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "aoi",
+            "en": "Yes, I do.",
+            "ja": "うん、好き。"
+          }
+        ],
+        "note": "英語は伝わりました。今度は今日の表現を使おう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

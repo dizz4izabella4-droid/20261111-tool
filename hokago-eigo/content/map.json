@@ -83,6 +83,25 @@
     { "id": "was_made_by",  "label": "～ was made by …",    "ja": "～は…によって作られた",     "grammar": "g_passive", "kind": "expression", "canDo": "だれがしたかを by で言う", "prereq": ["past_ed"] },
     { "id": "have_you_ever","label": "Have you ever ～?",   "ja": "今までに～したことある？",  "grammar": "g_perfect", "kind": "expression", "canDo": "経験をたずねる", "prereq": ["past_ed"] },
     { "id": "no_i_havent",  "label": "No, I haven't.",      "ja": "ううん、ないよ",            "grammar": "g_perfect", "kind": "phrase" },
-    { "id": "who_rel",      "label": "～ who plays …",      "ja": "…を弾く～（人の説明）",     "grammar": "g_relative", "kind": "expression", "canDo": "人を who で説明する", "prereq": ["i_like"] }
+    { "id": "who_rel",      "label": "～ who plays …",      "ja": "…を弾く～（人の説明）",     "grammar": "g_relative", "kind": "expression", "canDo": "人を who で説明する", "prereq": ["i_like"] },
+    {"id": "b1_im", "label": "I'm ～.", "ja": "私は～です", "grammar": "g_be", "kind": "expression"},
+    {"id": "b1_are_you", "label": "Are you ～?", "ja": "あなたは～ですか？", "grammar": "g_be", "kind": "expression"},
+    {"id": "b1_nice", "label": "Nice to meet you.", "ja": "はじめまして", "grammar": "g_be", "kind": "expression"},
+    {"id": "b1_this_is", "label": "This is ～.", "ja": "これは～です", "grammar": "g_be", "kind": "expression"},
+    {"id": "b1_whats_this", "label": "What's this?", "ja": "これは何ですか？", "grammar": "g_be", "kind": "expression"},
+    {"id": "b1_do_you_like", "label": "Do you like ～?", "ja": "～は好き？", "grammar": "g_do", "kind": "expression"},
+    {"id": "b1_he_plays", "label": "He plays ～.", "ja": "彼は～を演奏する", "grammar": "g_do", "kind": "expression"},
+    {"id": "b1_does_he", "label": "Does he ～?", "ja": "彼は～する？", "grammar": "g_do", "kind": "expression"},
+    {"id": "b1_plural", "label": "two guitars / three picks", "ja": "名詞の複数形", "grammar": "g_pronoun", "kind": "expression"},
+    {"id": "b1_how_many", "label": "How many ～?", "ja": "～はいくつ？", "grammar": "g_pronoun", "kind": "expression"},
+    {"id": "b1_whose", "label": "Whose ～?", "ja": "誰の～？", "grammar": "g_wh", "kind": "expression"},
+    {"id": "b1_which", "label": "Which ～?", "ja": "どちらの～？", "grammar": "g_wh", "kind": "expression"},
+    {"id": "b1_when_do", "label": "When do you ～?", "ja": "いつ～するの？", "grammar": "g_wh", "kind": "expression"},
+    {"id": "b1_where_do", "label": "Where do you ～?", "ja": "どこで～するの？", "grammar": "g_wh", "kind": "expression"},
+    {"id": "b1_went", "label": "went", "ja": "行った", "grammar": "g_past", "kind": "expression"},
+    {"id": "b1_saw", "label": "saw", "ja": "見た", "grammar": "g_past", "kind": "expression"},
+    {"id": "b1_had", "label": "had", "ja": "食べた・飲んだ", "grammar": "g_past", "kind": "expression"},
+    {"id": "b1_was_it", "label": "Was it ～?", "ja": "～だった？", "grammar": "g_past", "kind": "expression"},
+    {"id": "b1_i_was", "label": "I was ～.", "ja": "私は～だった", "grammar": "g_past", "kind": "expression"}
   ]
 }

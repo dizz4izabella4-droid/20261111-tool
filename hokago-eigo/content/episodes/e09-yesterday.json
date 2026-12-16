@@ -39,7 +39,7 @@
   ],
   "unlock": {
     "after": [
-      "e08-playing"
+      "n-gesture-game"
     ]
   },
   "lines": [

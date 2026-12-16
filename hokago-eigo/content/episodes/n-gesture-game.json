@@ -1,0 +1,214 @@
+{
+  "id": "n-gesture-game",
+  "title": "ブラウン先生のジェスチャーゲーム",
+  "titleEn": "What are you doing?",
+  "place": "午後の英語教室",
+  "scene": {
+    "ja": "先生のジェスチャーを見ながら、今の行動を英語で質問する。",
+    "art": "classroomBrown",
+    "objects": {
+      "brown": "ブラウン先生",
+      "you": "あなた",
+      "aoi": "アオイ"
+    }
+  },
+  "canDoToday": "先生に今何をしているか聞くことができた",
+  "focus": {
+    "new": [
+      "what_are_you_ing",
+      "im_ing"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [
+    {
+      "en": "What are you doing?",
+      "ja": "何をしていますか？",
+      "speaker": "brown",
+      "item": "what_are_you_ing"
+    },
+    {
+      "en": "Great! I'm playing the guitar.",
+      "ja": "二人とも上手ですね！ ギターを弾いていますよ。",
+      "speaker": "brown",
+      "item": "im_ing"
+    }
+  ],
+  "unlock": {
+    "after": [
+      "e08-playing"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "brown",
+      "en": "What are you doing?",
+      "ja": "何をしていますか？",
+      "items": {
+        "new": [
+          "what_are_you_ing"
+        ]
+      },
+      "marks": [
+        {
+          "text": "What are you doing?",
+          "item": "what_are_you_ing"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "What are you doing?"
+        ],
+        "note": "今していることを聞く言い方です。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "you",
+      "en": "What are you doing?",
+      "ja": "何をしているんですか？",
+      "items": {
+        "new": [
+          "what_are_you_ing"
+        ]
+      },
+      "marks": [
+        {
+          "text": "What are you doing?",
+          "item": "what_are_you_ing"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "What are you doing?"
+        ],
+        "note": "are you doing で今の行動を聞きます。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "aoi",
+      "en": "What are you doing?",
+      "ja": "何をしているんですか？",
+      "items": {
+        "new": [
+          "what_are_you_ing"
+        ]
+      },
+      "marks": [
+        {
+          "text": "What are you doing?",
+          "item": "what_are_you_ing"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "What are you doing?"
+        ],
+        "note": "短く区切って言ってみよう。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "brown",
+      "en": "Great! I'm playing the guitar.",
+      "ja": "二人とも上手ですね！ ギターを弾いていますよ。",
+      "items": {
+        "new": [
+          "im_ing"
+        ]
+      },
+      "marks": [
+        {
+          "text": "I'm playing",
+          "item": "im_ing"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Great!",
+          "I'm playing",
+          "the guitar."
+        ],
+        "note": "am と動詞の ing 形で今の行動を言えます。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "you",
+      "en": "I'm playing the guitar, too.",
+      "ja": "僕もギターを弾いています。",
+      "items": {
+        "new": [
+          "im_ing"
+        ]
+      },
+      "marks": [
+        {
+          "text": "I'm playing",
+          "item": "im_ing"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I'm playing",
+          "the guitar, too."
+        ],
+        "note": "too を最後につけると「私も」と言えます。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "aoi",
+      "en": "I'm dancing!",
+      "ja": "わ、私は踊ってるよ！",
+      "items": {
+        "new": [
+          "im_ing"
+        ]
+      },
+      "marks": [
+        {
+          "text": "I'm dancing",
+          "item": "im_ing"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I'm dancing!"
+        ],
+        "note": "dance の最後の e を取って dancing にします。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l2",
+    "prompt": "先生に今何をしているか聞く練習をしよう。",
+    "options": [
+      {
+        "en": "What are you doing?",
+        "ja": "何をしているんですか？",
+        "kind": "target",
+        "note": "目標の表現を言えました。"
+      },
+      {
+        "en": "Do you play the guitar?",
+        "ja": "ギターを弾くんですか？",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "brown",
+            "en": "Yes, I do. Look at me!",
+            "ja": "ええ、弾きますよ。私を見てください！"
+          }
+        ],
+        "note": "英語は伝わりました。今度は今日の表現を使おう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

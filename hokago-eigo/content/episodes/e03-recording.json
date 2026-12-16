@@ -13,7 +13,16 @@
   "preHear": [
     { "en": "Here you are.", "ja": "はい、どうぞ。（物を渡すとき）", "speaker": "sora", "item": "here_you_are" }
   ],
-  "unlock": { "introduced": ["can_permission", "listen_to"], "minDays": 1 },
+  "unlock": {
+    "introduced": [
+      "can_permission",
+      "listen_to"
+    ],
+    "minDays": 1,
+    "after": [
+      "e02-song"
+    ]
+  },
   "lines": [
     {
       "id": "l1", "speaker": "sora",

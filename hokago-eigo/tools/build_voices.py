@@ -35,6 +35,7 @@ VOICES = {
     'mio':   [['af_bella', 0.7], ['jf_alpha', 0.3]],      # ミオ（絵A）
     'sora':  [['am_adam', 0.7], ['af_heart', 0.3]],       # ソラ
     'brown': [['af_jessica', 1.0]],                       # ブラウン先生
+    'aoi':   [['jf_nezumi', 0.5], ['jf_tebukuro', 0.5]],  # アオイ（会話の話者。girlB と同じ配合。英語は勉強中の設定、お手本には使わない）
     # 追加モジュール（vocab-quest・sentence-builder・chat-plus）の配役（2026-12-09 正式化）
     'girlB': [['jf_nezumi', 0.5], ['jf_tebukuro', 0.5]],  # アオイ（denim、黒髪・赤いリボン）
     'girlC': [['af_jessica', 0.3], ['jf_tebukuro', 0.7]], # ヒナタ（teal、茶色の三つ編み）

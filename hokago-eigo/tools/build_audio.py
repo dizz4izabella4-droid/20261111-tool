@@ -28,7 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SR = 24000
 
 # say の声（Mac に入っている英語の声。なければ say -v '?' で確かめて直す）
-SAY_VOICES = {'you': 'Daniel', 'mio': 'Samantha', 'sora': 'Fred', 'brown': 'Karen'}
+SAY_VOICES = {'you': 'Daniel', 'mio': 'Samantha', 'sora': 'Fred', 'brown': 'Karen', 'aoi': 'Kyoko'}
 
 
 def run(cmd):

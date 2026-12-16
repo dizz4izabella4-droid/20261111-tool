@@ -55,6 +55,14 @@
         { "minLevel": 0, "text": "授業の前はいつも早めに教室に来て、窓を開けたり黒板を整えたりしている。" }
       ],
       "voice": { "prefer": ["Karen", "Tessa", "Serena", "Google UK English Female", "Moira"], "pitch": 1.0, "rate": 0.95 }
+    },
+    "aoi": {
+      "name": "アオイ",
+      "en": "Aoi",
+      "color": "#c0392b",
+      "role": "となりの席のクラスメイト（英語を勉強中）",
+      "personality": "英語は苦手だけど、がんばって勉強中。日本語もちょっとたどたどしい。あなたと一緒に、先生のあとについて英語を言ってみる仲間。",
+      "voice": { "prefer": ["Kyoko", "Google 日本語", "Samantha"], "pitch": 1.05, "rate": 0.9 }
     }
   },
   "episodes": [

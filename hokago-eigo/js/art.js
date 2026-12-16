@@ -201,6 +201,7 @@ export function charAvatarSVG(kind) {
   if (kind === 'mio') return mioSVG('smile');
   if (kind === 'sora') return `<img class="mio-portrait" src="${assetURL('portraits/sora-idle.webp')}" alt="ソラ" decoding="async">`;
   if (kind === 'brown') return `<img class="mio-portrait" src="${assetURL('portraits/brown-idle.webp')}" alt="ブラウン先生" decoding="async">`;
+  if (kind === 'aoi') return `<img class="mio-portrait" src="${assetURL('portraits/gif/denim-idle.gif')}" alt="アオイ" decoding="async">`;
   const tops = { you: C.youTop, sora: C.soraTop, brown: C.brownTop };
   const bgs = { you: '#e4f0f6', sora: '#e5f4ec', brown: '#f5e8ef' };
   return `<svg viewBox="0 0 64 64" class="char-avatar-svg" aria-hidden="true">

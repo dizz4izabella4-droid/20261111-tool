@@ -424,7 +424,7 @@ function apStart(){apStop();const pool=[...apGens()].sort(()=>Math.random()-.5),
 function apQ(){apStop();document.body.classList.add("learning-timed");const p=AS.list[AS.i],n=AS.list.length;AS.t0=Date.now();AS.hn=0;AS.tries=0;AS.fin=false;
  $("drill").innerHTML=`<div class="meta"><span>${p.emo} ${esc(p.title)}</span><span><span id="apT">⏱ 0:00</span> ・ ${AS.i+1} / ${n}</span></div><div class="bar"><i style="width:${AS.i/n*100}%"></i></div>
 <div class="q" style="min-height:0;font-size:19px;line-height:1.7">${esc(p.q)}</div>
-<div class="row" id="apRow"><input id="apIn" type="text" inputmode="decimal" autocomplete="off" placeholder="答え${p.unit?"("+esc(p.unit)+")":""}"><button class="p" id="apGo">答える</button></div>
+<div class="row" id="apRow"><input id="apIn" type="text" inputmode="text" autocomplete="off" placeholder="答え${p.unit?"("+esc(p.unit)+")":""}"><button class="p" id="apGo">答える</button></div>
 <div class="row" style="margin-top:8px"><button class="s" id="apHb">💡 ヒント</button><button class="s" id="apPk">答えを見る</button><button class="s" id="apQt" style="margin-left:auto">やめる</button></div>
 <div id="apNx" style="font-size:13px;color:var(--sub);margin-top:8px"></div><div id="apH"></div><div class="fb" id="apFb" aria-live="polite"></div>
 <button class="p" id="apNext" style="display:none;margin-top:10px;width:100%"></button>`;
@@ -476,5 +476,6 @@ function learningAppliedContext(r){return {p:r.p,label:"応用問題 ・ "+r.p.t
 <script src="sp-skills.js"></script>
 <script src="sp-voice.js"></script>
 <script src="sp.js"></script>
+<script src="keypad.js"></script>
 </body>
 </html>

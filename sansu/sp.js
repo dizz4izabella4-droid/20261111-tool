@@ -320,7 +320,7 @@
     const cand = p.steps.map((s, i) => s.b !== undefined ? i : -1).filter(i => i >= 0), bi = cand.length > 1 ? pick(cand.slice(0, -1).concat(cand)) : cand[0];
     const vis = makeVis(p.vis);
     card.append(h("div", { class: "spskill" }, SK[it.sk].name), h("p", { class: "knote" }, "□ に入る数を入れよう。"), h("div", { class: "spq" }, p.q), vis ? vis.el : null);
-    const inp = h("input", { class: "spin1", type: "text", inputmode: "decimal", autocomplete: "off", "aria-label": "□ に入る数" });
+    const inp = h("input", { class: "spin1", type: "text", inputmode: "text", autocomplete: "off", "aria-label": "□ に入る数" });
     const ol = h("ol", { class: "spsteps" });
     p.steps.forEach((s, i) => { if (i > bi) return; ol.append(h("li", {}, i === bi ? stepText(s, inp) : stepText(s))) });
     if (vis) vis.frame(Math.max(0, (p.steps[bi].vs != null ? p.steps[bi].vs : bi + 1) - 1)); // 穴の答えはまだ見せない
@@ -376,7 +376,7 @@
     const visBox = h("div", { class: "spvisbox" }); card.append(visBox);
     let inp, mc = null;
     if (p.mc) { mc = h("div", { class: "spchoices" }); card.append(mc) }
-    else { inp = h("input", { class: "spin1 big", type: "text", inputmode: "decimal", autocomplete: "off", placeholder: "答え（分数は 3/4）", "aria-label": "答え" }) }
+    else { inp = h("input", { class: "spin1 big", type: "text", inputmode: "text", autocomplete: "off", placeholder: "答え（分数は 3/4）", "aria-label": "答え" }) }
     const btnA = h("button", { type: "button", class: "p" }, "答える"), btnH = h("button", { type: "button", class: "s" }, "💡 ヒント"), btnU = h("button", { type: "button", class: "s" }, "わからない");
     const hintBox = h("div", { class: "sphints" }), fb = h("div", { class: "spfb" });
     if (inp) card.append(h("div", { class: "row spans1" }, inp, btnA));

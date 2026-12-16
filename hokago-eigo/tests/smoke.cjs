@@ -45,13 +45,16 @@ const FAKE_TTS = () => {
     const state = () => p.evaluate(() => JSON.parse(localStorage.getItem('hokagoEigo.state') || '{}'));
 
     await p.goto(BASE);
-    await p.waitForSelector('.ep-card');
-    ok(await p.locator('.rec .ep-card').first().innerText().then(t => t.includes('新しい会話') && t.includes('ギター')), 'ホーム：最初のおすすめはギターの会話');
+    await p.waitForSelector('.hero');
+    ok(await p.locator('.hero').innerText().then(t => t.includes('新しい会話') && t.includes('ギター')), 'ホーム：最初のおすすめはギターの会話');
+    await p.goto(BASE + '#/learn'); await p.waitForSelector('.ep-card');
     const total = JSON.parse(fs.readFileSync(path.join(APP, 'content', 'catalog.json'), 'utf8')).episodes.length;
-    ok(await p.locator('.ep-list .ep-card.locked').count() === total - 1, 'ホーム：最初の一本以外は条件つきで待機');
+    ok(await p.locator('.ep-list .ep-card.locked').count() === total - 1, 'まなぶ：最初の一本以外は条件つきで待機');
+    ok(await p.locator('.tile').count() === 8, 'まなぶ：追加レッスン8つがタイルで並ぶ');
+    await p.goto(BASE + '#/');
 
     // ---- 初回：聞き流し ----
-    await p.click('.rec [data-ep="e01-guitar"]');
+    await p.click('.hero [data-ep="e01-guitar"]');
     await p.waitForSelector('#line-l1');
     await p.click('[data-act="toggle"]');
     await p.waitForSelector('#line-l2.cur', { timeout: 5000 });
@@ -125,9 +128,9 @@ const FAKE_TTS = () => {
 
     // ---- 2本目 ----
     await p.goto(BASE + '#/');
-    await p.waitForSelector('.rec .ep-card');
-    ok(await p.locator('.rec .ep-card').first().innerText().then(t => t.includes('この曲')), 'ホーム：次は「この曲、聞いて」');
-    await p.click('.rec [data-ep="e02-song"]');
+    await p.waitForSelector('.hero');
+    ok(await p.locator('.hero').innerText().then(t => t.includes('この曲')), 'ホーム：次は「この曲、聞いて」');
+    await p.click('.hero [data-ep="e02-song"]');
     await p.click('#line-l3 [data-act="help"]');
     await p.click('[data-act="omake"]');
     ok(await p.locator('.sheet').innerText().then(t => t.includes('SVOC') && t.includes('SVOO')), 'オマケ：文型の関係を表示');
@@ -143,13 +146,13 @@ const FAKE_TTS = () => {
 
     // ---- 次の利用日 ----
     await p.goto(BASE + '#/');
-    await p.waitForSelector('.rec .ep-card');
-    ok(await p.locator('.rec').innerText().then(t => !t.includes('復習') && t.includes('次の利用日に出てきます')), '同じ日には別場面はまだ出ない（次の利用日の予告）');
+    await p.waitForSelector('.hero');
+    ok(await p.locator('main').innerText().then(t => !t.includes('復習：') && t.includes('次の利用日に出てきます')), '同じ日には別場面はまだ出ない（次の利用日の予告）');
     await p.goto(BASE + '#/log');
     await p.click('[data-act="day"][data-n="1"]');
     await p.goto(BASE + '#/');
-    await p.waitForSelector('.rec .ep-card');
-    const recTxt = await p.locator('.rec').innerText();
+    await p.waitForSelector('.hero');
+    const recTxt = await p.locator('main').innerText();
     ok(recTxt.includes('復習：Can I ～?（別の場面）') && recTxt.includes('録音'), '翌日：Can I が別場面（録音）で再登場');
     await p.waitForSelector('#mio .mio-badge');
     await p.click('#mio .mio-face');
@@ -159,7 +162,7 @@ const FAKE_TTS = () => {
     await p.waitForFunction(() => document.querySelector('.mio-log')?.innerText.includes('music room'), null, { timeout: 5000 });
     await p.click('[data-act="mio-close"]');
 
-    await p.click('.rec [data-ep="e03-recording"]');
+    await p.click('main [data-ep="e03-recording"]');
     await p.click('[data-act="toggle"]');
     await p.waitForSelector('.endcard', { timeout: 15000 });
     await p.click('[data-act="check-open"]');

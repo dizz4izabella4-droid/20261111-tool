@@ -2,7 +2,8 @@
 import * as S from './store.js';
 import { Player, tts, clips } from './player.js';
 import * as sfx from './sfx.js';
-import { sceneSVG, mioSVG, charAvatarSVG, FACES, FACE_CATALOG, pickFace, introGIF } from './art.js';
+import { sceneSVG, mioSVG, charAvatarSVG, FACES, FACE_CATALOG, pickFace, introGIF, sceneThumbURL, assetPath } from './art.js';
+import { icon } from './icons.js';
 import { createLife } from './life.js';
 
 const D = { catalog: null, map: null, chat: null, episodes: [], epById: {}, items: {}, grammar: {}, canDo: {}, appear: {} };
@@ -136,9 +137,11 @@ function route() {
   EV = null;
   if (MIO.open) { MIO.open = false; MIO.busy = false; if (MIO.done) { MIO.talk = null; MIO.log = []; } }
   $$('.nav button').forEach(b => b.removeAttribute('aria-current'));
-  const navKey = parts[0] === 'map' ? '#/map' : parts[0] === 'log' ? '#/log' : parts[0] === 'ep' ? null : '#/';
+  const navKey = parts[0] === 'map' ? '#/map' : parts[0] === 'log' ? '#/log' : parts[0] === 'learn' ? '#/learn' : parts[0] === 'ep' ? null : '#/';
   if (navKey) $(`.nav button[data-go="${navKey}"]`)?.setAttribute('aria-current', 'page');
+  document.body.classList.toggle('in-ep', parts[0] === 'ep'); // 会話画面は下のタブを隠し、広い画面でも読みやすい幅にする
   if (parts[0] === 'ep' && D.epById[parts[1]]) renderEpisode(D.epById[parts[1]], params.get('line'));
+  else if (parts[0] === 'learn') renderLearn();
   else if (parts[0] === 'map') renderMap(params.get('tab') || 'grammar');
   else if (parts[0] === 'log') renderLog();
   else renderHome();
@@ -151,54 +154,117 @@ function setCtrlVisible(on) {
 }
 
 // ---------------------------------------------------------------- ホーム
-function epThumb(ep) { return `<span class="thumb">${sceneSVG(ep.scene.art)}</span>`; }
+function epThumb(ep, locked = false) {
+  const u = sceneThumbURL(ep.scene.art);
+  return `<span class="thumb">${u ? `<img src="${u}" alt="" loading="lazy" decoding="async">` : '<span class="thumb-ph"></span>'}${locked ? `<span class="thumb-lock">${icon('lock')}</span>` : ''}</span>`;
+}
+function epNo(ep) { return D.episodes.indexOf(ep) + 1; }
 function epCard(ep, tag, tagKind = '', extra = '') {
   const st = S.get().episodes[ep.id];
   const lock = S.unlocked(ep);
   return `<button class="ep-card ${lock.ok ? '' : 'locked'}" data-act="open-ep" data-ep="${ep.id}" ${lock.ok ? '' : 'aria-disabled="true"'}>
-    ${epThumb(ep)}
-    <span style="min-width:0">${tag ? `<span class="tag ${tagKind}">${esc(tag)}</span>` : ''}
+    ${epThumb(ep, !lock.ok)}
+    <span class="ep-body">${tag ? `<span class="tag ${tagKind}">${esc(tag)}</span>` : ''}
+      <span class="ep-no">第${epNo(ep)}話</span>
       <b>${esc(ep.title)}</b><span class="en">${esc(ep.titleEn)}</span>
-      ${lock.ok ? '' : `<span class="sub" style="display:block">${esc(lock.why)}</span>`}${extra}</span>
-    ${st?.done ? `<span class="done-mark">✓ 聞いた</span>` : ''}
+      ${lock.ok ? '' : `<span class="sub ep-why">${esc(lock.why)}</span>`}${extra}</span>
+    ${st?.done ? `<span class="done-mark">${icon('check')}聞いた</span>` : ''}
   </button>`;
+}
+function lastListened(exceptIds) {
+  const st = S.get().episodes;
+  return D.episodes.filter(e => st[e.id]?.listens && !exceptIds.includes(e.id))
+    .sort((a, b) => (st[b.id].lastDay ?? 0) - (st[a.id].lastDay ?? 0) || D.episodes.indexOf(b) - D.episodes.indexOf(a))[0] || null;
 }
 function renderHome() {
   setCtrlVisible(false);
   const recs = S.recommend(D.episodes, D.items);
   const st = S.get();
-  view.innerHTML = `
-    <h1>今日の会話</h1>
-    <p class="sub">聞いて、わからない一文だけ確かめる。気が向いたら、台詞を選んで会話に参加。</p>
-    <div class="rec">${recs.length ? recs.map(r => epCard(r.ep, r.reason, r.kind === 'review' ? 'review' : r.kind === 'locked' ? 'locked' : '')).join('') : '<div class="card sub">今日の分はおしまい。マップから好きな会話をもう一度聞けます。</div>'}</div>
-    <section aria-labelledby="addon-title">
-      <h2 id="addon-title">追加レッスン</h2>
-      <div class="row">
-        <a class="btn s" href="addons/after-class.html">授業のあとに（単元の復習）</a>
-        <a class="btn s" href="addons/plan-talk.html">予定を決めよう（ミオ・ソラと会話）</a>
-        <a class="btn s" href="addons/vocab-quest.html">単語クエスト</a>
-        <a class="btn s" href="addons/vocab-listen.html">単語 聞き流し</a>
-        <a class="btn s" href="addons/sentence-builder.html">語順パズル道場</a>
-        <a class="btn s" href="addons/chat-plus.html">コミュニケーション広場 Plus</a>
-        <a class="btn s" href="addons/scene-drill.html">場面ドリル（ミオの小窓 出張版）</a>
-        <a class="btn s" href="addons/scene-radio.html">会話ラジオ（聞き流し）</a>
+  const first = recs[0], rest = recs.slice(1);
+  const done = D.episodes.filter(e => st.episodes[e.id]?.done).length;
+  const total = D.episodes.length;
+  const lv = S.level(D.chat.levels);
+  const cont = lastListened(recs.map(r => r.ep.id));
+  const heroPic = first && sceneThumbURL(first.ep.scene.art);
+  const hero = first ? `
+    <section class="hero" aria-label="今日の一歩">
+      <div class="hero-img" ${heroPic ? `style="background-image:url('${heroPic}')"` : ''}><span class="hero-mio"><img src="${assetPath('portraits/mio-laugh.webp')}" alt="ミオ"></span></div>
+      <div class="hero-body">
+        <span class="eyebrow">今日の一歩</span>
+        <h1>${esc(first.ep.title)}</h1>
+        <div class="en sub" lang="en">${esc(first.ep.titleEn)}</div>
+        <p class="sub">${esc(first.reason)}${first.kind === 'locked' ? '' : '。聞いて、わからない一文だけ確かめよう。'}</p>
+        ${first.kind === 'locked' ? '' : `<button class="btn p big" data-act="open-ep" data-ep="${first.ep.id}">${icon('play')}聞いてみる</button>`}
       </div>
-    </section>
-    <h2>すべての会話</h2>
-    <div class="ep-list">${D.episodes.map(e => epCard(e, '')).join('')}</div>
-    <h2>探す</h2>
-    <div class="row">
-      <button class="btn s" data-go="#/map?tab=grammar">文法から探す</button>
-      <button class="btn s" data-go="#/map?tab=cando">できることから探す</button>
-    </div>
-    <h2>登場人物</h2>
-    <div class="row">
-      ${Object.entries(D.catalog.characters).map(([k, c]) => `<button class="btn s sm char-pill" data-act="char" data-char="${k}"><span class="dot" style="background:${esc(c.color || 'var(--known)')}"></span>${esc(c.name)}</button>`).join('')}
-    </div>
-    ${st.dayOffset ? `<p class="sub" style="margin-top:16px">試作用：日付を ${st.dayOffset} 日進めています（記録画面で戻せます）</p>` : ''}
-  `;
+    </section>` : `
+    <section class="hero hero-done"><div class="hero-body"><span class="eyebrow">今日の一歩</span><h1>今日の分はおしまい</h1>
+      <p class="sub">好きな会話や、聞き流し・ドリルで続きができます。</p><button class="btn p big" data-go="#/learn">${icon('learn')}まなぶへ</button></div></section>`;
+  view.innerHTML = `
+    <div class="home-grid">
+      <div class="home-main">
+        ${hero}
+        ${rest.length ? `<h2>ふくしゅう</h2><div class="rec">${rest.map(r => epCard(r.ep, r.reason, r.kind === 'review' ? 'review' : r.kind === 'locked' ? 'locked' : '')).join('')}</div>` : ''}
+        ${cont ? `<h2>つづきから</h2><div class="rec">${epCard(cont, 'もう一度聞く')}</div>` : ''}
+      </div>
+      <aside class="home-side">
+        <section class="card prog" aria-label="これまでの進み">
+          <div class="prog-top"><span class="prog-n"><b>${done}</b><small> / ${total} 話</small></span><span class="sub">聞いた会話</span></div>
+          <div class="bar" role="img" aria-label="${total}話中${done}話"><i style="width:${Math.round(done / total * 100)}%"></i></div>
+          <div class="prog-mio"><span class="hearts" aria-hidden="true">${'♥'.repeat(lv + 1)}${'♡'.repeat(D.chat.levels.length - lv - 1)}</span><span class="sub">ミオとのなかよし度：${esc(D.chat.levels[lv].label)}</span></div>
+        </section>
+        <div class="quick">
+          <button class="quick-btn" data-go="#/learn"><span class="qi">${icon('learn')}</span><span><b>レッスンをえらぶ</b><small>聞く・話す・単語・ふくしゅう</small></span>${icon('chevron', 'qc')}</button>
+          <button class="quick-btn" data-go="#/map"><span class="qi q2">${icon('search')}</span><span><b>表現をさがす</b><small>文法・できること・登場人物</small></span>${icon('chevron', 'qc')}</button>
+        </div>
+        ${st.dayOffset ? `<p class="sub">試作用：日付を ${st.dayOffset} 日進めています（記録画面で戻せます）</p>` : ''}
+      </aside>
+    </div>`;
   homeGreeting();
   if (recs[0]?.ep) idle(() => prefetchEpisodeAssets(recs[0].ep));
+}
+
+// ---------------------------------------------------------------- まなぶ
+const LESSONS = [
+  { id: 'listen', name: '聞く', color: '#2f6f8f', note: '流しておくだけでも耳が慣れます', items: [
+    { href: 'addons/scene-radio.html', ic: 'radio', title: '会話ラジオ', desc: 'ミオ→あなたの答え→ミオの反応が、自動で続けて流れます', img: 'violet-scenes-festival' },
+    { href: 'addons/vocab-listen.html', ic: 'headphone', title: '単語 聞き流し', desc: '選んだ単語が、英語→日本語の順に流れます', img: 'violet-scenes-snow-window' } ] },
+  { id: 'talk', name: '話す', color: '#d4577a', note: 'ミオやソラを相手に、英語で答えてみる', items: [
+    { href: 'addons/plan-talk.html', ic: 'calendar', title: '予定を決めよう', desc: 'ミオ・ソラと、二人とも空いている日を英語で決める', img: 'violet-scenes-notice-board' },
+    { href: 'addons/chat-plus.html', ic: 'chat', title: 'コミュニケーション広場 Plus', desc: '会話・聞き返し・「英語でなんて言うの？」', img: 'violet-scenes-postcard' },
+    { href: 'addons/scene-drill.html', ic: 'scene', title: '場面ドリル', desc: 'お店・空港・病院など18場面で、ミオと練習', img: 'denim-scenes-shoe-shop' } ] },
+  { id: 'word', name: '単語・語順', color: '#2f8a5b', note: 'ゲーム感覚で覚える', items: [
+    { href: 'addons/vocab-quest.html', ic: 'cards', title: '単語クエスト', desc: 'キャラと覚える、45シーンの英単語', img: 'teal-scenes-arcade-prize' },
+    { href: 'addons/sentence-builder.html', ic: 'puzzle', title: '語順パズル道場', desc: '単語をタップして、英語の語順をマスター', img: 'denim-scenes-pencil-case' } ] },
+  { id: 'review', name: 'ふくしゅう', color: '#7b52c4', note: '授業で習ったあとに', items: [
+    { href: 'addons/after-class.html', ic: 'check', title: '授業のあとに', desc: '塾の授業のあとの、単元ごとの復習', img: 'school-library-library-book' } ] }
+];
+const lightImg = n => assetPath(`scenes/light/${n}.webp`);
+function lessonTile(it, color) {
+  return `<a class="tile" href="${it.href}" style="--tc:${color}">
+    <span class="tile-img" style="background-image:url('${lightImg(it.img)}')"></span>
+    <span class="tile-ic">${icon(it.ic)}</span>
+    <span class="tile-t"><b>${esc(it.title)}</b><small>${esc(it.desc)}</small></span></a>`;
+}
+function renderLearn() {
+  setCtrlVisible(false);
+  const st = S.get().episodes;
+  const recs = S.recommend(D.episodes, D.items);
+  const per = 5;
+  const groups = [];
+  for (let i = 0; i < D.episodes.length; i += per) groups.push(D.episodes.slice(i, i + per));
+  const openIdx = (() => { const t = recs[0]?.ep; const i = t ? groups.findIndex(g => g.includes(t)) : -1; return i >= 0 ? i : 0; })();
+  view.innerHTML = `
+    <h1>まなぶ</h1>
+    <p class="sub">会話を聞くのが中心。ほかのレッスンは、気が向いたときに。</p>
+    ${LESSONS.map(g => `<section class="lesson-group" style="--tc:${g.color}">
+      <h2><span class="gdot"></span>${esc(g.name)}<small class="sub">${esc(g.note)}</small></h2>
+      <div class="tiles">${g.items.map(it => lessonTile(it, g.color)).join('')}</div></section>`).join('')}
+    <h2 class="ep-h">会話（${D.episodes.length}話）</h2>
+    ${groups.map((g, gi) => {
+      const n = g.filter(e => st[e.id]?.done).length;
+      return `<details class="ep-group" ${gi === openIdx ? 'open' : ''}><summary><b>Part ${gi + 1}</b><span class="sub">${gi * per + 1}〜${gi * per + g.length}話</span><span class="cnt ${n === g.length ? 'has' : ''}">聞いた ${n} / ${g.length}</span></summary>
+        <div class="ep-list">${g.map(e => epCard(e, '')).join('')}</div></details>`;
+    }).join('')}`;
 }
 
 // ---------------------------------------------------------------- 会話画面
@@ -670,7 +736,8 @@ function renderMap(tab) {
       ${g.idea ? `<div class="idea">ギターの連作での出番（予定）：${esc(g.idea)}</div>` : ''}</details>`;
   };
   let body = '';
-  if (tab === 'grammar') {
+  if (tab === 'chars') { /* 下で作る */ }
+  else if (tab === 'grammar') {
     body = [1, 2, 3].map(gr => `<h2>中学${gr}年ごろ</h2>${D.map.grammar.filter(g => g.grade === gr).map(gRow).join('')}`).join('');
     const loose = D.map.items.filter(i => !i.grammar);
     body += `<h2>決まり文句</h2><div class="g-row">${loose.map(itemBtn).join('')}</div>`;
@@ -684,9 +751,16 @@ function renderMap(tab) {
         <div class="idea">学校の文法：${gs.map(g => esc(g.label)).join('、')}</div></div>`;
     }).join('');
   }
-  view.innerHTML = `<h1>学習マップ</h1>
-    <p class="sub">中学校の英語の範囲（学習指導要領の文法事項）と、会話でできることを結んでいます。表現を押すと、使われている会話を聞けます。</p>
-    <div class="tabs" role="group"><button data-go="#/map?tab=grammar" aria-pressed="${tab === 'grammar'}">文法から</button><button data-go="#/map?tab=cando" aria-pressed="${tab !== 'grammar'}">できることから</button></div>
+  if (tab === 'chars') {
+    body = `<div class="char-grid">${Object.entries(D.catalog.characters).map(([k, c]) => `<button class="char-card" data-act="char" data-char="${k}" style="--cc:${esc(c.color || 'var(--known)')}">
+      <span class="char-photo">${charAvatarSVG(k)}</span>
+      <b>${esc(c.name)} <span class="en sub">${esc(c.en)}</span></b>
+      <span class="sub">${esc(c.role || '')}</span>
+      ${c.quote?.en ? `<span class="quote en" lang="en">“${esc(c.quote.en)}”</span>` : ''}</button>`).join('')}</div>`;
+  }
+  view.innerHTML = `<h1>さがす</h1>
+    <p class="sub">${tab === 'chars' ? '会話に出てくる人たちです。押すとプロフィールが見られます。' : '中学校の英語の範囲（学習指導要領の文法事項）と、会話でできることを結んでいます。表現を押すと、使われている会話を聞けます。'}</p>
+    <div class="tabs" role="group"><button data-go="#/map?tab=grammar" aria-pressed="${tab !== 'cando' && tab !== 'chars'}">文法から</button><button data-go="#/map?tab=cando" aria-pressed="${tab === 'cando'}">できることから</button><button data-go="#/map?tab=chars" aria-pressed="${tab === 'chars'}">登場人物</button></div>
     ${body}`;
 }
 

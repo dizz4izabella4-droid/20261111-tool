@@ -129,6 +129,10 @@ export function sceneSVG(name) {
   return `<div class="scene-illustrated"><img class="scene-photo" src="${photo}" alt="${name === 'musicRoom' ? '音楽室でギターを弾くミオ' : '場面の挿絵'}" decoding="async"><div class="scene-diagram">${diagram}<span class="diagram-label">会話の見取り図</span></div></div>`;
 }
 
+// 会話一覧・レッスンの小さな絵（写真があればそれ、なければ場面の色の面）。lazy で読む。
+export function sceneThumbURL(name) { return artFile('scene', name) || (name === 'musicRoom' ? musicImage : null); }
+export function assetPath(path) { return assetURL(path); }
+
 export function introGIF(epId) {
   return assetURL(`intros/${epId}.gif`);
 }

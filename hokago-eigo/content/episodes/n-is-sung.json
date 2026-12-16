@@ -1,0 +1,185 @@
+{
+  "id": "n-is-sung",
+  "title": "世界で歌われる曲",
+  "titleEn": "Is this song sung in other countries, too?",
+  "place": "教室",
+  "scene": {
+    "ja": "ブラウン先生が授業で使った歌集を見せてくれる。",
+    "art": "classroomSong",
+    "objects": {
+      "brown": "ブラウン先生",
+      "mio": "ミオ",
+      "you": "あなた",
+      "aoi": "アオイ"
+    }
+  },
+  "canDoToday": "歌がどんな場所で歌われているか聞ける",
+  "focus": {
+    "new": [
+      "b3_is_sung",
+      "b3_is_sung_2",
+      "b3_is_sung_3"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [],
+  "unlock": {
+    "after": [
+      "e18-made-by"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "brown",
+      "en": "Open your songbooks to page ten.",
+      "ja": "歌集の10ページを開いてください。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Open your songbooks to page ten."
+        ],
+        "note": "「歌集の10ページを開いてください。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "mio",
+      "en": "Wait, I know this tune.",
+      "ja": "あれ、このメロディ知ってる。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Wait, I know this tune."
+        ],
+        "note": "「あれ、このメロディ知ってる。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "you",
+      "en": "Is this song sung in other countries, too?",
+      "ja": "この歌はほかの国でも歌われているんですか？",
+      "items": {
+        "new": [
+          "b3_is_sung"
+        ]
+      },
+      "marks": [
+        {
+          "text": "sung in other countries",
+          "item": "b3_is_sung"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Is this song",
+          "sung in other countries",
+          ", too?"
+        ],
+        "note": "「be動詞＋過去分詞」で、歌う人ではなく歌そのものに注目できるよ。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "brown",
+      "en": "Yes, it is sung all over the world.",
+      "ja": "ええ、世界中で歌われています。",
+      "items": {
+        "new": [
+          "b3_is_sung_2"
+        ]
+      },
+      "marks": [
+        {
+          "text": "is sung",
+          "item": "b3_is_sung_2"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Yes, it",
+          "is sung",
+          "all over the world."
+        ],
+        "note": "「be動詞＋過去分詞」で、歌う人ではなく歌そのものに注目できるよ。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "aoi",
+      "en": "Who wrote it?",
+      "ja": "だれが作ったの？",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Who wrote it?"
+        ],
+        "note": "答えではなく質問だよ。だれに何を聞いているか、場面と合わせて思い浮かべよう。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "brown",
+      "en": "It was written by a student.",
+      "ja": "ある生徒が書いた曲です。",
+      "items": {
+        "new": [
+          "b3_is_sung_3"
+        ]
+      },
+      "marks": [
+        {
+          "text": "was written",
+          "item": "b3_is_sung_3"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "It",
+          "was written",
+          "by a student."
+        ],
+        "note": "「be動詞＋過去分詞」で、歌う人ではなく歌そのものに注目できるよ。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l3",
+    "prompt": "ほかの国でも歌われるか、先生に聞こう。",
+    "options": [
+      {
+        "en": "Is this song sung in other countries, too?",
+        "ja": "この歌はほかの国でも歌われているんですか？",
+        "kind": "target",
+        "note": "場面に合った言い方ができたね。"
+      },
+      {
+        "en": "Do you like this song?",
+        "ja": "先生はこの歌が好きですか？",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "brown",
+            "en": "Yes, I do. It has a lovely tune.",
+            "ja": "ええ、好きですよ。メロディがすてきです。"
+          }
+        ],
+        "note": "この一言も通じるよ。もう一度、場面の目標に合う言い方を選んでみよう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

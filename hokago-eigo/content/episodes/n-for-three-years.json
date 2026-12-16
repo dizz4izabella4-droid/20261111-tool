@@ -1,0 +1,184 @@
+{
+  "id": "n-for-three-years",
+  "title": "ドラムを始めて３年",
+  "titleEn": "How long have you played the drums?",
+  "place": "廊下",
+  "scene": {
+    "ja": "ソラが最初のレッスンで使ったスティックを見せてくれる。",
+    "art": "hallwayDrums",
+    "objects": {
+      "aoi": "アオイ",
+      "sora": "ソラ",
+      "you": "あなた",
+      "mio": "ミオ"
+    }
+  },
+  "canDoToday": "ドラムを始めてからの長さを聞ける",
+  "focus": {
+    "new": [
+      "b3_for_three_years",
+      "b3_for_three_years_2",
+      "b3_for_three_years_3"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [],
+  "unlock": {
+    "after": [
+      "e19-have-you-ever"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "aoi",
+      "en": "Those sticks look old.",
+      "ja": "そのスティック、古そうだね。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Those sticks look old."
+        ],
+        "note": "「そのスティック、古そうだね。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "sora",
+      "en": "I got them in my first drum lesson.",
+      "ja": "ぼくが初めてドラムを習ったときにもらったんだ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "I got them in my first drum lesson."
+        ],
+        "note": "「ぼくが初めてドラムを習ったときにもらったんだ。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "you",
+      "en": "How long have you played the drums?",
+      "ja": "ドラム始めてどれくらい？",
+      "items": {
+        "new": [
+          "b3_for_three_years"
+        ]
+      },
+      "marks": [
+        {
+          "text": "How long have",
+          "item": "b3_for_three_years"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "How long have",
+          "you played the drums?"
+        ],
+        "note": "How longで期間を聞くよ。forは「〜の間」、sinceは「〜から」。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "sora",
+      "en": "I've played the drums for three years.",
+      "ja": "ぼく、ドラムは３年やってるよ。",
+      "items": {
+        "new": [
+          "b3_for_three_years_2"
+        ]
+      },
+      "marks": [
+        {
+          "text": "for three years",
+          "item": "b3_for_three_years_2"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I've played the drums",
+          "for three years",
+          "."
+        ],
+        "note": "How longで期間を聞くよ。forは「〜の間」、sinceは「〜から」。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "mio",
+      "en": "And you've had those sticks since your first lesson?",
+      "ja": "そのスティック、初めて習ったときから持ってるの？",
+      "items": {
+        "new": [
+          "b3_for_three_years_3"
+        ]
+      },
+      "marks": [
+        {
+          "text": "since your first lesson",
+          "item": "b3_for_three_years_3"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "And you've had those sticks",
+          "since your first lesson",
+          "?"
+        ],
+        "note": "How longで期間を聞くよ。forは「〜の間」、sinceは「〜から」。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "sora",
+      "en": "Yes. This one is a little shorter now.",
+      "ja": "うん。こっちの１本は少し短くなったけどね。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Yes. This one is a little shorter now."
+        ],
+        "note": "「うん。こっちの１本は少し短くなったけどね。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l3",
+    "prompt": "ソラに、どのくらい続けているか聞こう。",
+    "options": [
+      {
+        "en": "How long have you played the drums?",
+        "ja": "ドラム始めてどれくらい？",
+        "kind": "target",
+        "note": "場面に合った言い方ができたね。"
+      },
+      {
+        "en": "Do you practice every day?",
+        "ja": "毎日練習してるの？",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "sora",
+            "en": "Not every day. I practice three times a week.",
+            "ja": "毎日じゃないよ。ぼくは週に３回練習してる。"
+          }
+        ],
+        "note": "この一言も通じるよ。もう一度、場面の目標に合う言い方を選んでみよう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

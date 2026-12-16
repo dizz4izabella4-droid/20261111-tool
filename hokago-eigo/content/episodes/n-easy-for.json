@@ -1,0 +1,174 @@
+{
+  "id": "n-easy-for",
+  "title": "ギターのむずかしいところ",
+  "titleEn": "Is it easy for you to play this chord now?",
+  "place": "音楽室",
+  "scene": {
+    "ja": "アオイがギターのコードに苦戦している。",
+    "art": "musicRoom",
+    "objects": {
+      "aoi": "アオイ",
+      "mio": "ミオ",
+      "you": "あなた"
+    }
+  },
+  "canDoToday": "相手にとって弾きやすいか聞ける",
+  "focus": {
+    "new": [
+      "b3_easy_for",
+      "b3_easy_for_2"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [],
+  "unlock": {
+    "after": [
+      "n-been-practicing"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "aoi",
+      "en": "I can play this note, but not the next one.",
+      "ja": "この音は出るけど、次のが出ない。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "I can play this note, but not the next one."
+        ],
+        "note": "「この音は出るけど、次のが出ない。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "mio",
+      "en": "Try moving your hand a little.",
+      "ja": "手をちょっとずらしてみて。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Try moving your hand a little."
+        ],
+        "note": "「手をちょっとずらしてみて。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "you",
+      "en": "Is it easy for you to play this chord now?",
+      "ja": "これでこのコード、弾きやすくなった？",
+      "items": {
+        "new": [
+          "b3_easy_for"
+        ]
+      },
+      "marks": [
+        {
+          "text": "for you to",
+          "item": "b3_easy_for"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Is it easy",
+          "for you to",
+          "play this chord now?"
+        ],
+        "note": "for youで「だれにとって」、to playで「何をするのが」を付け足せるよ。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "aoi",
+      "en": "A little. This finger still hurts.",
+      "ja": "少しだけ。この指はまだ痛い。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "A little. This finger still hurts."
+        ],
+        "note": "「少しだけ。この指はまだ痛い。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "mio",
+      "en": "It's hard for me to play that chord, too.",
+      "ja": "私もそのコード弾くの、苦手なんだよ。",
+      "items": {
+        "new": [
+          "b3_easy_for_2"
+        ]
+      },
+      "marks": [
+        {
+          "text": "for me to",
+          "item": "b3_easy_for_2"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "It's hard",
+          "for me to",
+          "play that chord, too."
+        ],
+        "note": "for youで「だれにとって」、to playで「何をするのが」を付け足せるよ。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "aoi",
+      "en": "Really? Then let's try it slowly.",
+      "ja": "ほんと？ じゃあ、ゆっくりやろう。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Really? Then let's try it slowly."
+        ],
+        "note": "「ほんと？ じゃあ、ゆっくりやろう。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l3",
+    "prompt": "手をずらすと弾きやすくなったか、アオイに聞こう。",
+    "options": [
+      {
+        "en": "Is it easy for you to play this chord now?",
+        "ja": "これでこのコード、弾きやすくなった？",
+        "kind": "target",
+        "note": "場面に合った言い方ができたね。"
+      },
+      {
+        "en": "Can you hear the chord?",
+        "ja": "コードの音が聞こえる？",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "aoi",
+            "en": "Yes. One note is too quiet.",
+            "ja": "うん。でも音が一つ小さすぎる。"
+          }
+        ],
+        "note": "この一言も通じるよ。もう一度、場面の目標に合う言い方を選んでみよう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

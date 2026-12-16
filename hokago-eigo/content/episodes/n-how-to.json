@@ -1,0 +1,182 @@
+{
+  "id": "n-how-to",
+  "title": "この弾き方、教えてください",
+  "titleEn": "Please tell me how to play this.",
+  "place": "教室",
+  "scene": {
+    "ja": "ブラウン先生とギターを使って尋ね方を練習する。",
+    "art": "classroomBrown",
+    "objects": {
+      "brown": "ブラウン先生",
+      "you": "あなた",
+      "aoi": "アオイ"
+    }
+  },
+  "canDoToday": "弾き方を教えてほしいと言える",
+  "focus": {
+    "new": [
+      "b3_how_to"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [],
+  "unlock": {
+    "after": [
+      "n-tell-to"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "brown",
+      "en": "Please tell me how to play this.",
+      "ja": "これの弾き方を教えてください。",
+      "items": {
+        "new": [
+          "b3_how_to"
+        ]
+      },
+      "marks": [
+        {
+          "text": "how to play",
+          "item": "b3_how_to"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Please tell me",
+          "how to play",
+          "this."
+        ],
+        "note": "how toのあとに動詞の原形を置くと「〜のやり方」。how to playは「弾き方」だよ。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "you",
+      "en": "Please tell me how to play this.",
+      "ja": "これの弾き方を教えてください。",
+      "items": {
+        "new": [
+          "b3_how_to"
+        ]
+      },
+      "marks": [
+        {
+          "text": "how to play",
+          "item": "b3_how_to"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Please tell me",
+          "how to play",
+          "this."
+        ],
+        "note": "how toのあとに動詞の原形を置くと「〜のやり方」。how to playは「弾き方」だよ。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "aoi",
+      "en": "Please tell me how to play this.",
+      "ja": "これの弾き方を教えてください。",
+      "items": {
+        "new": [
+          "b3_how_to"
+        ]
+      },
+      "marks": [
+        {
+          "text": "how to play",
+          "item": "b3_how_to"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Please tell me",
+          "how to play",
+          "this."
+        ],
+        "note": "how toのあとに動詞の原形を置くと「〜のやり方」。how to playは「弾き方」だよ。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "brown",
+      "en": "Well done, both of you!",
+      "ja": "二人とも、よくできました！",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Well done, both of you!"
+        ],
+        "note": "強く気持ちを伝える一言だよ。「二人とも、よくできました！」という感じで読んでみよう。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "aoi",
+      "en": "Um... what do I do first?",
+      "ja": "えっと、最初は何をするんですか？",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Um... what do I do first?"
+        ],
+        "note": "答えではなく質問だよ。だれに何を聞いているか、場面と合わせて思い浮かべよう。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "brown",
+      "en": "Put your finger here and try one note.",
+      "ja": "ここに指を置いて、音を１つ出してみましょう。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Put your finger here and try one note."
+        ],
+        "note": "「ここに指を置いて、音を１つ出してみましょう。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l2",
+    "prompt": "先生の見本を使って、これの弾き方を聞こう。",
+    "options": [
+      {
+        "en": "Please tell me how to play this.",
+        "ja": "これの弾き方を教えてください。",
+        "kind": "target",
+        "note": "場面に合った言い方ができたね。"
+      },
+      {
+        "en": "Please play this again.",
+        "ja": "これをもう一度弾いてください。",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "brown",
+            "en": "Of course. Here it is again.",
+            "ja": "もちろんです。もう一度弾きますね。"
+          }
+        ],
+        "note": "この一言も通じるよ。もう一度、場面の目標に合う言い方を選んでみよう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

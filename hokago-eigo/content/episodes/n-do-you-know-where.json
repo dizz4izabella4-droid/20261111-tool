@@ -1,0 +1,175 @@
+{
+  "id": "n-do-you-know-where",
+  "title": "ステージはどこ？",
+  "titleEn": "Do you know what time we play?",
+  "place": "文化祭のステージ近く",
+  "scene": {
+    "ja": "文化祭で集合場所と出番を確かめる。",
+    "art": "stageFestival",
+    "objects": {
+      "aoi": "アオイ",
+      "mio": "ミオ",
+      "you": "あなた",
+      "sora": "ソラ"
+    }
+  },
+  "canDoToday": "何時に演奏するか知っているか聞ける",
+  "focus": {
+    "new": [
+      "b3_do_you_know_where",
+      "b3_do_you_know_where_2"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [],
+  "unlock": {
+    "after": [
+      "n-song-i-made"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "aoi",
+      "en": "Do you know where the stage is?",
+      "ja": "ステージがどこにあるか知ってる？",
+      "items": {
+        "new": [
+          "b3_do_you_know_where_2"
+        ]
+      },
+      "marks": [
+        {
+          "text": "where the stage is",
+          "item": "b3_do_you_know_where_2"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Do you know",
+          "where the stage is",
+          "?"
+        ],
+        "note": "Do you knowの後ろは、what time＋主語＋動詞。「疑問文の中の質問」はwe playの順にするよ。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "mio",
+      "en": "I think it's past the big tent.",
+      "ja": "大きなテントの先だと思うよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "I think it's past the big tent."
+        ],
+        "note": "「大きなテントの先だと思うよ。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "you",
+      "en": "Do you know what time we play?",
+      "ja": "私たちが何時に演奏するか知ってる？",
+      "items": {
+        "new": [
+          "b3_do_you_know_where"
+        ]
+      },
+      "marks": [
+        {
+          "text": "what time we play",
+          "item": "b3_do_you_know_where"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Do you know",
+          "what time we play",
+          "?"
+        ],
+        "note": "Do you knowの後ろは、what time＋主語＋動詞。「疑問文の中の質問」はwe playの順にするよ。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "sora",
+      "en": "We play at two. We still have time.",
+      "ja": "２時だよ。ぼくたち、まだ時間あるよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "We play at two. We still have time."
+        ],
+        "note": "「２時だよ。ぼくたち、まだ時間あるよ。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "aoi",
+      "en": "Good. I went to the gym first.",
+      "ja": "よかった。先に体育館に行っちゃった。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Good. I went to the gym first."
+        ],
+        "note": "「よかった。先に体育館に行っちゃった。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "mio",
+      "en": "Come with us. We'll find it together.",
+      "ja": "一緒に行こう。みんなで探せば見つかるよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Come with us. We'll find it together."
+        ],
+        "note": "「一緒に行こう。みんなで探せば見つかるよ。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l3",
+    "prompt": "出番の時刻を知っているか、みんなに聞こう。",
+    "options": [
+      {
+        "en": "Do you know what time we play?",
+        "ja": "私たちが何時に演奏するか知ってる？",
+        "kind": "target",
+        "note": "場面に合った言い方ができたね。"
+      },
+      {
+        "en": "Can we play now?",
+        "ja": "今、演奏できる？",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "sora",
+            "en": "Not yet. Another band is on stage.",
+            "ja": "まだだよ。別のバンドがステージにいる。"
+          }
+        ],
+        "note": "この一言も通じるよ。もう一度、場面の目標に合う言い方を選んでみよう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

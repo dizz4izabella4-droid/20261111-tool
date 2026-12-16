@@ -309,7 +309,7 @@
     const fb = h("div", { class: "spfb" });
     let miss = 0;
     const box = h("div", { class: "spchoices" }, order.map(i => { const b = h("button", { type: "button", class: "s spch" }, w.c[i]); b.onclick = () => {
-      if (i === w.a) { b.classList.add("ok"); S_.ok(1); rec(it.sk).why = 1; save(); fb.textContent = "そのとおり！理由が言えると、ちがう問題でも使えるよ。"; fb.className = "spfb ok"; setTimeout(nextItem, 900); cheer(true) }
+      if (i === w.a) { box.querySelectorAll("button").forEach(x => x.disabled = true); b.classList.add("ok"); S_.ok(1); rec(it.sk).why = 1; save(); fb.textContent = "そのとおり！理由が言えると、ちがう問題でも使えるよ。"; fb.className = "spfb ok"; setTimeout(nextItem, 900); cheer(true) }
       else { miss++; b.classList.add("ng"); b.disabled = true; S_.soft(); shake(b); fb.className = "spfb ng"; fb.textContent = miss >= 2 ? "正しいのは「" + w.c[w.a] + "」。もう一度、例題の手順を思い出してみよう。" : "ちがうよ。もう一度えらんでみよう。" } }; return b }));
     card.append(box, fb);
   }

@@ -30,7 +30,7 @@ with sync_playwright() as pw:
     # 今日の学習：診断 → 例題 → 穴埋め → 自分で
     p.locator("#nav button", has_text="今日の学習").tap(); p.wait_for_timeout(200)
     check("キーのない画面では計算メモが右下に戻る", p.locator(".sxfab:visible").count() >= 1)
-    p.locator("#vStudy button:visible", has_text="中学1年").tap(); fills = neg = 0
+    p.locator("#vStudy button:visible", has_text="中学1年").tap(); fills = neg = whys = 0
     for _ in range(150):
         p.wait_for_timeout(150); inp = p.locator("#vStudy .spin1:visible:enabled")
         if inp.count():
@@ -43,8 +43,13 @@ with sync_playwright() as pw:
         go = p.locator("#vStudy button.p:visible:enabled"); ch = p.locator("#vStudy .spch:visible:enabled:not(.ok)")
         if go.count(): go.last.tap()
         elif p.locator("#vStudy .spch.ok").count(): p.wait_for_timeout(1000)
+        elif p.locator("#vStudy .spskill").count() and p.evaluate("__spIt.k") == "why":
+            # 正解を素早く2回押しても、次の問題を飛ばさない（どの選択肢も2回ずつ押して確かめる）
+            done = lambda: p.locator("#vStudy .spprog i.done").count()
+            n0 = done(); p.evaluate("()=>{for(const b of [...document.querySelectorAll('#vStudy .spch')]){b.click();b.click()}}"); p.wait_for_timeout(1300); r = done() - n0
+            check("理由えらびの2度押しで問題が飛ばない", r == 1); whys += 1
         elif ch.count(): ch.first.tap()
-    check("穴埋めと負の答えまで進んだ", fills >= 2 and neg >= 2)
+    check("理由えらび・穴埋め・負の答えまで進んだ", fills >= 2 and neg >= 2 and whys >= 1)
     check("横にはみ出さない・エラーなし", p.evaluate("document.documentElement.scrollWidth<=innerWidth") and not errors)
     p.evaluate("()=>{REV=[{...LearningMath.signed({a:5,d:-8,sub:false}),k:'calc',L:1}];setMode('L');RM=true;next()}"); p.wait_for_timeout(300); p.locator("#q").scroll_into_view_if_needed()
     if os.environ.get("SHOT"): p.screenshot(path=os.environ["SHOT"]); p.locator(".amemo:visible").tap(); p.wait_for_timeout(200); check("計算メモが開く", p.locator(".sxmemo.on").count() == 1)

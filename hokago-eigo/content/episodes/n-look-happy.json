@@ -1,0 +1,166 @@
+{
+  "id": "n-look-happy",
+  "title": "ミオの新しいピック",
+  "titleEn": "Show me your new pick.",
+  "place": "中庭のベンチ",
+  "scene": {
+    "ja": "にこにこしているミオが、ソラにもらったピックを見せてくれる。",
+    "art": "bench",
+    "objects": {
+      "mio": "ミオ",
+      "you": "あなた"
+    }
+  },
+  "canDoToday": "見た印象を伝え、物を見せてと頼めた",
+  "focus": {
+    "new": [
+      "b2_look_happy"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [],
+  "unlock": {
+    "after": [
+      "n-must-should"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "mio",
+      "en": "Hi! Look at this color.",
+      "ja": "おーい！ この色、見て。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Hi! Look",
+          "at this color."
+        ],
+        "note": "Look at ～ で「～を見て」と目を向けてもらえる。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "you",
+      "en": "You look happy.",
+      "ja": "うれしそうだね。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "You look happy."
+        ],
+        "note": "You look のあとに happy を置くと、見た印象を言える。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "mio",
+      "en": "I am. Sora gave me a new pick.",
+      "ja": "うん。ソラが新しいピックをくれたんだ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "I am. Sora",
+          "gave me a new pick."
+        ],
+        "note": "gave me a pick は「私にピックをくれた」。me が受け取った人だよ。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "you",
+      "en": "Show me your new pick.",
+      "ja": "新しいピック、見せて。",
+      "items": {
+        "new": [
+          "b2_look_happy"
+        ]
+      },
+      "marks": [
+        {
+          "text": "Show me",
+          "item": "b2_look_happy"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Show me",
+          "your new pick."
+        ],
+        "note": "Show me ～ で「私に～を見せて」と頼める。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "mio",
+      "en": "Here it is. It's blue!",
+      "ja": "はい、これ。青いんだ！",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Here it",
+          "is. It's blue!"
+        ],
+        "note": "Here it is. は頼まれた物を見せるときにも使う一言。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "you",
+      "en": "Nice! It looks like the sky.",
+      "ja": "いいね！ 空みたいな色だ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Nice! It",
+          "looks like the sky."
+        ],
+        "note": "looks like ～ で、見た目が何に似ているか言えるよ。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l4",
+    "prompt": "ミオに新しいピックを見せてと頼もう。",
+    "options": [
+      {
+        "en": "Show me your new pick.",
+        "ja": "新しいピック、見せて。",
+        "kind": "target",
+        "note": "見た印象を伝え、物を見せてと頼めたね。"
+      },
+      {
+        "en": "Is that a pick?",
+        "ja": "それ、ピック？",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "mio",
+            "en": "Yes, it's my new one.",
+            "ja": "うん、新しいの。"
+          }
+        ],
+        "note": "この一言も通じるよ。次は「Show me」を使って、場面の目標に合う言い方を試そう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

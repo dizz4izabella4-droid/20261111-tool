@@ -1,0 +1,168 @@
+{
+  "id": "n-something-to",
+  "title": "休憩、何か飲もう",
+  "titleEn": "I have something to drink.",
+  "place": "放課後の音楽室",
+  "scene": {
+    "ja": "練習の休憩。飲み物を探すソラに声をかける。",
+    "art": "musicRoom",
+    "objects": {
+      "mio": "ミオ",
+      "sora": "ソラ",
+      "aoi": "アオイ",
+      "you": "あなた"
+    }
+  },
+  "canDoToday": "何か飲めるものがあると言えた",
+  "focus": {
+    "new": [
+      "b2_something_to"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [],
+  "unlock": {
+    "after": [
+      "n-buy-strings"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "mio",
+      "en": "Let's take a break.",
+      "ja": "休憩しようよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Let's take a break."
+        ],
+        "note": "take a break で「休憩を取る」。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "sora",
+      "en": "Do we have something to drink?",
+      "ja": "何か飲むものある？",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Do we",
+          "have something to drink?"
+        ],
+        "note": "something to drink で「何か飲むもの」という一まとまり。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "aoi",
+      "en": "I don't have any water.",
+      "ja": "私は水を持ってないよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "I don't",
+          "have any water."
+        ],
+        "note": "don't と一緒の any water は「水が少しもない」。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "you",
+      "en": "I have something to drink.",
+      "ja": "何か飲むもの、持ってるよ。",
+      "items": {
+        "new": [
+          "b2_something_to"
+        ]
+      },
+      "marks": [
+        {
+          "text": "something to drink",
+          "item": "b2_something_to"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I have",
+          "something to drink",
+          "."
+        ],
+        "note": "something のうしろに to drink を置いて、どんなものか説明できる。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "sora",
+      "en": "Thanks. Water is fine.",
+      "ja": "ありがとう。水でいいよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Thanks. Water is fine."
+        ],
+        "note": "fine はここでは「それで大丈夫」の意味だよ。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "mio",
+      "en": "It's time to sit down, too.",
+      "ja": "座ってひと休みもしたいね。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "It's time",
+          "to sit down, too."
+        ],
+        "note": "It's time to ～ で「～する時間だよ」と言える。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l4",
+    "prompt": "ソラに「何か飲むものがあるよ」と伝えよう。",
+    "options": [
+      {
+        "en": "I have something to drink.",
+        "ja": "何か飲むもの、持ってるよ。",
+        "kind": "target",
+        "note": "何か飲めるものがあると言えたね。"
+      },
+      {
+        "en": "I have water.",
+        "ja": "水ならあるよ。",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "sora",
+            "en": "Thanks. Can I have some?",
+            "ja": "ありがとう。少しもらっていい？"
+          }
+        ],
+        "note": "この一言も通じるよ。次は「something to drink」を使って、場面の目標に合う言い方を試そう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

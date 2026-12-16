@@ -102,6 +102,20 @@
     {"id": "b1_saw", "label": "saw", "ja": "見た", "grammar": "g_past", "kind": "expression"},
     {"id": "b1_had", "label": "had", "ja": "食べた・飲んだ", "grammar": "g_past", "kind": "expression"},
     {"id": "b1_was_it", "label": "Was it ～?", "ja": "～だった？", "grammar": "g_past", "kind": "expression"},
-    {"id": "b1_i_was", "label": "I was ～.", "ja": "私は～だった", "grammar": "g_past", "kind": "expression"}
+    {"id": "b1_i_was", "label": "I was ～.", "ja": "私は～だった", "grammar": "g_past", "kind": "expression"},
+    {"id": "b2_was_doing", "label": "was taking", "ja": "～しているところだった", "grammar": "g_pastprog", "kind": "expression"},
+    {"id": "b2_ill_help", "label": "I'll help", "ja": "その場で～するよ", "grammar": "g_future", "kind": "expression"},
+    {"id": "b2_if_rain", "label": "If it rains", "ja": "もし～なら", "grammar": "g_conj", "kind": "expression"},
+    {"id": "b2_music_shop", "label": "Are there", "ja": "～はありますか", "grammar": "g_there", "kind": "expression"},
+    {"id": "b2_buy_strings", "label": "to buy", "ja": "～するために", "grammar": "g_inf", "kind": "expression"},
+    {"id": "b2_something_to", "label": "something to drink", "ja": "～するための何か", "grammar": "g_inf", "kind": "expression"},
+    {"id": "b2_i_think_that", "label": "I think that", "ja": "～だと思う", "grammar": "g_conj", "kind": "expression"},
+    {"id": "b2_thanks_for", "label": "Thank you for playing with me", "ja": "～してくれてありがとう", "grammar": "g_gerund", "kind": "expression"},
+    {"id": "b2_must_should", "label": "May I", "ja": "～してもよいですか", "grammar": "g_modal", "kind": "expression"},
+    {"id": "b2_look_happy", "label": "Show me", "ja": "私に～を見せて", "grammar": "g_structure", "kind": "expression"},
+    {"id": "b2_the_best", "label": "the most popular", "ja": "いちばん人気のある", "grammar": "g_compare", "kind": "expression"},
+    {"id": "b2_as_as", "label": "not as fast as", "ja": "～ほど…ではない", "grammar": "g_compare", "kind": "expression"},
+    {"id": "b2_the_smallest", "label": "the smallest", "ja": "いちばん小さい", "grammar": "g_compare", "kind": "expression"},
+    {"id": "b2_compare_class", "label": "smaller than", "ja": "あちらより小さい", "grammar": "g_compare", "kind": "expression"}
   ]
 }

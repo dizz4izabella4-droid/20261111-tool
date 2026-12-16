@@ -1,0 +1,168 @@
+{
+  "id": "n-buy-strings",
+  "title": "新しい弦を買いに",
+  "titleEn": "I went there to buy new strings.",
+  "place": "駅前の楽器店",
+  "scene": {
+    "ja": "昨日楽器店へ何をしに行ったのか、ミオに話す。",
+    "art": "musicShop",
+    "objects": {
+      "mio": "ミオ",
+      "you": "あなた"
+    }
+  },
+  "canDoToday": "何をしに行ったか話せた",
+  "focus": {
+    "new": [
+      "b2_buy_strings"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [],
+  "unlock": {
+    "after": [
+      "e14-want-to"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "mio",
+      "en": "Did you go to the music shop yesterday?",
+      "ja": "昨日、楽器屋に行った？",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Did you go",
+          "to the music shop yesterday?"
+        ],
+        "note": "Did で聞くときは、あとを went ではなく go にする。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "you",
+      "en": "Yes, I went after school.",
+      "ja": "うん、放課後に行ったよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Yes, I",
+          "went after school."
+        ],
+        "note": "答えの went は go の過去形だよ。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "mio",
+      "en": "Why did you go there?",
+      "ja": "何しに行ったの？",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Why did",
+          "you go there?"
+        ],
+        "note": "Why did you ～? で、過去にしたことの理由を聞ける。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "you",
+      "en": "I went there to buy new strings.",
+      "ja": "新しい弦を買いに行ったんだ。",
+      "items": {
+        "new": [
+          "b2_buy_strings"
+        ]
+      },
+      "marks": [
+        {
+          "text": "to buy",
+          "item": "b2_buy_strings"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I went there",
+          "to buy",
+          "new strings."
+        ],
+        "note": "to buy を足すと、何をしに行ったのかまで言える。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "mio",
+      "en": "Oh, for your guitar? Good choice.",
+      "ja": "あ、ギター用？ いいのを選んだね。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Oh, for",
+          "your guitar? Good choice."
+        ],
+        "note": "for your guitar は「あなたのギター用に」。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "you",
+      "en": "Let's try them at practice.",
+      "ja": "練習で使ってみようよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Let's try",
+          "them at practice."
+        ],
+        "note": "them は、さっき話に出た弦をまとめて指しているよ。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l4",
+    "prompt": "新しい弦を買いに行ったと伝えよう。",
+    "options": [
+      {
+        "en": "I went there to buy new strings.",
+        "ja": "新しい弦を買いに行ったんだ。",
+        "kind": "target",
+        "note": "何をしに行ったか話せたね。"
+      },
+      {
+        "en": "I bought new strings.",
+        "ja": "新しい弦を買ったよ。",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "mio",
+            "en": "These look nice!",
+            "ja": "これ、よさそうだね！"
+          }
+        ],
+        "note": "この一言も通じるよ。次は「to buy」を使って、場面の目標に合う言い方を試そう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

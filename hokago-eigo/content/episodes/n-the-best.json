@@ -1,0 +1,170 @@
+{
+  "id": "n-the-best",
+  "title": "みんななら、どの曲？",
+  "titleEn": "Star Road is the most popular song.",
+  "place": "放課後の音楽室",
+  "scene": {
+    "ja": "バンドの曲を選ぶため、好みと投票結果を見比べる。",
+    "art": "musicRoomFive",
+    "objects": {
+      "mio": "ミオ",
+      "sora": "ソラ",
+      "aoi": "アオイ",
+      "you": "あなた"
+    }
+  },
+  "canDoToday": "一番人気の曲と自分の一番を言い分けられた",
+  "focus": {
+    "new": [
+      "b2_the_best"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [],
+  "unlock": {
+    "after": [
+      "e10-better"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "mio",
+      "en": "I like the song Sky Train.",
+      "ja": "私は「スカイ・トレイン」が好き。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "I like",
+          "the song Sky Train."
+        ],
+        "note": "曲名の前に the song を置くと、何の名前か伝わる。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "sora",
+      "en": "For me, it's the best song.",
+      "ja": "ぼくには、それが一番いい曲だな。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "For me,",
+          "it's the best song."
+        ],
+        "note": "the best は「いちばんよい」。For me で自分の意見になる。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "aoi",
+      "en": "I counted ten votes for Star Road.",
+      "ja": "「スター・ロード」は10票だったよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "I counted ten",
+          "votes for Star Road."
+        ],
+        "note": "votes for ～ は「～に入った票」。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "sora",
+      "en": "Which song is the most popular?",
+      "ja": "どの曲がいちばん人気？",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Which song",
+          "is the most popular?"
+        ],
+        "note": "the most popular で「いちばん人気のある」。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "you",
+      "en": "Star Road is the most popular song.",
+      "ja": "「スター・ロード」がいちばん人気の曲だよ。",
+      "items": {
+        "new": [
+          "b2_the_best"
+        ]
+      },
+      "marks": [
+        {
+          "text": "the most popular",
+          "item": "b2_the_best"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Star Road is",
+          "the most popular",
+          "song."
+        ],
+        "note": "the most popular のうしろに song を足して、何が人気なのかを言える。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "mio",
+      "en": "Then let's play Star Road at the concert.",
+      "ja": "じゃあ、コンサートでは「スター・ロード」を演奏しようよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Then let's play",
+          "Star Road at the concert."
+        ],
+        "note": "Then で、前の話を受けて「それなら」と提案できる。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l5",
+    "prompt": "一番票を集めた曲を伝えよう。",
+    "options": [
+      {
+        "en": "Star Road is the most popular song.",
+        "ja": "「スター・ロード」がいちばん人気の曲だよ。",
+        "kind": "target",
+        "note": "一番人気の曲と自分の一番を言い分けられたね。"
+      },
+      {
+        "en": "I like Star Road.",
+        "ja": "私は「スター・ロード」が好き。",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "sora",
+            "en": "Me too. It got ten votes.",
+            "ja": "ぼくも。10票入ってるね。"
+          }
+        ],
+        "note": "この一言も通じるよ。次は「the most popular」を使って、場面の目標に合う言い方を試そう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

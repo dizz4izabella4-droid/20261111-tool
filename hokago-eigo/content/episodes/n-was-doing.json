@@ -1,0 +1,169 @@
+{
+  "id": "n-was-doing",
+  "title": "電話がつながらなかった夜",
+  "titleEn": "I was taking a bath.",
+  "place": "中庭のベンチ",
+  "scene": {
+    "ja": "昨夜の電話に出られなかった理由を話す。",
+    "art": "bench",
+    "objects": {
+      "mio": "ミオ",
+      "sora": "ソラ",
+      "you": "あなた"
+    }
+  },
+  "canDoToday": "そのとき何をしていたか説明できた",
+  "focus": {
+    "new": [
+      "b2_was_doing"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [],
+  "unlock": {
+    "after": [
+      "n-aoi-note"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "mio",
+      "en": "I called you at eight last night.",
+      "ja": "昨日の夜、８時に電話したよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "I called you",
+          "at eight last night."
+        ],
+        "note": "called は「電話した」。昨日なので過去形だよ。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "sora",
+      "en": "At eight? I was eating dinner.",
+      "ja": "８時？ ぼくは晩ごはんを食べてた。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "At eight?",
+          "I was eating dinner."
+        ],
+        "note": "was eating は、そのとき食べている途中だったことを表す。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "mio",
+      "en": "What were you doing then?",
+      "ja": "そのとき、何してたの？",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "What were",
+          "you doing then?"
+        ],
+        "note": "What were you doing? で「あのとき何をしていたの？」と聞ける。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "you",
+      "en": "I was taking a bath.",
+      "ja": "お風呂に入ってたんだ。",
+      "items": {
+        "new": [
+          "b2_was_doing"
+        ]
+      },
+      "marks": [
+        {
+          "text": "was taking",
+          "item": "b2_was_doing"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I",
+          "was taking",
+          "a bath."
+        ],
+        "note": "was のあとに taking を置くと、電話のときにしていたことが伝わる。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "mio",
+      "en": "Oh, I called at a bad time.",
+      "ja": "あ、タイミングが悪かったね。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Oh, I called",
+          "at a bad time."
+        ],
+        "note": "at a bad time で「都合の悪いときに」。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "sora",
+      "en": "Let's talk about the song now.",
+      "ja": "じゃあ今、曲の話をしようよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Let's talk",
+          "about the song now."
+        ],
+        "note": "Let's のあとに動詞を置くと、一緒にしようと誘える。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l4",
+    "prompt": "お風呂に入っていたことを伝えよう。",
+    "options": [
+      {
+        "en": "I was taking a bath.",
+        "ja": "お風呂に入ってたんだ。",
+        "kind": "target",
+        "note": "そのとき何をしていたか説明できたね。"
+      },
+      {
+        "en": "I didn't hear the phone.",
+        "ja": "電話の音が聞こえなかったんだ。",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "mio",
+            "en": "Oh, I see. Let's talk now.",
+            "ja": "そっか。じゃあ、今話そうよ。"
+          }
+        ],
+        "note": "この一言も通じるよ。次は「was taking」を使って、場面の目標に合う言い方を試そう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

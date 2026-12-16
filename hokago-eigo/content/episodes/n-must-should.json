@@ -1,0 +1,169 @@
+{
+  "id": "n-must-should",
+  "title": "コンサート前の約束",
+  "titleEn": "May I go there now?",
+  "place": "教室",
+  "scene": {
+    "ja": "当日の決まりをブラウン先生に聞き、音楽室へ行く許可を取る。",
+    "art": "classroomBrown",
+    "objects": {
+      "brown": "ブラウン先生",
+      "sora": "ソラ",
+      "mio": "ミオ",
+      "you": "あなた"
+    }
+  },
+  "canDoToday": "先生に丁寧に許可を求められた",
+  "focus": {
+    "new": [
+      "b2_must_should"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [],
+  "unlock": {
+    "after": [
+      "e17-have-to"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "brown",
+      "en": "You must come to the music room by three.",
+      "ja": "３時までに音楽室に来てください。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "You must come",
+          "to the music room by three."
+        ],
+        "note": "must は決まりなど、必ずすることを表す。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "sora",
+      "en": "Should we bring some water?",
+      "ja": "水を持っていったほうがいいですか？",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Should we",
+          "bring some water?"
+        ],
+        "note": "Should we ～? で「私たちは～したほうがいいですか」と相談できる。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "brown",
+      "en": "Yes. You should drink some water before the concert.",
+      "ja": "ええ、コンサートの前に水を飲んでおくといいですよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Yes. You should",
+          "drink some water before the concert."
+        ],
+        "note": "should は義務ではなく「～するといいよ」という助言にも使える。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "mio",
+      "en": "My guitar is in the music room.",
+      "ja": "私のギター、音楽室にあるよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "My guitar is",
+          "in the music room."
+        ],
+        "note": "in で「音楽室の中に」と場所を示しているよ。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "you",
+      "en": "May I go there now?",
+      "ja": "今、そこへ行ってもいいですか？",
+      "items": {
+        "new": [
+          "b2_must_should"
+        ]
+      },
+      "marks": [
+        {
+          "text": "May I",
+          "item": "b2_must_should"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "May I",
+          "go there now?"
+        ],
+        "note": "May I ～? で先生などに丁寧に許可を求められる。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "brown",
+      "en": "Of course. You may practice there, too.",
+      "ja": "もちろん。そこで練習してもいいですよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Of course. You",
+          "may practice there, too."
+        ],
+        "note": "You may ～ はここでは「～してもいいですよ」という許可。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l5",
+    "prompt": "先生に、今から音楽室へ行ってよいか尋ねよう。",
+    "options": [
+      {
+        "en": "May I go there now?",
+        "ja": "今、そこへ行ってもいいですか？",
+        "kind": "target",
+        "note": "先生に丁寧に許可を求められたね。"
+      },
+      {
+        "en": "I want to go there now.",
+        "ja": "今、そこへ行きたいです。",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "brown",
+            "en": "All right. Please take your music.",
+            "ja": "いいですよ。楽譜を持っていってくださいね。"
+          }
+        ],
+        "note": "この一言も通じるよ。次は「May I」を使って、場面の目標に合う言い方を試そう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

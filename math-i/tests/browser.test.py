@@ -107,7 +107,7 @@ with sync_playwright() as pw:
  check('閉じると入口にフォーカス復帰',ev('document.activeElement.closest(".q-entry")!==null'))
  page.reload();chapter(4);page.locator('.q-entry [data-action="resume"]').click();check('再読込して保存した発言から再開',panel().locator('.q-conversation').get_attribute('data-line-id')==last['scene']+'-'+str(last['line']+1))
  page.locator('#bt').click();check('ミミOFFでも必要な問いは残りパネル重複なし',panel().count()==1 and '🐰' not in panel().locator('.q-speaker').inner_text() and panel().locator('.q-line').inner_text()!='')
- page.locator('#tabs button').nth(5).click();check('別章に移動するとパネル破棄',panel().count()==0)
+ page.locator('#tabs .units>li>button').nth(5).click();check('別章に移動するとパネル破棄',panel().count()==0)
  # Both mapped inequality entry points.
  for heading in ['グラフで符号を見る','解の読み方']:
   step=ev('L[8].s.findIndex(s=>s[0]=='+json.dumps(heading)+')');chapter(8,step);page.locator('.q-entry [data-scene="inequality"]').click();check('二次不等式の直接入口 '+heading,panel().locator('.q-conversation').get_attribute('data-view-id')=='roots-only');action('close').click()

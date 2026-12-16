@@ -756,7 +756,7 @@ function render(){
  if(!host||!state)return;
  stopAnimations();const focus=doc.activeElement?.closest('.mathi-quadratic')?doc.activeElement.getAttribute('data-focus'):null;
  const scene=BY_SCENE[state.scene],line=scene.lines[state.line],mimi=context?.mimi!==false;
- host.innerHTML=`<header class="q-header"><div><p class="q-eyebrow">ミミとデカルト先生の二次関数</p><h2 id="q-heading" tabindex="-1">${esc(scene.title)}</h2></div>${button(state.returnTo?'補足を閉じて元へ':'閉じる','close')}</header><p class="q-goal">${esc(scene.prediction)}</p><details class="q-scenes"><summary>場面を選ぶ・復習する</summary><nav aria-label="二次関数の場面">${MAIN.concat(['prereq','square-factor']).map(id=>button(esc(BY_SCENE[id].title),'scene',`data-scene="${id}" aria-current="${id===state.scene?'step':'false'}"`)).join('')}</nav>${button('もう一度確かめる（17問の復習）','review')}</details>${state.returnTo?button('元の場面へ戻る','return'):''}<div class="q-conversation" data-line-id="${line.id}" data-view-id="${line.view}"><p class="q-progress">${state.phase==='predict'?'まず予想':state.phase==='explore'?'操作と確認問題':`会話 ${state.line+1} / ${scene.lines.length}`}</p><p class="q-speaker">${line.speaker==='ミミ'?(mimi?'🐰 ミミ':'確かめたいこと'):'🧭 デカルト先生'}</p><p class="q-line">${esc(line.text)}</p>${state.phase==='predict'?`<fieldset class="q-prediction"><legend>${esc(scene.prediction)}</legend>${scene.predictionOptions.map((o,i)=>`<label><input type="radio" name="q-prediction" value="${i}" ${state.prediction===i?'checked':''}> ${esc(o)}</label>`).join('')}</fieldset>${button('確かめる','confirm')}<p class="q-note">まだ分からなくても進める。予想は正解数に加算しない。</p>`:''}${state.phase==='talk'?button('つづき','next'):''}${state.phase==='explore'?'<p class="q-note">予想と図を比べたら、下の操作と問題を試そう。</p>':''}</div><figure class="q-visual" aria-label="会話に対応する図">${visual()}</figure>${controls()}${state.phase==='explore'?questions():''}${state.scene==='square-vertex'?button('補足：x²の前に2があるとき','support','data-scene="square-factor"'):''}<footer class="q-footer">${button('前へ','back')}${button('もう一度','replay')}${button('つづき','next')}</footer><p class="q-save-note" role="status">${saveFailed?'端末に保存できないため、この画面を開いている間だけ記録します。':'この教材の続きと回答は、このブラウザに保存します。'}</p>`;
+ host.innerHTML=`<header class="q-header"><div><p class="q-eyebrow">ミミとデカルト先生の二次関数</p><h2 id="q-heading" tabindex="-1">${esc(scene.title)}</h2></div>${button(state.returnTo?'補足を閉じて元へ':'← 授業に戻る','close')}</header><p class="q-goal">${esc(scene.prediction)}</p><details class="q-scenes"><summary>場面を選ぶ・復習する</summary><nav aria-label="二次関数の場面">${MAIN.concat(['prereq','square-factor']).map(id=>button(esc(BY_SCENE[id].title),'scene',`data-scene="${id}" aria-current="${id===state.scene?'step':'false'}"`)).join('')}</nav>${button('もう一度確かめる（17問の復習）','review')}</details>${state.returnTo?button('元の場面へ戻る','return'):''}<div class="q-conversation" data-line-id="${line.id}" data-view-id="${line.view}"><p class="q-progress">${state.phase==='predict'?'まず予想':state.phase==='explore'?'操作と確認問題':`会話 ${state.line+1} / ${scene.lines.length}`}</p><p class="q-speaker">${line.speaker==='ミミ'?(mimi?'🐰 ミミ':'確かめたいこと'):'🧭 デカルト先生'}</p><p class="q-line">${esc(line.text)}</p>${state.phase==='predict'?`<fieldset class="q-prediction"><legend>${esc(scene.prediction)}</legend>${scene.predictionOptions.map((o,i)=>`<label><input type="radio" name="q-prediction" value="${i}" ${state.prediction===i?'checked':''}> ${esc(o)}</label>`).join('')}</fieldset>${button('確かめる','confirm')}<p class="q-note">まだ分からなくても進める。予想は正解数に加算しない。</p>`:''}${state.phase==='talk'?button('つづき','next'):''}${state.phase==='explore'?'<p class="q-note">予想と図を比べたら、下の操作と問題を試そう。</p>':''}</div><div class="q-left"><figure class="q-visual" aria-label="会話に対応する図">${visual()}</figure>${controls()}</div>${state.phase==='explore'?questions():''}${state.scene==='square-vertex'?button('補足：x²の前に2があるとき','support','data-scene="square-factor"'):''}<footer class="q-footer">${button('前へ','back')}${button('もう一度','replay')}${button('つづき','next')}</footer><p class="q-save-note" role="status">${saveFailed?'端末に保存できないため、この画面を開いている間だけ記録します。':'この教材の続きと回答は、このブラウザに保存します。'}</p>`;
  if(focus)host.querySelector(`[data-focus="${focus}"]`)?.focus({preventScroll:true});
 }
 function updateVisual(){
@@ -808,9 +808,9 @@ function openReview(){const ids=reviewOrder(saved);state.review={ids,index:0};sh
 function showReview(){const review=state.review,q=ALL_Q[review.ids[review.index]];chooseScene(q.scene,true);state.review=review;state.question=q.id;state.answers[q.id]=null;render();}
 function returnFromSupport(){if(!state.returnTo)return;state=state.returnTo;persist();render();host.querySelector('#q-heading')?.focus({preventScroll:true});}
 function close(restoreFocus=true){
- if(state)persist();stopAnimations();host?.remove();host=null;state=null;
+ if(state)persist();stopAnimations();host?.remove();host=null;state=null;doc.body.classList.remove('q-open');
  const entry=doc.querySelector('.q-entry');
- if(entry&&saved.last&&!entry.querySelector('[data-action="resume"]'))entry.insertAdjacentHTML('beforeend',button('続きから（図と会話）','resume'));
+ if(entry&&saved.last&&!entry.querySelector('[data-action="resume"]'))entry.insertAdjacentHTML('beforeend',button('動かして学ぶ教材のつづきから →','resume'));
  const target=opener?.isConnected?opener:[...doc.querySelectorAll('.q-entry button')].find(b=>b.dataset.action===opener?.dataset.action&&b.dataset.scene===opener?.dataset.scene);
  if(restoreFocus)target?.focus({preventScroll:true});opener=null;
 }
@@ -862,7 +862,7 @@ function open(id,from,continuing=false){
  host.querySelectorAll(`[data-value="${key}"]`).forEach(input=>{if(input!==e.target)input.value=n;});host.querySelector(`[data-output="${key}"]`).textContent=number(n);updateVisual();persist();
  });
  host.addEventListener('submit',e=>{const form=e.target.closest('[data-answer-form]');if(!form)return;e.preventDefault();respond(form.dataset.answerForm,[form.elements.y.value,form.elements.x.value]);});
- doc.getElementById('quadratic-slot')?.append(host);persist();render();host.querySelector('#q-heading')?.focus({preventScroll:true});host.scrollIntoView({block:'start',behavior:'instant'});
+ doc.getElementById('quadratic-slot')?.append(host);doc.body.classList.add('q-open');persist();render();host.querySelector('#q-heading')?.focus({preventScroll:true});host.scrollIntoView({block:'start',behavior:'instant'});
 }
 const ENTRY_MAP={'放物線 y＝ax²':'coefficient','平方完成＝頂点を見つける':'shift','一番低い所を探せ':'domain','x軸との共有点':'roots','まとめ ✔':'forms','グラフで符号を見る':'inequality','解の読み方':'inequality'};
 root.MathIQuadratic={
@@ -872,11 +872,11 @@ root.MathIQuadratic={
   if(host&&(config.home||config.chapter!==previous?.chapter))close(false);
   if(config.home||![4,8].includes(config.chapter))return;
   const container=doc.getElementById('v'),entry=doc.createElement('div');entry.className='mathi-quadratic q-entry';
-  entry.innerHTML=`${config.chapter===4&&config.step===0?button('図と会話で学ぶ','open','data-scene="points"'):''}${ENTRY_MAP[config.heading]&&!(config.chapter===8&&config.heading==='まとめ ✔')?button('図と会話で学ぶ：'+esc(BY_SCENE[ENTRY_MAP[config.heading]].title),'open',`data-scene="${ENTRY_MAP[config.heading]}"`):''}${saved.last?button('続きから（図と会話）','resume'):''}`;
+  entry.innerHTML=`${config.chapter===4&&config.step===0?button('グラフを自分で動かして学ぶ →','open','data-scene="points"'):''}${ENTRY_MAP[config.heading]&&!(config.chapter===8&&config.heading==='まとめ ✔')?button('動かして確かめる：'+esc(BY_SCENE[ENTRY_MAP[config.heading]].title)+' →','open',`data-scene="${ENTRY_MAP[config.heading]}"`):''}${saved.last?button('動かして学ぶ教材のつづきから →','resume'):''}`;
   entry.addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(b.dataset.scene||saved.last?.scene||'points',b,b.dataset.action==='resume');});
   const slot=doc.createElement('div');slot.id='quadratic-slot';
-  const after=container.querySelector('.bub');if(after){after.after(entry);entry.after(slot);}else{container.prepend(entry,slot);}
-  if(host){slot.append(host);render();}
+  const es=doc.getElementById('q-entry-slot');if(es){es.append(entry);container.append(slot);}else{container.prepend(entry,slot);}
+  if(host){slot.append(host);doc.body.classList.add('q-open');render();}
  },
  reset(){close(false);saved=freshStore();try{storage?.removeItem(KEY);}catch(_){}},
 };

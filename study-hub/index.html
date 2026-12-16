@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>放課後ステータス</title>
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<!-- 制作: dizz が制作しました -->
+<header class="top">
+  <div><h1>放課後ステータス</h1><p class="sub">放課後シリーズの勉強が、ぜんぶ経験値になる記録帳</p></div>
+  <button id="snd" class="iconbtn" type="button" aria-label="キャラクターの声">🔊</button>
+</header>
+<main>
+  <section id="chara" class="chara" tabindex="0" role="button" aria-label="キャラクターの話（押すと続き）">
+    <img id="pic" alt="" width="150" height="190">
+    <div class="cb"><b id="cname"></b><p id="cline" aria-live="polite"></p><small id="cen" lang="en"></small><span id="cnext" class="cnext"></span></div>
+  </section>
+
+  <section id="status" class="card status" aria-label="ステータス">
+    <div class="lvbox"><small>レベル</small><b id="lv">1</b></div>
+    <div class="lvinfo">
+      <p id="title" class="ttl"></p>
+      <div class="bar big"><i id="expbar"></i></div>
+      <p id="exptext" class="sub"></p>
+    </div>
+    <div class="mini">
+      <div title="1週間以上あけても自力で解けた数（さんすうの合格・★5、えいごの授業のあとに）"><small>ほんとうの力</small><b id="mastered">0</b></div>
+      <div><small>今週やった日</small><b><span id="week">0</span><span class="of">／7</span></b><div id="weekdots" class="dots"></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>能力値</h2>
+    <p class="sub">やった分だけ増えて、まちがえても下がりません。</p>
+    <div id="stats" class="stats"></div>
+  </section>
+
+  <section class="card">
+    <h2>勉強しにいく</h2>
+    <div id="apps" class="apps"></div>
+  </section>
+</main>
+
+<button id="devbtn" class="devbtn" type="button" aria-label="開発者モード：取り組みのようす" title="取り組みのようす">🛠</button>
+<div id="dev" class="dev" hidden>
+  <div class="devpanel" role="dialog" aria-modal="true" aria-labelledby="devtitle">
+    <div class="devhead"><h2 id="devtitle">取り組みのようす</h2><button id="devclose" class="iconbtn" type="button" aria-label="閉じる">✕</button></div>
+    <div id="devbody"></div>
+  </div>
+</div>
+
+<script src="readers.js"></script>
+<script src="lines.js"></script>
+<script src="hub.js"></script>
+</body>
+</html>

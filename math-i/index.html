@@ -63,6 +63,7 @@ svg text.big{font-size:44px}.bd{font-size:12px;font-weight:700;color:var(--mu);l
 <h1>数学I 偉人と学ぶ<span id="sb"><button id="bt" onclick="tb()" title="アシスタントのミミ" aria-label="アシスタントのミミ">🐰</button><button id="hm" onclick="SFX.tab();home=1;draw()" title="先生を選ぶ" aria-label="先生を選ぶ">🏠</button><button id="mu" onclick="tg()" title="効果音" aria-label="効果音">🔊</button><button id="bm" onclick="bg()" title="BGM" aria-label="BGM" style="opacity:.45">🎵</button></span></h1><p class="sub">偉人が先生。図で見て、ゆっくり、納得するまで。</p><div id="hl" class="hint" style="margin:-6px 0 8px"></div>
 <div id="tabs"></div><div id="v"></div>
 </main>
+<script src="../study-hub/study-log.js"></script>
 <script src="./quadratic.js"></script>
 <script>
 // 制作: dizz が制作しました
@@ -194,7 +195,7 @@ const hs=()=>{try{localStorage.setItem(HK,JSON.stringify(hb))}catch(e){}};
 const dd=o=>{const d=new Date();d.setDate(d.getDate()-o);return d},td=(o=0)=>{const d=dd(o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const streak=()=>{let o=hb.days.includes(td())?0:1,n=0;while(hb.days.includes(td(o+n)))n++;return n};
 const tc=()=>hb.t.d==td()?hb.t.s.length:0;
-function act(k,force){const t=td();if(hb.t.d!=t)hb.t={d:t,s:[]};if(!hb.t.s.includes(k))hb.t.s.push(k);
+function act(k,force){if(window.StudyLog)StudyLog.add('mathI','act',k);const t=td();if(hb.t.d!=t)hb.t={d:t,s:[]};if(!hb.t.s.includes(k))hb.t.s.push(k);
  if((force||hb.t.s.length>=GOAL)&&!hb.days.includes(t)){hb.days.push(t);hb.days=hb.days.slice(-120);const n=streak();if(n>hb.best)hb.best=n;hs();cel(n);return}
  hs();hu()}
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3600)}
@@ -408,5 +409,6 @@ function fx0(){(seen[li]=seen[li]||new Set()).add(si);fx.w=0;SFX.say();v.style.s
 function rp(){dir=0;SFX.pop(2);draw(1)}
 function burst(){SFX.clear();const e=['✨','⭐','🎉'];for(let i=0;i<14;i++){const s=document.createElement('span');s.className='sp';s.textContent=e[i%3];s.style.left=Math.random()*90+'%';s.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3000)}
  v.insertAdjacentHTML('beforeend','<div class="bub done">🎊 この単元はここまで！<br>わかりにくい所は、図をタップするともう一度動くぞ。</div>')}
+if(window.StudyLog)StudyLog.meta('mathI',{lessons:L.length,steps:L.reduce((a,l)=>a+l.s.length,0),quiz:QZ.length});
 hu();draw();
 </script></body></html>

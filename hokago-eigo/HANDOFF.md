@@ -136,7 +136,7 @@
 ## 授業のあとに：長文・聞き取り・作文（2026-12-15）
 - 問題の形に `read`（本文を読む）・`listen`（音だけで聞く。ヒントか答えのあとで英文と訳が出る）・`write`（自分で書き、お手本とチェック項目で自分で確かめる。全部チェックで正解、足りなければヒント扱い）を追加。本文は単元の `passages`。
 - 中3：第29〜31回＝作文、第32〜38回＝英検3級（語い・会話文・長文・ライティング・リスニング2種・面接）、第39回＝文法の総まとめ、第53〜73回＝読解＆リスニング12組を順に（英作文つきの回は英作文5組も）。
-- 声：本文の話者は brown（ナレーション）・mio・sora・you。`collect_addon_voices.py` → Mac で `build_voices.py` → `check_voices.py`。2026-12-15 時点で未作成の声は約940文（授業のあとに・予定を決めよう）。それまでは端末の読み上げ。
+- 声：本文の話者は brown（ナレーション）・mio・sora・you。`collect_addon_voices.py` → Mac で `build_voices.py` → `check_voices.py`。2026-12-16 に未作成だった940文を作成（全8151文そろった）。日本語の文（問題文の一部）は声を作らず端末の読み上げ（`collect_addon_voices.py` が除外）。
 
 ## 制作支援ツール（2026-12-15。アプリは読み込まない）
 - `tools/word_level/`：問題の英文を学年つき単語表と突き合わせる（`python3 hokago-eigo/tools/word_level/word_level.py hokago-eigo/content/after-class.json --words <単語表.txt>`）。**学年別の実単語表は未制作**（同梱は架空サンプルのみ）。

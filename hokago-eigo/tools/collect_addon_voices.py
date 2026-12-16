@@ -21,6 +21,8 @@ def extract_lines():
         t = (text or '').strip()
         if not t or (sp, t) in seen:
             return
+        if re.search(r'[぀-ヿ一-鿿]', t):  # 日本語の文は英語の声で読めないので集めない（端末の読み上げ）
+            return
         seen.add((sp, t))
         items.append({'speaker': sp, 'text': t, 'source': src})
 

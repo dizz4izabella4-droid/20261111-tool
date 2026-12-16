@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 7717,
+  "count": 7716,
   "lines": [
     {
       "speaker": "mio",
@@ -36761,11 +36761,6 @@
       "speaker": "mio",
       "text": "He is a person I respect.",
       "source": "after-class"
-    },
-    {
-      "speaker": "mio",
-      "text": "「彼が使うコンピューター」はどれ？",
-      "source": "after-class:prompt"
     },
     {
       "speaker": "you",

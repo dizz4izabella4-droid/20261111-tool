@@ -112,3 +112,11 @@ z('sample',F(3,6),F(1,2)); z('event',F(len([n for n in range(1,11) if n%3==0 or 
 z('repeat',comb(2,1)*F(1,4),F(1,2)); z('cond',F(1,2),F(1,2)); z('freq',F(20,50),F(2,5))
 z('sim',3*2,6); z('ratio',F(6*1,3),2); z('insc',80//2,40)
 for r in chk7: print(r)
+# --- 8回目（2026-12-17）練習0 図形・整数
+chk8=[]
+def y(name,val,exp): chk8.append((name,val==exp,val,exp))
+y('tri',2+3<6,True); y('bis',10/2,5); y('cen',F(6*2,3),4); y('inc',70/2,35)
+y('ceva',F(1)*F(1)*F(1),1); y('men',F(1,2)*2*1,1); y('cyc',180-100,80); y('pow',F(2*6,3),4)
+y('space',(6,12,8),(6,12,8)); y('dio',len([(x,3-x) for x in range(0,4)]),4); y('coord',sqrt(9+16),5.0)
+y('map',1*10000/100,100.0); y('nim',5%4,1); y('pav',90*4,360)
+for r in chk8: print(r)

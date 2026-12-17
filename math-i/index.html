@@ -77,7 +77,7 @@ svg text.big{font-size:44px}
 .qo button:hover:not(:disabled){border-color:var(--ac)}
 .qo button.ok{border-color:var(--ac);background:var(--hl)}.qo button.ng{opacity:.45}
 .qr{font-size:15px;line-height:1.7}
-.px .pq{margin-top:16px}
+.px .pq{margin-top:16px}.px .bp{font-weight:400;color:var(--mu);margin-right:4px}
 /* 二次関数の対話教材の入口（図の下） */
 #q-entry-slot .mathi-quadratic.q-entry{margin:14px 0 0;padding:0;border:0;background:none;display:flex;flex-direction:column;gap:6px}
 #q-entry-slot .mathi-quadratic.q-entry button{background:none;border:0;border-radius:0;min-height:0;padding:2px 0;color:var(--ac);font-size:15px}
@@ -353,7 +353,7 @@ const QZ=[
 ];
 const qz=i=>{const q=QZ[i];return `<div class="qz"><div class="bd">🎯 確認問題（第${i+1}問）</div><b>${q.q}</b><div class="qo">${q.o.map((t,j)=>`<button onclick="qa(${i},${j},this)">${t}</button>`).join('')}</div><div class="qr" aria-live="polite">${qd[i]?'✅ 正解ずみ。もう一度挑戦してもOK':''}</div></div>`};
 const PX=window.MATHI_PX||[],PK='mathI.drill';let pd={};try{pd=JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){}
-const px=i=>{const a=PX[i];if(!a||!a.length)return '';return `<div class="qz px"><div class="bd">✏️ 練習問題（${a.length}問・やさしい順）</div>${a.map((q,k)=>`<div class="pq"><b>${k+1}. ${q.q}</b><div class="qo">${q.o.map((t,j)=>`<button onclick="pa(${i},${k},${j},this)">${t}</button>`).join('')}</div><div class="qr" aria-live="polite">${pd[i+'-'+k]?'✅ 正解ずみ':''}</div></div>`).join('')}</div>`};
+const px=i=>{const a=PX[i];if(!a||!a.length)return '';return `<div class="qz px"><div class="bd">✏️ 練習問題（${a.length}問・おさらいから順に）</div>${a.map((q,k)=>`<div class="pq"><b>${k+1}. ${q.b?'<small class="bp">🔰 中学のおさらい</small> ':''}${q.q}</b><div class="qo">${q.o.map((t,j)=>`<button onclick="pa(${i},${k},${j},this)">${t}</button>`).join('')}</div><div class="qr" aria-live="polite">${pd[i+'-'+k]?'✅ 正解ずみ':''}</div></div>`).join('')}</div>`};
 function pa(i,k,j,b){const q=PX[i][k],z=b.closest('.pq'),r=z.querySelector('.qr');if(j==q.a){SFX.ok();pd[i+'-'+k]=1;try{localStorage.setItem(PK,JSON.stringify(pd))}catch(e){}b.classList.add('ok');z.querySelectorAll('.qo button').forEach(x=>x.disabled=true);r.innerHTML='⭕ 正解！<br>'+q.e}else{SFX.bad();b.classList.add('ng');b.disabled=true;r.innerHTML='❌ おしい！もう一度考えてみよう。<br><span class="hint">ヒント：'+q.h+'</span>'}}
 function qa(i,j,b){const q=QZ[i],z=b.closest('.qz'),r=z.querySelector('.qr');if(j==q.a){SFX.ok();qd[i]=1;try{localStorage.setItem(QK,JSON.stringify(qd))}catch(e){}b.classList.add('ok');{const dl=z.id=='dq';act(dl?'dq':'q'+i,dl)}z.querySelectorAll('.qo button').forEach(x=>x.disabled=true);r.innerHTML='⭕ 正解！<br>'+q.e}else{SFX.bad();b.classList.add('ng');b.disabled=true;r.innerHTML='❌ おしい！もう一度考えてみよう。<br><span class="hint">ヒント：'+q.h+'</span>'}}
 let li=0,si=0,dir=1,home=1;const v=document.getElementById('v'),tabs=document.getElementById('tabs'),bar=document.getElementById('bar');

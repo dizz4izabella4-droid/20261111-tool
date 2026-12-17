@@ -10,8 +10,16 @@ PX.forEach((u,i)=>u.forEach((q,k)=>{const id=i+'-'+k;
  if(q.o.length!==3||new Set(q.o).size!==3)ng(id+' 選択肢');
  if(!(q.a>=0&&q.a<q.o.length))ng(id+' 正解番号');}));
 // 計算で答えを確かめる（正解の選択肢の文字列と照合）
-const ans=(i,k)=>PX[i][k].o[PX[i][k].a];
+// 番号は「中学のおさらい（b:1）」を除いた並び
+const PM=PX.map(u=>u.filter(q=>!q.b)),PB=PX.map(u=>u.filter(q=>q.b));
+PX.forEach((u,i)=>{if(!u[0].b||PB[i].length!==1)ng(i+' おさらいは各単元の最初に1問')});
+const pick=(A,i,k)=>A[i][k].o[A[i][k].a];
+const ans=(i,k)=>pick(PM,i,k);
 const eq=(i,k,v)=>{if(ans(i,k)!==v)ng(`${i}-${k} 正解が ${ans(i,k)}、計算では ${v}`)};
+const eb=(i,v)=>{if(pick(PB,i,0)!==v)ng(`おさらい${i} 正解が ${pick(PB,i,0)}、計算では ${v}`)};
+if(![-2,0,1,5].every(x=>3*(x+2)===3*x+6))ng('b0');eb(0,'3x＋6');eb(1,String(5**2));eb(2,'x＝'+(7-1)/2);
+eb(3,[1,2,3,4,5,6,7,8,9,10].filter(x=>x%3===0).length+'個');eb(4,String((-3)**2));eb(5,String(Math.hypot(3,4)));
+eb(6,String(5+7+9));eb(7,String(Math.abs(1-(-4))));eb(8,(3**2===9&&(-3)**2===9)?'x＝±3':'?');eb(9,String(8*5/2));
 const poly=f=>[-3,-1,0,1,2,5].every(x=>Math.abs(f(x))<1e-9);
 if(!poly(x=>(x+2)*(x+5)-(x*x+7*x+10)))ng('0-0');eq(0,0,'x²＋7x＋10');
 if(!poly(x=>(x+3)*(x-3)-(x*x-9)))ng('0-1');eq(0,1,'(x＋3)(x−3)');

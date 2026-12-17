@@ -2426,7 +2426,9 @@ window.AFTER_CLASS = {
      "no": 61,
      "label": "第61回",
      "title": "ことがらの起こりやすさ(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "okoriyasusa",
+     "count": 10
     },
     {
      "id": "chu2-regular-62",
@@ -2435,7 +2437,9 @@ window.AFTER_CLASS = {
      "no": 62,
      "label": "第62回",
      "title": "ことがらの起こりやすさ(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "okoriyasusa",
+     "count": 10
     },
     {
      "id": "chu2-regular-63",
@@ -2444,7 +2448,9 @@ window.AFTER_CLASS = {
      "no": 63,
      "label": "第63回",
      "title": "確率とその求め方(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kakuritsu",
+     "count": 10
     },
     {
      "id": "chu2-regular-64",
@@ -2453,7 +2459,9 @@ window.AFTER_CLASS = {
      "no": 64,
      "label": "第64回",
      "title": "確率とその求め方(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kakuritsu",
+     "count": 10
     },
     {
      "id": "chu2-regular-65",
@@ -2462,7 +2470,9 @@ window.AFTER_CLASS = {
      "no": 65,
      "label": "第65回",
      "title": "確率とその求め方(3)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kakuritsu",
+     "count": 10
     },
     {
      "id": "chu2-regular-66",
@@ -2471,7 +2481,9 @@ window.AFTER_CLASS = {
      "no": 66,
      "label": "第66回",
      "title": "いろいろな確率(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "iroiro",
+     "count": 10
     },
     {
      "id": "chu2-regular-67",
@@ -2480,7 +2492,9 @@ window.AFTER_CLASS = {
      "no": 67,
      "label": "第67回",
      "title": "いろいろな確率(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "iroiro",
+     "count": 10
     },
     {
      "id": "chu2-regular-68",
@@ -2489,7 +2503,9 @@ window.AFTER_CLASS = {
      "no": 68,
      "label": "第68回",
      "title": "いろいろな確率(3)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "iroiro",
+     "count": 10
     },
     {
      "id": "chu2-regular-69",
@@ -2498,7 +2514,9 @@ window.AFTER_CLASS = {
      "no": 69,
      "label": "第69回",
      "title": "四分位範囲",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "shibun",
+     "count": 10
     },
     {
      "id": "chu2-regular-70",
@@ -2507,7 +2525,9 @@ window.AFTER_CLASS = {
      "no": 70,
      "label": "第70回",
      "title": "確率のまとめ",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kakumatome2",
+     "count": 10
     },
     {
      "id": "chu2-regular-71",
@@ -2609,7 +2629,9 @@ window.AFTER_CLASS = {
      "no": 80,
      "label": "第80回",
      "title": "確率",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kakumatome2",
+     "count": 10
     }
    ]
   },

@@ -152,6 +152,17 @@ GEN = {
     "chu2-regular-39": "kakudo",
     "chu2-regular-40": "kakumatome",# 平行線と角、多角形と角 まとめ
     "chu2-regular-76": "kakumatome",# 1年のまとめ：平行線と角
+    "chu2-regular-61": "okoriyasusa", # ことがらの起こりやすさ
+    "chu2-regular-62": "okoriyasusa",
+    "chu2-regular-63": "kakuritsu", # 確率とその求め方
+    "chu2-regular-64": "kakuritsu",
+    "chu2-regular-65": "kakuritsu",
+    "chu2-regular-66": "iroiro",    # いろいろな確率
+    "chu2-regular-67": "iroiro",
+    "chu2-regular-68": "iroiro",
+    "chu2-regular-69": "shibun",    # 四分位範囲
+    "chu2-regular-70": "kakumatome2", # 確率のまとめ
+    "chu2-regular-80": "kakumatome2", # 1年のまとめ：確率
 }
 
 # 2026-12-14 に公開した最初の6講の記録キー → 新しいキー

@@ -1431,5 +1431,60 @@
   }
   function kakumatome() { return pick([heikosen, sankakukaku, takakkei, kakudo])() }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome };
+  /* ---------- 中2 1〜2月 第61〜70回 確率・四分位範囲 ---------- */
+  const frs = (n, d) => { const g = gcd(n, d); return d / g === 1 ? String(n / g) : `${n / g}/${d / g}` };
+  const pmk = (q, n, d, h, steps, pt) => mk("calc", 1, { q: q + "（分数で答える）", a: n / d, s: frs(n, d), h,
+    e: ex([...steps, `確率は ${n}/${d}${gcd(n, d) > 1 ? " = " + frs(n, d) : ""}。`], pt) });
+  function okoriyasusa() { // 第61・62回 ことがらの起こりやすさ
+    const t = R(0, 1);
+    if (t === 0) { const N = pick([200, 400, 500, 1000]), k = R(Math.round(N * .2), Math.round(N * .8)), r = k / N;
+      if (String(r).length > 5) return okoriyasusa();
+      return mk("calc", 1, { q: `ペットボトルのふたを ${N} 回投げたら、表向きが ${k} 回だった。表向きになる相対度数は?（小数で答える）`, a: r,
+        h: "相対度数 = 表向きの回数 ÷ 投げた回数。", e: ex([`${k} ÷ ${N} = ${r}。`], "投げる回数を多くすると、相対度数はある値に近づく。その値を確率と考える。") }); }
+    const p = pick([[1, 6], [1, 2], [1, 3], [1, 4], [2, 5], [3, 10]]), N = p[1] * pick([30, 60, 100, 120]);
+    return mk("calc", 1, { q: `あることがらの起こる確率が ${p[0]}/${p[1]} のとき、${N} 回くり返すと、そのことがらはおよそ何回起こると考えられる?`, a: N * p[0] / p[1],
+      h: "回数 × 確率 で、およその回数がわかる。", e: ex([`${N} × ${p[0]}/${p[1]} = ${N * p[0] / p[1]}。`], "確率は「くり返したときに起こる割合」の目安。ちょうどその回数になるとは限らない。") });
+  }
+  function kakuritsu() { // 第63〜65回 確率とその求め方
+    const t = R(0, 3);
+    if (t === 0) { const c = pick([["偶数", [2, 4, 6]], ["3 の倍数", [3, 6]], ["4 以下", [1, 2, 3, 4]], ["素数", [2, 3, 5]], ["6 の約数", [1, 2, 3, 6]], ["5 以上", [5, 6]]]);
+      return pmk(`1 つのさいころを投げるとき、${c[0]}の目が出る確率は?`, c[1].length, 6, "目の出方は全部で 6 通りで、どれも同様に確からしい。",
+        [`全部で 6 通り。${c[0]}は ${c[1].join("、")} の ${c[1].length} 通り。`], "確率 = (あてはまる場合の数) ÷ (起こりうるすべての場合の数)。"); }
+    if (t === 1) { const r = R(1, 7), w = R(1, 7), b = R(0, 4), ask = pick(["赤", "白"]), n = ask === "赤" ? r : w, T = r + w + b;
+      return pmk(`袋の中に赤玉 ${r} 個、白玉 ${w} 個${b ? "、青玉 " + b + " 個" : ""}が入っている。1 個取り出すとき、${ask}玉が出る確率は?`, n, T, "玉は全部で何個か、そのうち何個があてはまるかを数える。",
+        [`玉は全部で ${T} 個。${ask}玉は ${n} 個。`], "1 個 1 個を区別して、どれも同じように出ると考える。"); }
+    if (t === 2) { const N = pick([10, 12, 15, 20, 30]), k = pick([2, 3, 4, 5].filter(v => v < N)), c = Math.floor(N / k);
+      return pmk(`1 から ${N} までの数を 1 つずつ書いた ${N} 枚のカードから 1 枚引くとき、${k} の倍数が出る確率は?`, c, N, `${k} の倍数のカードが何枚あるかを数える。`,
+        [`全部で ${N} 枚。${k} の倍数は ${Array.from({ length: c }, (_, i) => k * (i + 1)).join("、")} の ${c} 枚。`], "あてはまるものを書き出すと、数えまちがいが減る。"); }
+    const n = pick([2, 3]), ask = n === 2 ? pick([["2 枚とも表", 1], ["1 枚が表で 1 枚が裏", 2], ["少なくとも 1 枚は表", 3]]) : pick([["3 枚とも表", 1], ["ちょうど 2 枚が表", 3], ["少なくとも 1 枚は表", 7]]), T = n === 2 ? 4 : 8;
+    return pmk(`${n} 枚の硬貨を同時に投げるとき、${ask[0]}になる確率は?`, ask[1], T, "表と裏の出方を、樹形図ですべて書き出す。",
+      [`出方は全部で 2 × ${n === 2 ? "2" : "2 × 2"} = ${T} 通り。`, `${ask[0]}になるのは ${ask[1]} 通り。`], "硬貨を区別して（A、B…）考える。表裏と裏表は別の出方。");
+  }
+  function iroiro() { // 第66〜68回 いろいろな確率
+    const t = R(0, 3);
+    if (t === 0) { const s = R(2, 12), c = 6 - Math.abs(7 - s);
+      return pmk(`大小 2 つのさいころを同時に投げるとき、出た目の和が ${s} になる確率は?`, c, 36, "36 通りの表をつくって、和が当てはまるマスを数える。",
+        [`目の出方は 6 × 6 = 36 通り。`, `和が ${s} になるのは ${c} 通り。`], "2つのさいころは大小を区別する。(1, 2) と (2, 1) は別の出方。"); }
+    if (t === 1) { const k = pick([["同じ目が出る", 6], ["出た目の積が奇数になる", 9], ["出た目の積が偶数になる", 27], ["大きいさいころの目が小さいさいころの目より大きくなる", 15], ["少なくとも 1 つは 6 の目が出る", 11]]);
+      return pmk(`大小 2 つのさいころを同時に投げるとき、${k[0]}確率は?`, k[1], 36, "36 通りの表で、当てはまる出方を数える。「少なくとも」は (1 − そうならない確率) でもよい。",
+        [`目の出方は 36 通り。`, `${k[0]}のは ${k[1]} 通り。`], "「〜でない確率」= 1 − 「〜である確率」。"); }
+    if (t === 2) { const r = R(2, 4), w = R(1, 3), T = r + w, all = T * (T - 1) / 2, ask = pick(["2 個とも赤玉", "赤玉と白玉が 1 個ずつ"]), n = ask === "2 個とも赤玉" ? r * (r - 1) / 2 : r * w;
+      return pmk(`袋の中に赤玉 ${r} 個、白玉 ${w} 個が入っている。同時に 2 個取り出すとき、${ask}である確率は?`, n, all, "玉に番号をつけて、2 個の組み合わせをすべて書き出す。",
+        [`玉 ${T} 個から 2 個を選ぶ組み合わせは ${all} 通り。`, `${ask}になるのは ${n} 通り。`], "同時に取り出すときは順番を考えない（組み合わせ）。"); }
+    const N = R(4, 6), names = ["A", "B", "C", "D", "E", "F"].slice(0, N), all = N * (N - 1) / 2;
+    return pmk(`${names.join("、")} の ${N} 人の中から、くじ引きで 2 人の代表を選ぶ。A が選ばれる確率は?`, N - 1, all, "2 人の選び方をすべて書き出し、A がふくまれるものを数える。",
+      [`2 人の選び方は ${all} 通り。`, `A をふくむのは A と残りの ${N - 1} 人の組で ${N - 1} 通り。`], "代表の選び方は順番を考えない。AB と BA は同じ。");
+  }
+  function shibun() { // 第69回 四分位範囲
+    const n = pick([7, 8, 9, 10, 11]), d = Array.from({ length: n }, () => R(1, 30)).sort((a, b) => a - b);
+    const med = a => a.length % 2 ? a[(a.length - 1) / 2] : (a[a.length / 2 - 1] + a[a.length / 2]) / 2;
+    const h = Math.floor(n / 2), lo = d.slice(0, h), hi = d.slice(n - h), Q1 = med(lo), Q2 = med(d), Q3 = med(hi);
+    const ask = pick([["第1四分位数", Q1], ["第3四分位数", Q3], ["四分位範囲", Q3 - Q1], ["範囲", d[n - 1] - d[0]]]);
+    return mk("calc", 1, { q: `${n} 個のデータ ${d.join("、")}（小さい順）の${ask[0]}は?`, a: ask[1],
+      h: "中央値でデータを前半と後半に分け、それぞれの中央値を求める（個数が奇数のときは中央値を入れない）。",
+      e: ex([`中央値（第2四分位数）は ${Q2}。`, `前半 ${lo.join("、")} の中央値が第1四分位数 ${Q1}。`, `後半 ${hi.join("、")} の中央値が第3四分位数 ${Q3}。`, `四分位範囲 = ${Q3} − ${Q1} = ${Q3 - Q1}。（範囲は ${d[n - 1]} − ${d[0]} = ${d[n - 1] - d[0]}）`], "四分位範囲は、データの真ん中の約半分のちらばりぐあい。かけはなれた値の影響を受けにくい。") });
+  }
+  function kakumatome2() { return pick([okoriyasusa, kakuritsu, kakuritsu, iroiro, iroiro])() }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome, okoriyasusa, kakuritsu, iroiro, shibun, kakumatome2 };
 })();

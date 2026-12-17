@@ -120,3 +120,13 @@ y('ceva',F(1)*F(1)*F(1),1); y('men',F(1,2)*2*1,1); y('cyc',180-100,80); y('pow',
 y('space',(6,12,8),(6,12,8)); y('dio',len([(x,3-x) for x in range(0,4)]),4); y('coord',sqrt(9+16),5.0)
 y('map',1*10000/100,100.0); y('nim',5%4,1); y('pav',90*4,360)
 for r in chk8: print(r)
+# --- 9回目（2026-12-17）練習3
+chk9=[]
+def w(name,val,exp): chk9.append((name,val==exp,val,exp))
+w('perm',len([1 for a in range(1,6) for b in range(0,6) for c in range(0,6) if len({a,b,c})==3 and c%2==0]),52)  # digits 0-5, 3桁偶数
+w('comb',comb(8,3)-comb(5,3),46)
+w('repeat',sum(comb(4,k)*F(1,2)**4 for k in (3,4)),F(5,16))
+w('expected',F(sum(max(a,b) for a in range(1,4) for b in range(1,4)),9),F(22,9))
+w('divisor',sum(d for d in range(1,13) if 12%d==0),28)
+w('dioph',len([(x,y) for x in range(1,50) for y in range(1,50) if 4*x+7*y==100]),3)
+for r in chk9: print(r)

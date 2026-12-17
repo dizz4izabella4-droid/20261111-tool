@@ -1430,8 +1430,18 @@ const practiceBasic = {
   paving: [["練習０：基本の確認","正方形の１つの角は90°。１つの頂点に何枚集めると360°？\n答え：90°×4＝360° なので4枚"]]
 };
 
+// 練習３（2026-12-17 追加）。入試の基本レベル。場合分けや「全体から引く」を使う。
+const practiceAdvanced = {
+  permutation: [["練習３：偶数の３けた","0, 1, 2, 3, 4, 5 の6枚から3枚並べて３けたの偶数を作ります（同じ数字は使わない）。一の位が0のとき 5×4＝20。一の位が2か4のとき、百の位は0とその数字以外の4通り、十の位も4通りで 2×4×4＝32。\n答え：20＋32＝52 個"]],
+  combination: [["練習３：全体から引く","男子5人・女子3人から3人選び、少なくとも1人女子を入れます。全体 ₈C₃＝56 から男子だけの ₅C₃＝10 を引きます。\n答え：56−10＝46 通り"]],
+  repeat: [["練習３：3回以上","コインを4回投げて、表が3回以上出る確率。3回は ₄C₃×(1/2)⁴＝4/16、4回は 1/16。\n答え：5/16"]],
+  expected: [["練習３：大きい方の目","1〜3のカードを1枚引いて戻し、もう1枚引きます。大きい方（同じならその数）の期待値。9通りの値は 1,2,3,2,2,3,3,3,3 で合計22。\n答え：22/9"]],
+  divisor: [["練習３：約数の和","12＝2²×3 の約数の和は (1＋2＋4)×(1＋3)。\n答え：7×4＝28"]],
+  diophantine: [["練習３：正の整数解の個数","4x＋7y＝100 で x, y が正の整数。y は4の倍数のとき 100−7y が4で割り切れます。y＝4, 8, 12 で x＝18, 11, 4。\n答え：3組"]]
+};
+
 curriculum.forEach(chapter => chapter.forEach(item => {
-  const extra = (practiceBasic[item.id] || []).concat(practiceExtras[item.id] || [], practiceMore[item.id] || []);
+  const extra = (practiceBasic[item.id] || []).concat(practiceExtras[item.id] || [], practiceMore[item.id] || [], practiceAdvanced[item.id] || []);
   if (extra.length) item.extras = item.extras.concat(extra);
 }));
 </script>

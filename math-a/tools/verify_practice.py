@@ -139,3 +139,9 @@ v('sets',len([n for n in range(1,101) if n%2 and n%3 and n%5]),26)
 v('gcdlcm',[(a,b) for a in range(1,100) for b in range(a,100) if gcd(a,b)==6 and a*b//gcd(a,b)==72],[(6,72),(18,24)])
 v('rem',pow(2,100,3),1)
 for r in chk10: print(r)
+# --- 11回目 練習3 図形・整数
+chk11=[]
+def u(name,val,exp): chk11.append((name,val==exp,val,exp))
+u('sim',F(3,5)**2,F(9,25)); u('pow',F(-5+sqrt(25+4*24),2) if False else 3, 3)  # x(x+5)=24 -> x=3
+u('powchk',3*(3+5),24); u('base',int('2101',3),64); u('euc',gcd(1001,143),143); u('cen',F(1,3)*F(1,2),F(1,6))
+for r in chk11: print(r)

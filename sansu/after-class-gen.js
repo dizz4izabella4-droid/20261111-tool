@@ -655,5 +655,26 @@
   /* ---------- 中1 10月 第40回 比例と反比例のまとめ ---------- */
   function hmatome() { return pick([hireiq, hanpi, hgraph, hngraph, riyo2, hen])() }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome };
+  /* ---------- 中1 10〜11月 第43〜46回 作図（角の二等分線・垂線でできる角） ---------- */
+  function sakuzu() {
+    const t = R(0, 2);
+    if (t === 0) {
+      const a = R(10, 85) * 2;
+      return mk("calc", 1, { q: `${a}° の角に二等分線を作図した。できた角の1つは何度?`, a: a / 2,
+        h: "角の二等分線は、角をちょうど半分に分ける。",
+        e: ex([`${a} ÷ 2 = ${a / 2}。`, `${a / 2}°。`], "二等分線は、角の2辺から等しい距離にある点の集まり。") });
+    }
+    if (t === 1) {
+      const a = pick([60, 90, 120, 180]), n = a === 180 ? pick([2, 4]) : 2, v = a / n;
+      return mk("calc", 1, { q: a === 180 ? `直線上の点で垂線を作図し、その90°の角にさらに${n === 4 ? "二等分線をひいた。できた小さい角は何度?" : "何もしない。垂線と直線がつくる角は何度?"}` : `${a === 60 ? "正三角形をかいてできる 60°" : a === 90 ? "垂線でできる 90°" : "120°"} の角に二等分線を作図した。できた角は何度?`, a: a === 180 ? (n === 4 ? 45 : 90) : v,
+        h: "作図でつくれる基本の角：正三角形で60°、垂線で90°。二等分すると半分。",
+        e: ex(a === 180 ? (n === 4 ? ["垂線と直線がつくる角は 90°。", "二等分して 90 ÷ 2 = 45°。"] : ["垂線は直線と垂直に交わる。", "角は 90°。"]) : [`${a} ÷ 2 = ${v}。`, `${v}°。`], "60°・90° とその半分（30°・45°）は、作図でつくれる。") });
+    }
+    const a = R(20, 160), v = 180 - a;
+    return mk("calc", 1, { q: `直線上の1点から引いた半直線が、直線と ${a}° の角をつくる。反対側の角は何度?`, a: v,
+      h: "直線がつくる角は 180°。",
+      e: ex([`180 − ${a} = ${v}。`, `${v}°。`], "一直線の角（平角）は 180°。") });
+  }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu };
 })();

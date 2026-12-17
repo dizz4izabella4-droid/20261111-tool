@@ -1314,7 +1314,9 @@ window.AFTER_CLASS = {
      "no": 43,
      "label": "第43回",
      "title": "作図のしかた",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "sakuzu",
+     "count": 10
     },
     {
      "id": "chu1-regular-44",
@@ -1323,7 +1325,9 @@ window.AFTER_CLASS = {
      "no": 44,
      "label": "第44回",
      "title": "いろいろな作図",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "sakuzu",
+     "count": 10
     },
     {
      "id": "chu1-regular-45",

@@ -43,6 +43,8 @@ GEN = {
     "chu1-regular-40": "hmatome",   # 比例と反比例のまとめ（第32〜39回の出題から混ぜる）
     "chu1-regular-34": "hireiq",    # 比例する量
     "chu1-regular-36": "hanpi",     # 反比例する量
+    "chu1-regular-43": "sakuzu",    # 作図のしかた
+    "chu1-regular-44": "sakuzu",    # いろいろな作図
     "chu1-regular-49": "ougi",      # おうぎ形
     "chu1-regular-22": "kihon",     # 方程式の解き方
     "chu1-regular-23": "shobun",    # 小数・分数をふくむ方程式

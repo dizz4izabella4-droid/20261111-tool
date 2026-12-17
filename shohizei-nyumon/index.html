@@ -1473,20 +1473,21 @@ const COURSES=[
   {t:"quiz",qh:"法人の原則の課税期間は？",opts:[
    {k:"A",txt:"1月1日〜12月31日",ok:false,fb:"それは個人事業者の課税期間です。"},
    {k:"B",txt:"事業年度",ok:true,fb:"そのとおりです。第19条第1項第2号に定められています。"}]},
-  {t:"sum",items:["課税期間は個人なら暦年、法人なら事業年度","3月・1月に短縮することもできる","短縮の届出には2年の継続適用がある"],next:"5-2 2か月以内に申告する"}]},
+  {t:"sum",items:["課税期間は個人なら暦年、法人なら事業年度","3月・1月に短縮することもできる","短縮の届出には2年の継続適用がある"],next:"5-2 確定申告と納付の期限"}]},
 
- {id:"C5L2",no:"5-2",title:"2か月以内に申告する",goal:"確定申告の期限を説明できる",screens:[
-  {t:"cover",eb:"レッスン 5-2",h:"2か月以内に<br>申告する",
-   body:`<p class="lead">課税期間が終わったら、申告します。</p>
+ {id:"C5L2",no:"5-2",title:"確定申告と納付の期限",goal:"個人事業者と法人の期限を区別できる",screens:[
+  {t:"cover",eb:"レッスン 5-2",h:"確定申告と<br>納付の期限",
+   body:`<p class="lead">消費税の申告・納付期限は、個人事業者と法人で異なります。</p>
    <div class="hr"></div><p>期限は<b>いつまで</b>でしょうか。</p>`},
-  {t:"text",h:"原則は2か月以内",
-   body:`<div class="flow"><div class="fl-box wh">課税期間の末日<span class="fl-sub">例：12月31日</span></div>
-   <div class="fl-ar">↓<small>その翌日から2月以内</small></div>
-   <div class="fl-box">申告期限<span class="fl-sub">例：2月末日</span></div></div>
-   <p class="note">個人事業者は、所得税と異なり3月31日ではありません。</p>`},
+  {t:"text",h:"個人は3月31日、法人は原則2か月以内",
+   body:`<div class="tbl-w"><table class="tbl"><tr><th>区分</th><th>申告・納付の期限</th></tr>
+   <tr><td>個人事業者<br>（12月31日を含む課税期間）</td><td>翌年3月31日</td></tr>
+   <tr><td>法人（原則）</td><td>課税期間の末日の翌日から2か月以内</td></tr></table></div>
+   <p>個人事業者の<strong>令和8年分は令和9年3月31日（水）</strong>までです。</p>
+   <p class="note">根拠：<a href="https://laws.e-gov.go.jp/law/332AC0000000026/#Mp-At_86_4" target="_blank" rel="noopener">租税特別措置法第86条の4</a>・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6601.htm" target="_blank" rel="noopener">国税庁 No.6601「申告と納税」</a>。期限が土日・祝日等に当たる場合は、原則として次の開庁日です。</p>`},
   {t:"law",name:"消費税法 第45条第1項",sub:"（確定申告）",
    quote:`事業者（<span style="color:#8E8E93">…</span>）は、課税期間ごとに、当該課税期間の末日の翌日から<b>二月以内</b>に、<span style="color:#8E8E93">…</span>次に掲げる事項を記載した申告書を税務署長に提出しなければならない。<span style="color:#8E8E93">…</span>`,
-   map:[["期限","課税期間末日の翌日から2月以内"],["提出先","税務署長"]],
+   map:[["原則","課税期間末日の翌日から2月以内"],["個人の特例","12月31日を含む課税期間は翌年3月31日"],["提出先","税務署長"]],
    url:L_SHO+"#Mp-At_45",note:"ただし書では、課税資産の譲渡等がなく納付税額がない場合は提出不要とされています。"},
   {t:"text",h:"法人は3か月に延長できる",
    body:`<div class="cond"><div class="cond-i"><div class="cond-n">1</div>
@@ -1494,16 +1495,16 @@ const COURSES=[
    <div class="cond-i"><div class="cond-n">2</div>
    <div class="cond-t">延長する旨の届出書を提出</div></div>
    <div class="cond-res">3月以内に延長される</div></div>
-   <p class="note">年7.3%の利子税を併せて納付します（第45条の2第4項）。</p>`},
+   <p class="note">延長期間には利子税がかかります。年7.3%は本則の割合で、実際の割合は特例をご確認ください（第45条の2第4項）。</p>`},
   {t:"text",h:"納付も同じ期限",
    body:`<div class="law"><div class="law-n">消費税法 第49条</div>
    <div class="law-sub">（確定申告による納付）</div>
    <div class="law-q">第四十五条第一項の規定による申告書を提出した者は、<span style="color:#8E8E93">…</span>当該申告書に記載した同項第四号に掲げる消費税額<span style="color:#8E8E93">…</span>に相当する消費税を、<b>当該申告書の提出期限までに</b>、国に納付しなければならない。</div>
    <a class="law-lk" href="${L_SHO}#Mp-At_49" target="_blank" rel="noopener">e-Govで原文を確認する ↗</a></div>`},
-  {t:"quiz",qh:"個人事業者の消費税の申告期限は？",opts:[
-   {k:"A",txt:"3月31日",ok:false,fb:"それは所得税の期限です。消費税は課税期間末日の翌日から2月以内です。"},
-   {k:"B",txt:"課税期間末日の翌日から2月以内",ok:true,fb:"そのとおりです。暦年なら2月末日になります。"}]},
-  {t:"sum",items:["申告期限は課税期間末日の翌日から2月以内","納付も同じ期限（第49条）","法人は届出で3月に延長できる（第45条の2）"],next:"5-3 払いすぎたら返ってくる"}]},
+  {t:"quiz",version:"deadline-v2",qh:"個人事業者の令和8年分の消費税の申告・納付期限は？",opts:[
+   {k:"A",txt:"令和9年3月31日",ok:true,fb:"そのとおりです。個人事業者の12月31日を含む課税期間には、翌年3月31日までの特例が適用されます。"},
+   {k:"B",txt:"令和9年2月末日",ok:false,fb:"2か月以内は法人などの原則です。個人事業者の令和8年分は令和9年3月31日までです。"}]},
+  {t:"sum",items:["個人事業者：12月31日を含む課税期間の申告・納付は翌年3月31日まで（租税特別措置法第86条の4）","法人：原則、課税期間末日の翌日から2か月以内","要件を満たす法人は、届出により申告期限を1か月延長できる（消費税法第45条の2）"],next:"5-3 払いすぎたら返ってくる"}]},
 
  {id:"C5L3",no:"5-3",title:"払いすぎたら返ってくる",goal:"還付の仕組みを説明できる",screens:[
   {t:"cover",eb:"レッスン 5-3",h:"払いすぎたら<br>返ってくる",
@@ -1721,7 +1722,7 @@ const COURSES=[
 
  {id:"C6L3",no:"6-3",title:"特別会計の申告期限",goal:"申告期限の特例を説明できる",screens:[
   {t:"cover",eb:"レッスン 6-3",h:"特別会計の<br>申告期限",
-   body:`<p class="lead">一般の事業者は2か月以内です。</p>
+   body:`<p class="lead">法人の確定申告期限は、原則として課税期間末日の翌日から2か月以内です。</p>
    <div class="hr"></div><p>国・地方公共団体には<b>別の期限</b>が定められています。</p>`},
   {t:"text",h:"期限の一覧",
    body:`<div class="tbl-w"><table class="tbl"><tr><th>区分</th><th class="r">期限</th></tr>
@@ -1931,7 +1932,7 @@ const LAWS=[
  {g:"消費税法",n:"第37条",t:"簡易課税",s:"5,000万円以下＋届出",ls:"3-4/3-6",u:L_SHO+"#Mp-At_37"},
  {g:"消費税法",n:"第42条",t:"中間申告",s:"400万／100万／24万",ls:"5-4/5-5",u:L_SHO+"#Mp-At_42"},
  {g:"消費税法",n:"第43条",t:"仮決算の中間申告",s:"中間期間を一課税期間とみなす",ls:"3-8/5-5",u:L_SHO+"#Mp-At_43"},
- {g:"消費税法",n:"第45条",t:"確定申告",s:"2月以内・記載事項",ls:"3-7/3-8/5-2",u:L_SHO+"#Mp-At_45"},
+ {g:"消費税法",n:"第45条",t:"確定申告",s:"原則2月以内・記載事項",ls:"3-7/3-8/5-2",u:L_SHO+"#Mp-At_45"},
  {g:"消費税法",n:"第46条",t:"還付を受けるための申告",s:"還付申告",ls:"5-3",u:L_SHO+"#Mp-At_46"},
  {g:"消費税法",n:"第49条",t:"確定申告による納付",s:"提出期限までに納付",ls:"5-2",u:L_SHO+"#Mp-At_49"},
  {g:"消費税法",n:"第52条",t:"控除不足額の還付",s:"第5号の不足額を還付",ls:"5-3",u:L_SHO+"#Mp-At_52"},
@@ -1951,6 +1952,7 @@ const LAWS=[
  {g:"国税通則法",n:"第23条",t:"更正の請求",s:"法定申告期限から5年以内",ls:"5-7",u:L_TSU+"#Mp-At_23"},
  {g:"国税通則法",n:"第60条",t:"延滞税",s:"年7.3%／14.6%（本則）",ls:"5-6",u:L_TSU+"#Mp-At_60"},
  {g:"国税通則法",n:"第66条",t:"無申告加算税",s:"15%／20%／30%",ls:"5-6",u:L_TSU+"#Mp-At_66"},
+ {g:"租税特別措置法",n:"第86条の4",t:"個人事業者の確定申告期限",s:"12月31日を含む課税期間は翌年3月31日",ls:"5-2",u:EG+"332AC0000000026/#Mp-At_86_4"},
  {g:"地方税法",n:"第72条の78",t:"地方消費税の納税義務者",s:"会計ごとに一の法人",ls:"6-1",u:L_CHI+"#Mp-At_72_78"},
  {g:"地方税法",n:"第72条の83",t:"地方消費税の税率",s:"78分の22",ls:"1-8",u:L_CHI+"#Mp-At_72_83"},
  {g:"地方税法",n:"第72条の88",t:"譲渡割の申告の特例",s:"消費税と併せて提出",ls:"6-6",u:L_CHI+"#Mp-At_72_88"}
@@ -1973,7 +1975,7 @@ const sa=document.getElementById("scrollArea");
 function CL(){return COURSES[ci]}
 function LS(){return CL().lessons[li]}
 function SC(){return LS().screens[si]}
-function skey(){return LS().id+"_"+si}
+function skey(){return LS().id+"_"+si+(SC().version?"_"+SC().version:"")}
 function ans(){return S.answers[skey()]}
 function totalLessons(){return COURSES.reduce((a,c)=>a+c.lessons.length,0)}
 function courseDone(c){return c.lessons.filter(l=>S.done.includes(l.id)).length}
@@ -2087,6 +2089,7 @@ function homeHTML(){
     ・消費税法（昭和六十三年法律第百八号）<br>
     ・消費税法施行令（昭和六十三年政令第三百六十号）<br>
     ・国税通則法（昭和三十七年法律第六十六号）<br>
+    ・租税特別措置法（昭和三十二年法律第二十六号）<br>
     ・地方税法（昭和二十五年法律第二百二十六号）<br><br>
     <b>全国共通の内容です</b><br>
     特定の自治体に固有の記載は含みません。法令に定められた一般的な規定のみを扱います。<br><br>

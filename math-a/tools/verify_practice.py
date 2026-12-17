@@ -130,3 +130,12 @@ w('expected',F(sum(max(a,b) for a in range(1,4) for b in range(1,4)),9),F(22,9))
 w('divisor',sum(d for d in range(1,13) if 12%d==0),28)
 w('dioph',len([(x,y) for x in range(1,50) for y in range(1,50) if 4*x+7*y==100]),3)
 for r in chk9: print(r)
+# --- 10回目 練習3 追加
+chk10=[]
+def v(name,val,exp): chk10.append((name,val==exp,val,exp))
+v('comp',1-F(comb(4,2),comb(6,2)),F(3,5))
+v('cond',F(F(3,10)*F(1,2), F(3,10)*F(1,2)+F(7,10)*F(1,10)),F(15,22))
+v('sets',len([n for n in range(1,101) if n%2 and n%3 and n%5]),26)
+v('gcdlcm',[(a,b) for a in range(1,100) for b in range(a,100) if gcd(a,b)==6 and a*b//gcd(a,b)==72],[(6,72),(18,24)])
+v('rem',pow(2,100,3),1)
+for r in chk10: print(r)

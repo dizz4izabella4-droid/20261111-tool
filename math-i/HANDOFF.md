@@ -19,3 +19,9 @@
 - `python3 -m http.server 18766`（リポジトリ直下）を立て、`MATHI_CHROME=<Chromeの場所> python3 math-i/tests/browser.test.py`
 - `node math-i/tests/quadratic.test.cjs`
 - 図の高さや文の余白を変えたら、375×610（iPhoneのSafariで実際に見える広さ）で、全部の文が図と操作帯に隠れないか見る
+
+## 練習問題（2026-12-17 追加）
+- `practice.js` の `window.MATHI_PX`：単元ごとに3問（やさしい順）。形は確認問題 `QZ` と同じ `{q,o,a,h,e}`
+- 各単元の「まとめ」で、確認問題の下に「✏️ 練習問題」として出る（`px(i)` が描き、`pa()` が採点）。全文を読み終えると確認問題と一緒に開く
+- 記録は `localStorage` の `mathI.drill`（`{"単元-問":1}`）。学習ハブが読む `mathI.quiz` / `mathI.seen` / `mathI.habit` の形は変えていない。リセットで `mathI.drill` も消える
+- 問題を足すときは `practice.js` に書き、`node math-i/tests/practice.test.cjs` に計算での照合も1行足す（単元数・選択肢3つ・重複なし・正解番号も見る）

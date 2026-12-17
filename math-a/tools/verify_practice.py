@@ -152,3 +152,10 @@ t('space',(12*5//2, 12*5//3, 12),(30,20,12)); t('space_e',20-30+12,2)
 t('coord',sqrt((3-1)**2+(5-2)**2+(8-2)**2),7.0)
 t('nim',[n for n in range(1,31) if n%5==0][:3],[5,10,15]); t('nim2',23%5,3)
 for r in chk12: print(r)
+# --- 13回目 練習3
+chk13=[]
+def q(name,val,exp): chk13.append((name,val==exp,val,exp))
+q('cyc',[(x,x+20) for x in range(0,180) if (x+20)+(2*x+10)==180],[(50,70)])
+q('bis',[(3*k,2*k) for k in range(1,20) if 3*k-2*k==5],[(15,10)])
+q('tri',min(x for x in range(1,10) if x+(x+1)>x+2),2)
+for r in chk13: print(r)

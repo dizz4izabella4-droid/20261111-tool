@@ -112,6 +112,15 @@ GEN = {
     "chu2-regular-9": "zukeiri",    # 図形への利用
     "chu2-regular-10": "skmatome",  # 式の計算のまとめ
     "chu2-regular-71": "skmatome",  # 1年のまとめ：式の計算
+    "chu2-regular-11": "renkai",    # 連立方程式とその解
+    "chu2-regular-12": "kagen",     # 加減法
+    "chu2-regular-13": "dainyu",    # 代入法
+    "chu2-regular-14": "renkakko",  # かっこ・小数をふくむ連立方程式
+    "chu2-regular-15": "renbunsu",  # 分数をふくむ連立方程式
+    "chu2-summer-1": "renmatome",   # 夏期講習 連立方程式の解法
+    "chu2-summer-2": "renmatome",
+    "chu2-regular-72": "renmatome", # 1年のまとめ：連立方程式
+    "chu2-regular-73": "renmatome",
 }
 
 # 2026-12-14 に公開した最初の6講の記録キー → 新しいキー

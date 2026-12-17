@@ -1861,7 +1861,9 @@ window.AFTER_CLASS = {
      "no": 11,
      "label": "第11回",
      "title": "連立方程式とのその解",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "renkai",
+     "count": 10
     },
     {
      "id": "chu2-regular-12",
@@ -1870,7 +1872,9 @@ window.AFTER_CLASS = {
      "no": 12,
      "label": "第12回",
      "title": "加減法",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kagen",
+     "count": 10
     },
     {
      "id": "chu2-regular-13",
@@ -1879,7 +1883,9 @@ window.AFTER_CLASS = {
      "no": 13,
      "label": "第13回",
      "title": "代入法",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "dainyu",
+     "count": 10
     },
     {
      "id": "chu2-regular-14",
@@ -1888,7 +1894,9 @@ window.AFTER_CLASS = {
      "no": 14,
      "label": "第14回",
      "title": "かっこ・小数をふくむ連立方程式",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "renkakko",
+     "count": 10
     },
     {
      "id": "chu2-regular-15",
@@ -1897,7 +1905,9 @@ window.AFTER_CLASS = {
      "no": 15,
      "label": "第15回",
      "title": "分数をふくむ連立方程式",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "renbunsu",
+     "count": 10
     },
     {
      "id": "chu2-regular-16",
@@ -2023,7 +2033,9 @@ window.AFTER_CLASS = {
      "no": 1,
      "label": "夏期1回",
      "title": "夏期講習 連立方程式の解法",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "renmatome",
+     "count": 10
     },
     {
      "id": "chu2-summer-2",
@@ -2032,7 +2044,9 @@ window.AFTER_CLASS = {
      "no": 2,
      "label": "夏期2回",
      "title": "夏期講習 連立方程式の解法",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "renmatome",
+     "count": 10
     },
     {
      "id": "chu2-summer-3",
@@ -2457,7 +2471,9 @@ window.AFTER_CLASS = {
      "no": 72,
      "label": "第72回",
      "title": "連立方程式(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "renmatome",
+     "count": 10
     },
     {
      "id": "chu2-regular-73",
@@ -2466,7 +2482,9 @@ window.AFTER_CLASS = {
      "no": 73,
      "label": "第73回",
      "title": "連立方程式(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "renmatome",
+     "count": 10
     },
     {
      "id": "chu2-regular-74",

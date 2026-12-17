@@ -1162,5 +1162,81 @@
   }
   function skmatome() { return pick([shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri])() }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome };
+  /* ---------- 中2 5〜6月 第11〜15回 連立方程式 ---------- */
+  const solY = (b, r, y) => b === 1 ? `y = ${ms(y)}` : `${cx(b, "y")} = ${ms(r)}、y = ${ms(y)}`;
+  const eqs = (a, b, c) => `${cxy(a, b)} = ${ms(c)}`;
+  function rsys(rng = 6) { // 整数解の連立方程式をつくる
+    for (;;) { const x = nz(-rng, rng), y = nz(-rng, rng), a1 = nz(-5, 5), b1 = nz(-5, 5), a2 = nz(-5, 5), b2 = nz(-5, 5);
+      if (a1 * b2 - a2 * b1 === 0) continue;
+      if (Math.abs(b1) === Math.abs(b2) && Math.abs(a1) === Math.abs(a2)) continue;
+      return { x, y, a1, b1, c1: a1 * x + b1 * y, a2, b2, c2: a2 * x + b2 * y }; }
+  }
+  function kagenSteps(s, askX) { // y を消して x、① に代入して y
+    const { x, y, a1, b1, c1, a2, b2, c2 } = s, L = lcm(Math.abs(b1), Math.abs(b2)), m1 = L / Math.abs(b1), m2 = L / Math.abs(b2), same = Math.sign(b1) === Math.sign(b2);
+    const A = m1 * a1 + (same ? -1 : 1) * m2 * a2, C = m1 * c1 + (same ? -1 : 1) * m2 * c2;
+    const st = [];
+    st.push(`y の係数の絶対値を ${L} にそろえる。${m1 === 1 ? "アはそのまま" : "ア×" + m1}、${m2 === 1 ? "イはそのまま" : "イ×" + m2}。`);
+    st.push(`${same ? "ひく" : "たす"}と y が消えて ${cx(A)} = ${ms(C)}。x = ${ms(x)}。`);
+    st.push(`x = ${ms(x)} を ${eqs(a1, b1, c1)} に代入。${ms(a1 * x)}${tcx(b1, "y")} = ${ms(c1)} → ${cx(b1, "y")} = ${ms(c1 - a1 * x)}、y = ${ms(y)}。`);
+    st.push(`解は x = ${ms(x)}、y = ${ms(y)}。${askX ? "x" : "y"} の値は ${ms(askX ? x : y)}。`);
+    return st;
+  }
+  function renkai() { // 第11回 連立方程式とその解
+    const t = R(0, 1);
+    if (t === 0) { const a = nz(-5, 5), b = pick([1, -1, 2, -2, 3, -3]), y = nz(-6, 6), x = nz(-6, 6), c = a * x + b * y;
+      return mk("alg", 1, { q: `x = ${ms(x)}、y = □ が 2元1次方程式 ${eqs(a, b, c)} の解のとき、□ にあてはまる数は?`, a: y,
+        h: "x の値を代入して、y についての1次方程式を解く。",
+        e: ex([`x = ${ms(x)} を代入。${ms(a * x)}${tcx(b, "y")} = ${ms(c)}。`, `${solY(b, c - a * x, y)}。`], "2元1次方程式の解は、式を成り立たせる x と y の組。") }); }
+    const s = rsys(5), askX = Math.random() < .5;
+    return mk("alg", 1, { q: `連立方程式 ${eqs(s.a1, s.b1, s.c1)}（ア）、${eqs(s.a2, s.b2, s.c2)}（イ）の解で、${askX ? "x" : "y"} の値は?`, a: askX ? s.x : s.y,
+      h: "両方の式を同時に成り立たせる x、y の組が解。加減法で1つの文字を消す。",
+      e: ex(kagenSteps(s, askX), "求めた解を2つの式に代入して、両方成り立つか確かめよう。") });
+  }
+  function kagen() { // 第12回 加減法
+    const s = rsys(6), askX = Math.random() < .5;
+    return mk("alg", 1, { q: `連立方程式 ${eqs(s.a1, s.b1, s.c1)}（ア）、${eqs(s.a2, s.b2, s.c2)}（イ）を加減法で解くと、${askX ? "x" : "y"} の値は?`, a: askX ? s.x : s.y,
+      h: "消したい文字の係数の絶対値をそろえ、符号が同じならひく、ちがえばたす。",
+      e: ex(kagenSteps(s, askX), "係数をそろえるために、式全体（右辺も）に同じ数をかける。") });
+  }
+  function dainyu() { // 第13回 代入法
+    const x = nz(-6, 6), y = nz(-6, 6), m = nz(-4, 4), n = y - m * x, a = nz(-5, 5), b = nz(-5, 5);
+    if (a + b * m === 0) return dainyu();
+    const c = a * x + b * y, askX = Math.random() < .5, rhs = cx(m) + (n ? tm(n) : "");
+    return mk("alg", 1, { q: `連立方程式 y = ${rhs}、${eqs(a, b, c)} を代入法で解くと、${askX ? "x" : "y"} の値は?`, a: askX ? x : y,
+      h: "y = … の式を、もう1つの式の y にかっこをつけて代入する。",
+      e: ex([`${cx(a)}${b < 0 ? " − " : " + "}${Math.abs(b) === 1 ? "" : Math.abs(b)}(${rhs}) = ${ms(c)}。`, `かっこを外して ${cx(a + b * m)}${b * n ? tm(b * n) : ""} = ${ms(c)}、${cx(a + b * m)} = ${ms(c - b * n)}、x = ${ms(x)}。`, `y = ${ms(m)} × ${x < 0 ? "(" + ms(x) + ")" : x}${n ? tm(n) : ""} = ${ms(y)}。`, `${askX ? "x" : "y"} の値は ${ms(askX ? x : y)}。`], "代入するときは、式全体をかっこでくくる。") });
+  }
+  function renkakko() { // 第14回 かっこ・小数をふくむ連立方程式
+    const s = rsys(5), askX = Math.random() < .5, dec = Math.random() < .5;
+    if (dec) { // ① を 0.1 倍した形で出す
+      const q1 = `${D(s.a1)}x${tD(s.b1)}y = ${D(s.c1)}`.replace(/^1x/, "x").replace(/^−1x/, "−x");
+      return mk("alg", 1, { q: `連立方程式 ${q1}（ア）、${eqs(s.a2, s.b2, s.c2)}（イ）の解で、${askX ? "x" : "y"} の値は?`, a: askX ? s.x : s.y,
+        h: "小数をふくむ式は、両辺を 10 倍して係数を整数にする。",
+        e: ex([`ア×10 で ${eqs(s.a1, s.b1, s.c1)}。`, ...kagenSteps(s, askX)], "10 倍するときは、右辺も忘れずに 10 倍する。") });
+    }
+    const k = pick([2, 3, -2]), p = nz(-3, 3); // ① を k(x + p y) + (a1 − k)x + (b1 − kp)y の形で
+    const u = s.a1 - k, v = s.b1 - k * p;
+    if (!u || !v) return renkakko();
+    const q1 = `${k < 0 ? "−" + -k : k}(x${tcx(p, "y")})${tcx(u)}${tcx(v, "y")} = ${ms(s.c1)}`;
+    return mk("alg", 1, { q: `連立方程式 ${q1}（ア）、${eqs(s.a2, s.b2, s.c2)}（イ）の解で、${askX ? "x" : "y"} の値は?`, a: askX ? s.x : s.y,
+      h: "かっこを外して同類項をまとめ、ax + by = c の形にしてから解く。",
+      e: ex([`アのかっこを外してまとめると ${eqs(s.a1, s.b1, s.c1)}。`, ...kagenSteps(s, askX)], "まず式を整理してから、加減法か代入法を使う。") });
+  }
+  function renbunsu() { // 第15回 分数をふくむ連立方程式
+    const p = pick([2, 3, 4]), q = pick([2, 3, 5].filter(v => v !== p)), L = p * q / gcd(p, q), sa = nz(-3, 3), sb = nz(-3, 3);
+    const s = rsys(6), askX = Math.random() < .5;
+    // ① sa·x/p + sb·y/q = c/… → 整数にするため L 倍した形 (sa L/p) x + (sb L/q) y = C を ① とする
+    const A1 = sa * L / p, B1 = sb * L / q;
+    if (gcd(Math.abs(sa), p) !== 1 || gcd(Math.abs(sb), q) !== 1 || A1 * s.b2 - s.a2 * B1 === 0) return renbunsu();
+    const C1 = A1 * s.x + B1 * s.y;
+    if (C1 % L !== 0) return renbunsu();
+    const fr = (k, d, v, first) => (k < 0 ? (first ? "−" : " − ") : (first ? "" : " + ")) + (Math.abs(k) === 1 ? "" : Math.abs(k)) + v + "/" + d;
+    const s2 = { ...s, a1: A1, b1: B1, c1: C1 };
+    return mk("alg", 1, { q: `連立方程式 ${fr(sa, p, "x", true)}${fr(sb, q, "y")} = ${ms(C1 / L)}（ア）、${eqs(s.a2, s.b2, s.c2)}（イ）の解で、${askX ? "x" : "y"} の値は?`, a: askX ? s.x : s.y,
+      h: `分数をふくむ式は、両辺に分母の最小公倍数 ${L} をかけて整数にする。`,
+      e: ex([`ア×${L} で ${eqs(A1, B1, C1)}。`, ...kagenSteps(s2, askX)], "分母をはらうとき、右辺にもかけるのを忘れない。") });
+  }
+  function renmatome() { return pick([renkai, kagen, dainyu, renkakko, renbunsu])() }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome };
 })();

@@ -81,4 +81,16 @@ eq(4,6,'(−4, 0)');if(Math.abs(Math.sin(Math.PI/3)-Math.sqrt(3)/2)>1e-12)ng('5-
 eq(7,6,String(Math.abs(-2)+Math.abs(3)));
 if(!solve(x=>x*x>9,x=>x<-3||x>3))ng('8-6');eq(8,6,'x＜−3, 3＜x');
 eq(9,6,String(Math.round(.5*6*6*Math.sin(5*Math.PI/6)*1e9)/1e9));
+
+// 挑戦（k=7）
+if(!poly(x=>(x+1)*(x-1)*(x*x+1)-(x**4-1)))ng('0-7');eq(0,7,'x⁴−1');
+if(Math.abs((Math.sqrt(3)+1)*(Math.sqrt(3)-1)-2)>1e-12)ng('1-7');eq(1,7,'2');
+if(!solve(x=>2*x-1>3&&x+2<=8,x=>2<x&&x<=6))ng('2-7');eq(2,7,'2＜x≦6');
+{const suf=[1,-1].every(x=>x*x===1?x===1:true);if(suf)ng('3-7 逆が成り立ってしまう');eq(3,7,'必要条件')}
+{let mx=-1e9;for(let x=0;x<=3;x+=.001)mx=Math.max(mx,x*x-2*x);eq(4,7,String(Math.round(mx)))}
+{const r=[];for(let d=0;d<=180;d++)if(Math.abs(Math.sin(d*Math.PI/180)-.5)<1e-9)r.push(d);if(r.join()!=='30,150')ng('5-7 '+r);eq(5,7,'30° と 150°')}
+{const d=[2,4,6,8],m=5,v=d.reduce((a,x)=>a+(x-m)**2,0)/4;if(v!==5)ng('6-7');eq(6,7,'√5')}
+{const r=[];for(let x=-10;x<=10;x+=.5)if(Math.abs(x-3)===2*x)r.push(x);if(r.join()!=='1')ng('7-7 '+r);eq(7,7,'x＝1')}
+{const ok=k=>{for(let x=-20;x<=20;x+=.01)if(!(x*x-4*x+k>0))return false;return true};if(ok(4)||!ok(4.01)||ok(3.9))ng('8-7');eq(8,7,'k＞4')}
+if(3*3+4*4!==5*5)ng('9-7');eq(9,7,String(3*4/2));
 console.log(bad?`練習問題 NG ${bad}件`:`練習問題 OK（${PX.flat().length}問）`);process.exit(bad?1:0);

@@ -46,6 +46,7 @@ GEN = {
     "chu1-regular-43": "sakuzu",    # 作図のしかた
     "chu1-regular-44": "sakuzu",    # いろいろな作図
     "chu1-regular-49": "ougi",      # おうぎ形
+    "chu1-regular-50": "zmatome",   # 平面図形のまとめ（sakuzu・ougi・zahyo から混ぜる）
     "chu1-regular-22": "kihon",     # 方程式の解き方
     "chu1-regular-23": "shobun",    # 小数・分数をふくむ方程式
     "chu1-regular-24": "daikin",    # 代金に関する問題

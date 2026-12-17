@@ -1383,7 +1383,9 @@ window.AFTER_CLASS = {
      "no": 50,
      "label": "第50回",
      "title": "平面図形のまとめ",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "zmatome",
+     "count": 10
     },
     {
      "id": "chu1-regular-51",

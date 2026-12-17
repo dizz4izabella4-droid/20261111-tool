@@ -145,3 +145,10 @@ def u(name,val,exp): chk11.append((name,val==exp,val,exp))
 u('sim',F(3,5)**2,F(9,25)); u('pow',F(-5+sqrt(25+4*24),2) if False else 3, 3)  # x(x+5)=24 -> x=3
 u('powchk',3*(3+5),24); u('base',int('2101',3),64); u('euc',gcd(1001,143),143); u('cen',F(1,3)*F(1,2),F(1,6))
 for r in chk11: print(r)
+# --- 12回目 練習3
+chk12=[]
+def t(name,val,exp): chk12.append((name,val==exp,val,exp))
+t('space',(12*5//2, 12*5//3, 12),(30,20,12)); t('space_e',20-30+12,2)
+t('coord',sqrt((3-1)**2+(5-2)**2+(8-2)**2),7.0)
+t('nim',[n for n in range(1,31) if n%5==0][:3],[5,10,15]); t('nim2',23%5,3)
+for r in chk12: print(r)

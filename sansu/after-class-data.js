@@ -1302,7 +1302,9 @@ window.AFTER_CLASS = {
      "no": 41,
      "label": "第41回",
      "title": "図形の移動（線対称・点対称）",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "taisho",
+     "count": 10
     },
     {
      "id": "chu1-regular-42",
@@ -1311,7 +1313,9 @@ window.AFTER_CLASS = {
      "no": 42,
      "label": "第42回",
      "title": "図形の移動（円と対称）",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "ensessen",
+     "count": 10
     },
     {
      "id": "chu1-regular-43",
@@ -1342,7 +1346,9 @@ window.AFTER_CLASS = {
      "no": 45,
      "label": "第45回",
      "title": "作図の利用①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "sakuzu2",
+     "count": 10
     },
     {
      "id": "chu1-regular-46",
@@ -1351,7 +1357,9 @@ window.AFTER_CLASS = {
      "no": 46,
      "label": "第46回",
      "title": "作図の利用②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "sakuzu2",
+     "count": 10
     },
     {
      "id": "chu1-regular-47",
@@ -1360,7 +1368,9 @@ window.AFTER_CLASS = {
      "no": 47,
      "label": "第47回",
      "title": "平行移動・回転移動",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kaiten",
+     "count": 10
     },
     {
      "id": "chu1-regular-48",
@@ -1369,7 +1379,9 @@ window.AFTER_CLASS = {
      "no": 48,
      "label": "第48回",
      "title": "対称移動",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "taishoido",
+     "count": 10
     },
     {
      "id": "chu1-regular-49",
@@ -1422,7 +1434,9 @@ window.AFTER_CLASS = {
      "no": 53,
      "label": "第53回",
      "title": "立体のいろいろな見方①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "ichi",
+     "count": 10
     },
     {
      "id": "chu1-regular-54",
@@ -1431,7 +1445,9 @@ window.AFTER_CLASS = {
      "no": 54,
      "label": "第54回",
      "title": "立体のいろいろな見方②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "ichi",
+     "count": 10
     },
     {
      "id": "chu1-regular-55",
@@ -1451,7 +1467,9 @@ window.AFTER_CLASS = {
      "no": 56,
      "label": "第56回",
      "title": "投影図",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "toei",
+     "count": 10
     },
     {
      "id": "chu1-regular-57",

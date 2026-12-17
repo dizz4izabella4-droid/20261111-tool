@@ -995,5 +995,88 @@
   }
   function smatome() { return pick([dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon])() }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome };
+  /* ---------- 中1 10〜11月 第41・42・45〜48回 図形の移動・作図の利用 ---------- */
+  const PN = { 3: "正三角形", 4: "正方形", 5: "正五角形", 6: "正六角形", 8: "正八角形", 10: "正十角形", 12: "正十二角形" };
+  function taisho() { // 第41回 線対称・点対称
+    const n = pick([3, 4, 5, 6, 8, 10, 12]), t = R(0, 1);
+    if (t === 0) return mk("calc", 1, { q: `${PN[n]}の対称の軸は何本?`, a: n,
+      h: "正多角形の対称の軸の数は、辺の数と同じ。",
+      e: ex([`${PN[n]}は、${n % 2 ? "各頂点と向かいの辺のまん中を結ぶ直線" : "向かい合う頂点どうし・向かい合う辺のまん中どうしを結ぶ直線"}が対称の軸。`, `全部で ${n} 本。`], "対称の軸で折ると、両側がぴったり重なる。") });
+    const m = pick([4, 6, 8, 10, 12]);
+    return mk("calc", 1, { q: `${PN[m]}は点対称な図形である。対称の中心のまわりに何度回転させると、はじめてもとの形にぴったり重なる?`, a: 360 / m,
+      h: "正n角形は、中心のまわりに 360° ÷ n 回転させると重なる。",
+      e: ex([`360 ÷ ${m} = ${360 / m}。`, `${360 / m}° 回すと重なる（180° でも重なるので点対称）。`], "点対称な図形は、180° 回転させるともとの形に重なる。") });
+  }
+  function ensessen() { // 第42回 円と対称（接線）
+    const t = R(0, 1);
+    if (t === 0) { const P = R(20, 160);
+      return mk("calc", 1, { q: `円 O の外の点 P から2本の接線をひき、接点を A、B とする。∠APB = ${P}° のとき、∠AOB は何度?`, a: 180 - P,
+        h: "円の接線は、接点を通る半径に垂直（90°）。四角形 OAPB の角の和は 360°。",
+        e: ex(["∠OAP = ∠OBP = 90°。", `∠AOB = 360 − 90 − 90 − ${P} = ${180 - P}°。`], "接線と、接点を通る半径は垂直に交わる。") }); }
+    const a = R(15, 75);
+    return mk("calc", 1, { q: `円 O の接線 ℓ と接点 A がある。半径 OA と、A を通る直線 m のつくる角が ${a}° のとき、m と接線 ℓ のつくる角（小さいほう）は何度?`, a: 90 - a,
+      h: "接線 ℓ と半径 OA は 90° で交わる。",
+      e: ex(["OA ⊥ ℓ なので、OA と ℓ の角は 90°。", `90 − ${a} = ${90 - a}°。`], "円は、直径（中心を通る直線）がどれも対称の軸になる。") });
+  }
+  function sakuzu2() { // 第45・46回 作図の利用
+    const t = R(0, 2);
+    if (t === 0) { const d = R(3, 15), bis = Math.random() < .5;
+      return mk("calc", 1, bis ? { q: `∠XOY の二等分線上の点 P から辺 OX までの距離が ${d} cm のとき、P から辺 OY までの距離は何 cm?`, a: d,
+        h: "角の二等分線上の点は、角の2辺から等しい距離にある。",
+        e: ex([`P は ∠XOY の二等分線上にある。`, `OX までの距離と OY までの距離は等しく ${d} cm。`], "2辺から等しい距離の点を探すときは、角の二等分線を作図する。") }
+        : { q: `線分 AB の垂直二等分線上に点 P がある。PA = ${d} cm のとき、PB は何 cm?`, a: d,
+          h: "垂直二等分線上の点は、線分の両端から等しい距離にある。",
+          e: ex(["P は AB の垂直二等分線上にある。", `PB = PA = ${d} cm。`], "2点から等しい距離の点を探すときは、垂直二等分線を作図する。") }); }
+    if (t === 1) { const C = pick([[60, 90, "正三角形の 60° と垂線の 90°", "+"], [90, 60, "垂線の 90° から正三角形の 60°", "-"], [60, 45, "正三角形の 60° と、90° の二等分でできる 45°", "+"], [90, 30, "90° と、60° の二等分でできる 30°", "+"], [45, 30, "45° と 30°", "-"], [90, 45, "90° と 45°", "+"]]), v = C[3] === "+" ? C[0] + C[1] : C[0] - C[1];
+      return mk("calc", 1, { q: `${C[2]}を組み合わせて、${C[3] === "+" ? "2つの角を合わせた" : "大きい角から小さい角を除いた"}角を作図した。何度の角ができる?`, a: v,
+        h: "作図でつくれる角（60°・90° と、その二等分）を、たしたりひいたりする。",
+        e: ex([`${C[0]} ${C[3] === "+" ? "+" : "−"} ${C[1]} = ${v}。`, `${v}° の角ができる。`], "60°・90° とその二等分（30°・45°・15°）を組み合わせると、いろいろな角が作図できる。") }); }
+    const a = R(20, 70) * 2, b = a / 2;
+    return mk("calc", 1, { q: `点 P で直線と接する円をかくため、P を通る垂線をひいた。さらに ${a}° の角の二等分線をひいたら、できた角は何度?`, a: b,
+      h: "二等分線は角をちょうど半分にする。",
+      e: ex([`${a} ÷ 2 = ${b}。`], "接線の作図では、接点を通る垂線の上に円の中心がある。") });
+  }
+  function kaiten() { // 第47回 平行移動・回転移動
+    const t = R(0, 1);
+    if (t === 0) { const x = nz(-6, 6), y = nz(-6, 6), dx = nz(-5, 5), dy = nz(-5, 5), askX = Math.random() < .5, v = askX ? x + dx : y + dy;
+      const dir = `${dx > 0 ? "右に " + dx : "左に " + -dx}、${dy > 0 ? "上に " + dy : "下に " + -dy}`;
+      return mk("func", 1, { q: `点 A(${ms(x)}, ${ms(y)}) を${dir}だけ平行移動した点の${askX ? " x" : " y"} 座標は?`, a: v,
+        h: "右・上は +、左・下は − で座標に加える。",
+        e: ex([askX ? `x 座標：${ms(x)}${tm(dx)} = ${ms(x + dx)}。` : `y 座標：${ms(y)}${tm(dy)} = ${ms(y + dy)}。`], "平行移動では、すべての点が同じ向きに同じ長さだけ動く。") }); }
+    const x = nz(-6, 6), y = nz(-6, 6), ang = pick([90, 180]), cw = Math.random() < .5, askX = Math.random() < .5;
+    const [X, Y] = ang === 180 ? [-x, -y] : cw ? [y, -x] : [-y, x], v = askX ? X : Y;
+    return mk("func", 1, { q: `点 A(${ms(x)}, ${ms(y)}) を、原点を中心に${ang === 180 ? "" : cw ? "時計回りに " : "反時計回りに "}${ang}° 回転移動した点の${askX ? " x" : " y"} 座標は?`, a: v,
+      h: ang === 180 ? "原点のまわりに 180° 回すと、x も y も符号が変わる（原点について対称）。" : cw ? "時計回りに 90°：(x, y) → (y, −x)。" : "反時計回りに 90°：(x, y) → (−y, x)。",
+      e: ex([`(${ms(x)}, ${ms(y)}) → (${ms(X)}, ${ms(Y)})。`, `${askX ? "x" : "y"} 座標は ${ms(v)}。`], "回転移動では、中心からの距離は変わらない。") });
+  }
+  function taishoido() { return pick([zahyo, taisho, kaiten])() } // 第48回 対称移動
+  function ichi() { // 第53・54回 立体のいろいろな見方（位置関係）
+    const C = pick([
+      ["立方体で、1つの辺と平行な辺は何本?", 3, "向かいの面などにある、同じ向きの辺。"],
+      ["立方体で、1つの辺と垂直に交わる辺は何本?", 4, "その辺の両はしの頂点から、2本ずつ出ている。"],
+      ["立方体で、1つの辺とねじれの位置にある辺は何本?", 4, "全部で12本。自分1本・平行3本・交わる4本を除くと 12 − 8 = 4。"],
+      ["直方体で、1つの面と平行な辺は何本?", 4, "向かいの面の4本の辺。"],
+      ["直方体で、1つの面と垂直な辺は何本?", 4, "その面から立っている4本の辺。"],
+      ["直方体で、1つの面と平行な面は何個?", 1, "向かいの面1つ。"],
+      ["直方体で、1つの面と垂直な面は何個?", 4, "まわりの4つの面。"],
+      ["三角柱 ABC−DEF で、辺 AD とねじれの位置にある辺は何本?", 2, "辺 BC と辺 EF。"],
+      ["三角柱 ABC−DEF で、辺 AB とねじれの位置にある辺は何本?", 3, "辺 CF・DF・EF。"],
+      ["三角柱 ABC−DEF で、辺 AD と平行な辺は何本?", 2, "辺 BE と辺 CF。"]]);
+    return mk("calc", 1, { q: C[0], a: C[1],
+      h: "ねじれの位置：平行でもなく、交わりもしない2直線。",
+      e: ex([C[2], `答えは ${C[1]}。`], "空間の2直線は「交わる」「平行」「ねじれの位置」のどれか。") });
+  }
+  function toei() { // 第56回 投影図
+    const t = R(0, 1), r = R(1, 8);
+    if (t === 0) { const h = R(2, 12);
+      return mk("calc", 1, { q: `立面図が縦 ${h} cm・横 ${2 * r} cm の長方形、平面図が半径 ${r} cm の円である立体の体積は □π cm³。□に入る数は?`, a: r * r * h,
+        h: "立面図が長方形、平面図が円 → 円柱。",
+        e: ex([`この立体は半径 ${r} cm、高さ ${h} cm の円柱。`, `体積は π × ${r}² × ${h} = ${r * r * h}π。`], "投影図は、正面から見た立面図と、真上から見た平面図を組にして表す。") }); }
+    const h = pick([3, 6, 9, 12]);
+    return mk("calc", 1, { q: `立面図が底辺 ${2 * r} cm・高さ ${h} cm の二等辺三角形、平面図が半径 ${r} cm の円である立体の体積は □π cm³。□に入る数は?`, a: r * r * h / 3,
+      h: "立面図が三角形、平面図が円 → 円錐。",
+      e: ex([`この立体は半径 ${r} cm、高さ ${h} cm の円錐。`, `体積は 1/3 × π × ${r}² × ${h} = ${r * r * h / 3}π。`], "錐体の体積は 1/3 × 底面積 × 高さ。") });
+  }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei };
 })();

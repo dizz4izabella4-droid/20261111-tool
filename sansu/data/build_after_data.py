@@ -92,6 +92,15 @@ GEN = {
     "chu1-regular-69": "smatome",   # 資料の活用のまとめ②
     "chu1-regular-70": "smatome",   # 資料の活用のまとめ
     "chu1-regular-80": "smatome",   # 1年のまとめ：資料の活用，標本調査
+    "chu1-regular-41": "taisho",    # 図形の移動（線対称・点対称）（2026-12-18）
+    "chu1-regular-42": "ensessen",  # 図形の移動（円と対称）
+    "chu1-regular-45": "sakuzu2",   # 作図の利用①
+    "chu1-regular-46": "sakuzu2",   # 作図の利用②
+    "chu1-regular-47": "kaiten",    # 平行移動・回転移動
+    "chu1-regular-48": "taishoido", # 対称移動
+    "chu1-regular-53": "ichi",      # 立体のいろいろな見方①
+    "chu1-regular-54": "ichi",      # 立体のいろいろな見方②
+    "chu1-regular-56": "toei",      # 投影図
 }
 
 # 2026-12-14 に公開した最初の6講の記録キー → 新しいキー

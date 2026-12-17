@@ -1751,7 +1751,9 @@ window.AFTER_CLASS = {
      "no": 1,
      "label": "第1回",
      "title": "式の加減(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "shikika",
+     "count": 10
     },
     {
      "id": "chu2-regular-2",
@@ -1760,7 +1762,9 @@ window.AFTER_CLASS = {
      "no": 2,
      "label": "第2回",
      "title": "式の加減(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "shikika",
+     "count": 10
     },
     {
      "id": "chu2-regular-3",
@@ -1769,7 +1773,9 @@ window.AFTER_CLASS = {
      "no": 3,
      "label": "第3回",
      "title": "分配法則の利用",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "bunpai",
+     "count": 10
     },
     {
      "id": "chu2-regular-4",
@@ -1778,7 +1784,9 @@ window.AFTER_CLASS = {
      "no": 4,
      "label": "第4回",
      "title": "分数を含む式の計算",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "bunshiki",
+     "count": 10
     },
     {
      "id": "chu2-regular-5",
@@ -1787,7 +1795,9 @@ window.AFTER_CLASS = {
      "no": 5,
      "label": "第5回",
      "title": "単項式の乗法と除法",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "tanko",
+     "count": 10
     },
     {
      "id": "chu2-regular-6",
@@ -1796,7 +1806,9 @@ window.AFTER_CLASS = {
      "no": 6,
      "label": "第6回",
      "title": "式の値",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "shikiatai",
+     "count": 10
     },
     {
      "id": "chu2-regular-7",
@@ -1805,7 +1817,9 @@ window.AFTER_CLASS = {
      "no": 7,
      "label": "第7回",
      "title": "等式の変形",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "henkei",
+     "count": 10
     },
     {
      "id": "chu2-regular-8",
@@ -1814,7 +1828,9 @@ window.AFTER_CLASS = {
      "no": 8,
      "label": "第8回",
      "title": "式による証明",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "shomei",
+     "count": 10
     },
     {
      "id": "chu2-regular-9",
@@ -1823,7 +1839,9 @@ window.AFTER_CLASS = {
      "no": 9,
      "label": "第9回",
      "title": "図形への利用",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "zukeiri",
+     "count": 10
     },
     {
      "id": "chu2-regular-10",
@@ -1832,7 +1850,9 @@ window.AFTER_CLASS = {
      "no": 10,
      "label": "第10回",
      "title": "式の計算のまとめ",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "skmatome",
+     "count": 10
     },
     {
      "id": "chu2-regular-11",
@@ -2426,7 +2446,9 @@ window.AFTER_CLASS = {
      "no": 71,
      "label": "第71回",
      "title": "式の計算",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "skmatome",
+     "count": 10
     },
     {
      "id": "chu2-regular-72",

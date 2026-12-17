@@ -1078,5 +1078,89 @@
       e: ex([`この立体は半径 ${r} cm、高さ ${h} cm の円錐。`, `体積は 1/3 × π × ${r}² × ${h} = ${r * r * h / 3}π。`], "錐体の体積は 1/3 × 底面積 × 高さ。") });
   }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei };
+  /* ---------- 中2 4〜5月 第1〜10回 式の計算 ---------- */
+  const cxy = (a, b) => (a ? cx(a) : "") + (b ? (a ? tcx(b, "y") : cx(b, "y")) : "");    // 3x − 2y
+  function shikika() { // 第1・2回 式の加減
+    const a = nz(-7, 7), b = nz(-7, 7), c = nz(-7, 7), d = nz(-7, 7), sub = Math.random() < .5, askX = Math.random() < .5;
+    const A = sub ? a - c : a + c, B = sub ? b - d : b + d;
+    if (!A || !B) return shikika();
+    return mk("alg", 1, { q: `(${cxy(a, b)}) ${sub ? "−" : "+"} (${cxy(c, d)}) を計算したとき、${askX ? "x" : "y"} の係数は?`, a: askX ? A : B,
+      h: sub ? "ひくかっこは、中の符号を全部変えてから外す。" : "かっこを外して、同類項（x どうし・y どうし）をまとめる。",
+      e: ex([sub ? `${cxy(a, b)}${tcx(-c)}${tcx(-d, "y")}。` : `${cxy(a, b)}${tcx(c)}${tcx(d, "y")}。`, `x の項：${cx(A)}、y の項：${cx(B, "y")}。`, `${cxy(A, B)}。${askX ? "x" : "y"} の係数は ${ms(askX ? A : B)}。`], "文字が同じでも、次数がちがう項（x と x²）はまとめられない。") });
+  }
+  function bunpai() { // 第3回 分配法則の利用
+    const m = pick([2, 3, 4, 5, -2, -3]), n = pick([2, 3, 4, -2, -3]), a = nz(-5, 5), b = nz(-5, 5), c = nz(-5, 5), d = nz(-5, 5), askX = Math.random() < .5;
+    const A = m * a - n * c, B = m * b - n * d;
+    if (!A || !B) return bunpai();
+    const pre = k => k < 0 ? "−" + -k : "" + k, mid = n < 0 ? " + " + -n : " − " + n;
+    return mk("alg", 1, { q: `${pre(m)}(${cxy(a, b)})${mid}(${cxy(c, d)}) を計算したとき、${askX ? "x" : "y"} の係数は?`, a: askX ? A : B,
+      h: "それぞれのかっこに、前の数をかけてから同類項をまとめる。",
+      e: ex([`${pre(m)}(${cxy(a, b)}) = ${cxy(m * a, m * b)}。`, `${n < 0 ? "+" : "−"}${Math.abs(n)}(${cxy(c, d)}) = ${cxy(-n * c, -n * d)}。`, `まとめて ${cxy(A, B)}。${askX ? "x" : "y"} の係数は ${ms(askX ? A : B)}。`], "かっこの前の数は、符号もいっしょにかける。") });
+  }
+  function bunshiki() { // 第4回 分数をふくむ式の計算
+    const p = pick([2, 3, 4, 5, 6]), q = pick([2, 3, 4, 5, 6].filter(v => v !== p)), L = lcm(p, q), a = nz(-4, 5), b = nz(-4, 5), c = nz(-4, 5), d = nz(-4, 5), sub = Math.random() < .5;
+    const A = a * L / p + (sub ? -1 : 1) * c * L / q, B = b * L / p + (sub ? -1 : 1) * d * L / q;
+    if (!A || !B || gcd(gcd(Math.abs(A), Math.abs(B)), L) !== 1) return bunshiki();
+    const askX = Math.random() < .5;
+    return mk("alg", 1, { q: `(${cxy(a, b)})/${p} ${sub ? "−" : "+"} (${cxy(c, d)})/${q} を計算すると (□x + □y)/${L} の形になる。${askX ? "x" : "y"} の係数（分子）は?`, a: askX ? A : B,
+      h: `分母を ${L} にそろえて（通分）、分子どうしを計算する。`,
+      e: ex([`通分する。分子は ${L / p}(${cxy(a, b)}) ${sub ? "−" : "+"} ${L / q}(${cxy(c, d)})。`, `= ${cxy(a * L / p, b * L / p)}${tcx((sub ? -1 : 1) * c * L / q)}${tcx((sub ? -1 : 1) * d * L / q, "y")} = ${cxy(A, B)}。`, `答えは (${cxy(A, B)})/${L}。${askX ? "x" : "y"} の係数は ${ms(askX ? A : B)}。`], "ひき算のときは、うしろの分子の全部の項の符号を変える。") });
+  }
+  function tanko() { // 第5回 単項式の乗法と除法
+    const t = R(0, 1);
+    if (t === 0) { const a = nz(-6, 6), b = nz(-6, 6), p = R(1, 3), q = R(1, 2), askC = Math.random() < .5;
+      const SUP = ["", "", "²", "³", "⁴", "⁵"], X = (k, e) => (Math.abs(k) === 1 ? (k < 0 ? "−" : "") : ms(k)) + "x" + SUP[e];
+      return mk("alg", 1, { q: `${X(a, p)} × (${X(b, q)}y) を計算したとき、${askC ? "係数" : "x の指数"}は?`, a: askC ? a * b : p + q,
+        h: "係数どうし、文字どうしをかける。同じ文字は指数をたす。",
+        e: ex([`係数：${ms(a)} × ${b < 0 ? "(" + ms(b) + ")" : b} = ${ms(a * b)}。`, `文字：x${SUP[p]} × x${SUP[q]}y = x${SUP[p + q]}y。`, `${askC ? "係数は " + ms(a * b) : "x の指数は " + (p + q)}。`], "x² × x³ = x⁵（指数はかけずにたす）。") }); }
+    const k = pick([2, 3, 4, 5, 6, -2, -3]), c = nz(-6, 6), p = R(2, 3), a = k * c;
+    const SUP = ["", "", "²", "³"];
+    return mk("alg", 1, { q: `${ms(a)}x${SUP[p]}y ÷ ${k < 0 ? "(" + ms(k) + "x)" : k + "x"} を計算したとき、係数は?`, a: c,
+      h: "わり算は分数の形にして、係数どうし・文字どうしで約分する。",
+      e: ex([`係数：${ms(a)} ÷ ${k < 0 ? "(" + ms(k) + ")" : k} = ${ms(c)}。`, `文字：x${SUP[p]}y ÷ x = x${SUP[p - 1]}y。`, `係数は ${ms(c)}。`], "わる式の係数の符号にも注意する。") });
+  }
+  function shikiatai() { // 第6回 式の値
+    const a = nz(-4, 4), b = nz(-4, 4), c = nz(-4, 4), d = nz(-4, 4), m = pick([2, 3]), x = nz(-3, 3), y = nz(-3, 3);
+    const A = m * a - c, B = m * b - d, v = A * x + B * y;
+    if (!A || !B) return shikiatai();
+    return mk("alg", 1, { q: `x = ${ms(x)}、y = ${ms(y)} のとき、${m}(${cxy(a, b)}) − (${cxy(c, d)}) の値は?`, a: v,
+      h: "先に式を簡単にしてから代入すると、計算が楽になる。",
+      e: ex([`式を簡単にする。${cxy(m * a, m * b)}${tcx(-c)}${tcx(-d, "y")} = ${cxy(A, B)}。`, `代入する。${ms(A)} × ${x < 0 ? "(" + ms(x) + ")" : x} ${B < 0 ? "−" : "+"} ${Math.abs(B)} × ${y < 0 ? "(" + ms(y) + ")" : y}`, `= ${ms(A * x)}${tm(B * y)} = ${ms(v)}。`], "負の数を代入するときは、かっこをつける。") });
+  }
+  function henkei() { // 第7回 等式の変形
+    const b = pick([1, 2, 3, 4, 5]) * pick([1, -1]), k = nz(-4, 4), a = -k * b, cc = nz(-6, 6), c = cc * b, askK = Math.random() < .5;
+    // a x + b y = c → y = k x + cc
+    return mk("alg", 1, { q: `${cxy(a, b)} = ${ms(c)} を y について解くと y = □x + □ の形になる。${askK ? "x の係数" : "数の項"}は?`, a: askK ? k : cc,
+      h: "y の項だけを左辺に残し、両辺を y の係数でわる。",
+      e: ex([...(b === 1 ? [] : [`${cx(b, "y")} = ${cx(-a)}${tm(c)}。`, `両辺を ${ms(b)} でわる。`]), `y = ${cx(k)}${tm(cc)}。`, `${askK ? "x の係数は " + ms(k) : "数の項は " + ms(cc)}。`], "移項すると符号が変わる。わるときは全部の項をわる。") });
+  }
+  function shomei() { // 第8回 式による証明
+    const t = R(0, 2);
+    if (t === 0) { const n = R(5, 60), k = pick([3, 5]);
+      const terms = k === 3 ? [n - 1, n, n + 1] : [n - 2, n - 1, n, n + 1, n + 2];
+      return mk("alg", 1, { q: `連続する ${k} つの整数は、まん中を n とすると和が ${k}n になる。まん中が ${n} のとき、和は?`, a: k * n,
+        h: `${k === 3 ? "n − 1、n、n + 1" : "n − 2、n − 1、n、n + 1、n + 2"} をたすと ${k}n。`,
+        e: ex([`${terms.join(" + ")} = ${k * n}。`, `${k} × ${n} = ${k * n} と同じ。`], `だから連続する ${k} つの整数の和は ${k} の倍数。`) }); }
+    if (t === 1) { const a = R(1, 9), b = R(1, 9), sum = Math.random() < .5;
+      if (!sum && a <= b) return shomei();
+      return mk("alg", 1, { q: sum ? `十の位が a、一の位が b の2けたの数と、位を入れかえた数の和は 11(a + b) になる。a = ${a}、b = ${b} のとき、和は?` : `十の位が a、一の位が b の2けたの数から、位を入れかえた数をひくと 9(a − b) になる。a = ${a}、b = ${b} のとき、差は?`, a: sum ? 11 * (a + b) : 9 * (a - b),
+        h: "2けたの数は 10a + b、入れかえた数は 10b + a。",
+        e: ex(sum ? [`(10a + b) + (10b + a) = 11a + 11b = 11(a + b)。`, `11 × (${a} + ${b}) = ${11 * (a + b)}。`] : [`(10a + b) − (10b + a) = 9a − 9b = 9(a − b)。`, `9 × (${a} − ${b}) = ${9 * (a - b)}。`], "文字式で表すと、どんな数でも成り立つことが示せる。") }); }
+    const m = R(1, 20), n = R(1, 20);
+    return mk("alg", 1, { q: `偶数 2m と奇数 2n + 1 の和は 2(m + n) + 1 で奇数になる。m = ${m}、n = ${n} のとき、和は?`, a: 2 * (m + n) + 1,
+      h: "2 × (整数) + 1 の形なら奇数。",
+      e: ex([`2 × ${m} + (2 × ${n} + 1) = ${2 * m} + ${2 * n + 1} = ${2 * (m + n) + 1}。`], "偶数は 2m、奇数は 2n + 1 と表す（m、n は整数）。") });
+  }
+  function zukeiri() { // 第9回 図形への利用
+    const k = pick([2, 3]), m = pick([2, 3, 4]), t = R(0, 1);
+    if (t === 0) return mk("calc", 1, { q: `円柱の底面の半径を ${k} 倍、高さを ${m} 倍にすると、体積はもとの何倍?`, a: k * k * m,
+      h: "円柱の体積 = πr²h。r を k 倍すると r² は k² 倍。",
+      e: ex([`π(${k}r)² × ${m}h = ${k * k * m}πr²h。`, `もとの πr²h の ${k * k * m} 倍。`], "文字式で比べると、どんな大きさでも成り立つ。") });
+    return mk("calc", 1, { q: `長方形の縦を ${k} 倍、横を ${m} 倍にすると、面積はもとの何倍?`, a: k * m,
+      h: "長方形の面積 = 縦 × 横。",
+      e: ex([`${k}a × ${m}b = ${k * m}ab。`, `もとの ab の ${k * m} 倍。`], "文字を使うと、具体的な長さが分からなくても比べられる。") });
+  }
+  function skmatome() { return pick([shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri])() }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome };
 })();

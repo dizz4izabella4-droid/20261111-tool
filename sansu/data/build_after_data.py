@@ -101,6 +101,17 @@ GEN = {
     "chu1-regular-53": "ichi",      # 立体のいろいろな見方①
     "chu1-regular-54": "ichi",      # 立体のいろいろな見方②
     "chu1-regular-56": "toei",      # 投影図
+    "chu2-regular-1": "shikika",    # 中2 式の加減(1)（2026-12-18）
+    "chu2-regular-2": "shikika",    # 式の加減(2)
+    "chu2-regular-3": "bunpai",     # 分配法則の利用
+    "chu2-regular-4": "bunshiki",   # 分数を含む式の計算
+    "chu2-regular-5": "tanko",      # 単項式の乗法と除法
+    "chu2-regular-6": "shikiatai",  # 式の値
+    "chu2-regular-7": "henkei",     # 等式の変形
+    "chu2-regular-8": "shomei",     # 式による証明
+    "chu2-regular-9": "zukeiri",    # 図形への利用
+    "chu2-regular-10": "skmatome",  # 式の計算のまとめ
+    "chu2-regular-71": "skmatome",  # 1年のまとめ：式の計算
 }
 
 # 2026-12-14 に公開した最初の6講の記録キー → 新しいキー

@@ -1238,5 +1238,47 @@
   }
   function renmatome() { return pick([renkai, kagen, dainyu, renkakko, renbunsu])() }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome };
+  /* ---------- 中2 6月 第16〜20回 連立方程式の利用 ---------- */
+  // x + y = S、p x + q y = U を「上の式 × p をひく」で解く解き方
+  const wSteps = (S, p, q, U, x, y, nx, ny) => [
+    `${nx}を x、${ny}を y とすると、x + y = ${S}（ア）、${cx(p)}${tcx(q, "y")} = ${U}（イ）。`,
+    `イ − ア×${p} で ${cx(q - p, "y")} = ${ms(U - p * S)}、y = ${y}。`,
+    `ア から x = ${S} − ${y} = ${x}。`];
+  function nedan() { // 第16回 値・個数・値段
+    const items = pick([["りんご", "みかん", "個"], ["シュークリーム", "ドーナツ", "個"], ["大人の入場券", "子どもの入場券", "枚"], ["ケーキ", "プリン", "個"]]);
+    const p = pick([120, 150, 180, 200, 250]), q = pick([50, 60, 80, 90, 100].filter(v => v < p)), x = R(2, 12), y = R(2, 12), S = x + y, U = p * x + q * y, askX = Math.random() < .5;
+    const unit = items[2] === "冊と本" ? ["冊", "本"] : [items[2], items[2]];
+    return mk("alg", 1, { q: `1${unit[0]} ${p} 円の${items[0]}と 1${unit[1]} ${q} 円の${items[1]}を合わせて ${S}${unit[0] === unit[1] ? unit[0] : "（" + unit[0] + "と" + unit[1] + "）"}買い、代金は ${U} 円だった。${askX ? items[0] : items[1]}は何${askX ? unit[0] : unit[1]}?`, a: askX ? x : y,
+      h: "個数の式と代金の式の2つをつくって、連立方程式にする。",
+      e: ex([...wSteps(S, p, q, U, x, y, items[0] + "の数", items[1] + "の数"), `${askX ? items[0] : items[1]}は ${askX ? x : y}${askX ? unit[0] : unit[1]}。`], "「合わせた数」と「合わせた代金」で式が2本できる。") });
+  }
+  function hayasa2() { // 第17回 速さ
+    const v1 = pick([50, 60, 70, 80]), v2 = pick([120, 150, 180, 200]), t1 = R(3, 15), t2 = R(3, 15), x = v1 * t1, y = v2 * t2, askX = Math.random() < .5;
+    return mk("alg", 1, { q: `家から駅まで ${x + y} m ある。はじめは分速 ${v1} m で歩き、途中から分速 ${v2} m で走ったら、${t1 + t2} 分で着いた。${askX ? "歩いた" : "走った"}道のりは何 m?`, a: askX ? x : y,
+      h: "道のりの式（x + y = 全体）と、時間の式（x/分速 + y/分速 = 全体の時間）をつくる。",
+      e: ex([`歩いた道のりを x m、走った道のりを y m とすると、x + y = ${x + y}、x/${v1} + y/${v2} = ${t1 + t2}。`, `2つめの式の両辺に ${lcm(v1, v2)} をかけて ${cx(lcm(v1, v2) / v1)}${tcx(lcm(v1, v2) / v2, "y")} = ${lcm(v1, v2) * (t1 + t2)}。`, `解くと x = ${x}、y = ${y}。`, `${askX ? "歩いた" : "走った"}道のりは ${askX ? x : y} m（時間は ${askX ? t1 : t2} 分）。`], "時間 = 道のり ÷ 速さ。単位（m と分）をそろえる。") });
+  }
+  function zogen() { // 第18回 増減
+    const p = pick([5, 10, 15, 20]), q = pick([5, 10, 15, 20]), x = 20 * R(5, 15), y = 20 * R(5, 15), N = x + y, M = N + p * x / 100 - q * y / 100, askX = Math.random() < .5;
+    const who = pick([["男子", "女子", "人", "生徒"], ["大人", "子ども", "人", "参加者"], ["A 地区", "B 地区", "人", "住民"]]);
+    return mk("alg", 1, { q: `ある会の${who[3]}は、昨年は ${who[0]} と${who[1]}で合わせて ${N} ${who[2]}だった。今年は ${who[0]} が ${p}% 増え、${who[1]} が ${q}% 減ったので、全体で ${M} ${who[2]}になった。昨年の${askX ? who[0] : who[1]}は何${who[2]}?`, a: askX ? x : y,
+      h: "昨年の人数を x、y とする。増えた分 − 減った分 = 全体の増減。",
+      e: ex([`昨年の${who[0]}を x、${who[1]}を y とすると、x + y = ${N}（ア）。`, `増減の式は ${p}x/100 − ${q}y/100 = ${ms(M - N)}。100 倍して ${cx(p)} − ${cx(q, "y")} = ${ms(100 * (M - N))}（イ）。`, `イ + ア×${q} で ${cx(p + q)} = ${100 * (M - N) + q * N}、x = ${x}。y = ${N} − ${x} = ${y}。`, `昨年の${askX ? who[0] : who[1]}は ${askX ? x : y}${who[2]}。`], "増減の式は「昨年の人数 × 割合」で表す。今年の人数で式を作らない。") });
+  }
+  function wariai2() { // 第19回 割合
+    const p = pick([10, 20, 30, 40]), q = pick([10, 20, 30, 40, 50].filter(v => v !== p)), x = 100 * R(3, 20), y = 100 * R(3, 20), S = x + y, prof = p * x / 100 + q * y / 100, askX = Math.random() < .5;
+    return mk("alg", 1, { q: `商品 A と B を合わせて ${S} 円で仕入れた。A には仕入れ値の ${p}%、B には ${q}% の利益を見こんで定価をつけたら、利益は合わせて ${prof} 円になる。${askX ? "A" : "B"} の仕入れ値は何円?`, a: askX ? x : y,
+      h: "仕入れ値を x 円、y 円とし、仕入れ値の式と利益の式をつくる。",
+      e: ex([`A の仕入れ値を x 円、B を y 円とすると、x + y = ${S}（ア）。`, `利益の式は ${p}x/100 + ${q}y/100 = ${prof}。100 倍して ${cx(p)}${tcx(q, "y")} = ${100 * prof}（イ）。`, `イ − ア×${p} で ${cx(q - p, "y")} = ${ms(100 * prof - p * S)}、y = ${y}。x = ${S} − ${y} = ${x}。`, `${askX ? "A" : "B"} の仕入れ値は ${askX ? x : y} 円。`], "a% は a/100 として式にする。両辺を 100 倍すると計算が楽。") });
+  }
+  function shokuen() { // 第20回 食塩水
+    for (;;) { const a = pick([2, 3, 4, 5, 6]), b = pick([8, 9, 10, 12, 15]), x = 50 * R(2, 12), y = 50 * R(2, 12), W = x + y, salt = a * x + b * y;
+      if (salt % W) continue; const c = salt / W, askX = Math.random() < .5;
+      return mk("alg", 1, { q: `${a}% の食塩水と ${b}% の食塩水を混ぜて、${c}% の食塩水を ${W} g つくった。${askX ? a : b}% の食塩水は何 g 使った?`, a: askX ? x : y,
+        h: "食塩水の重さの式と、ふくまれる食塩の重さの式をつくる。",
+        e: ex([`${a}% を x g、${b}% を y g とすると、x + y = ${W}（ア）。`, `食塩の重さで ${a}x/100 + ${b}y/100 = ${c} × ${W}/100。100 倍して ${cx(a)}${tcx(b, "y")} = ${c * W}（イ）。`, `イ − ア×${a} で ${cx(b - a, "y")} = ${c * W - a * W}、y = ${y}。x = ${W} − ${y} = ${x}。`, `${askX ? a : b}% の食塩水は ${askX ? x : y} g。`], "食塩の重さ = 食塩水の重さ × 濃度/100。混ぜても食塩の重さの合計は変わらない。") }); }
+  }
+  function riyomatome() { return pick([zogen, wariai2, shokuen])() }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome };
 })();

@@ -1916,7 +1916,9 @@ window.AFTER_CLASS = {
      "no": 16,
      "label": "第16回",
      "title": "値・個数・値段に関する問題",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "nedan",
+     "count": 10
     },
     {
      "id": "chu2-regular-17",
@@ -1925,7 +1927,9 @@ window.AFTER_CLASS = {
      "no": 17,
      "label": "第17回",
      "title": "速さに関する問題",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "hayasa2",
+     "count": 10
     },
     {
      "id": "chu2-regular-18",
@@ -1934,7 +1938,9 @@ window.AFTER_CLASS = {
      "no": 18,
      "label": "第18回",
      "title": "増減に関する問題",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "zogen",
+     "count": 10
     },
     {
      "id": "chu2-regular-19",
@@ -1943,7 +1949,9 @@ window.AFTER_CLASS = {
      "no": 19,
      "label": "第19回",
      "title": "割合に関する問題",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "wariai2",
+     "count": 10
     },
     {
      "id": "chu2-regular-20",
@@ -1952,7 +1960,9 @@ window.AFTER_CLASS = {
      "no": 20,
      "label": "第20回",
      "title": "食塩水に関する問題",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "shokuen",
+     "count": 10
     },
     {
      "id": "chu2-regular-21",
@@ -2055,7 +2065,9 @@ window.AFTER_CLASS = {
      "no": 3,
      "label": "夏期3回",
      "title": "夏期講習 代金・個数の問題",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "nedan",
+     "count": 10
     },
     {
      "id": "chu2-summer-4",
@@ -2064,7 +2076,9 @@ window.AFTER_CLASS = {
      "no": 4,
      "label": "夏期4回",
      "title": "夏期講習 速さの問題",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "hayasa2",
+     "count": 10
     },
     {
      "id": "chu2-summer-5",
@@ -2073,7 +2087,9 @@ window.AFTER_CLASS = {
      "no": 5,
      "label": "夏期5回",
      "title": "夏期講習 割合の問題",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "riyomatome",
+     "count": 10
     },
     {
      "id": "chu2-regular-29",

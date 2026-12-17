@@ -121,6 +121,14 @@ GEN = {
     "chu2-summer-2": "renmatome",
     "chu2-regular-72": "renmatome", # 1年のまとめ：連立方程式
     "chu2-regular-73": "renmatome",
+    "chu2-regular-16": "nedan",     # 値・個数・値段に関する問題
+    "chu2-regular-17": "hayasa2",   # 速さに関する問題
+    "chu2-regular-18": "zogen",     # 増減に関する問題
+    "chu2-regular-19": "wariai2",   # 割合に関する問題
+    "chu2-regular-20": "shokuen",   # 食塩水に関する問題
+    "chu2-summer-3": "nedan",       # 夏期講習 代金・個数の問題
+    "chu2-summer-4": "hayasa2",     # 夏期講習 速さの問題
+    "chu2-summer-5": "riyomatome",  # 夏期講習 割合の問題
 }
 
 # 2026-12-14 に公開した最初の6講の記録キー → 新しいキー

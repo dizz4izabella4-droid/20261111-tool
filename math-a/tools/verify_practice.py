@@ -31,3 +31,21 @@ c('inscribed',100//2,50)
 c('cyclic',180-70,110)
 c('triangle-sides',[x for x in range(1,20) if 5-3<x<5+3],[3,4,5,6,7])
 for r in chk: print(r)
+# --- 2回目（2026-12-17）
+from math import sqrt
+chk2=[]
+def d(name,val,exp): chk2.append((name,val==exp,val,exp))
+d('sample',F(2,4)*0+F(1,4)*2,F(1,2))           # 2 coins: one head one tail = HT,TH = 2/4
+d('similarity',F(6*10,4),15)                   # 相似比 4:10, 辺6 -> 15
+d('ratio',(F(10*2,5),F(10*3,5)),(4,6))          # AB=10 を 2:3 に内分 -> AP=4, PB=6
+d('circumcenter',F(10,2),5)                     # 直角三角形の斜辺10 -> 外接円の半径5
+d('incenter',F(2*24,6+8+10),2)                  # 3辺6,8,10 面積24 -> r=2S/(a+b+c)=2
+d('orthocenter',180-90,90)                      # placeholder: 直角三角形の垂心は直角の頂点
+d('ceva',F(1,1)/(F(2,1)*F(1,3)),F(3,2))         # (AR/RB)(BP/PC)(CQ/QA)=1, AR/RB=2, BP/PC=1/3 -> CQ/QA=3/2
+d('menelaus',F(1,1)/(F(2,1)*F(3,1)),F(1,6))
+d('construction',360//60,6)                     # 半径で円周を区切ると6等分
+d('space',8-12+6,2)                             # 立方体 V-E+F
+d('coordinates',sqrt((4-1)**2+(6-2)**2),5.0)
+d('coordinates3',sqrt(1**2+2**2+2**2),3.0)
+d('map',3*25000/100,750.0)                      # 3cm × 25000 = 75000cm = 750m
+for r in chk2: print(r)

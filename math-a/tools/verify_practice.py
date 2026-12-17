@@ -97,3 +97,10 @@ h('ceva2',F(1)*F(1)*F(1),1)
 h('menelaus2',F(1)/(F(1)*F(2)),F(1,2))
 h('construction2',90/2,45)
 for r in chk5: print(r)
+# --- 6回目（2026-12-17）練習3（基本の確認）
+chk6=[]
+def b(name,val,exp): chk6.append((name,val==exp,val,exp))
+b('perm',f(3),6); b('comb',comb(4,2),6); b('comp',1-F(1,2)**5,F(31,32)); b('exp',F(100,2),50)
+b('indep',F(3,6)*F(3,6),F(1,4)); b('div',len([d for d in range(1,13) if 12%d==0]),6)
+b('gcd',(gcd(8,12),24),(4,24)); b('rem',100%7,2); b('base',bin(6),'0b110'); b('euclid',gcd(48,18),6)
+for r in chk6: print(r)

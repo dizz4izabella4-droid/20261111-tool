@@ -1,0 +1,199 @@
+{
+  "id": "n-whose",
+  "title": "床に落ちたピックは誰のもの？",
+  "titleEn": "Whose pick is this?",
+  "place": "放課後の音楽室",
+  "scene": {
+    "ja": "床の赤いピックと机の青いピック。どちらがミオのか確かめる。",
+    "art": "musicRoomPick",
+    "objects": {
+      "you": "あなた",
+      "mio": "ミオ",
+      "sora": "ソラ"
+    }
+  },
+  "canDoToday": "床のピックが誰のものか聞くことができた",
+  "focus": {
+    "new": [
+      "b1_whose",
+      "b1_which"
+    ],
+    "known": [
+      "here_you_are",
+      "it_ref"
+    ],
+    "set": [],
+    "review": []
+  },
+  "preHear": [
+    {
+      "en": "Whose pick is this?",
+      "ja": "これ、誰のピック？",
+      "speaker": "you",
+      "item": "b1_whose"
+    },
+    {
+      "en": "Which pick is yours?",
+      "ja": "どっちがミオのピック？",
+      "speaker": "sora",
+      "item": "b1_which"
+    }
+  ],
+  "unlock": {
+    "after": [
+      "n-i-can-class"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "you",
+      "en": "Whose pick is this?",
+      "ja": "これ、誰のピック？",
+      "items": {
+        "new": [
+          "b1_whose"
+        ]
+      },
+      "marks": [
+        {
+          "text": "Whose pick",
+          "item": "b1_whose"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Whose pick",
+          "is this?"
+        ],
+        "note": "Whose は「誰の」という意味です。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "mio",
+      "en": "Oh! My pick!",
+      "ja": "あっ！ 私のピック！",
+      "items": {},
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Oh! My pick!"
+        ],
+        "note": "my は「私の」という意味です。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "sora",
+      "en": "Which pick is yours?",
+      "ja": "どっちがミオのピック？",
+      "items": {
+        "new": [
+          "b1_which"
+        ]
+      },
+      "marks": [
+        {
+          "text": "Which pick",
+          "item": "b1_which"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Which pick",
+          "is yours?"
+        ],
+        "note": "Which で「どちら」を尋ねます。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "mio",
+      "en": "The red pick is mine.",
+      "ja": "赤いピックが私のだよ！",
+      "items": {},
+      "marks": [],
+      "help": {
+        "chunks": [
+          "The red pick is mine."
+        ],
+        "note": "mine だけで「私のもの」と言えます。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "you",
+      "en": "Here you are.",
+      "ja": "はい、どうぞ。",
+      "items": {
+        "known": [
+          "here_you_are"
+        ]
+      },
+      "marks": [
+        {
+          "text": "Here you are.",
+          "item": "here_you_are"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Here you are."
+        ],
+        "note": "物を相手に渡すときの決まり文句です。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "mio",
+      "en": "Thanks! I need it.",
+      "ja": "ありがと！ これが必要なんだ！",
+      "items": {
+        "known": [
+          "it_ref"
+        ]
+      },
+      "marks": [
+        {
+          "text": "it",
+          "item": "it_ref"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Thanks! I need",
+          "it."
+        ],
+        "note": "it は今受け取ったピックのことです。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l1",
+    "prompt": "床のピックが誰のものか聞く練習をしよう。",
+    "options": [
+      {
+        "en": "Whose pick is this?",
+        "ja": "これ、誰のピック？",
+        "kind": "target",
+        "note": "目標の表現を言えました。"
+      },
+      {
+        "en": "Is this a pick?",
+        "ja": "これ、ピックなの？",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "mio",
+            "en": "Yes, it is!",
+            "ja": "うん、そうだよ！"
+          }
+        ],
+        "note": "英語は伝わりました。今度は今日の表現を使おう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

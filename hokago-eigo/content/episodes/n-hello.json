@@ -1,0 +1,194 @@
+{
+  "id": "n-hello",
+  "title": "初めての隣の席",
+  "titleEn": "Are you Aoi?",
+  "place": "朝の教室",
+  "scene": {
+    "ja": "入学初日、隣の席になったアオイと自己紹介する。",
+    "art": "classroomFirstDay",
+    "objects": {
+      "aoi": "アオイ",
+      "you": "あなた"
+    }
+  },
+  "canDoToday": "相手の名前を確かめることができた",
+  "focus": {
+    "new": [
+      "b1_im",
+      "b1_are_you"
+    ],
+    "known": [
+      "be_happy"
+    ],
+    "set": [],
+    "review": []
+  },
+  "preHear": [
+    {
+      "en": "I'm your classmate.",
+      "ja": "同じクラスだね。",
+      "speaker": "you",
+      "item": "b1_im"
+    },
+    {
+      "en": "Are you Aoi?",
+      "ja": "アオイさん？",
+      "speaker": "you",
+      "item": "b1_are_you"
+    }
+  ],
+  "unlock": {},
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "aoi",
+      "en": "Hello!",
+      "ja": "あ、こんにちは！",
+      "items": {},
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Hello!"
+        ],
+        "note": "初めて会った相手にも使えるあいさつです。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "you",
+      "en": "Hi!",
+      "ja": "こんにちは！",
+      "items": {},
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Hi!"
+        ],
+        "note": "Hello よりも気軽なあいさつです。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "you",
+      "en": "Are you Aoi?",
+      "ja": "アオイさん？",
+      "items": {
+        "new": [
+          "b1_are_you"
+        ]
+      },
+      "marks": [
+        {
+          "text": "Are you",
+          "item": "b1_are_you"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Are you",
+          "Aoi?"
+        ],
+        "note": "Are you の後ろに名前を置くと、相手の名前を確かめられます。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "aoi",
+      "en": "Yes. I'm Aoi.",
+      "ja": "うん。私、アオイ。",
+      "items": {
+        "new": [
+          "b1_im"
+        ]
+      },
+      "marks": [
+        {
+          "text": "I'm",
+          "item": "b1_im"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Yes.",
+          "I'm",
+          "Aoi."
+        ],
+        "note": "I'm は I am の短い形です。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "you",
+      "en": "I'm your classmate.",
+      "ja": "同じクラスだね。",
+      "items": {
+        "new": [
+          "b1_im"
+        ]
+      },
+      "marks": [
+        {
+          "text": "I'm",
+          "item": "b1_im"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I'm",
+          "your classmate."
+        ],
+        "note": "I'm の後ろに自分がどんな人かも言えます。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "aoi",
+      "en": "I'm happy!",
+      "ja": "うん、なんかうれしい！",
+      "items": {
+        "known": [
+          "be_happy"
+        ]
+      },
+      "marks": [
+        {
+          "text": "I'm happy",
+          "item": "be_happy"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I'm happy!"
+        ],
+        "note": "happy は「うれしい」という意味です。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l3",
+    "prompt": "相手の名前を確かめる練習をしよう。",
+    "options": [
+      {
+        "en": "Are you Aoi?",
+        "ja": "アオイさん？",
+        "kind": "target",
+        "note": "目標の表現を言えました。"
+      },
+      {
+        "en": "Hello!",
+        "ja": "こんにちは！",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "aoi",
+            "en": "Hi!",
+            "ja": "こんにちは！"
+          }
+        ],
+        "note": "英語は伝わりました。今度は今日の表現を使おう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

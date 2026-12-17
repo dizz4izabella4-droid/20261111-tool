@@ -1,0 +1,206 @@
+{
+  "id": "n-day-before",
+  "title": "明日のステージ",
+  "titleEn": "If I were on stage now, I would look at you, Aoi.",
+  "place": "音楽室の練習ステージ",
+  "scene": {
+    "ja": "本番前日の夕方、仲間と緊張を打ち明ける。",
+    "art": "musicRoomStage",
+    "objects": {
+      "aoi": "アオイ",
+      "sora": "ソラ",
+      "mio": "ミオ",
+      "brown": "ブラウン先生",
+      "you": "あなた"
+    }
+  },
+  "canDoToday": "もし今ステージにいたらどうするか言える",
+  "focus": {
+    "new": [
+      "b3_day_before",
+      "b3_day_before_2",
+      "b3_day_before_3",
+      "b3_day_before_4"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [],
+  "unlock": {
+    "after": [
+      "n-do-you-know-where"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "aoi",
+      "en": "I wish I could stop shaking.",
+      "ja": "震えが止まったらいいのに。",
+      "items": {
+        "new": [
+          "b3_day_before_2"
+        ]
+      },
+      "marks": [
+        {
+          "text": "I wish I could",
+          "item": "b3_day_before_2"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I wish I could",
+          "stop shaking."
+        ],
+        "note": "今とは違う場面を想像するときはIf I were。続けてI wouldで「そうなら何をするか」を言えるよ。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "sora",
+      "en": "My hands shake before a show, too.",
+      "ja": "ぼくも本番前は手が震えるよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "My hands shake before a show, too."
+        ],
+        "note": "「ぼくも本番前は手が震えるよ。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "mio",
+      "en": "Playing with you all makes me happy.",
+      "ja": "みんなと演奏すると、私、楽しいんだ。",
+      "items": {
+        "new": [
+          "b3_day_before_3"
+        ]
+      },
+      "marks": [
+        {
+          "text": "makes me happy",
+          "item": "b3_day_before_3"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Playing with you all",
+          "makes me happy",
+          "."
+        ],
+        "note": "今とは違う場面を想像するときはIf I were。続けてI wouldで「そうなら何をするか」を言えるよ。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "brown",
+      "en": "You don't have to play every note perfectly.",
+      "ja": "全部の音を完璧に弾かなくていいんですよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "You don't have to play every note perfectly."
+        ],
+        "note": "「全部の音を完璧に弾かなくていいんですよ。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "you",
+      "en": "If I were on stage now, I would look at you, Aoi.",
+      "ja": "今ステージに立ってたら、アオイのほうを見るよ。",
+      "items": {
+        "new": [
+          "b3_day_before",
+          "b3_day_before_4"
+        ]
+      },
+      "marks": [
+        {
+          "text": "If I were",
+          "item": "b3_day_before"
+        },
+        {
+          "text": "I would look",
+          "item": "b3_day_before_4"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "If I were",
+          "on stage now, I would look at you, Aoi."
+        ],
+        "note": "今とは違う場面を想像するときはIf I were。続けてI wouldで「そうなら何をするか」を言えるよ。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "aoi",
+      "en": "Then I'll look back and start with you.",
+      "ja": "じゃあ、私もそっちを見て、一緒に始めるね。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Then I'll look back and start with you."
+        ],
+        "note": "「じゃあ、私もそっちを見て、一緒に始めるね。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    },
+    {
+      "id": "l7",
+      "speaker": "brown",
+      "en": "That's right. Start together and listen to each other.",
+      "ja": "そうです。一緒に始めて、お互いの音をよく聴きましょう。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "That's right. Start together and listen to each other."
+        ],
+        "note": "「そうです。一緒に始めて、お互いの音をよく聴きましょう。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l5",
+    "prompt": "アオイに、もし今ステージにいたらどうするか伝えよう。",
+    "options": [
+      {
+        "en": "If I were on stage now, I would look at you, Aoi.",
+        "ja": "今ステージに立ってたら、アオイのほうを見るよ。",
+        "kind": "target",
+        "note": "場面に合った言い方ができたね。"
+      },
+      {
+        "en": "I'll stand next to you tomorrow.",
+        "ja": "明日、隣に立つよ。",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "aoi",
+            "en": "Thanks. That makes me feel better.",
+            "ja": "ありがとう。少し気が楽になった。"
+          }
+        ],
+        "note": "この一言も通じるよ。もう一度、場面の目標に合う言い方を選んでみよう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

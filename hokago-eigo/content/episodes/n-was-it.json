@@ -1,0 +1,186 @@
+{
+  "id": "n-was-it",
+  "title": "小さな演奏会のあとで",
+  "titleEn": "Was it fun?",
+  "place": "演奏会後の音楽室",
+  "scene": {
+    "ja": "小さな演奏会のあと、アオイとブラウン先生が感想を話す。",
+    "art": "musicRoomStage",
+    "objects": {
+      "brown": "ブラウン先生",
+      "you": "あなた",
+      "aoi": "アオイ"
+    }
+  },
+  "canDoToday": "演奏会が楽しかったか聞くことができた",
+  "focus": {
+    "new": [
+      "b1_was_it",
+      "b1_i_was"
+    ],
+    "known": [
+      "be_happy"
+    ],
+    "set": [],
+    "review": []
+  },
+  "preHear": [
+    {
+      "en": "Was it fun?",
+      "ja": "楽しかった？",
+      "speaker": "you",
+      "item": "b1_was_it"
+    },
+    {
+      "en": "I was nervous at first.",
+      "ja": "最初は緊張したけどね。",
+      "speaker": "aoi",
+      "item": "b1_i_was"
+    }
+  ],
+  "unlock": {
+    "after": [
+      "n-went"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "brown",
+      "en": "That was our last song.",
+      "ja": "これで最後の曲でしたね。",
+      "items": {},
+      "marks": [],
+      "help": {
+        "chunks": [
+          "That was our last song."
+        ],
+        "note": "場面を思い浮かべながら聞いてみましょう。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "you",
+      "en": "Was it fun?",
+      "ja": "楽しかった？",
+      "items": {
+        "new": [
+          "b1_was_it"
+        ]
+      },
+      "marks": [
+        {
+          "text": "Was it",
+          "item": "b1_was_it"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Was it fun?"
+        ],
+        "note": "終わった出来事について「〜だった？」と聞く形です。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "aoi",
+      "en": "Yes! I was nervous at first.",
+      "ja": "うん！ 最初は緊張したけどね。",
+      "items": {
+        "new": [
+          "b1_i_was"
+        ]
+      },
+      "marks": [
+        {
+          "text": "I was",
+          "item": "b1_i_was"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Yes! I was nervous at first."
+        ],
+        "note": "I was で過去の自分の状態を表せます。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "brown",
+      "en": "I was nervous before my first concert, too.",
+      "ja": "私も初めての演奏会の前は緊張しましたよ。",
+      "items": {
+        "new": [
+          "b1_i_was"
+        ]
+      },
+      "marks": [
+        {
+          "text": "I was",
+          "item": "b1_i_was"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I was nervous before my first concert, too."
+        ],
+        "note": "before はここでは「〜の前に」です。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "aoi",
+      "en": "Really? I'm happy now.",
+      "ja": "ほんとですか？ 今はうれしいです。",
+      "items": {},
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Really? I'm happy now."
+        ],
+        "note": "場面を思い浮かべながら聞いてみましょう。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "brown",
+      "en": "Let's play together again.",
+      "ja": "また一緒に演奏しましょう。",
+      "items": {},
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Let's play together again."
+        ],
+        "note": "場面を思い浮かべながら聞いてみましょう。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l2",
+    "prompt": "演奏会が楽しかったか、アオイに聞いてみよう。",
+    "options": [
+      {
+        "en": "Was it fun?",
+        "ja": "楽しかった？",
+        "kind": "target",
+        "note": "目標の表現を言えました。"
+      },
+      {
+        "en": "Do you like music?",
+        "ja": "音楽は好き？",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "aoi",
+            "en": "Yes, I do.",
+            "ja": "うん、好き。"
+          }
+        ],
+        "note": "英語は伝わりました。今度は今日の表現を使おう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

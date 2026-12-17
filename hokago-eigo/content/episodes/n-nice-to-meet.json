@@ -1,0 +1,190 @@
+{
+  "id": "n-nice-to-meet",
+  "title": "ブラウン先生の最初の授業",
+  "titleEn": "Nice to meet you.",
+  "place": "朝の英語教室",
+  "scene": {
+    "ja": "アオイと一緒に初対面のあいさつを練習する。",
+    "art": "classroomBrown",
+    "objects": {
+      "brown": "ブラウン先生",
+      "you": "あなた",
+      "aoi": "アオイ"
+    }
+  },
+  "canDoToday": "先生に初対面のあいさつをすることができた",
+  "focus": {
+    "new": [
+      "b1_nice"
+    ],
+    "known": [
+      "b1_im"
+    ],
+    "set": [],
+    "review": []
+  },
+  "preHear": [
+    {
+      "en": "Nice to meet you.",
+      "ja": "はじめまして。",
+      "speaker": "brown",
+      "item": "b1_nice"
+    }
+  ],
+  "unlock": {
+    "after": [
+      "n-hello"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "brown",
+      "en": "Hello! I'm Ms. Brown.",
+      "ja": "こんにちは！ ブラウンです。",
+      "items": {
+        "known": [
+          "b1_im"
+        ]
+      },
+      "marks": [
+        {
+          "text": "I'm",
+          "item": "b1_im"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Hello!",
+          "I'm",
+          "Ms. Brown."
+        ],
+        "note": "Ms. は女性の名字につける敬称です。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "brown",
+      "en": "Nice to meet you.",
+      "ja": "はじめまして。",
+      "items": {
+        "new": [
+          "b1_nice"
+        ]
+      },
+      "marks": [
+        {
+          "text": "Nice to meet you.",
+          "item": "b1_nice"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Nice to meet you."
+        ],
+        "note": "初対面のあいさつです。ひとまとまりで覚えましょう。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "you",
+      "en": "Nice to meet you.",
+      "ja": "はじめまして。",
+      "items": {
+        "new": [
+          "b1_nice"
+        ]
+      },
+      "marks": [
+        {
+          "text": "Nice to meet you.",
+          "item": "b1_nice"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Nice to meet you."
+        ],
+        "note": "先生のお手本と同じように言ってみましょう。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "aoi",
+      "en": "Nice to meet you.",
+      "ja": "は、はじめまして。",
+      "items": {
+        "new": [
+          "b1_nice"
+        ]
+      },
+      "marks": [
+        {
+          "text": "Nice to meet you.",
+          "item": "b1_nice"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Nice to meet you."
+        ],
+        "note": "アオイも同じあいさつに挑戦しています。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "brown",
+      "en": "Very good!",
+      "ja": "二人とも、とても上手ですよ！",
+      "items": {},
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Very good!"
+        ],
+        "note": "very は「とても」という意味です。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "aoi",
+      "en": "Thank you!",
+      "ja": "ありがとうございます！",
+      "items": {},
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Thank you!"
+        ],
+        "note": "ほめられたときにも使えるお礼の言葉です。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l3",
+    "prompt": "先生に初対面のあいさつをする練習をしよう。",
+    "options": [
+      {
+        "en": "Nice to meet you.",
+        "ja": "はじめまして。",
+        "kind": "target",
+        "note": "目標の表現を言えました。"
+      },
+      {
+        "en": "Hello, Ms. Brown.",
+        "ja": "こんにちは、ブラウン先生。",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "brown",
+            "en": "Hello!",
+            "ja": "こんにちは！"
+          }
+        ],
+        "note": "英語は伝わりました。今度は今日の表現を使おう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

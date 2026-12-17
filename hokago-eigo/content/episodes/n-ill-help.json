@@ -1,0 +1,166 @@
+{
+  "id": "n-ill-help",
+  "title": "重いアンプを運ぼう",
+  "titleEn": "I'll help you.",
+  "place": "放課後の音楽室",
+  "scene": {
+    "ja": "アンプを抱えたアオイにソラと声をかける。",
+    "art": "musicRoom",
+    "objects": {
+      "aoi": "アオイ",
+      "sora": "ソラ",
+      "you": "あなた"
+    }
+  },
+  "canDoToday": "その場で手伝いを申し出られた",
+  "focus": {
+    "new": [
+      "b2_ill_help"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [],
+  "unlock": {
+    "after": [
+      "e07-going-to"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "aoi",
+      "en": "Um... this amp is heavy.",
+      "ja": "えっと……このアンプ、重い。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Um... this",
+          "amp is heavy."
+        ],
+        "note": "heavy は「重い」。this は手元のものを指すよ。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "sora",
+      "en": "I'll move this chair.",
+      "ja": "このいす、ぼくがどかすよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "I'll move this chair."
+        ],
+        "note": "I'll は I will の短い形。今やると決めたことに使える。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "you",
+      "en": "I'll help you.",
+      "ja": "私が手伝うよ。",
+      "items": {
+        "new": [
+          "b2_ill_help"
+        ]
+      },
+      "marks": [
+        {
+          "text": "I'll help",
+          "item": "b2_ill_help"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I'll help",
+          "you."
+        ],
+        "note": "I'll help で「今、私が手伝うね」と申し出られる。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "aoi",
+      "en": "Thanks. Please take this side.",
+      "ja": "ありがとう。こっちを持って。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Thanks. Please",
+          "take this side."
+        ],
+        "note": "this side は「こちら側」。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "sora",
+      "en": "It will be easier with two people.",
+      "ja": "二人ならもっと楽になるよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "It will be",
+          "easier with two people."
+        ],
+        "note": "It will be に続けて、このあとどうなると思うかを伝えられる。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "aoi",
+      "en": "One, two, three!",
+      "ja": "いち、に、さん！",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "One, two, three!"
+        ],
+        "note": "数を数えると、持ち上げるタイミングをそろえられるよ。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l3",
+    "prompt": "アオイに「私が手伝うよ」と言おう。",
+    "options": [
+      {
+        "en": "I'll help you.",
+        "ja": "私が手伝うよ。",
+        "kind": "target",
+        "note": "その場で手伝いを申し出られたね。"
+      },
+      {
+        "en": "Can you put it down?",
+        "ja": "いったん置ける？",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "aoi",
+            "en": "Yes. Here is a good place.",
+            "ja": "うん。ここなら置けるね。"
+          }
+        ],
+        "note": "この一言も通じるよ。次は「I'll help」を使って、場面の目標に合う言い方を試そう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

@@ -1,0 +1,175 @@
+{
+  "id": "n-song-i-made",
+  "title": "ソラが作った曲",
+  "titleEn": "Mio, is this the pick you lost?",
+  "place": "ベンチ",
+  "scene": {
+    "ja": "ソラの新曲を見ていると、ノートの下にピックが見つかる。",
+    "art": "bench",
+    "objects": {
+      "sora": "ソラ",
+      "mio": "ミオ",
+      "aoi": "アオイ",
+      "you": "あなた"
+    }
+  },
+  "canDoToday": "なくした物かどうか聞ける",
+  "focus": {
+    "new": [
+      "b3_song_i_made",
+      "b3_song_i_made_2"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [],
+  "unlock": {
+    "after": [
+      "e20-who-plays"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "sora",
+      "en": "This is the song I made last night.",
+      "ja": "これ、ぼくが昨日の夜に作った曲。",
+      "items": {
+        "new": [
+          "b3_song_i_made_2"
+        ]
+      },
+      "marks": [
+        {
+          "text": "I made last night",
+          "item": "b3_song_i_made_2"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "This is the song",
+          "I made last night",
+          "."
+        ],
+        "note": "the pickの後ろにyou lostを置くと「あなたがなくしたピック」。間のthatは省けるよ。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "mio",
+      "en": "Can we play it together?",
+      "ja": "みんなで弾いてみていい？",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Can we play it together?"
+        ],
+        "note": "答えではなく質問だよ。だれに何を聞いているか、場面と合わせて思い浮かべよう。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "aoi",
+      "en": "Um... is that a pick under your notebook?",
+      "ja": "えっと、ノートの下にあるの、ピック？",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Um... is that a pick under your notebook?"
+        ],
+        "note": "答えではなく質問だよ。だれに何を聞いているか、場面と合わせて思い浮かべよう。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "you",
+      "en": "Mio, is this the pick you lost?",
+      "ja": "ミオ、これがなくしたピック？",
+      "items": {
+        "new": [
+          "b3_song_i_made"
+        ]
+      },
+      "marks": [
+        {
+          "text": "you lost",
+          "item": "b3_song_i_made"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Mio, is this the pick",
+          "you lost",
+          "?"
+        ],
+        "note": "the pickの後ろにyou lostを置くと「あなたがなくしたピック」。間のthatは省けるよ。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "mio",
+      "en": "Yes! I was looking for it all day.",
+      "ja": "そう！ 一日中探してたんだよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Yes! I was looking for it all day."
+        ],
+        "note": "強く気持ちを伝える一言だよ。「そう！ 一日中探してたんだよ。」という感じで読んでみよう。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "sora",
+      "en": "Good. We can try the song now.",
+      "ja": "よかった。じゃあ、今すぐ曲を合わせられるね。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Good. We can try the song now."
+        ],
+        "note": "「よかった。じゃあ、今すぐ曲を合わせられるね。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l4",
+    "prompt": "このピックがミオのなくしたものか尋ねよう。",
+    "options": [
+      {
+        "en": "Mio, is this the pick you lost?",
+        "ja": "ミオ、これがなくしたピック？",
+        "kind": "target",
+        "note": "場面に合った言い方ができたね。"
+      },
+      {
+        "en": "Mio, do you need a pick?",
+        "ja": "ミオ、ピックいる？",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "mio",
+            "en": "Yes. Mine isn't in my bag.",
+            "ja": "うん。私のピック、かばんにないんだ。"
+          }
+        ],
+        "note": "この一言も通じるよ。もう一度、場面の目標に合う言い方を選んでみよう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

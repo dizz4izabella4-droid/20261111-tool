@@ -1,0 +1,229 @@
+{
+  "id": "n-went",
+  "title": "月曜日、週末の思い出",
+  "titleEn": "I went to a music shop.",
+  "place": "月曜朝の校門",
+  "scene": {
+    "ja": "月曜日の朝、校門でミオと週末の話をする。",
+    "art": "schoolGate",
+    "objects": {
+      "mio": "ミオ",
+      "you": "あなた"
+    }
+  },
+  "canDoToday": "週末に楽器屋へ行ったと伝えることができた",
+  "focus": {
+    "new": [
+      "b1_went",
+      "b1_saw",
+      "b1_had"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [
+    {
+      "en": "Good morning! I went to the park on Sunday.",
+      "ja": "おはよう！ 日曜日に公園に行ったんだ。",
+      "speaker": "mio",
+      "item": "b1_went"
+    },
+    {
+      "en": "I saw a cute cat there.",
+      "ja": "そこでかわいい猫を見たよ。",
+      "speaker": "mio",
+      "item": "b1_saw"
+    },
+    {
+      "en": "Nice! I had ice cream in the park.",
+      "ja": "いいね！ 私は公園でアイスを食べたよ。",
+      "speaker": "mio",
+      "item": "b1_had"
+    }
+  ],
+  "unlock": {
+    "after": [
+      "e09-yesterday"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "mio",
+      "en": "Good morning! I went to the park on Sunday.",
+      "ja": "おはよう！ 日曜日に公園に行ったんだ。",
+      "items": {
+        "new": [
+          "b1_went"
+        ]
+      },
+      "marks": [
+        {
+          "text": "went",
+          "item": "b1_went"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Good morning! I",
+          "went",
+          "to the park on Sunday."
+        ],
+        "note": "go の過去形は went です。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "mio",
+      "en": "I saw a cute cat there.",
+      "ja": "そこでかわいい猫を見たよ。",
+      "items": {
+        "new": [
+          "b1_saw"
+        ]
+      },
+      "marks": [
+        {
+          "text": "saw",
+          "item": "b1_saw"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I",
+          "saw",
+          "a cute cat there."
+        ],
+        "note": "see の過去形は saw です。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "you",
+      "en": "I went to a music shop.",
+      "ja": "楽器屋さんに行ったよ。",
+      "items": {
+        "new": [
+          "b1_went"
+        ]
+      },
+      "marks": [
+        {
+          "text": "went",
+          "item": "b1_went"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I",
+          "went",
+          "to a music shop."
+        ],
+        "note": "I went to の後ろに場所を入れよう。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "you",
+      "en": "I saw a blue guitar.",
+      "ja": "青いギターを見たよ。",
+      "items": {
+        "new": [
+          "b1_saw"
+        ]
+      },
+      "marks": [
+        {
+          "text": "saw",
+          "item": "b1_saw"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I",
+          "saw",
+          "a blue guitar."
+        ],
+        "note": "I saw の後ろに見たものを置きます。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "mio",
+      "en": "Nice! I had ice cream in the park.",
+      "ja": "いいね！ 私は公園でアイスを食べたよ。",
+      "items": {
+        "new": [
+          "b1_had"
+        ]
+      },
+      "marks": [
+        {
+          "text": "had",
+          "item": "b1_had"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Nice! I",
+          "had",
+          "ice cream in the park."
+        ],
+        "note": "had は have の過去形で、食べ物なら「食べた」です。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "you",
+      "en": "I had ice cream on Sunday, too!",
+      "ja": "僕も日曜日にアイス食べたよ！",
+      "items": {
+        "new": [
+          "b1_had"
+        ]
+      },
+      "marks": [
+        {
+          "text": "had",
+          "item": "b1_had"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I",
+          "had",
+          "ice cream on Sunday, too!"
+        ],
+        "note": "went、saw、had は形が特別な過去形です。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l3",
+    "prompt": "週末に楽器屋へ行ったと伝える練習をしよう。",
+    "options": [
+      {
+        "en": "I went to a music shop.",
+        "ja": "楽器屋さんに行ったよ。",
+        "kind": "target",
+        "note": "目標の表現を言えました。"
+      },
+      {
+        "en": "I like music.",
+        "ja": "音楽が好きだよ。",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "mio",
+            "en": "Me too!",
+            "ja": "私も！"
+          }
+        ],
+        "note": "英語は伝わりました。今度は今日の表現を使おう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

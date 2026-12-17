@@ -14,7 +14,11 @@
     { "en": "Sure!", "ja": "いいよ！（気持ちよく引き受ける）", "speaker": "mio", "item": "sure" },
     { "en": "Let's play together.", "ja": "一緒に弾こう。", "speaker": "mio", "item": "lets" }
   ],
-  "unlock": {},
+  "unlock": {
+    "after": [
+      "n-how-many"
+    ]
+  },
   "lines": [
     {
       "id": "l1", "speaker": "you",

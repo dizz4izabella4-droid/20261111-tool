@@ -1,0 +1,167 @@
+{
+  "id": "n-thanks-for",
+  "title": "一緒に練習できてよかった",
+  "titleEn": "Thank you for playing with me.",
+  "place": "放課後の廊下",
+  "scene": {
+    "ja": "練習を終えた帰り道、ミオとお礼を言い合う。",
+    "art": "hallway",
+    "objects": {
+      "mio": "ミオ",
+      "you": "あなた"
+    }
+  },
+  "canDoToday": "感謝の理由まで伝えられた",
+  "focus": {
+    "new": [
+      "b2_thanks_for"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [],
+  "unlock": {
+    "after": [
+      "e16-like-ing"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "mio",
+      "en": "That was a good practice!",
+      "ja": "今日の練習、よかったね！",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "That was",
+          "a good practice!"
+        ],
+        "note": "was があると、終わった練習を振り返っているとわかる。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "you",
+      "en": "I liked your guitar today.",
+      "ja": "今日のギター、よかったよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "I liked",
+          "your guitar today."
+        ],
+        "note": "liked を使って、そのときよかったと思ったことを伝える。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "mio",
+      "en": "Thank you for helping me.",
+      "ja": "手伝ってくれてありがとう。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Thank you",
+          "for helping me."
+        ],
+        "note": "for のあとを helping とすると、何のお礼かが伝わる。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "mio",
+      "en": "And thank you for inviting me!",
+      "ja": "それに、誘ってくれてありがとう！",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "And thank",
+          "you for inviting me!"
+        ],
+        "note": "inviting me は「私を誘ってくれたこと」。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "you",
+      "en": "Thank you for playing with me.",
+      "ja": "私と一緒に弾いてくれてありがとう。",
+      "items": {
+        "new": [
+          "b2_thanks_for"
+        ]
+      },
+      "marks": [
+        {
+          "text": "Thank you for playing with me",
+          "item": "b2_thanks_for"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Thank you for playing with me",
+          "."
+        ],
+        "note": "Thank you for のうしろに playing を置いて、お礼の理由を伝えよう。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "mio",
+      "en": "See you at the next practice!",
+      "ja": "次の練習でね！",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "See you",
+          "at the next practice!"
+        ],
+        "note": "See you に次に会う場面を足して使えるよ。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l5",
+    "prompt": "一緒に演奏してくれたミオに感謝を伝えよう。",
+    "options": [
+      {
+        "en": "Thank you for playing with me.",
+        "ja": "私と一緒に弾いてくれてありがとう。",
+        "kind": "target",
+        "note": "感謝の理由まで伝えられたね。"
+      },
+      {
+        "en": "Thanks, Mio!",
+        "ja": "ありがとう、ミオ！",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "mio",
+            "en": "Let's play another song next time!",
+            "ja": "次は違う曲も弾こうね！"
+          }
+        ],
+        "note": "この一言も通じるよ。次は「Thank you for playing with me」を使って、場面の目標に合う言い方を試そう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

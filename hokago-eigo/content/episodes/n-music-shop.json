@@ -1,0 +1,168 @@
+{
+  "id": "n-music-shop",
+  "title": "駅の近くの楽器屋さん",
+  "titleEn": "Are there any blue picks?",
+  "place": "駅前の楽器店",
+  "scene": {
+    "ja": "ミオがアオイに教えた楽器店に、欲しいピックがあるか確かめる。",
+    "art": "musicShop",
+    "objects": {
+      "mio": "ミオ",
+      "aoi": "アオイ",
+      "you": "あなた"
+    }
+  },
+  "canDoToday": "欲しいものがお店にあるか聞けた",
+  "focus": {
+    "new": [
+      "b2_music_shop"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [],
+  "unlock": {
+    "after": [
+      "n-if-rain"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "mio",
+      "en": "There is a music shop near the station.",
+      "ja": "駅の近くに楽器屋があるよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "There is a",
+          "music shop near the station."
+        ],
+        "note": "There is で「ある」と初めて知らせるときに使える。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "aoi",
+      "en": "Is it close to the gate?",
+      "ja": "改札から近い？",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Is it",
+          "close to the gate?"
+        ],
+        "note": "close to は「～の近くに」。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "mio",
+      "en": "Yes. There are picks by the window.",
+      "ja": "うん。窓のそばにピックが並んでるよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Yes. There are",
+          "picks by the window."
+        ],
+        "note": "picks のように複数なら There are を使う。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "you",
+      "en": "Are there any blue picks?",
+      "ja": "青いピックはある？",
+      "items": {
+        "new": [
+          "b2_music_shop"
+        ]
+      },
+      "marks": [
+        {
+          "text": "Are there",
+          "item": "b2_music_shop"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Are there",
+          "any blue picks?"
+        ],
+        "note": "複数のものがあるか聞くときは Are there から始める。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "mio",
+      "en": "Yes, there are. I saw two.",
+      "ja": "あるよ。二つ見かけた。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Yes, there",
+          "are. I saw two."
+        ],
+        "note": "Yes, there are. だけで「あるよ」と短く答えられる。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "aoi",
+      "en": "Let's go after school tomorrow.",
+      "ja": "明日の放課後に行こう。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Let's go",
+          "after school tomorrow."
+        ],
+        "note": "after school は「放課後」。tomorrow を足せば明日だとわかる。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l4",
+    "prompt": "青いピックがあるか聞こう。",
+    "options": [
+      {
+        "en": "Are there any blue picks?",
+        "ja": "青いピックはある？",
+        "kind": "target",
+        "note": "欲しいものがお店にあるか聞けたね。"
+      },
+      {
+        "en": "I like blue picks.",
+        "ja": "青いピックが好きなんだ。",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "mio",
+            "en": "I like them, too.",
+            "ja": "私も青いの好きだよ。"
+          }
+        ],
+        "note": "この一言も通じるよ。次は「Are there」を使って、場面の目標に合う言い方を試そう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

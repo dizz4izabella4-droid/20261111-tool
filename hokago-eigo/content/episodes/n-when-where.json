@@ -1,0 +1,204 @@
+{
+  "id": "n-when-where",
+  "title": "ソラはいつ、どこで練習する？",
+  "titleEn": "Where do you play the drums?",
+  "place": "放課後の廊下",
+  "scene": {
+    "ja": "廊下でアオイがソラにドラムの練習について質問する。",
+    "art": "hallway",
+    "objects": {
+      "aoi": "アオイ",
+      "sora": "ソラ",
+      "you": "あなた"
+    }
+  },
+  "canDoToday": "ソラにドラムを叩く場所を聞くことができた",
+  "focus": {
+    "new": [
+      "b1_when_do",
+      "b1_where_do"
+    ],
+    "known": [
+      "at_time",
+      "i_like"
+    ],
+    "set": [],
+    "review": []
+  },
+  "preHear": [
+    {
+      "en": "Where do you play the drums?",
+      "ja": "どこでドラムを叩くの？",
+      "speaker": "you",
+      "item": "b1_where_do"
+    }
+  ],
+  "unlock": {
+    "after": [
+      "e06-what-time"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "aoi",
+      "en": "When do you practice?",
+      "ja": "えっと、いつ練習するの？",
+      "items": {
+        "new": [
+          "b1_when_do"
+        ]
+      },
+      "marks": [
+        {
+          "text": "When do you",
+          "item": "b1_when_do"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "When do you",
+          "practice?"
+        ],
+        "note": "When は「いつ」です。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "sora",
+      "en": "At four.",
+      "ja": "4時だよ。",
+      "items": {
+        "known": [
+          "at_time"
+        ]
+      },
+      "marks": [
+        {
+          "text": "At four",
+          "item": "at_time"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "At four."
+        ],
+        "note": "時刻の前には at を置きます。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "aoi",
+      "en": "Where do you practice?",
+      "ja": "あと、どこで練習するの？",
+      "items": {
+        "new": [
+          "b1_where_do"
+        ]
+      },
+      "marks": [
+        {
+          "text": "Where do you",
+          "item": "b1_where_do"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Where do you",
+          "practice?"
+        ],
+        "note": "Where は「どこ」です。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "sora",
+      "en": "I practice in the music room.",
+      "ja": "ぼくは音楽室で練習するよ。",
+      "items": {},
+      "marks": [],
+      "help": {
+        "chunks": [
+          "I practice in the music room."
+        ],
+        "note": "in the music room で「音楽室で」です。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "you",
+      "en": "Where do you play the drums?",
+      "ja": "どこでドラムを叩くの？",
+      "items": {
+        "new": [
+          "b1_where_do"
+        ]
+      },
+      "marks": [
+        {
+          "text": "Where do you",
+          "item": "b1_where_do"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Where do you",
+          "play the drums?"
+        ],
+        "note": "Where do you の後ろに動作を置きます。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "sora",
+      "en": "In the music room. I like it.",
+      "ja": "音楽室だよ。ぼく、あそこが好きなんだ。",
+      "items": {
+        "known": [
+          "i_like"
+        ]
+      },
+      "marks": [
+        {
+          "text": "I like",
+          "item": "i_like"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "In the music room.",
+          "I like",
+          "it."
+        ],
+        "note": "it は音楽室を指しています。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l5",
+    "prompt": "ソラにドラムを叩く場所を聞く練習をしよう。",
+    "options": [
+      {
+        "en": "Where do you play the drums?",
+        "ja": "どこでドラムを叩くの？",
+        "kind": "target",
+        "note": "目標の表現を言えました。"
+      },
+      {
+        "en": "When do you play the drums?",
+        "ja": "いつドラムを叩くの？",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "sora",
+            "en": "After school.",
+            "ja": "放課後だよ。"
+          }
+        ],
+        "note": "英語は伝わりました。今度は今日の表現を使おう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

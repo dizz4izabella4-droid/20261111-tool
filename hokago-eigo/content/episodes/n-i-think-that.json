@@ -1,0 +1,168 @@
+{
+  "id": "n-i-think-that",
+  "title": "新しい曲、どう思う？",
+  "titleEn": "I think that we can play this song.",
+  "place": "放課後の教室",
+  "scene": {
+    "ja": "新曲を聴きながら次の曲に選ぶか話す。",
+    "art": "classroomSong",
+    "objects": {
+      "mio": "ミオ",
+      "sora": "ソラ",
+      "aoi": "アオイ",
+      "you": "あなた"
+    }
+  },
+  "canDoToday": "曲について考えを伝えられた",
+  "focus": {
+    "new": [
+      "b2_i_think_that"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [],
+  "unlock": {
+    "after": [
+      "e15-because"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "mio",
+      "en": "Listen to this new song!",
+      "ja": "この新しい曲、聴いてみて！",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Listen to",
+          "this new song!"
+        ],
+        "note": "Listen to ～ で「～を聴いて」と誘える。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "sora",
+      "en": "I like the drums in this song.",
+      "ja": "この曲のドラム、好きだな。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "I like the",
+          "drums in this song."
+        ],
+        "note": "in this song で「この曲の中の」と範囲が伝わる。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "aoi",
+      "en": "I think this song is fun.",
+      "ja": "この曲、楽しいと思う。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "I think",
+          "this song is fun."
+        ],
+        "note": "I think のあとに自分が思うことを続けられる。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "mio",
+      "en": "What do you think?",
+      "ja": "どう思う？",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "What do you think?"
+        ],
+        "note": "相手の意見を聞ける短い一言だよ。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "you",
+      "en": "I think that we can play this song.",
+      "ja": "この曲なら私たちにも演奏できると思う。",
+      "items": {
+        "new": [
+          "b2_i_think_that"
+        ]
+      },
+      "marks": [
+        {
+          "text": "I think that",
+          "item": "b2_i_think_that"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I think that",
+          "we can play this song."
+        ],
+        "note": "I think that のうしろに自分の考えを続けよう。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "mio",
+      "en": "Great! Let's try it tomorrow.",
+      "ja": "いいね！ 明日やってみようよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Great! Let's",
+          "try it tomorrow."
+        ],
+        "note": "it はいま話している曲を指すよ。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l5",
+    "prompt": "この曲なら私たちにも演奏できると思う、と言おう。",
+    "options": [
+      {
+        "en": "I think that we can play this song.",
+        "ja": "この曲なら私たちにも演奏できると思う。",
+        "kind": "target",
+        "note": "曲について考えを伝えられたね。"
+      },
+      {
+        "en": "We can play this song.",
+        "ja": "私たちならこの曲を演奏できるよ。",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "mio",
+            "en": "Then let's try it tomorrow!",
+            "ja": "じゃあ明日やってみようよ！"
+          }
+        ],
+        "note": "この一言も通じるよ。次は「I think that」を使って、場面の目標に合う言い方を試そう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

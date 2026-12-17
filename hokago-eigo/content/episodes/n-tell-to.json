@@ -1,0 +1,185 @@
+{
+  "id": "n-tell-to",
+  "title": "もう一回だけ",
+  "titleEn": "She asked you to count us in, too.",
+  "place": "廊下",
+  "scene": {
+    "ja": "片付ける前に先生からの伝言をソラに伝える。",
+    "art": "hallway",
+    "objects": {
+      "sora": "ソラ",
+      "mio": "ミオ",
+      "you": "あなた",
+      "aoi": "アオイ"
+    }
+  },
+  "canDoToday": "誰に何を頼んだか伝えられる",
+  "focus": {
+    "new": [
+      "b3_tell_to",
+      "b3_tell_to_2",
+      "b3_tell_to_3"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [],
+  "unlock": {
+    "after": [
+      "n-easy-for"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "sora",
+      "en": "Can I put the drums away now?",
+      "ja": "もうドラム片付けていい？",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Can I put the drums away now?"
+        ],
+        "note": "答えではなく質問だよ。だれに何を聞いているか、場面と合わせて思い浮かべよう。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "mio",
+      "en": "Ms. Brown told us to play it once more.",
+      "ja": "ブラウン先生が、もう１回やってって。",
+      "items": {
+        "new": [
+          "b3_tell_to_2"
+        ]
+      },
+      "marks": [
+        {
+          "text": "told us to",
+          "item": "b3_tell_to_2"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Ms. Brown",
+          "told us to",
+          "play it once more."
+        ],
+        "note": "ask＋人＋to＋動詞は「人に〜するよう頼む」。過去の頼み事なのでaskedだよ。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "mio",
+      "en": "And I want you to play a little slower, Sora.",
+      "ja": "あとソラ、もうちょっとゆっくり叩いてほしいな。",
+      "items": {
+        "new": [
+          "b3_tell_to_3"
+        ]
+      },
+      "marks": [
+        {
+          "text": "want you to",
+          "item": "b3_tell_to_3"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "And I",
+          "want you to",
+          "play a little slower, Sora."
+        ],
+        "note": "ask＋人＋to＋動詞は「人に〜するよう頼む」。過去の頼み事なのでaskedだよ。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "you",
+      "en": "She asked you to count us in, too.",
+      "ja": "最初のカウントもソラにお願いって言ってたよ。",
+      "items": {
+        "new": [
+          "b3_tell_to"
+        ]
+      },
+      "marks": [
+        {
+          "text": "asked you to",
+          "item": "b3_tell_to"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "She",
+          "asked you to",
+          "count us in, too."
+        ],
+        "note": "ask＋人＋to＋動詞は「人に〜するよう頼む」。過去の頼み事なのでaskedだよ。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "sora",
+      "en": "OK. I'll count slowly this time.",
+      "ja": "わかった。今度はゆっくり数えるね。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "OK. I'll count slowly this time."
+        ],
+        "note": "「わかった。今度はゆっくり数えるね。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "aoi",
+      "en": "Good. I need time to get my hands ready.",
+      "ja": "よかった。指を置く時間がいるから。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Good. I need time to get my hands ready."
+        ],
+        "note": "「よかった。指を置く時間がいるから。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l4",
+    "prompt": "先生がソラにカウントも頼んだと伝えよう。",
+    "options": [
+      {
+        "en": "She asked you to count us in, too.",
+        "ja": "最初のカウントもソラにお願いって言ってたよ。",
+        "kind": "target",
+        "note": "場面に合った言い方ができたね。"
+      },
+      {
+        "en": "I can count us in.",
+        "ja": "私が最初のカウントをするよ。",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "sora",
+            "en": "Thanks. Can you count to four?",
+            "ja": "ありがとう。４まで数えてくれる？"
+          }
+        ],
+        "note": "この一言も通じるよ。もう一度、場面の目標に合う言い方を選んでみよう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

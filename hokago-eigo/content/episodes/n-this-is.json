@@ -1,0 +1,208 @@
+{
+  "id": "n-this-is",
+  "title": "音楽室でミオと出会う",
+  "titleEn": "What's this?",
+  "place": "放課後の音楽室",
+  "scene": {
+    "ja": "初めて会ったミオのそばに、ギターと小さなピックがある。",
+    "art": "musicRoomMeet",
+    "objects": {
+      "mio": "ミオ",
+      "you": "あなた"
+    }
+  },
+  "canDoToday": "目の前の物が何か聞くことができた",
+  "focus": {
+    "new": [
+      "b1_this_is",
+      "b1_whats_this"
+    ],
+    "known": [
+      "b1_im",
+      "b1_nice"
+    ],
+    "set": [],
+    "review": []
+  },
+  "preHear": [
+    {
+      "en": "This is my guitar.",
+      "ja": "これ、私のギターだよ！",
+      "speaker": "mio",
+      "item": "b1_this_is"
+    },
+    {
+      "en": "What's this?",
+      "ja": "これ、何？",
+      "speaker": "you",
+      "item": "b1_whats_this"
+    }
+  ],
+  "unlock": {
+    "after": [
+      "n-nice-to-meet"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "mio",
+      "en": "Hi! I'm Mio.",
+      "ja": "やっほー！ 私、ミオ！",
+      "items": {
+        "known": [
+          "b1_im"
+        ]
+      },
+      "marks": [
+        {
+          "text": "I'm",
+          "item": "b1_im"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Hi!",
+          "I'm",
+          "Mio."
+        ],
+        "note": "I'm に名前を続ける自己紹介です。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "you",
+      "en": "Nice to meet you.",
+      "ja": "はじめまして。",
+      "items": {
+        "known": [
+          "b1_nice"
+        ]
+      },
+      "marks": [
+        {
+          "text": "Nice to meet you.",
+          "item": "b1_nice"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Nice to meet you."
+        ],
+        "note": "授業で練習したあいさつを使えます。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "mio",
+      "en": "This is my guitar.",
+      "ja": "これ、私のギターだよ！",
+      "items": {
+        "new": [
+          "b1_this_is"
+        ]
+      },
+      "marks": [
+        {
+          "text": "This is",
+          "item": "b1_this_is"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "This is",
+          "my guitar."
+        ],
+        "note": "This is は目の前の物を紹介する形です。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "you",
+      "en": "What's this?",
+      "ja": "これ、何？",
+      "items": {
+        "new": [
+          "b1_whats_this"
+        ]
+      },
+      "marks": [
+        {
+          "text": "What's this?",
+          "item": "b1_whats_this"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "What's this?"
+        ],
+        "note": "What's は What is の短い形です。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "mio",
+      "en": "This is a guitar pick.",
+      "ja": "これはギターのピックだよ！",
+      "items": {
+        "new": [
+          "b1_this_is"
+        ]
+      },
+      "marks": [
+        {
+          "text": "This is",
+          "item": "b1_this_is"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "This is",
+          "a guitar pick."
+        ],
+        "note": "pick は弦を弾く小さな道具です。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "mio",
+      "en": "Oh! My pick!",
+      "ja": "あっ！ 私のピック、こんなところに！",
+      "items": {},
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Oh! My pick!"
+        ],
+        "note": "Oh! は何かに気づいたときにも使います。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l4",
+    "prompt": "目の前の物が何か聞く練習をしよう。",
+    "options": [
+      {
+        "en": "What's this?",
+        "ja": "これ、何？",
+        "kind": "target",
+        "note": "目標の表現を言えました。"
+      },
+      {
+        "en": "This is a guitar.",
+        "ja": "これはギターだね。",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "mio",
+            "en": "Yes! This is my guitar.",
+            "ja": "うん！ これ、私のギター！"
+          }
+        ],
+        "note": "英語は伝わりました。今度は今日の表現を使おう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

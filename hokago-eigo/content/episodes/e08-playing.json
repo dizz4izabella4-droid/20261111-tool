@@ -39,7 +39,7 @@
   ],
   "unlock": {
     "after": [
-      "e07-going-to"
+      "n-when-where"
     ]
   },
   "lines": [

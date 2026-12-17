@@ -1,0 +1,194 @@
+{
+  "id": "n-already-yet",
+  "title": "文化祭の曲、決まった？",
+  "titleEn": "Have we decided on a song yet?",
+  "place": "音楽室",
+  "scene": {
+    "ja": "文化祭で演奏する曲を一つに絞る。",
+    "art": "musicRoom",
+    "objects": {
+      "sora": "ソラ",
+      "mio": "ミオ",
+      "you": "あなた",
+      "aoi": "アオイ"
+    }
+  },
+  "canDoToday": "もう決まったか聞ける",
+  "focus": {
+    "new": [
+      "b3_already_yet",
+      "b3_already_yet_2",
+      "b3_already_yet_3"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [],
+  "unlock": {
+    "after": [
+      "n-for-three-years"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "sora",
+      "en": "We can only play one song at the festival.",
+      "ja": "文化祭で演奏できるのは１曲だけだよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "We can only play one song at the festival."
+        ],
+        "note": "「文化祭で演奏できるのは１曲だけだよ。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "mio",
+      "en": "I like the fast one. What do you think, Aoi?",
+      "ja": "私は速いほうが好き。アオイはどう？",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "I like the fast one. What do you think, Aoi?"
+        ],
+        "note": "答えではなく質問だよ。だれに何を聞いているか、場面と合わせて思い浮かべよう。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "you",
+      "en": "Have we decided on a song yet?",
+      "ja": "曲って、もう決まったんだっけ？",
+      "items": {
+        "new": [
+          "b3_already_yet"
+        ]
+      },
+      "marks": [
+        {
+          "text": "yet",
+          "item": "b3_already_yet"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Have we decided on a song",
+          "yet",
+          "?"
+        ],
+        "note": "疑問文の最後のyetは「もう」。alreadyは「すでに」、justは「たった今」だよ。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "aoi",
+      "en": "Not yet. I like the slow one.",
+      "ja": "まだ。私はゆっくりのほうが好き。",
+      "items": {
+        "new": [
+          "b3_already_yet"
+        ]
+      },
+      "marks": [
+        {
+          "text": "yet",
+          "item": "b3_already_yet"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Not",
+          "yet",
+          ". I like the slow one."
+        ],
+        "note": "疑問文の最後のyetは「もう」。alreadyは「すでに」、justは「たった今」だよ。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "sora",
+      "en": "Well, we've already learned the slow one.",
+      "ja": "そうだね。ゆっくりのほうなら、ぼくたちもう覚えてる。",
+      "items": {
+        "new": [
+          "b3_already_yet_2"
+        ]
+      },
+      "marks": [
+        {
+          "text": "already learned",
+          "item": "b3_already_yet_2"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Well, we've",
+          "already learned",
+          "the slow one."
+        ],
+        "note": "疑問文の最後のyetは「もう」。alreadyは「すでに」、justは「たった今」だよ。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "mio",
+      "en": "And I've just broken a string. Slow it is!",
+      "ja": "しかも今、弦が切れちゃった。じゃあ、ゆっくりのほうだね！",
+      "items": {
+        "new": [
+          "b3_already_yet_3"
+        ]
+      },
+      "marks": [
+        {
+          "text": "just broken",
+          "item": "b3_already_yet_3"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "And I've",
+          "just broken",
+          "a string. Slow it is!"
+        ],
+        "note": "疑問文の最後のyetは「もう」。alreadyは「すでに」、justは「たった今」だよ。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l3",
+    "prompt": "文化祭の曲が、もう決まったのか聞こう。",
+    "options": [
+      {
+        "en": "Have we decided on a song yet?",
+        "ja": "曲って、もう決まったんだっけ？",
+        "kind": "target",
+        "note": "場面に合った言い方ができたね。"
+      },
+      {
+        "en": "Which song do you like?",
+        "ja": "どっちの曲が好き？",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "mio",
+            "en": "I like the fast one, but the slow one is nice, too.",
+            "ja": "速いほうが好きだけど、ゆっくりのほうもいいよね。"
+          }
+        ],
+        "note": "この一言も通じるよ。もう一度、場面の目標に合う言い方を選んでみよう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

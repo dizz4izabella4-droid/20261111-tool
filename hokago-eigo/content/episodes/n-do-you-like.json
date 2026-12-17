@@ -1,0 +1,163 @@
+{
+  "id": "n-do-you-like",
+  "title": "好きな音楽は？",
+  "titleEn": "Do you like rock music?",
+  "place": "放課後の音楽室",
+  "scene": {
+    "ja": "ミオがギターを手に、好きな音楽について話す。",
+    "art": "musicRoom",
+    "objects": {
+      "mio": "ミオ",
+      "brown": "ブラウン先生",
+      "you": "あなた",
+      "aoi": "アオイ"
+    }
+  },
+  "canDoToday": "ミオにロックが好きか聞くことができた",
+  "focus": {
+    "new": [
+      "b1_do_you_like"
+    ],
+    "known": [
+      "i_like",
+      "yes_i_do"
+    ],
+    "set": [],
+    "review": []
+  },
+  "preHear": [
+    {
+      "en": "Do you like rock music?",
+      "ja": "ロックは好き？",
+      "speaker": "you",
+      "item": "b1_do_you_like"
+    }
+  ],
+  "unlock": {
+    "after": [
+      "n-this-is"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "mio",
+      "en": "I like music.",
+      "ja": "音楽、好きなんだ。",
+      "items": {},
+      "marks": [],
+      "help": {
+        "chunks": [
+          "I like music."
+        ],
+        "note": "場面を思い浮かべながら聞いてみましょう。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "aoi",
+      "en": "That sounds like rock!",
+      "ja": "ロックっぽいね！",
+      "items": {},
+      "marks": [],
+      "help": {
+        "chunks": [
+          "That sounds like rock!"
+        ],
+        "note": "場面を思い浮かべながら聞いてみましょう。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "you",
+      "en": "Do you like rock music?",
+      "ja": "ロックは好き？",
+      "items": {
+        "new": [
+          "b1_do_you_like"
+        ]
+      },
+      "marks": [
+        {
+          "text": "Do you like",
+          "item": "b1_do_you_like"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Do you like rock music?"
+        ],
+        "note": "Do you like の後ろに、好きか聞きたいものを置きます。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "mio",
+      "en": "Yes, I do. This is my favorite song.",
+      "ja": "うん。これ、いちばん好きな曲。",
+      "items": {},
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Yes, I do. This is my favorite song."
+        ],
+        "note": "場面を思い浮かべながら聞いてみましょう。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "aoi",
+      "en": "Can you play it?",
+      "ja": "弾ける？",
+      "items": {},
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Can you play it?"
+        ],
+        "note": "場面を思い浮かべながら聞いてみましょう。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "mio",
+      "en": "Yes. Listen to this!",
+      "ja": "うん。ちょっと聴いてて！",
+      "items": {},
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Yes. Listen to this!"
+        ],
+        "note": "場面を思い浮かべながら聞いてみましょう。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l3",
+    "prompt": "ミオにロックが好きか聞いてみよう。",
+    "options": [
+      {
+        "en": "Do you like rock music?",
+        "ja": "ロックは好き？",
+        "kind": "target",
+        "note": "目標の表現を言えました。"
+      },
+      {
+        "en": "I like rock music.",
+        "ja": "私はロックが好き。",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "mio",
+            "en": "Me too!",
+            "ja": "私も！"
+          }
+        ],
+        "note": "英語は伝わりました。今度は今日の表現を使おう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

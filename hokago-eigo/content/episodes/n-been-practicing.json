@@ -1,0 +1,175 @@
+{
+  "id": "n-been-practicing",
+  "title": "朝からずっと練習",
+  "titleEn": "How long have you been practicing?",
+  "place": "音楽室の練習ステージ",
+  "scene": {
+    "ja": "夕方になってもアオイはギターを置かずにいた。",
+    "art": "musicRoomStage",
+    "objects": {
+      "mio": "ミオ",
+      "aoi": "アオイ",
+      "you": "あなた",
+      "sora": "ソラ"
+    }
+  },
+  "canDoToday": "今まで続く練習の長さを聞ける",
+  "focus": {
+    "new": [
+      "b3_been_practicing",
+      "b3_been_practicing_2"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [],
+  "unlock": {
+    "after": [
+      "n-already-yet"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "mio",
+      "en": "Aoi, your fingers are red.",
+      "ja": "アオイ、指が赤くなってるよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Aoi, your fingers are red."
+        ],
+        "note": "「アオイ、指が赤くなってるよ。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "aoi",
+      "en": "I'm tired. My hands hurt.",
+      "ja": "疲れた。手が痛い。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "I'm tired. My hands hurt."
+        ],
+        "note": "「疲れた。手が痛い。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "you",
+      "en": "How long have you been practicing?",
+      "ja": "どれくらい練習してるの？",
+      "items": {
+        "new": [
+          "b3_been_practicing"
+        ]
+      },
+      "marks": [
+        {
+          "text": "have you been",
+          "item": "b3_been_practicing"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "How long",
+          "have you been",
+          "practicing?"
+        ],
+        "note": "have beenのあとに動詞の-ing形を置くと、今まで続く動きを言えるよ。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "aoi",
+      "en": "I've been practicing since this morning.",
+      "ja": "今朝からずっと練習してる。",
+      "items": {
+        "new": [
+          "b3_been_practicing_2"
+        ]
+      },
+      "marks": [
+        {
+          "text": "been practicing since this morning",
+          "item": "b3_been_practicing_2"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I've",
+          "been practicing since this morning",
+          "."
+        ],
+        "note": "have beenのあとに動詞の-ing形を置くと、今まで続く動きを言えるよ。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "sora",
+      "en": "Take a break. I'll put the guitar away.",
+      "ja": "休んでて。ギターはぼくが片付けるよ。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Take a break. I'll put the guitar away."
+        ],
+        "note": "「休んでて。ギターはぼくが片付けるよ。」という一言。直前の発言とどうつながるか考えてみよう。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "aoi",
+      "en": "Thanks. Can I just listen for a while?",
+      "ja": "ありがと。しばらく聴いてるだけでいい？",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Thanks. Can I just listen for a while?"
+        ],
+        "note": "答えではなく質問だよ。だれに何を聞いているか、場面と合わせて思い浮かべよう。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l3",
+    "prompt": "アオイに、いつからどれくらい練習しているか聞こう。",
+    "options": [
+      {
+        "en": "How long have you been practicing?",
+        "ja": "どれくらい練習してるの？",
+        "kind": "target",
+        "note": "場面に合った言い方ができたね。"
+      },
+      {
+        "en": "Do you want some water?",
+        "ja": "お水いる？",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "aoi",
+            "en": "Yes, please. My throat is dry.",
+            "ja": "うん、お願い。喉が渇いた。"
+          }
+        ],
+        "note": "この一言も通じるよ。もう一度、場面の目標に合う言い方を選んでみよう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

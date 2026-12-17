@@ -13,6 +13,13 @@
     "hallwayPoster": "scenes/hallwayPoster.webp",
     "classroomWindow": "scenes/classroomWindow.webp",
     "bench": "scenes/bench.webp",
-    "schoolGate": "scenes/schoolGate.webp"
+    "schoolGate": "scenes/schoolGate.webp",
+    "classroomBrown": "scenes/classroomBrown.webp",
+    "classroomFirstDay": "scenes/classroomFirstDay.webp",
+    "musicRoomMeet": "scenes/musicRoomMeet.webp",
+    "musicRoomStorage": "scenes/musicRoomStorage.webp",
+    "musicShop": "scenes/musicShop.webp",
+    "schoolGateRain": "scenes/schoolGateRain.webp",
+    "stageFestival": "scenes/stageFestival.webp"
   }
 }

@@ -1,0 +1,177 @@
+{
+  "id": "n-he-plays",
+  "title": "廊下でソラの話",
+  "titleEn": "Does he play the drums?",
+  "place": "放課後の音楽室前",
+  "scene": {
+    "ja": "ミオが廊下の向こうにいるソラの担当楽器を紹介する。",
+    "art": "hallwayDrums",
+    "objects": {
+      "mio": "ミオ",
+      "brown": "ブラウン先生",
+      "you": "あなた",
+      "aoi": "アオイ",
+      "sora": "ソラ"
+    }
+  },
+  "canDoToday": "ソラの担当楽器について聞くことができた",
+  "focus": {
+    "new": [
+      "b1_he_plays",
+      "b1_does_he"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [
+    {
+      "en": "He plays the drums in our band.",
+      "ja": "うちのバンドでドラムを叩いてるよ。",
+      "speaker": "mio",
+      "item": "b1_he_plays"
+    },
+    {
+      "en": "Does he play the drums?",
+      "ja": "ソラってドラムを叩くの？",
+      "speaker": "you",
+      "item": "b1_does_he"
+    }
+  ],
+  "unlock": {
+    "after": [
+      "n-do-you-like"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "mio",
+      "en": "Look, that's Sora.",
+      "ja": "ほら、あれがソラ。",
+      "items": {},
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Look, that's Sora."
+        ],
+        "note": "場面を思い浮かべながら聞いてみましょう。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "aoi",
+      "en": "He has drumsticks!",
+      "ja": "ドラムのスティック持ってる！",
+      "items": {},
+      "marks": [],
+      "help": {
+        "chunks": [
+          "He has drumsticks!"
+        ],
+        "note": "場面を思い浮かべながら聞いてみましょう。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "you",
+      "en": "Does he play the drums?",
+      "ja": "ソラってドラムを叩くの？",
+      "items": {
+        "new": [
+          "b1_does_he"
+        ]
+      },
+      "marks": [
+        {
+          "text": "Does he",
+          "item": "b1_does_he"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Does he play the drums?"
+        ],
+        "note": "Does がある疑問文では、後ろは plays ではなく play です。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "mio",
+      "en": "Yes. He plays the drums in our band.",
+      "ja": "うん。うちのバンドでドラムを叩いてるよ。",
+      "items": {
+        "new": [
+          "b1_he_plays"
+        ]
+      },
+      "marks": [
+        {
+          "text": "He plays",
+          "item": "b1_he_plays"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "Yes. He plays the drums in our band."
+        ],
+        "note": "He に続く肯定文では play に s が付きます。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "sora",
+      "en": "Hi! Come and listen.",
+      "ja": "やあ！ 聴いていかない？",
+      "items": {},
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Hi! Come and listen."
+        ],
+        "note": "場面を思い浮かべながら聞いてみましょう。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "aoi",
+      "en": "Sure! Let's go.",
+      "ja": "もちろん！ 行こう。",
+      "items": {},
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Sure! Let's go."
+        ],
+        "note": "場面を思い浮かべながら聞いてみましょう。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l3",
+    "prompt": "ソラの担当がドラムなのか、ミオに確かめよう。",
+    "options": [
+      {
+        "en": "Does he play the drums?",
+        "ja": "ソラってドラムを叩くの？",
+        "kind": "target",
+        "note": "目標の表現を言えました。"
+      },
+      {
+        "en": "He plays the drums.",
+        "ja": "ソラはドラムを叩くんだね。",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "mio",
+            "en": "Yes!",
+            "ja": "そうだよ！"
+          }
+        ],
+        "note": "英語は伝わりました。今度は今日の表現を使おう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

@@ -1,0 +1,202 @@
+{
+  "id": "n-i-can-class",
+  "title": "教室でできることを伝えよう",
+  "titleEn": "I can read English.",
+  "place": "午後の教室",
+  "scene": {
+    "ja": "先生のお手本を聞き、アオイと一緒に自分にできることを話す。",
+    "art": "classroomBrown",
+    "objects": {
+      "brown": "ブラウン先生",
+      "you": "あなた",
+      "aoi": "アオイ"
+    }
+  },
+  "canDoToday": "先生に英語が読めると言うことができた",
+  "focus": {
+    "new": [
+      "can_ability"
+    ],
+    "known": [
+      "i_like"
+    ],
+    "set": [],
+    "review": []
+  },
+  "preHear": [
+    {
+      "en": "I can read English.",
+      "ja": "私は英語が読めます。",
+      "speaker": "brown",
+      "item": "can_ability"
+    }
+  ],
+  "unlock": {
+    "after": [
+      "e05-i-can"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "brown",
+      "en": "I can read English.",
+      "ja": "私は英語が読めます。",
+      "items": {
+        "new": [
+          "can_ability"
+        ]
+      },
+      "marks": [
+        {
+          "text": "I can",
+          "item": "can_ability"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I can",
+          "read English."
+        ],
+        "note": "I can の後ろに動作を置くと、できることを言えます。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "you",
+      "en": "I can read English.",
+      "ja": "私は英語が読めます。",
+      "items": {
+        "new": [
+          "can_ability"
+        ]
+      },
+      "marks": [
+        {
+          "text": "I can",
+          "item": "can_ability"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I can",
+          "read English."
+        ],
+        "note": "先生と同じ言葉を声に出そう。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "aoi",
+      "en": "I can read English.",
+      "ja": "わたしも、英語が読めます。",
+      "items": {
+        "new": [
+          "can_ability"
+        ]
+      },
+      "marks": [
+        {
+          "text": "I can",
+          "item": "can_ability"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I can",
+          "read English."
+        ],
+        "note": "can の後ろは read のままで大丈夫です。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "brown",
+      "en": "Very good!",
+      "ja": "二人とも、とてもいいですよ！",
+      "items": {},
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Very good!"
+        ],
+        "note": "上手にできたときのほめ言葉です。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "brown",
+      "en": "I can write English.",
+      "ja": "私は英語が書けます。",
+      "items": {
+        "new": [
+          "can_ability"
+        ]
+      },
+      "marks": [
+        {
+          "text": "I can",
+          "item": "can_ability"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I can",
+          "write English."
+        ],
+        "note": "read を write に替えると「書ける」になります。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "you",
+      "en": "I like English.",
+      "ja": "英語が好きです。",
+      "items": {
+        "known": [
+          "i_like"
+        ]
+      },
+      "marks": [
+        {
+          "text": "I like",
+          "item": "i_like"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "I like",
+          "English."
+        ],
+        "note": "I like は好きなものを伝える形です。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l2",
+    "prompt": "先生に英語が読めると言う練習をしよう。",
+    "options": [
+      {
+        "en": "I can read English.",
+        "ja": "私は英語が読めます。",
+        "kind": "target",
+        "note": "目標の表現を言えました。"
+      },
+      {
+        "en": "I like English.",
+        "ja": "英語が好きです。",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "brown",
+            "en": "That's nice!",
+            "ja": "それはいいですね！"
+          }
+        ],
+        "note": "英語は伝わりました。今度は今日の表現を使おう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

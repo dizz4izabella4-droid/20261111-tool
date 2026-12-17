@@ -1,0 +1,194 @@
+{
+  "id": "n-compare-class",
+  "title": "先生の机でギター比べ",
+  "titleEn": "This guitar is smaller than that one.",
+  "place": "教室",
+  "scene": {
+    "ja": "二本のギターを比べてから、三枚のピックの中でいちばん小さいものを探す。",
+    "art": "classroomBrown",
+    "objects": {
+      "brown": "ブラウン先生",
+      "you": "あなた",
+      "aoi": "アオイ"
+    }
+  },
+  "canDoToday": "二つを比べ、三つ以上から一番を言えた",
+  "focus": {
+    "new": [
+      "b2_compare_class",
+      "b2_the_smallest"
+    ],
+    "known": [],
+    "set": [],
+    "review": []
+  },
+  "preHear": [],
+  "unlock": {
+    "after": [
+      "n-as-as"
+    ]
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "brown",
+      "en": "Look at these two guitars.",
+      "ja": "この二本のギターを見てください。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Look at",
+          "these two guitars."
+        ],
+        "note": "these は、近くにある複数の物を指すよ。"
+      }
+    },
+    {
+      "id": "l2",
+      "speaker": "brown",
+      "en": "This guitar is smaller than that one.",
+      "ja": "こちらのギターは、あちらのより小さいです。",
+      "items": {
+        "new": [
+          "b2_compare_class"
+        ]
+      },
+      "marks": [
+        {
+          "text": "smaller than",
+          "item": "b2_compare_class"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "This guitar is",
+          "smaller than",
+          "that one."
+        ],
+        "note": "smaller than ～ で「～より小さい」と二つを比べられる。"
+      }
+    },
+    {
+      "id": "l3",
+      "speaker": "you",
+      "en": "This guitar is smaller than that one.",
+      "ja": "こっちのギターは、あっちのより小さいです。",
+      "items": {
+        "new": [
+          "b2_compare_class"
+        ]
+      },
+      "marks": [
+        {
+          "text": "smaller than",
+          "item": "b2_compare_class"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "This guitar is",
+          "smaller than",
+          "that one."
+        ],
+        "note": "that one は、向こうのギターを言い直さず指す言い方だよ。"
+      }
+    },
+    {
+      "id": "l4",
+      "speaker": "aoi",
+      "en": "This guitar is smaller than that one.",
+      "ja": "こっちのギターは、あっちのより小さいです。",
+      "items": {
+        "new": [
+          "b2_compare_class"
+        ]
+      },
+      "marks": [
+        {
+          "text": "smaller than",
+          "item": "b2_compare_class"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "This guitar is",
+          "smaller than",
+          "that one."
+        ],
+        "note": "smaller の次に than を置いて、比べる相手を言おう。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "brown",
+      "en": "Very good! Now, look at these three picks.",
+      "ja": "よくできました。次はこの三枚のピックを見てください。",
+      "items": {
+        "known": []
+      },
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Very good! Now,",
+          "look at these three picks."
+        ],
+        "note": "three picks なので、今度は三つの中から比べるよ。"
+      }
+    },
+    {
+      "id": "l6",
+      "speaker": "aoi",
+      "en": "The red pick is the smallest.",
+      "ja": "赤いピックがいちばん小さいです。",
+      "items": {
+        "new": [
+          "b2_the_smallest"
+        ]
+      },
+      "marks": [
+        {
+          "text": "the smallest",
+          "item": "b2_the_smallest"
+        }
+      ],
+      "help": {
+        "chunks": [
+          "The red pick is",
+          "the smallest",
+          "."
+        ],
+        "note": "the smallest で、いくつかの中で「いちばん小さい」と言えるよ。"
+      }
+    }
+  ],
+  "interact": {
+    "line": "l3",
+    "prompt": "先生をまねて、こっちのギターのほうが小さいと言おう。",
+    "options": [
+      {
+        "en": "This guitar is smaller than that one.",
+        "ja": "こっちのギターは、あっちのより小さいです。",
+        "kind": "target",
+        "note": "二つを比べ、三つ以上から一番を言えたね。"
+      },
+      {
+        "en": "I like this guitar.",
+        "ja": "こっちのギターが好きです。",
+        "kind": "other",
+        "reply": [
+          {
+            "speaker": "brown",
+            "en": "I like it, too. Look at the size.",
+            "ja": "私も好きですよ。大きさを見てみましょう。"
+          }
+        ],
+        "note": "この一言も通じるよ。次は「smaller than」を使って、場面の目標に合う言い方を試そう。",
+        "next": "retry"
+      }
+    ]
+  },
+  "afterChat": null
+}

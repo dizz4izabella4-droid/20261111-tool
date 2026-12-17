@@ -1252,7 +1252,9 @@ window.AFTER_CLASS = {
      "no": 37,
      "label": "第37回",
      "title": "反比例のグラフ",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "hngraph",
+     "count": 10
     },
     {
      "id": "chu1-regular-38",
@@ -1283,7 +1285,9 @@ window.AFTER_CLASS = {
      "no": 40,
      "label": "第40回",
      "title": "比例と反比例のまとめ",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "hmatome",
+     "count": 10
     },
     {
      "id": "chu1-regular-41",

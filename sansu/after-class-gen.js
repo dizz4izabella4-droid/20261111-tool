@@ -643,5 +643,17 @@
       e: ex([`道のりは ${s1} × ${d / s1} = ${d} km。`, `${d} ÷ ${s2} = ${v} 時間。`], "速さが2倍になると、かかる時間は半分になる。") });
   }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2 };
+  /* ---------- 中1 9月 第37回 反比例のグラフ ---------- */
+  function hngraph() {
+    const A = pick([6, 8, 12, 18, 24]) * pick([1, -1]), ds = []; for (let d = 1; d <= Math.abs(A); d++) if (A % d === 0) ds.push(d, -d);
+    const x = pick(ds), y = A / x, askA = Math.random() < .5, x2 = pick(ds.filter(d => d !== x));
+    return mk("func", 1, { q: askA ? `反比例 y = a/x のグラフが点 (${ms(x)}, ${ms(y)}) を通る。a の値は?` : `反比例 y = a/x のグラフが点 (${ms(x)}, ${ms(y)}) を通る。このグラフ上で x = ${ms(x2)} の点の y 座標は?`, a: askA ? A : A / x2,
+      h: "反比例のグラフ（双曲線）上の点は、x × y がいつも a になる。",
+      e: ex([`a = x × y = (${ms(x)}) × (${ms(y)}) = ${ms(A)}。`, askA ? `a = ${ms(A)}。` : `y = ${ms(A)} ÷ (${ms(x2)}) = ${ms(A / x2)}。`], "a が正ならグラフは右上と左下、負なら左上と右下にできる。") });
+  }
+
+  /* ---------- 中1 10月 第40回 比例と反比例のまとめ ---------- */
+  function hmatome() { return pick([hireiq, hanpi, hgraph, hngraph, riyo2, hen])() }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome };
 })();

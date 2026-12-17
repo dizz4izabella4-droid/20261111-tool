@@ -37,8 +37,10 @@ GEN = {
     "chu1-regular-32": "hen",       # 変域
     "chu1-regular-33": "zahyo",     # 座標
     "chu1-regular-35": "hgraph",    # 比例のグラフ
+    "chu1-regular-37": "hngraph",   # 反比例のグラフ
     "chu1-regular-38": "riyo2",     # 比例と反比例の利用①
     "chu1-regular-39": "riyo2",     # 比例と反比例の利用②
+    "chu1-regular-40": "hmatome",   # 比例と反比例のまとめ（第32〜39回の出題から混ぜる）
     "chu1-regular-34": "hireiq",    # 比例する量
     "chu1-regular-36": "hanpi",     # 反比例する量
     "chu1-regular-49": "ougi",      # おうぎ形

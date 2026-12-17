@@ -1204,7 +1204,9 @@ window.AFTER_CLASS = {
      "no": 33,
      "label": "第33回",
      "title": "座標",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "zahyo",
+     "count": 10
     },
     {
      "id": "chu1-regular-34",
@@ -1213,7 +1215,9 @@ window.AFTER_CLASS = {
      "no": 34,
      "label": "第34回",
      "title": "比例する量",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "hireiq",
+     "count": 10
     },
     {
      "id": "chu1-regular-35",
@@ -1231,7 +1235,9 @@ window.AFTER_CLASS = {
      "no": 36,
      "label": "第36回",
      "title": "反比例する量",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "hanpi",
+     "count": 10
     },
     {
      "id": "chu1-regular-37",
@@ -1348,7 +1354,9 @@ window.AFTER_CLASS = {
      "no": 49,
      "label": "第49回",
      "title": "おうぎ形",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "ougi",
+     "count": 10
     },
     {
      "id": "chu1-regular-50",

@@ -537,5 +537,49 @@
       e: ex([`${p} × ${n} = ${p * n}。`, q ? `${p * n} + ${q} = ${v} 本。` : `${v} 本。`], "「1個ふえるごとに何本ふえるか」が n の係数になる。") });
   }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku };
+  /* ---------- 中1 9月 第33回 座標 ---------- */
+  function zahyo() {
+    const x = nz(-8, 8), y = nz(-8, 8), t = R(0, 2), askX = Math.random() < .5;
+    const nm = ["x 軸", "y 軸", "原点"][t], X = t === 1 || t === 2 ? -x : x, Y = t === 0 || t === 2 ? -y : y, v = askX ? X : Y;
+    return mk("calc", 1, { q: `点 (${ms(x)}, ${ms(y)}) を ${nm} について対称に移した点の ${askX ? "x" : "y"} 座標は?`, a: v,
+      h: "x 軸対称は y の符号が変わる。y 軸対称は x の符号が変わる。原点対称は両方変わる。",
+      e: ex([`${nm}について対称なので、${t === 0 ? "y 座標だけ" : t === 1 ? "x 座標だけ" : "x 座標も y 座標も"}符号が変わる。`, `移した点は (${ms(X)}, ${ms(Y)})。`, `${askX ? "x" : "y"} 座標は ${ms(v)}。`], "グラフ用紙に点をかいて確かめると、まちがえにくい。") });
+  }
+
+  /* ---------- 中1 9月 第34回 比例する量 ---------- */
+  function hireiq() {
+    const a = nz(-6, 6), x1 = nz(-6, 6), x2 = nz(-9, 9), y1 = a * x1, ask = R(0, 1);
+    if (ask === 0) return mk("func", 1, { q: `y は x に比例し、x = ${ms(x1)} のとき y = ${ms(y1)} である。比例定数は?`, a: a,
+      h: "比例の式 y = ax に x と y を代入して a を求める。",
+      e: ex([`y = ax に代入。${ms(y1)} = a × (${ms(x1)})。`, `a = ${ms(y1)} ÷ (${ms(x1)}) = ${ms(a)}。`], "比例定数 a は y ÷ x で求められる。") });
+    const v = a * x2;
+    return mk("func", 1, { q: `y は x に比例し、x = ${ms(x1)} のとき y = ${ms(y1)} である。x = ${ms(x2)} のときの y の値は?`, a: v,
+      h: "先に比例定数を求めて式をつくり、x を代入する。",
+      e: ex([`a = ${ms(y1)} ÷ (${ms(x1)}) = ${ms(a)}。式は y = ${cx(a)}。`, `x = ${ms(x2)} を代入。${ms(a)} × (${ms(x2)}) = ${ms(v)}。`], "比例は「式を求める → 代入する」の2段階。") });
+  }
+
+  /* ---------- 中1 9月 第36回 反比例する量 ---------- */
+  function hanpi() {
+    const A = pick([12, 18, 24, 30, 36, 48, 60]) * pick([1, -1]), ds = []; for (let d = 1; d <= Math.abs(A); d++) if (A % d === 0) ds.push(d, -d);
+    const x1 = pick(ds), x2 = pick(ds.filter(d => d !== x1)), y1 = A / x1, ask = R(0, 1);
+    if (ask === 0) return mk("func", 1, { q: `y は x に反比例し、x = ${ms(x1)} のとき y = ${ms(y1)} である。比例定数は?`, a: A,
+      h: "反比例の式 y = a/x。比例定数 a は x × y で求められる。",
+      e: ex([`a = x × y = (${ms(x1)}) × (${ms(y1)}) = ${ms(A)}。`], "反比例では、x と y の積がいつも一定（比例定数）。") });
+    const v = A / x2;
+    return mk("func", 1, { q: `y は x に反比例し、x = ${ms(x1)} のとき y = ${ms(y1)} である。x = ${ms(x2)} のときの y の値は?`, a: v,
+      h: "先に比例定数 a = x × y を求め、y = a/x に代入する。",
+      e: ex([`a = (${ms(x1)}) × (${ms(y1)}) = ${ms(A)}。`, `y = ${ms(A)} ÷ (${ms(x2)}) = ${ms(v)}。`], "反比例は x が2倍、3倍…になると、y は 1/2、1/3…になる。") });
+  }
+
+  /* ---------- 中1 11月 第49回 おうぎ形 ---------- */
+  function ougi() {
+    const r = R(2, 12), ang = pick([30, 45, 60, 90, 120, 135, 150, 180, 240, 270, 300]), area = Math.random() < .5;
+    const v = area ? r * r * ang / 360 : 2 * r * ang / 360;
+    if (!Number.isInteger(v)) return ougi();
+    return mk("calc", 1, { q: `半径 ${r} cm、中心角 ${ang}° のおうぎ形の${area ? "面積は □π cm²" : "弧の長さは □π cm"}。□に入る数は?`, a: v,
+      h: area ? "おうぎ形の面積 = 円の面積 × 中心角/360 = πr² × a/360。" : "弧の長さ = 円周 × 中心角/360 = 2πr × a/360。",
+      e: ex(area ? [`円の面積は ${r}² × π = ${r * r}π。`, `${r * r}π × ${ang}/360 = ${v}π。`] : [`円周は 2 × ${r} × π = ${2 * r}π。`, `${2 * r}π × ${ang}/360 = ${v}π。`], "中心角が円全体（360°）のどれだけ分かを先に考える。") });
+  }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi };
 })();

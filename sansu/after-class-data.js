@@ -802,7 +802,9 @@ window.AFTER_CLASS = {
      "no": 1,
      "label": "第1回",
      "title": "正の数・負の数",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "fugo",
+     "count": 10
     },
     {
      "id": "chu1-regular-2",
@@ -811,7 +813,9 @@ window.AFTER_CLASS = {
      "no": 2,
      "label": "第2回",
      "title": "数の大小",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "daisho",
+     "count": 10
     },
     {
      "id": "chu1-regular-3",
@@ -820,7 +824,9 @@ window.AFTER_CLASS = {
      "no": 3,
      "label": "第3回",
      "title": "加法",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kaho",
+     "count": 10
     },
     {
      "id": "chu1-regular-4",
@@ -829,7 +835,9 @@ window.AFTER_CLASS = {
      "no": 4,
      "label": "第4回",
      "title": "減法",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "genpo",
+     "count": 10
     },
     {
      "id": "chu1-regular-5",
@@ -838,7 +846,9 @@ window.AFTER_CLASS = {
      "no": 5,
      "label": "第5回",
      "title": "加法と減法の混じった計算",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kagen",
+     "count": 10
     },
     {
      "id": "chu1-regular-6",
@@ -847,7 +857,9 @@ window.AFTER_CLASS = {
      "no": 6,
      "label": "第6回",
      "title": "乗法",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "joho",
+     "count": 10
     },
     {
      "id": "chu1-regular-7",
@@ -856,7 +868,9 @@ window.AFTER_CLASS = {
      "no": 7,
      "label": "第7回",
      "title": "累乗",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "ruijo",
+     "count": 10
     },
     {
      "id": "chu1-regular-8",

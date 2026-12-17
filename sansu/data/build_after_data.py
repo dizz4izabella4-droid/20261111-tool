@@ -16,6 +16,13 @@ GRADE = {"小6": ("sho6", "toshin-sho6-sansu"), "中1": ("chu1", "toshin-chu1-ma
 
 # 回ID → after-class-gen.js の出題。単元に正確に合うものだけ（2026-12-14 時点）
 GEN = {
+    "chu1-regular-1": "fugo",       # 正の数・負の数（2026-12-17）
+    "chu1-regular-2": "daisho",     # 数の大小
+    "chu1-regular-3": "kaho",       # 加法
+    "chu1-regular-4": "genpo",      # 減法
+    "chu1-regular-5": "kagen",      # 加法と減法の混じった計算
+    "chu1-regular-6": "joho",       # 乗法
+    "chu1-regular-7": "ruijo",      # 累乗
     "chu1-regular-22": "kihon",     # 方程式の解き方
     "chu1-regular-23": "shobun",    # 小数・分数をふくむ方程式
     "chu1-regular-24": "daikin",    # 代金に関する問題

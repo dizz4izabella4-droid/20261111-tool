@@ -308,5 +308,104 @@
       e: ex([`かけ算を先に。${P(b)} × ${P(c)} = ${ms(b * c)}。`, `${ms(a)} − ${P(b * c)} = ${ms(a)}${tm(-b * c)} = ${ms(v)}。`], "四則の混じった計算は「累乗・かっこ → かけ算・わり算 → たし算・ひき算」の順。") });
   }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu };
+  /* ---------- 中1 4月 第1回 正の数・負の数（2026-12-17） ---------- */
+  function fugo() {
+    const t = R(0, 2);
+    if (t === 0) { // 反対の性質を符号で表す
+      const c = pick([["東へ", "西へ", "km"], ["北へ", "南へ", "m"], ["収入", "支出", "円"], ["増加", "減少", "人"], ["上に", "下に", "m"]]);
+      const a = R(2, 9) * (c[2] === "円" ? 100 : 1), b = R(2, 9) * (c[2] === "円" ? 100 : 1);
+      return mk("calc", 1, { q: `${c[0]}${a}${c[2]}を +${a}${c[2]} と表すとき、${c[1]}${b}${c[2]}はいくつと表す?（数だけ答える）`, a: -b,
+        h: "反対の向き・反対の性質は、符号を反対にして表す。",
+        e: ex([`${c[0]}を「+」と決めたので、反対の${c[1]}は「−」。`, `${c[1]}${b}${c[2]}は −${b}${c[2]}。`], "基準（0）を決めると、反対の性質は + と − で表せる。") });
+    }
+    if (t === 1) { // 絶対値
+      const n = nz(-15, 15);
+      return mk("calc", 1, { q: `${ms(n)} の絶対値は?`, a: Math.abs(n),
+        h: "絶対値は、数直線で 0 からどれだけはなれているか。符号をとった数。",
+        e: ex([`${ms(n)} は 0 から ${Math.abs(n)} はなれている。`, `絶対値は ${Math.abs(n)}。`], "絶対値はいつも 0 以上。符号をとるだけ。") });
+    }
+    // 基準との差
+    const base = R(5, 9) * 10, v = base + nz(-15, 15), d = v - base;
+    return mk("calc", 1, { q: `${base}点を基準(0)にして、基準より高い点を正の数で表す。${v}点はいくつと表す?`, a: d,
+      h: "基準との差を、高ければ +、低ければ − で表す。",
+      e: ex([`${v} − ${base} = ${ms(d)}。`, `基準より${d > 0 ? "高い" : "低い"}ので ${d > 0 ? "+" + d : ms(d)}。`], "基準を 0 とみると、差がそのまま正の数・負の数になる。") });
+  }
+
+  /* ---------- 中1 4月 第2回 数の大小 ---------- */
+  function daisho() {
+    const t = R(0, 2);
+    if (t === 0) { // 2つの数の大きいほう
+      let a, b; do { a = nz(-12, 12); b = nz(-12, 12) } while (a === b || (a > 0 && b > 0));
+      const big = Math.random() < .5, v = big ? Math.max(a, b) : Math.min(a, b);
+      return mk("calc", 1, { q: `${ms(a)} と ${ms(b)} で、${big ? "大きい" : "小さい"}ほうは?`, a: v,
+        h: "数直線で右にあるほうが大きい。負の数は、絶対値が大きいほど小さい。",
+        e: ex([`数直線で並べると、${ms(Math.min(a, b))} が左、${ms(Math.max(a, b))} が右。`, `${big ? "大きい" : "小さい"}ほうは ${ms(v)}。`], "−8 と −3 では −3 のほうが大きい。負の数どうしは絶対値の大小が逆になる。") });
+    }
+    if (t === 1) { // 絶対値が n 以下（未満）の整数の個数
+      const n = R(2, 9), lt = Math.random() < .5, v = lt ? 2 * (n - 1) + 1 : 2 * n + 1;
+      return mk("calc", 1, { q: `絶対値が ${n} ${lt ? "より小さい" : "以下の"}整数は、全部で何個?`, a: v,
+        h: "正の数・0・負の数の3つに分けて数える。0 を忘れない。",
+        e: ex([`正の数は 1〜${lt ? n - 1 : n} の ${lt ? n - 1 : n} 個。負の数も同じ ${lt ? n - 1 : n} 個。`, `0 が 1 個。`, `${lt ? n - 1 : n} + ${lt ? n - 1 : n} + 1 = ${v} 個。`], "「より小さい」はその数をふくまない、「以下」はふくむ。") });
+    }
+    // 3つの数で最大・最小
+    const xs = []; while (xs.length < 3) { const n = nz(-9, 9); if (!xs.includes(n)) xs.push(n) }
+    const big = Math.random() < .5, v = big ? Math.max(...xs) : Math.min(...xs);
+    return mk("calc", 1, { q: `${xs.map(ms).join("、")} のうち、いちばん${big ? "大きい" : "小さい"}数は?`, a: v,
+      h: "数直線に並べて考える。負 < 0 < 正。",
+      e: ex([`小さい順に並べると ${[...xs].sort((p, q) => p - q).map(ms).join(" < ")}。`, `いちばん${big ? "大きい" : "小さい"}のは ${ms(v)}。`], "まず符号で分け、負の数どうしは絶対値が大きいほど小さい。") });
+  }
+
+  /* ---------- 中1 4月 第3回 加法 ---------- */
+  function kaho() {
+    const Pp = n => n < 0 ? "(−" + (-n) + ")" : "(+" + n + ")", a = nz(-15, 15), b = nz(-15, 15), v = a + b;
+    const same = (a > 0) === (b > 0);
+    return mk("calc", 1, { q: `${Pp(a)} + ${Pp(b)} = ?`, a: v,
+      h: same ? "同じ符号の和：絶対値をたして、共通の符号をつける。" : "ちがう符号の和：絶対値の大きいほうから小さいほうをひき、絶対値の大きいほうの符号をつける。",
+      e: ex(same ? [`符号が同じ（${a > 0 ? "+" : "−"}）。`, `絶対値をたす。${Math.abs(a)} + ${Math.abs(b)} = ${Math.abs(v)}。`, `符号をつけて ${ms(v)}。`]
+        : [`符号がちがう。絶対値は ${Math.abs(a)} と ${Math.abs(b)}。`, `大きいほうから小さいほうをひく。${Math.max(Math.abs(a), Math.abs(b))} − ${Math.min(Math.abs(a), Math.abs(b))} = ${Math.abs(v)}。`, v === 0 ? "絶対値が同じなので答えは 0。" : `絶対値の大きい ${ms(Math.abs(a) > Math.abs(b) ? a : b)} の符号をつけて ${ms(v)}。`],
+        "数直線で、+ は右へ、− は左へ進むと考えると確かめられる。") });
+  }
+
+  /* ---------- 中1 4月 第4回 減法 ---------- */
+  function genpo() {
+    const Pp = n => n < 0 ? "(−" + (-n) + ")" : "(+" + n + ")", a = nz(-15, 15), b = nz(-15, 15), v = a - b;
+    return mk("calc", 1, { q: `${Pp(a)} − ${Pp(b)} = ?`, a: v,
+      h: "ひく数の符号を変えて、たし算に直す。",
+      e: ex([`ひき算をたし算に直す。${Pp(a)} + ${Pp(-b)}。`, `${Pp(a)} + ${Pp(-b)} = ${ms(v)}。`], "「−(−5)」は「+5」、「−(+5)」は「−5」。ひく数の符号を反対にしてたす。") });
+  }
+
+  /* ---------- 中1 4月 第5回 加法と減法の混じった計算 ---------- */
+  function kagen() {
+    const Pp = n => n < 0 ? "(−" + (-n) + ")" : "(+" + n + ")", n = R(3, 4), xs = [], os = [];
+    for (let i = 0; i < n; i++) { xs.push(nz(-12, 12)); os.push(i ? pick(["+", "−"]) : "") }
+    const terms = xs.map((x, i) => os[i] === "−" ? -x : x), v = terms.reduce((p, q) => p + q, 0);
+    const pos = terms.filter(x => x > 0), neg = terms.filter(x => x < 0), sp = pos.reduce((p, q) => p + q, 0), sn = neg.reduce((p, q) => p + q, 0);
+    const q = xs.map((x, i) => i ? ` ${os[i]} ${Pp(x)}` : ms(x)).join("");
+    return mk("calc", 1, { q: `${q} = ?`, a: v,
+      h: "ひき算をたし算に直して、かっこを外す。正の項どうし・負の項どうしをまとめる。",
+      e: ex([`かっこのない式に直す。${terms.map((x, i) => i ? tm(x) : ms(x)).join("")}。`, ...(sp && sn ? [`正の項の和 ${sp}、負の項の和 ${ms(sn)}。`, `${sp}${tm(sn)} = ${ms(v)}。`] : [`${sp ? "正の項だけ" : "負の項だけ"}なので、まとめて ${ms(v)}。`])], "項を正と負に分けて集めると、計算ミスが減る。") });
+  }
+
+  /* ---------- 中1 4月 第6回 乗法 ---------- */
+  function joho() {
+    const Pp = n => n < 0 ? "(−" + (-n) + ")" : "(+" + n + ")", n = pick([2, 2, 3]), xs = [];
+    for (let i = 0; i < n; i++) xs.push(n === 2 ? nz(-12, 12) : nz(-6, 6));
+    const v = xs.reduce((p, q) => p * q, 1), k = xs.filter(x => x < 0).length, ab = xs.map(Math.abs);
+    return mk("calc", 1, { q: `${xs.map(Pp).join(" × ")} = ?`, a: v,
+      h: "先に符号を決める。負の数が奇数個なら −、偶数個なら +。",
+      e: ex([`負の数は ${k} 個。${k % 2 ? "奇数個なので −" : "偶数個なので +"}。`, `絶対値をかける。${ab.join(" × ")} = ${Math.abs(v)}。`, `答えは ${ms(v)}。`], "符号を先に決めてから、数のかけ算をする。") });
+  }
+
+  /* ---------- 中1 4月 第7回 累乗 ---------- */
+  function ruijo() {
+    const a = R(2, 6), e = a <= 4 ? pick([2, 3]) : 2, kind = R(0, 2);
+    const base = kind === 0 ? a ** e : kind === 1 ? (-a) ** e : -(a ** e), sup = ["", "", "²", "³"][e];
+    const q = kind === 0 ? `${a}${sup}` : kind === 1 ? `(−${a})${sup}` : `−${a}${sup}`;
+    return mk("calc", 1, { q: `${q} = ?`, a: base,
+      h: "(−3)² は (−3)×(−3)、−3² は −(3×3)。どこまでが累乗されるかに注意。",
+      e: ex([kind === 1 ? `(−${a}) を ${e} 回かける。${Array(e).fill("(−" + a + ")").join(" × ")}。` : `${a} を ${e} 回かける。${Array(e).fill(a).join(" × ")} = ${a ** e}。`,
+        kind === 1 ? `負の数が ${e} 個で${e % 2 ? "奇数個なので −" : "偶数個なので +"}。答えは ${ms(base)}。` : kind === 2 ? `前の − をつけて ${ms(base)}。` : `答えは ${base}。`], "−の数を累乗するときは、かっこがあるかどうかを必ず見る。") });
+  }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo };
 })();

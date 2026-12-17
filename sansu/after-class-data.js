@@ -2246,7 +2246,9 @@ window.AFTER_CLASS = {
      "no": 41,
      "label": "第41回",
      "title": "合同な図形(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "godo",
+     "count": 10
     },
     {
      "id": "chu2-regular-42",
@@ -2255,7 +2257,9 @@ window.AFTER_CLASS = {
      "no": 42,
      "label": "第42回",
      "title": "合同な図形(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "godo",
+     "count": 10
     },
     {
      "id": "chu2-regular-43",
@@ -2264,7 +2268,9 @@ window.AFTER_CLASS = {
      "no": 43,
      "label": "第43回",
      "title": "三角形の合同条件(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "godojoken",
+     "count": 10
     },
     {
      "id": "chu2-regular-44",
@@ -2273,7 +2279,9 @@ window.AFTER_CLASS = {
      "no": 44,
      "label": "第44回",
      "title": "三角形の合同条件(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "godojoken",
+     "count": 10
     },
     {
      "id": "chu2-regular-45",
@@ -2282,7 +2290,9 @@ window.AFTER_CLASS = {
      "no": 45,
      "label": "第45回",
      "title": "証明の仕方(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "godojoken",
+     "count": 10
     },
     {
      "id": "chu2-regular-46",
@@ -2291,7 +2301,9 @@ window.AFTER_CLASS = {
      "no": 46,
      "label": "第46回",
      "title": "証明の仕方(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "godojoken",
+     "count": 10
     },
     {
      "id": "chu2-regular-47",
@@ -2300,7 +2312,9 @@ window.AFTER_CLASS = {
      "no": 47,
      "label": "第47回",
      "title": "二等辺三角形(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "nitohen",
+     "count": 10
     },
     {
      "id": "chu2-regular-48",
@@ -2309,7 +2323,9 @@ window.AFTER_CLASS = {
      "no": 48,
      "label": "第48回",
      "title": "二等辺三角形(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "nitohen",
+     "count": 10
     },
     {
      "id": "chu2-regular-49",
@@ -2318,7 +2334,9 @@ window.AFTER_CLASS = {
      "no": 49,
      "label": "第49回",
      "title": "直角三角形(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "chokkaku",
+     "count": 10
     },
     {
      "id": "chu2-regular-50",
@@ -2327,7 +2345,9 @@ window.AFTER_CLASS = {
      "no": 50,
      "label": "第50回",
      "title": "直角三角形(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "chokkaku",
+     "count": 10
     },
     {
      "id": "chu2-regular-51",
@@ -2336,7 +2356,9 @@ window.AFTER_CLASS = {
      "no": 51,
      "label": "第51回",
      "title": "平行四辺形の性質(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "heikoshihen",
+     "count": 10
     },
     {
      "id": "chu2-regular-52",
@@ -2345,7 +2367,9 @@ window.AFTER_CLASS = {
      "no": 52,
      "label": "第52回",
      "title": "平行四辺形の性質(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "heikoshihen",
+     "count": 10
     },
     {
      "id": "chu2-regular-53",
@@ -2354,7 +2378,9 @@ window.AFTER_CLASS = {
      "no": 53,
      "label": "第53回",
      "title": "平行四辺形になるための条件(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "naru",
+     "count": 10
     },
     {
      "id": "chu2-regular-54",
@@ -2363,7 +2389,9 @@ window.AFTER_CLASS = {
      "no": 54,
      "label": "第54回",
      "title": "平行四辺形になるための条件(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "naru",
+     "count": 10
     },
     {
      "id": "chu2-regular-55",
@@ -2372,7 +2400,9 @@ window.AFTER_CLASS = {
      "no": 55,
      "label": "第55回",
      "title": "平行四辺形になるための条件(3)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "naru",
+     "count": 10
     },
     {
      "id": "chu2-regular-56",
@@ -2381,7 +2411,9 @@ window.AFTER_CLASS = {
      "no": 56,
      "label": "第56回",
      "title": "特別な平行四辺形(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "tokubetsu",
+     "count": 10
     },
     {
      "id": "chu2-regular-57",
@@ -2390,7 +2422,9 @@ window.AFTER_CLASS = {
      "no": 57,
      "label": "第57回",
      "title": "特別な平行四辺形(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "tokubetsu",
+     "count": 10
     },
     {
      "id": "chu2-regular-58",
@@ -2399,7 +2433,9 @@ window.AFTER_CLASS = {
      "no": 58,
      "label": "第58回",
      "title": "特別な平行四辺形(3)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "tokubetsu",
+     "count": 10
     },
     {
      "id": "chu2-regular-59",
@@ -2408,7 +2444,9 @@ window.AFTER_CLASS = {
      "no": 59,
      "label": "第59回",
      "title": "平行線と面積(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "menseki",
+     "count": 10
     },
     {
      "id": "chu2-regular-60",
@@ -2417,7 +2455,9 @@ window.AFTER_CLASS = {
      "no": 60,
      "label": "第60回",
      "title": "平行線と面積(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "menseki",
+     "count": 10
     },
     {
      "id": "chu2-regular-61",
@@ -2602,7 +2642,9 @@ window.AFTER_CLASS = {
      "no": 77,
      "label": "第77回",
      "title": "合同の証明(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "godomatome",
+     "count": 10
     },
     {
      "id": "chu2-regular-78",
@@ -2611,7 +2653,9 @@ window.AFTER_CLASS = {
      "no": 78,
      "label": "第78回",
      "title": "合同の証明(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "godomatome",
+     "count": 10
     },
     {
      "id": "chu2-regular-79",
@@ -2620,7 +2664,9 @@ window.AFTER_CLASS = {
      "no": 79,
      "label": "第79回",
      "title": "平行四辺形",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "shihenmatome",
+     "count": 10
     },
     {
      "id": "chu2-regular-80",

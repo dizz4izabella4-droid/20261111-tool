@@ -163,6 +163,29 @@ GEN = {
     "chu2-regular-69": "shibun",    # 四分位範囲
     "chu2-regular-70": "kakumatome2", # 確率のまとめ
     "chu2-regular-80": "kakumatome2", # 1年のまとめ：確率
+    "chu2-regular-41": "godo",
+    "chu2-regular-42": "godo",
+    "chu2-regular-43": "godojoken",
+    "chu2-regular-44": "godojoken",
+    "chu2-regular-45": "godojoken",
+    "chu2-regular-46": "godojoken",
+    "chu2-regular-47": "nitohen",
+    "chu2-regular-48": "nitohen",
+    "chu2-regular-49": "chokkaku",
+    "chu2-regular-50": "chokkaku",
+    "chu2-regular-51": "heikoshihen",
+    "chu2-regular-52": "heikoshihen",
+    "chu2-regular-53": "naru",
+    "chu2-regular-54": "naru",
+    "chu2-regular-55": "naru",
+    "chu2-regular-56": "tokubetsu",
+    "chu2-regular-57": "tokubetsu",
+    "chu2-regular-58": "tokubetsu",
+    "chu2-regular-59": "menseki",
+    "chu2-regular-60": "menseki",
+    "chu2-regular-77": "godomatome",
+    "chu2-regular-78": "godomatome",
+    "chu2-regular-79": "shihenmatome",
 }
 
 # 2026-12-14 に公開した最初の6講の記録キー → 新しいキー

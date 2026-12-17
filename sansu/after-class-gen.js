@@ -1486,5 +1486,82 @@
   }
   function kakumatome2() { return pick([okoriyasusa, kakuritsu, kakuritsu, iroiro, iroiro])() }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome, okoriyasusa, kakuritsu, iroiro, shibun, kakumatome2 };
+  /* ---------- 中2 10〜1月 第41〜60回 合同・三角形・四角形 ---------- */
+  const JOKEN = "1：3組の辺がそれぞれ等しい　2：2組の辺とその間の角がそれぞれ等しい　3：1組の辺とその両端の角がそれぞれ等しい";
+  function godo() { // 第41・42回 合同な図形
+    const b = R(40, 80), c = R(30, 80), ab = R(3, 12), t = R(0, 1);
+    if (b + c >= 160) return godo();
+    if (t === 0) return mk("calc", 1, { q: `△ABC ≡ △DEF で、AB = ${ab} cm、∠B = ${b}° のとき、辺 DE は何 cm?`, a: ab,
+      h: "合同な図形では、対応する辺の長さは等しい。≡ の記号は対応する頂点の順に書く。", e: ex([`A と D、B と E が対応するので、DE は AB に対応する。`, `DE = AB = ${ab} cm。`], "合同な図形の対応する辺・角はそれぞれ等しい。") });
+    return mk("calc", 1, { q: `△ABC ≡ △DEF で、∠B = ${b}°、∠C = ${c}° のとき、∠D は何度?`, a: 180 - b - c,
+      h: "∠D は ∠A に対応する。三角形の内角の和は 180°。", e: ex([`∠A = 180° − ${b}° − ${c}° = ${180 - b - c}°。`, `∠D は ∠A に対応するので ${180 - b - c}°。`], "対応する頂点の順に注意する（△ABC ≡ △DEF なら A↔D、B↔E、C↔F）。") });
+  }
+  function godojoken() { // 第43〜46回 三角形の合同条件・証明の仕方
+    const P = ["A", "B", "C"], Q = ["D", "E", "F"], k = R(0, 2), t = R(1, 3), i = k, j = (k + 1) % 3, m = (k + 2) % 3;
+    const side = (u, v) => `${P[u]}${P[v]} = ${Q[u]}${Q[v]}`, ang = u => `∠${P[u]} = ∠${Q[u]}`;
+    let it = t === 1 ? [side(i, j), side(j, m), side(m, i)] : t === 2 ? [side(i, j), side(i, m), ang(i)] : [side(i, j), ang(i), ang(j)];
+    it = it.sort(() => Math.random() - .5); const c = [it.join("、"), t];
+    return mk("calc", 1, { q: `△ABC と △DEF で ${c[0]} のとき、使う合同条件はどれ?　番号で答える。（${JOKEN}）`, a: c[1],
+      h: "等しい辺と角の組が、どの条件の形になっているかを見る。角は「間の角」か「両端の角」か。", e: ex([`等しいのは ${c[0]}。`, c[1] === 1 ? "3組の辺なので 1。" : c[1] === 2 ? `2組の辺と、その2辺の間の角（∠${P[i]}）なので 2。` : `1組の辺 ${P[i]}${P[j]} と、その両端の角（∠${P[i]}、∠${P[j]}）なので 3。`], "証明では「仮定」から等しい辺・角を集め、合同条件にあてはめて「結論」を導く。") });
+  }
+  function nitohen() { // 第47・48回 二等辺三角形
+    const t = R(0, 2);
+    if (t === 0) { const a = 2 * R(10, 70); return mk("calc", 1, { q: `AB = AC の二等辺三角形 ABC で、頂角 ∠A = ${a}° のとき、底角 ∠B は何度?`, a: (180 - a) / 2,
+      h: "二等辺三角形の底角は等しい。", e: ex([`∠B + ∠C = 180° − ${a}° = ${180 - a}°。`, `∠B = ∠C なので ${180 - a}° ÷ 2 = ${(180 - a) / 2}°。`], "二等辺三角形の2つの底角は等しい（定理）。") }); }
+    if (t === 1) { const b = R(30, 85); return mk("calc", 1, { q: `AB = AC の二等辺三角形 ABC で、底角 ∠B = ${b}° のとき、頂角 ∠A は何度?`, a: 180 - 2 * b,
+      h: "底角は2つとも等しい。", e: ex([`∠C = ∠B = ${b}°。`, `∠A = 180° − ${b}° × 2 = ${180 - 2 * b}°。`], "二等辺三角形の頂角の二等分線は、底辺を垂直に2等分する。") }); }
+    const bc = 2 * R(2, 9);
+    return mk("calc", 1, { q: `AB = AC の二等辺三角形 ABC で、頂角 ∠A の二等分線が底辺 BC と交わる点を D とする。BC = ${bc} cm のとき、BD は何 cm?`, a: bc / 2,
+      h: "二等辺三角形の頂角の二等分線は、底辺を垂直に2等分する。", e: ex([`D は BC の中点。`, `BD = ${bc} ÷ 2 = ${bc / 2} cm。`], "このとき ∠ADB = 90° にもなる。") });
+  }
+  function chokkaku() { // 第49・50回 直角三角形
+    if (Math.random() < .5) { const a = R(20, 70);
+      return mk("calc", 1, { q: `∠C = 90° の直角三角形 ABC で、∠A = ${a}° のとき、∠B は何度?`, a: 90 - a,
+        h: "直角三角形の2つの鋭角の和は 90°。", e: ex([`∠A + ∠B = 180° − 90° = 90°。`, `∠B = 90° − ${a}° = ${90 - a}°。`], "直角三角形では、直角に向かい合う辺を斜辺という。") }); }
+    const c = pick([[`斜辺 AB = DE と ∠A = ∠D`, 1], [`斜辺 AB = DE と AC = DF`, 2]]);
+    return mk("calc", 1, { q: `∠C = ∠F = 90° の直角三角形 ABC と DEF で ${c[0]} のとき、使う直角三角形の合同条件はどれ?　番号で答える。（1：斜辺と1つの鋭角がそれぞれ等しい　2：斜辺と他の1辺がそれぞれ等しい）`, a: c[1],
+      h: "斜辺のほかに等しいのが「鋭角」か「辺」かを見る。", e: ex([`等しいのは ${c[0]}。`, c[1] === 1 ? "斜辺と1つの鋭角なので 1。" : "斜辺と他の1辺なので 2。"], "直角三角形の合同条件は、斜辺が等しいことが前提。") });
+  }
+  function heikoshihen() { // 第51・52回 平行四辺形の性質
+    const t = R(0, 2);
+    if (t === 0) { const a = R(40, 140); if (a === 90) return heikoshihen(); const ask = pick(["∠B", "∠C", "∠D"]);
+      return mk("calc", 1, { q: `平行四辺形 ABCD で ∠A = ${a}° のとき、${ask} は何度?`, a: ask === "∠C" ? a : 180 - a,
+        h: "平行四辺形の2組の対角はそれぞれ等しい。となり合う角の和は 180°。", e: ex([`対角が等しいので ∠C = ${a}°。`, `となり合う角の和は 180° なので ∠B = ∠D = ${180 - a}°。`], "平行四辺形の性質：対辺・対角がそれぞれ等しく、対角線はそれぞれの中点で交わる。") }); }
+    if (t === 1) { const p = R(3, 15), q = R(3, 15), ask = pick([["CD", p], ["DA", q]]);
+      return mk("calc", 1, { q: `平行四辺形 ABCD で AB = ${p} cm、BC = ${q} cm のとき、${ask[0]} は何 cm?`, a: ask[1],
+        h: "平行四辺形の2組の対辺はそれぞれ等しい。", e: ex([`CD = AB = ${p} cm、DA = BC = ${q} cm。`], "向かい合う辺（対辺）は等しい。") }); }
+    const ac = 2 * R(3, 12);
+    return mk("calc", 1, { q: `平行四辺形 ABCD の対角線の交点を O とする。AC = ${ac} cm のとき、AO は何 cm?`, a: ac / 2,
+      h: "平行四辺形の対角線は、それぞれの中点で交わる。", e: ex([`O は AC の中点。`, `AO = ${ac} ÷ 2 = ${ac / 2} cm。`], "対角線の長さは等しいとは限らない（等しいのは長方形）。") });
+  }
+  function naru() { // 第53〜55回 平行四辺形になるための条件
+    const cases = [["2組の対辺がそれぞれ平行", 1], ["2組の対辺がそれぞれ等しい", 2], ["2組の対角がそれぞれ等しい", 3], ["対角線がそれぞれの中点で交わる", 4], ["1組の対辺が平行でその長さが等しい", 5]];
+    if (Math.random() < .5) { const c = pick(cases);
+      return mk("calc", 1, { q: `四角形が平行四辺形になるための条件で、「${c[0]}」は次のどれ?　番号で答える。（1：AB∥DC、AD∥BC　2：AB = DC、AD = BC　3：∠A = ∠C、∠B = ∠D　4：AO = CO、BO = DO（O は対角線の交点）　5：AD∥BC、AD = BC）`, a: c[1],
+        h: "言葉の条件を、記号の式に直して比べる。", e: ex([`「${c[0]}」を式で書くと ${["", "AB∥DC、AD∥BC", "AB = DC、AD = BC", "∠A = ∠C、∠B = ∠D", "AO = CO、BO = DO", "AD∥BC、AD = BC"][c[1]]}。`, `答えは ${c[1]}。`], "定義（2組の対辺が平行）と、平行四辺形になる4つの条件をあわせて5つ。") }); }
+    const a = R(50, 130), b = 180 - a;
+    return mk("calc", 1, { q: `四角形 ABCD で ∠A = ${a}°、∠B = ${b}°、∠D = ${b}° のとき、∠C が何度なら平行四辺形になる?`, a,
+      h: "2組の対角がそれぞれ等しいと平行四辺形になる。", e: ex([`∠B = ∠D = ${b}° なので、あと ∠A = ∠C ならよい。`, `∠C = ${a}°。（内角の和 360° からも 360° − ${a}° − ${b}° − ${b}° = ${a}°）`], "平行四辺形になるための条件のうち、どれが使えるかを考える。") });
+  }
+  function tokubetsu() { // 第56〜58回 特別な平行四辺形
+    const t = R(0, 2);
+    if (t === 0) { const a = R(30, 75); return mk("calc", 1, { q: `ひし形 ABCD で ∠A = ${2 * a}° のとき、対角線 AC と辺 AB のつくる角 ∠BAC は何度?`, a,
+      h: "ひし形の対角線は、頂点の角を2等分する（ひし形は対角線で合同な二等辺三角形に分かれる）。", e: ex([`△ABC と △ADC は合同なので ∠BAC = ∠DAC。`, `∠BAC = ${2 * a}° ÷ 2 = ${a}°。`], "ひし形の対角線は垂直に交わる。") }); }
+    if (t === 1) { const d1 = R(3, 12) * 2, d2 = R(3, 12); return mk("calc", 1, { q: `対角線の長さが ${d1} cm と ${d2} cm のひし形の面積は何 cm²?`, a: d1 * d2 / 2,
+      h: "ひし形の面積 = 対角線 × 対角線 ÷ 2。", e: ex([`${d1} × ${d2} ÷ 2 = ${d1 * d2 / 2}。`], "対角線が垂直に交わる四角形は、この式で面積が求められる。") }); }
+    const ac = R(4, 20); return mk("calc", 1, { q: `長方形 ABCD で対角線 AC = ${ac} cm のとき、もう1本の対角線 BD は何 cm?`, a: ac,
+      h: "長方形の対角線は長さが等しい。", e: ex([`BD = AC = ${ac} cm。`], "長方形：対角線の長さが等しい。ひし形：対角線が垂直。正方形：その両方。") });
+  }
+  function menseki() { // 第59・60回 平行線と面積
+    if (Math.random() < .5) { const S = R(6, 40);
+      return mk("calc", 1, { q: `AD ∥ BC の台形 ABCD で、△ABC の面積が ${S} cm² のとき、△DBC の面積は何 cm²?`, a: S,
+        h: "底辺 BC が共通で、AD ∥ BC なので高さも等しい。", e: ex([`△ABC と △DBC は底辺 BC が共通。`, `A と D は BC に平行な直線上にあるので、高さが等しい。面積も ${S} cm²。`], "底辺が共通で、頂点が底辺に平行な直線上にあれば面積は等しい（等積変形）。") }); }
+    const a = R(4, 20), b = R(4, 20), c = R(2, 20);
+    return mk("calc", 1, { q: `AD ∥ BC の台形 ABCD の対角線の交点を O とする。△ABO = ${a} cm²、△BCO = ${b} cm²、△ADO = ${c} cm² のとき、△DCO は何 cm²?`, a,
+      h: "△ABC = △DBC（底辺 BC 共通・高さが等しい）から、共通の △BCO をひく。", e: ex([`△ABC = △DBC。`, `両方から △BCO をひくと △ABO = △DCO。`, `△DCO = ${a} cm²。`], "等しい面積の図形から同じ部分をひくと、残りも等しい。") });
+  }
+  function godomatome() { return pick([godo, godojoken, nitohen, chokkaku])() }
+  function shihenmatome() { return pick([heikoshihen, naru, tokubetsu, menseki])() }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome, okoriyasusa, kakuritsu, iroiro, shibun, kakumatome2, godo, godojoken, nitohen, chokkaku, heikoshihen, naru, tokubetsu, menseki, godomatome, shihenmatome };
 })();

@@ -108,4 +108,9 @@ if(!solve(x=>x-5>=-2,x=>x>=3))ng('y2');ex2(2,'x≧3');ex2(3,'{'+[...new Set([2,4
 ex2(5,String(Math.sin(Math.PI/2)));ex2(6,String((10+20+30+40)/4));
 if(!solve(x=>Math.abs(x)<1,x=>-1<x&&x<1))ng('y7');ex2(7,'−1＜x＜1');
 if(!solve(x=>x*x-1>=0,x=>x<=-1||x>=1))ng('y8');ex2(8,'x≦−1, 1≦x');ex2(9,String(Math.round(.5*2*6*Math.sin(Math.PI/6)*1e9)/1e9));
+const ex3=(i,v)=>{if(pick(PE,i,2)!==v)ng(`追加3-${i} 正解が ${pick(PE,i,2)}、計算では ${v}`)};
+if(!poly(x=>(x+4)*(x-2)-(x*x+2*x-8)))ng('z0');ex3(0,'(x＋4)(x−2)');if(Math.abs(Math.sqrt(27)-3*Math.sqrt(3))>1e-12)ng('z1');ex3(1,'3√3');
+if(!solve(x=>4*x+2>10,x=>x>2))ng('z2');ex3(2,'x＞2');ex3(3,'{'+[1,2,3,4].filter(x=>![1,4].includes(x)).join(',')+'}');
+if(!poly(x=>(x+1)**2+2-(x*x+2*x+3)))ng('z4');ex3(4,'(−1, 2)');if(Math.abs(Math.tan(Math.PI/3)-Math.sqrt(3))>1e-12)ng('z5');ex3(5,'√3');
+ex3(6,'9');ex3(7,'x＝0');if(!solve(x=>x*x-2*x-3>0,x=>x<-1||x>3))ng('z8');ex3(8,'x＜−1, 3＜x');ex3(9,String(.5*10*10));
 console.log(bad?`練習問題 NG ${bad}件`:`練習問題 OK（${PX.flat().length}問）`);process.exit(bad?1:0);

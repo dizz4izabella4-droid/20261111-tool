@@ -912,7 +912,9 @@ window.AFTER_CLASS = {
      "no": 11,
      "label": "第11回",
      "title": "文字式の表し方(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "hyoki",
+     "count": 10
     },
     {
      "id": "chu1-regular-12",
@@ -921,7 +923,9 @@ window.AFTER_CLASS = {
      "no": 12,
      "label": "第12回",
      "title": "文字式の表し方(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "hyoki",
+     "count": 10
     },
     {
      "id": "chu1-regular-13",
@@ -1007,7 +1011,9 @@ window.AFTER_CLASS = {
      "no": 20,
      "label": "第20回",
      "title": "関係を表す式",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kankei",
+     "count": 10
     },
     {
      "id": "chu1-regular-21",
@@ -1574,7 +1580,9 @@ window.AFTER_CLASS = {
      "no": 71,
      "label": "第71回",
      "title": "正負の数",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "fmatome",
+     "count": 10
     },
     {
      "id": "chu1-regular-72",
@@ -1583,7 +1591,9 @@ window.AFTER_CLASS = {
      "no": 72,
      "label": "第72回",
      "title": "文字式",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "mmatome",
+     "count": 10
     },
     {
      "id": "chu1-regular-73",
@@ -1592,7 +1602,9 @@ window.AFTER_CLASS = {
      "no": 73,
      "label": "第73回",
      "title": "一次方程式①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "eqmatome1",
+     "count": 10
     },
     {
      "id": "chu1-regular-74",
@@ -1601,7 +1613,9 @@ window.AFTER_CLASS = {
      "no": 74,
      "label": "第74回",
      "title": "一次方程式②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "eqmatome2",
+     "count": 10
     },
     {
      "id": "chu1-regular-75",
@@ -1610,7 +1624,9 @@ window.AFTER_CLASS = {
      "no": 75,
      "label": "第75回",
      "title": "比例と反比例",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "hmatome",
+     "count": 10
     },
     {
      "id": "chu1-regular-76",
@@ -1619,7 +1635,9 @@ window.AFTER_CLASS = {
      "no": 76,
      "label": "第76回",
      "title": "平面図形①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "zmatome",
+     "count": 10
     },
     {
      "id": "chu1-regular-77",
@@ -1628,7 +1646,9 @@ window.AFTER_CLASS = {
      "no": 77,
      "label": "第77回",
      "title": "平面図形②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "zmatome",
+     "count": 10
     },
     {
      "id": "chu1-regular-78",

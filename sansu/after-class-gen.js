@@ -679,5 +679,96 @@
   /* ---------- 中1 11月 第50回 平面図形のまとめ ---------- */
   function zmatome() { return pick([sakuzu, ougi, zahyo])() }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome };
+  /* ---------- 中1 5月 第11・12回 文字式の表し方（答えは係数・指数・分母などの数） ---------- */
+  function hyoki() {
+    const t = R(0, 5);
+    if (t === 0) { // 積の表し方：数を前に
+      const m = pick([-9, -8, -7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 8, 9]), ord = R(0, 2);
+      const expr = ord === 0 ? `a × ${m < 0 ? "(" + ms(m) + ")" : m} × b` : ord === 1 ? `b × a × ${m < 0 ? "(" + ms(m) + ")" : m}` : `${ms(m)} × b × a`;
+      return mk("alg", 1, { q: `${expr} を文字式の表し方で書くと □ab。□に入る数は?`, a: m,
+        h: "× を省き、数を文字の前に書く。文字はふつうアルファベット順。",
+        e: ex([`数は ${ms(m)}、文字は a と b。`, `× を省いて、数を前、文字をアルファベット順に並べる。`, `${cx(m, "ab")}。□は ${ms(m)}。`], "負の数をかけるときも、数をいちばん前に書く。") });
+    }
+    if (t === 1) { // 累乗の指数
+      const SUP = ["", "", "²", "³", "⁴", "⁵"], n = R(2, 5), m = R(1, 3), withY = Math.random() < .5;
+      const xs = Array(n).fill("x"), ys = Array(m).fill("y");
+      const expr = withY ? [...xs, ...ys].join(" × ") : xs.join(" × ");
+      return mk("alg", 1, { q: `${expr} を文字式の表し方で書いたとき、x の指数（x の右上の小さい数）は?`, a: n,
+        h: "同じ文字の積は累乗の形で書く。かけた個数が指数。",
+        e: ex([`x を ${n} 個かけている${withY ? `。y は ${m} 個` : ""}。`, `x${SUP[n]}${withY ? "y" + SUP[m] : ""} と書く。x の指数は ${n}。`], "a × a は a²、a × a × a は a³。") });
+    }
+    if (t === 2) { // 商の表し方：分数
+      const d = R(2, 9), ask = R(0, 1);
+      if (ask === 0) return mk("alg", 1, { q: `a ÷ ${d} を文字式の表し方で書くと a/□（分数）。□に入る数は?`, a: d,
+        h: "わり算は ÷ を使わず、分数の形で書く。わる数が分母。",
+        e: ex([`a ÷ ${d} は、a を ${d} でわる。`, `分数で a/${d}。□は ${d}。`], `a/${d} は (1/${d})a とも書ける。`) });
+      return mk("alg", 1, { q: `x ÷ ${d} を文字式の表し方で書くと (1/□)x とも書ける。□に入る数は?`, a: d,
+        h: "x ÷ d = x/d = (1/d)x。",
+        e: ex([`x ÷ ${d} = x/${d}。`, `x/${d} は x に 1/${d} をかけたもの。□は ${d}。`], "「÷ 数」は「× 数分の1」と同じ。") });
+    }
+    if (t === 3) { // −1 × a, 0.1 × a
+      const k = pick([-1, 1]);
+      if (k === -1) {
+        const SUP = ["", "", "²", "³", "⁴"], nb = R(2, 4);
+        return mk("alg", 1, { q: `a × (−1) × ${Array(nb).fill("b").join(" × ")} を文字式の表し方で書いたとき、b の指数は?`, a: nb,
+          h: "−1 は 1 を省いて「−」だけ書く。b をかけた個数が指数。",
+          e: ex(["(−1) は 1 を省いて「−」だけ書く。", `b を ${nb} 個かけているので b${SUP[nb]}。`, `全体は −ab${SUP[nb]}。b の指数は ${nb}。`], "1 や −1 をかけるときは、1 を書かない（1a ではなく a、−1a ではなく −a）。") });
+      }
+      const n = R(2, 9);
+      return mk("alg", 1, { q: `y × ${n} × y × y を文字式の表し方で書くと □y³。□に入る数は?`, a: n,
+        h: "数を前に、同じ文字は累乗にまとめる。",
+        e: ex([`数は ${n}、y は3個。`, `${n}y³。□は ${n}。`], "数 → 文字（累乗）の順に書く。") });
+    }
+    if (t === 4) { // 数量を表す：代金
+      const n = R(2, 9), m = R(2, 6), b = pick([50, 80, 100, 120, 150]), askA = Math.random() < .5;
+      return mk("alg", 1, { q: `1本 a 円の鉛筆 ${n} 本と、1個 ${b} 円の消しゴム ${m} 個の代金を文字式で表すと ${askA ? "□a + " + b * m : n + "a + □"}（円）。□に入る数は?`, a: askA ? n : b * m,
+        h: "代金 = 1つの値段 × 個数。文字の部分と数の部分に分けて書く。",
+        e: ex([`鉛筆の代金は a × ${n} = ${n}a（円）。`, `消しゴムの代金は ${b} × ${m} = ${b * m}（円）。`, `合わせて ${n}a + ${b * m}（円）。□は ${askA ? n : b * m}。`], "文字式では × を省き、数を文字の前に書く。") });
+    }
+    // 数量を表す：速さ・平均など
+    const s = R(0, 1);
+    if (s === 0) {
+      const v = pick([3, 4, 5, 6, 40, 50, 60]), u = "km";
+      return mk("alg", 1, { q: `時速 ${v} ${u} で x 時間進んだときの道のりを文字式で表すと □x（km）。□に入る数は?`, a: v,
+        h: "道のり = 速さ × 時間。",
+        e: ex([`${v} × x = ${v}x（km）。`, `□は ${v}。`], "速さ・時間・道のりの関係は、文字になっても同じ。") });
+    }
+    const n = R(3, 6);
+    return mk("alg", 1, { q: `${n} 人の得点の合計が a 点のとき、平均点を文字式で表すと a/□（点）。□に入る数は?`, a: n,
+      h: "平均 = 合計 ÷ 人数。わり算は分数で書く。",
+      e: ex([`平均は a ÷ ${n}。`, `分数で a/${n}（点）。□は ${n}。`], "÷ は分数にする。") });
+  }
+
+  /* ---------- 中1 6月 第20回 関係を表す式（等式・不等式） ---------- */
+  function kankei() {
+    const t = R(0, 2);
+    if (t === 0) { // 等式：ある数
+      const a = R(2, 6), b = nz(-9, 9), x = nz(-6, 9), c = a * x + b;
+      return mk("alg", 1, { q: `ある数 x を ${a} 倍して ${b < 0 ? -b + " をひく" : b + " をたす"}と ${ms(c)} になる。この関係を等式で表すと ${a}x${tm(b)} = ${ms(c)}。x は?`, a: x,
+        h: "等しい関係は「=」で表す。できた等式を解く。",
+        e: ex([`${a}x${tm(b)} = ${ms(c)}。`, `${a}x = ${ms(c)}${tm(-b)} = ${ms(c - b)}。`, `x = ${ms(c - b)} ÷ ${a} = ${ms(x)}。`], "数量の関係を「=」でつないだ式を等式という。") });
+    }
+    if (t === 1) { // 等式：代金とおつり
+      const a = pick([60, 80, 90, 120, 150, 180]), n = R(2, 6), p = pick([1000, 1500, 2000]), r = p - a * n;
+      if (r <= 0) return kankei();
+      return mk("alg", 1, { q: `1個 a 円のパンを ${n} 個買って ${p} 円出すと、おつりは b 円だった。この関係は ${p} − ${n}a = b。a = ${a} のとき b は?`, a: r, s: r + "円",
+        h: "式に a の値を代入する。",
+        e: ex([`${n}a = ${n} × ${a} = ${a * n}。`, `b = ${p} − ${a * n} = ${r}。`], "「おつり = 出したお金 − 代金」を式にした。") });
+    }
+    // 不等式：最大の整数
+    const n = R(3, 8), p = pick([500, 1000, 1200, 1500, 2000]), le = Math.random() < .5;
+    const v = le ? Math.floor(p / n) : Math.ceil(p / n) - 1;
+    if (v <= 0) return kankei();
+    return mk("alg", 1, { q: `1冊 a 円のノートを ${n} 冊買うと、代金は ${p} 円${le ? "以下" : "未満"}だった。この関係は ${n}a ${le ? "≦" : "<"} ${p}。a にあてはまる最大の整数は?`, a: v,
+      h: le ? "「以下」は ≦（等しいときもふくむ）。" : "「未満」は <（等しいときはふくまない）。",
+      e: ex([`${p} ÷ ${n} = ${p % n ? (p / n).toFixed(2).replace(/0+$/, "") + "…" : p / n}。`, le ? (p % n ? `a は ${p / n | 0} まで。` : `${n}a = ${p} もよいので、a は ${p / n} まで。`) : (p % n ? `a は ${Math.floor(p / n)} まで。` : `${n}a = ${p} はふくまないので、a は ${p / n - 1} まで。`), `最大の整数は ${v}。`], "大小の関係を ≦・≧・<・> で表した式を不等式という。") });
+  }
+
+  /* ---------- 中1 2〜3月 第71〜77回 1年のまとめ（単元ごとの出題を混ぜる） ---------- */
+  function fmatome() { return pick([fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo])() }
+  function mmatome() { return pick([hyoki, tani, wariai, atai, ichiji, kisoku, kankei])() }
+  function eqmatome1() { return pick([kihon, shobun, kakko, bunsu, toshiki])() }
+  function eqmatome2() { return pick([daikin, kabusoku, nenrei, hayasa, hirei, iroiro])() }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2 };
 })();

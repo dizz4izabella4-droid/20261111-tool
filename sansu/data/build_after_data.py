@@ -62,6 +62,16 @@ GEN = {
     "chu1-regular-29": "iroiro",    # 一次方程式といろいろな問題
     "chu1-regular-30": "matome",    # 一次方程式のまとめ
     "chu1-regular-31": "tomonau",   # ともなって変わる量
+    "chu1-regular-11": "hyoki",     # 文字式の表し方(1)（2026-12-18。答えは係数・指数・分母）
+    "chu1-regular-12": "hyoki",     # 文字式の表し方(2)
+    "chu1-regular-20": "kankei",    # 関係を表す式（等式・不等式）
+    "chu1-regular-71": "fmatome",   # 1年のまとめ：正負の数
+    "chu1-regular-72": "mmatome",   # 1年のまとめ：文字式
+    "chu1-regular-73": "eqmatome1", # 1年のまとめ：一次方程式①（解き方）
+    "chu1-regular-74": "eqmatome2", # 1年のまとめ：一次方程式②（文章題）
+    "chu1-regular-75": "hmatome",   # 1年のまとめ：比例と反比例
+    "chu1-regular-76": "zmatome",   # 1年のまとめ：平面図形①
+    "chu1-regular-77": "zmatome",   # 1年のまとめ：平面図形②
 }
 
 # 2026-12-14 に公開した最初の6講の記録キー → 新しいキー

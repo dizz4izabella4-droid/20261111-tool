@@ -1016,7 +1016,9 @@ window.AFTER_CLASS = {
      "no": 21,
      "label": "第21回",
      "title": "等式の性質",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "toshiki",
+     "count": 10
     },
     {
      "id": "chu1-regular-22",
@@ -1195,7 +1197,9 @@ window.AFTER_CLASS = {
      "no": 32,
      "label": "第32回",
      "title": "変域",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "hen",
+     "count": 10
     },
     {
      "id": "chu1-regular-33",
@@ -1226,7 +1230,9 @@ window.AFTER_CLASS = {
      "no": 35,
      "label": "第35回",
      "title": "比例のグラフ",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "hgraph",
+     "count": 10
     },
     {
      "id": "chu1-regular-36",
@@ -1255,7 +1261,9 @@ window.AFTER_CLASS = {
      "no": 38,
      "label": "第38回",
      "title": "比例と反比例の利用①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "riyo2",
+     "count": 10
     },
     {
      "id": "chu1-regular-39",
@@ -1264,7 +1272,9 @@ window.AFTER_CLASS = {
      "no": 39,
      "label": "第39回",
      "title": "比例と反比例の利用②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "riyo2",
+     "count": 10
     },
     {
      "id": "chu1-regular-40",

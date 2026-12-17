@@ -33,7 +33,12 @@ GEN = {
     "chu1-regular-17": "ichiji",    # 1次式の計算(2)
     "chu1-regular-18": "ichiji",    # 1次式の計算(3)
     "chu1-regular-19": "kisoku",    # 文字式と規則性
+    "chu1-regular-21": "toshiki",   # 等式の性質
+    "chu1-regular-32": "hen",       # 変域
     "chu1-regular-33": "zahyo",     # 座標
+    "chu1-regular-35": "hgraph",    # 比例のグラフ
+    "chu1-regular-38": "riyo2",     # 比例と反比例の利用①
+    "chu1-regular-39": "riyo2",     # 比例と反比例の利用②
     "chu1-regular-34": "hireiq",    # 比例する量
     "chu1-regular-36": "hanpi",     # 反比例する量
     "chu1-regular-49": "ougi",      # おうぎ形

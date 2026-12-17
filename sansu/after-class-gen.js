@@ -581,5 +581,67 @@
       e: ex(area ? [`円の面積は ${r}² × π = ${r * r}π。`, `${r * r}π × ${ang}/360 = ${v}π。`] : [`円周は 2 × ${r} × π = ${2 * r}π。`, `${2 * r}π × ${ang}/360 = ${v}π。`], "中心角が円全体（360°）のどれだけ分かを先に考える。") });
   }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi };
+  /* ---------- 中1 6月 第21回 等式の性質 ---------- */
+  function toshiki() {
+    const t = R(0, 2), x = nz(-9, 9);
+    if (t === 0) {
+      const b = nz(-9, 9), c = x + b, askOp = Math.random() < .5;
+      return mk("alg", 1, { q: askOp ? `x${tm(b)} = ${ms(c)} を解くとき、両辺に同じ数をたして x だけにする。たす数は?` : `x${tm(b)} = ${ms(c)} の解は?`, a: askOp ? -b : x,
+        h: "等式の両辺に同じ数をたしても（ひいても）等式は成り立つ。",
+        e: ex([`左辺の ${ms(b)} を消すため、両辺に ${ms(-b)} をたす。`, `x = ${ms(c)}${tm(-b)} = ${ms(x)}。`], "「両辺に同じことをする」のが等式の性質。") });
+    }
+    if (t === 1) {
+      const k = pick([2, 3, 4, 5, 6, -2, -3, -4]), c = k * x;
+      return mk("alg", 1, { q: `${cx(k)} = ${ms(c)} の解は?`, a: x,
+        h: "両辺を x の係数でわる。",
+        e: ex([`両辺を ${ms(k)} でわる。`, `x = ${ms(c)} ÷ ${k < 0 ? "(" + ms(k) + ")" : k} = ${ms(x)}。`], "両辺を同じ数（0 以外）でわっても等式は成り立つ。") });
+    }
+    const k = R(2, 6), c = x;
+    return mk("alg", 1, { q: `x/${k} = ${ms(c)} を解くとき、両辺に同じ数をかけて x だけにする。かける数は?`, a: k,
+      h: "x/k の分母を消すには、両辺に k をかける。",
+      e: ex([`両辺に ${k} をかける。`, `x = ${ms(c)} × ${k} = ${ms(c * k)}。かける数は ${k}。`], "両辺に同じ数をかけても等式は成り立つ。") });
+  }
+
+  /* ---------- 中1 9月 第32回 変域 ---------- */
+  function hen() {
+    const a = R(-8, 2), b = R(a + 2, 9), lo = Math.random() < .5, hi = Math.random() < .5;
+    const v = (b - a + 1) - (lo ? 0 : 1) - (hi ? 0 : 1);
+    return mk("func", 1, { q: `x の変域が ${ms(a)} ${lo ? "≦" : "<"} x ${hi ? "≦" : "<"} ${ms(b)} のとき、x がとる整数は何個?`, a: v,
+      h: "≦ はその数をふくむ、< はふくまない。端に注意して数える。",
+      e: ex([`${ms(a)} から ${ms(b)} までの整数は ${b - a + 1} 個。`, `${lo ? "" : ms(a) + " はふくまない。"}${hi ? "" : ms(b) + " はふくまない。"}${lo && hi ? "両端ともふくむ。" : ""}`, `答えは ${v} 個。`], "数直線で、●はふくむ、○はふくまない。") });
+  }
+
+  /* ---------- 中1 9月 第35回 比例のグラフ ---------- */
+  function hgraph() {
+    const a = nz(-5, 5), x = nz(-6, 6), y = a * x, askA = Math.random() < .5, x2 = nz(-6, 6);
+    return mk("func", 1, { q: askA ? `比例 y = ax のグラフが点 (${ms(x)}, ${ms(y)}) を通る。a の値は?` : `比例 y = ax のグラフが点 (${ms(x)}, ${ms(y)}) を通る。このグラフ上で x = ${ms(x2)} の点の y 座標は?`, a: askA ? a : a * x2,
+      h: "グラフが通る点の x・y を y = ax に代入する。比例のグラフは原点を通る直線。",
+      e: ex([`${ms(y)} = a × (${ms(x)}) より a = ${ms(a)}。`, askA ? `a = ${ms(a)}。` : `y = ${ms(a)} × (${ms(x2)}) = ${ms(a * x2)}。`], "a が正なら右上がり、負なら右下がり。") });
+  }
+
+  /* ---------- 中1 9〜10月 第38・39回 比例と反比例の利用 ---------- */
+  function riyo2() {
+    const t = R(0, 2);
+    if (t === 0) { // 歯車
+      const A = pick([12, 18, 20, 24, 30, 36, 40]), ra = pick([2, 3, 4, 5, 6]), Bs = [8, 10, 12, 15, 20, 24, 30, 40, 60].filter(b => (A * ra) % b === 0 && b !== A);
+      if (!Bs.length) return riyo2();
+      const B = pick(Bs), v = A * ra / B;
+      return mk("func", 1, { q: `かみ合う2つの歯車 A（歯の数 ${A}）、B（歯の数 ${B}）がある。A が1分間に ${ra} 回転するとき、B は1分間に何回転?`, a: v,
+        h: "かみ合う歯の数は同じ。歯の数 × 回転数 が等しい（反比例）。",
+        e: ex([`A がかみ合わせる歯の数は ${A} × ${ra} = ${A * ra}。`, `B も ${A * ra} 個かみ合うので、${A * ra} ÷ ${B} = ${v} 回転。`], "歯の数が多い歯車ほど、ゆっくり回る。") });
+    }
+    if (t === 1) { // 重さと枚数
+      const w = pick([4, 5, 8, 10, 12, 15, 20]), n = pick([10, 20, 30, 50]), N = pick([100, 150, 200, 300, 400, 500]), W = w * n, v = w * N;
+      return mk("func", 1, { q: `同じ種類のくぎ ${n} 本の重さは ${W} g だった。このくぎ ${N} 本の重さは何 g?`, a: v,
+        h: "重さは本数に比例する。1本の重さを出すか、何倍かを考える。",
+        e: ex([`1本の重さは ${W} ÷ ${n} = ${w} g。`, `${N} 本では ${w} × ${N} = ${v} g。`], "全部数えなくても、重さから本数（本数から重さ）が分かる。") });
+    }
+    // 速さと時間（反比例）
+    const d = pick([12, 24, 36, 48, 60, 72]), s1 = pick([2, 3, 4, 6].filter(s => d % s === 0)), s2 = pick([2, 3, 4, 6, 8, 12].filter(s => d % s === 0 && s !== s1)), v = d / s2;
+    return mk("func", 1, { q: `ある道のりを時速 ${s1} km で進むと ${d / s1} 時間かかる。時速 ${s2} km で進むと何時間?`, a: v,
+      h: "道のりが同じとき、速さと時間は反比例する。速さ × 時間 = 道のり。",
+      e: ex([`道のりは ${s1} × ${d / s1} = ${d} km。`, `${d} ÷ ${s2} = ${v} 時間。`], "速さが2倍になると、かかる時間は半分になる。") });
+  }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2 };
 })();

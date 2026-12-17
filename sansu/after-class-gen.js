@@ -422,5 +422,64 @@
       e: ex([`符号が${(a > 0) === (b > 0) ? "同じなので +" : "ちがうので −"}。`, `絶対値でわる。${Math.abs(a)} ÷ ${Math.abs(b)} = ${Math.abs(v)}。`, `答えは ${ms(v)}。`], "符号のきまりはかけ算と同じ。") });
   }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru };
+  /* ---------- 中1 5月 第10回 正負の数の利用 ---------- */
+  function riyo() {
+    const n = R(4, 6), base = R(6, 9) * 10, mean = nz(-4, 4);
+    let ds; do { ds = []; for (let i = 0; i < n - 1; i++) ds.push(nz(-9, 9)); ds.push(mean * n - ds.reduce((p, q) => p + q, 0)) } while (Math.abs(ds[n - 1]) > 9 || ds[n - 1] === 0);
+    const show = ds.map(d => d > 0 ? "+" + d : d === 0 ? "0" : ms(d)).join("、"), sum = ds.reduce((p, q) => p + q, 0);
+    if (Math.random() < .35) {
+      const v = Math.max(...ds) - Math.min(...ds);
+      return mk("calc", 1, { q: `${n}人のテストの点を、${base}点を基準にして表すと ${show} だった。いちばん高い人といちばん低い人の差は何点?`, a: v,
+        h: "基準との差どうしをひけば、点数の差になる。",
+        e: ex([`いちばん高いのは ${ms(Math.max(...ds))}、いちばん低いのは ${ms(Math.min(...ds))}。`, `${ms(Math.max(...ds))} − (${ms(Math.min(...ds))}) = ${v}。`], "基準を同じにしているので、差だけで比べられる。") });
+    }
+    const v = base + mean;
+    return mk("calc", 1, { q: `${n}人のテストの点を、${base}点を基準にして表すと ${show} だった。${n}人の平均点は何点?`, a: v,
+      h: "基準との差の平均を出して、基準にたす（仮の平均を使う方法）。",
+      e: ex([`差の合計は ${ds.map((d, i) => i ? tm(d) : ms(d)).join("")} = ${ms(sum)}。`, `差の平均は ${ms(sum)} ÷ ${n} = ${ms(mean)}。`, `平均点は ${base}${tm(mean)} = ${v} 点。`], "大きな数を全部たさなくても、基準との差だけで平均が出せる。") });
+  }
+
+  /* ---------- 中1 5月 第13回 代金・単位に関する表し方 ---------- */
+  function tani() {
+    const t = R(0, 2);
+    if (t === 0) {
+      const a = R(5, 25) * 10, b = R(8, 20) * 10, m = R(2, 6), n = R(2, 5), v = a * m + b * n;
+      return mk("alg", 1, { q: `1個 a 円のパン ${m} 個と、1本 b 円のジュース ${n} 本の代金は ${m}a + ${n}b（円）。a = ${a}、b = ${b} のとき、代金は何円?`, a: v,
+        h: "式に数を代入する。代金 = 1個の値段 × 個数。",
+        e: ex([`${m} × ${a} = ${m * a}。`, `${n} × ${b} = ${n * b}。`, `${m * a} + ${n * b} = ${v} 円。`], "文字式は「ことばの式」を短く書いたもの。") });
+    }
+    if (t === 1) {
+      const x = R(2, 9), y = R(1, 99), v = 100 * x + y;
+      return mk("alg", 1, { q: `x m y cm を cm だけで表すと (100x + y) cm。x = ${x}、y = ${y} のとき何 cm?`, a: v,
+        h: "1 m = 100 cm。m の数に 100 をかけてから cm をたす。",
+        e: ex([`${x} m = ${100 * x} cm。`, `${100 * x} + ${y} = ${v} cm。`], "単位をそろえてからたす。") });
+    }
+    const a = R(2, 9) * 100, k = R(2, 4), x = (Math.floor(a * k / 1000) + R(1, 3)) * 1000, v = x - a * k;
+    return mk("alg", 1, { q: `x 円を持って、1個 a 円のケーキを ${k} 個買ったときのおつりは (x − ${k}a) 円。x = ${x}、a = ${a} のとき、おつりは何円?`, a: v,
+      h: "おつり = 出したお金 − 代金。",
+      e: ex([`代金は ${k} × ${a} = ${k * a} 円。`, `${x} − ${k * a} = ${v} 円。`], "何から何をひくのかを、ことばの式で先に決める。") });
+  }
+
+  /* ---------- 中1 5月 第14回 速さ・割合の表し方 ---------- */
+  function wariai() {
+    const t = R(0, 2);
+    if (t === 0) {
+      const y = R(2, 12), h = R(2, 6), x = y * h;
+      return mk("alg", 1, { q: `x km の道のりを時速 y km で進むときにかかる時間は x/y 時間。x = ${x}、y = ${y} のとき何時間?`, a: h,
+        h: "時間 = 道のり ÷ 速さ。",
+        e: ex([`${x} ÷ ${y} = ${h}。`, `${h} 時間。`], "「は・じ・き」の関係：道のり = 速さ × 時間。") });
+    }
+    if (t === 1) {
+      const a = R(4, 30) * 100, w = R(1, 5), v = a * (10 - w) / 10;
+      return mk("alg", 1, { q: `a 円の品物を ${w} 割引きで買うときの代金は (1 − ${w / 10})a 円。a = ${a} のとき何円?`, a: v,
+        h: `${w} 割引き = 元の ${10 - w} 割（${(10 - w) / 10} 倍）を払う。`,
+        e: ex([`${w} 割は ${w / 10}。1 − ${w / 10} = ${(10 - w) / 10}。`, `${a} × ${(10 - w) / 10} = ${v} 円。`], "「〜割引き」は、残りの割合をかけると一度で出せる。") });
+    }
+    const x = R(2, 20) * 10, p = pick([10, 20, 30, 40, 50, 60]), v = x * p / 100;
+    return mk("alg", 1, { q: `x 人の ${p}% は ${p / 100}x 人。x = ${x} のとき何人?`, a: v,
+      h: `${p}% は ${p / 100} 倍。`,
+      e: ex([`${p}% = ${p / 100}。`, `${x} × ${p / 100} = ${v} 人。`], "百分率は 100 でわると小数の割合になる。") });
+  }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai };
 })();

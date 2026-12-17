@@ -901,7 +901,9 @@ window.AFTER_CLASS = {
      "no": 10,
      "label": "第10回",
      "title": "正負の数の利用",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "riyo",
+     "count": 10
     },
     {
      "id": "chu1-regular-11",
@@ -928,7 +930,9 @@ window.AFTER_CLASS = {
      "no": 13,
      "label": "第13回",
      "title": "代金・単位に関する表し方",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "tani",
+     "count": 10
     },
     {
      "id": "chu1-regular-14",
@@ -937,7 +941,9 @@ window.AFTER_CLASS = {
      "no": 14,
      "label": "第14回",
      "title": "速さ・割合の表し方",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "wariai",
+     "count": 10
     },
     {
      "id": "chu1-regular-15",

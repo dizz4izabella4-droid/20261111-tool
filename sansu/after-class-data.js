@@ -2136,7 +2136,9 @@ window.AFTER_CLASS = {
      "no": 31,
      "label": "第31回",
      "title": "平行線と角(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "heikosen",
+     "count": 10
     },
     {
      "id": "chu2-regular-32",
@@ -2145,7 +2147,9 @@ window.AFTER_CLASS = {
      "no": 32,
      "label": "第32回",
      "title": "平行線と角(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "heikosen",
+     "count": 10
     },
     {
      "id": "chu2-regular-33",
@@ -2154,7 +2158,9 @@ window.AFTER_CLASS = {
      "no": 33,
      "label": "第33回",
      "title": "平行線と角(3)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "heikosen",
+     "count": 10
     },
     {
      "id": "chu2-regular-34",
@@ -2163,7 +2169,9 @@ window.AFTER_CLASS = {
      "no": 34,
      "label": "第34回",
      "title": "三角形の内角と外角(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "sankakukaku",
+     "count": 10
     },
     {
      "id": "chu2-regular-35",
@@ -2172,7 +2180,9 @@ window.AFTER_CLASS = {
      "no": 35,
      "label": "第35回",
      "title": "三角形の内角と外角(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "sankakukaku",
+     "count": 10
     },
     {
      "id": "chu2-regular-36",
@@ -2181,7 +2191,9 @@ window.AFTER_CLASS = {
      "no": 36,
      "label": "第36回",
      "title": "多角形の内角と外角(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "takakkei",
+     "count": 10
     },
     {
      "id": "chu2-regular-37",
@@ -2190,7 +2202,9 @@ window.AFTER_CLASS = {
      "no": 37,
      "label": "第37回",
      "title": "多角形の内角と外角(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "takakkei",
+     "count": 10
     },
     {
      "id": "chu2-regular-38",
@@ -2199,7 +2213,9 @@ window.AFTER_CLASS = {
      "no": 38,
      "label": "第38回",
      "title": "角の大きさを求める(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kakudo",
+     "count": 10
     },
     {
      "id": "chu2-regular-39",
@@ -2208,7 +2224,9 @@ window.AFTER_CLASS = {
      "no": 39,
      "label": "第39回",
      "title": "角の大きさを求める(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kakudo",
+     "count": 10
     },
     {
      "id": "chu2-regular-40",
@@ -2217,7 +2235,9 @@ window.AFTER_CLASS = {
      "no": 40,
      "label": "第40回",
      "title": "平行線と角、多角形と角 まとめ",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kakumatome",
+     "count": 10
     },
     {
      "id": "chu2-regular-41",
@@ -2551,7 +2571,9 @@ window.AFTER_CLASS = {
      "no": 76,
      "label": "第76回",
      "title": "平行線と角",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kakumatome",
+     "count": 10
     },
     {
      "id": "chu2-regular-77",

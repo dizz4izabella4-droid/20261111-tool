@@ -1377,5 +1377,59 @@
   }
   function kansumatome() { return pick([ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo])() }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome };
+  /* ---------- 中2 8〜10月 第31〜40回 平行線と角・多角形の角 ---------- */
+  function heikosen() { // 第31〜33回 平行線と角
+    const t = R(0, 4), a = R(35, 145);
+    if (t === 0) return mk("calc", 1, { q: `2直線が交わってできる角のうち、1つが ${a}° のとき、その対頂角は何度?`, a,
+      h: "対頂角は等しい。", e: ex([`対頂角は等しいので ${a}°。`, `となりの角は 180° − ${a}° = ${180 - a}°。`], "向かい合う角（対頂角）は等しく、となりの角とたすと 180°。") });
+    if (t === 1 || t === 2) { const kind = t === 1 ? "同位角" : "錯角";
+      return mk("calc", 1, { q: `平行な2直線 ℓ、m に1本の直線が交わっている。ℓ との交わりにできた角の1つが ${a}° のとき、m との交わりにできるその角の${kind}は何度?`, a,
+        h: `平行線の${kind}は等しい。`, e: ex([`ℓ ∥ m なので、${kind}は等しい。`, `答えは ${a}°。`], "同位角・錯角が等しければ2直線は平行、平行なら同位角・錯角は等しい。") }); }
+    if (t === 3) return mk("calc", 1, { q: `平行な2直線 ℓ、m に1本の直線が交わっている。2直線の間で、交わる直線の同じ側にある2つの角（同側内角）の一方が ${a}° のとき、もう一方は何度?`, a: 180 - a,
+      h: "同側内角の和は 180°（錯角ととなりの角を組み合わせる）。", e: ex([`一方の錯角を考えると、もう一方ととなり合って一直線になる。`, `180° − ${a}° = ${180 - a}°。`], "平行線の同じ側の内角は、たして 180°。") });
+    const p = R(20, 70), q = R(20, 70);
+    return mk("calc", 1, { q: `平行な2直線 ℓ、m の間に点 P がある。ℓ 上の点 A、m 上の点 B と P を結ぶ。AP と ℓ のつくる角が ${p}°、BP と m のつくる角が ${q}°（どちらも ℓ と m の間で、P のある側の角）のとき、∠APB は何度?`, a: p + q,
+      h: "P を通って ℓ、m に平行な直線をひき、錯角を2つに分ける。", e: ex([`P を通り ℓ に平行な直線をひく。`, `錯角が等しいので、∠APB は ${p}° と ${q}° に分かれる。`, `∠APB = ${p}° + ${q}° = ${p + q}°。`], "折れ線の角は、平行な補助線をひくと錯角の和になる。") });
+  }
+  function sankakukaku() { // 第34・35回 三角形の内角と外角
+    const a = R(25, 85), b = R(25, 85), t = R(0, 2);
+    if (a + b >= 170) return sankakukaku();
+    if (t === 0) return mk("calc", 1, { q: `三角形の2つの内角が ${a}° と ${b}° のとき、残りの内角は何度?`, a: 180 - a - b,
+      h: "三角形の内角の和は 180°。", e: ex([`180° − ${a}° − ${b}° = ${180 - a - b}°。`], "三角形の内角の和は 180°。") });
+    if (t === 1) return mk("calc", 1, { q: `三角形の2つの内角が ${a}° と ${b}° のとき、残りの頂点の外角は何度?`, a: a + b,
+      h: "三角形の外角は、となりにない2つの内角の和に等しい。", e: ex([`残りの内角は ${180 - a - b}°。外角は 180° − ${180 - a - b}° = ${a + b}°。`, `（となりにない2つの内角の和 ${a}° + ${b}° と同じ。）`], "外角 = となりにない2つの内角の和。") });
+    const ext = a + b;
+    return mk("calc", 1, { q: `三角形の1つの外角が ${ext}° で、その外角のとなりにない内角の1つが ${a}° のとき、もう1つのとなりにない内角は何度?`, a: b,
+      h: "外角 = となりにない2つの内角の和。", e: ex([`${ext}° − ${a}° = ${b}°。`], "外角の性質を使うと、内角の和を使うより早く求められる。") });
+  }
+  function takakkei() { // 第36・37回 多角形の内角と外角
+    const t = R(0, 4), ns = [3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20], n = pick(ns.slice(1));
+    if (t === 0) return mk("calc", 1, { q: `${n}角形の内角の和は何度?`, a: 180 * (n - 2),
+      h: "n 角形は1つの頂点からひいた対角線で (n − 2) 個の三角形に分けられる。", e: ex([`三角形が ${n} − 2 = ${n - 2} 個できる。`, `180° × ${n - 2} = ${180 * (n - 2)}°。`], "n 角形の内角の和 = 180° × (n − 2)。") });
+    if (t === 1) return mk("calc", 1, { q: `正${n}角形の1つの内角は何度?`, a: 180 * (n - 2) / n,
+      h: "内角の和を頂点の数でわる（外角 360° ÷ n を 180° からひいてもよい）。", e: ex([`内角の和は 180° × ${n - 2} = ${180 * (n - 2)}°。`, `${180 * (n - 2)}° ÷ ${n} = ${180 * (n - 2) / n}°。`], "正多角形はすべての内角が等しい。") });
+    if (t === 2) return mk("calc", 1, { q: `正${n}角形の1つの外角は何度?`, a: 360 / n,
+      h: "多角形の外角の和はいつも 360°。", e: ex([`360° ÷ ${n} = ${360 / n}°。`], "外角の和は何角形でも 360°。") });
+    if (t === 3) return mk("calc", 1, { q: `内角の和が ${180 * (n - 2)}° の多角形は何角形?（数で答える）`, a: n,
+      h: "180° × (n − 2) = 内角の和 として n を求める。", e: ex([`${180 * (n - 2)}° ÷ 180° = ${n - 2}。`, `n − 2 = ${n - 2}、n = ${n}。`], "n 角形の内角の和 = 180° × (n − 2)。") });
+    return mk("calc", 1, { q: `1つの外角が ${360 / n}° の正多角形は何角形?（数で答える）`, a: n,
+      h: "外角の和 360° を1つの外角でわる。", e: ex([`360° ÷ ${360 / n}° = ${n}。`], "外角の和は 360° なので、頂点の数 = 360° ÷ 1つの外角。") });
+  }
+  function kakudo() { // 第38・39回 角の大きさを求める
+    const t = R(0, 2);
+    if (t === 0) { const a = R(20, 50), b = R(20, 50), c = R(60, 120);
+      return mk("calc", 1, { q: `へこんだ四角形（ブーメラン形）で、へこんだ頂点に向かう3つの角が ${a}°、${b}°、${c}° のとき、へこんだ部分の内側の角 ∠x（180° より小さいほう）は何度?`, a: a + b + c,
+        h: "へこんだ頂点を通る補助線で2つの三角形に分け、外角の性質を2回使う。", e: ex([`へこんだ頂点と ${c}° の頂点を結ぶ直線で2つの三角形に分ける。`, `外角の性質から、∠x = ${a}° + ${b}° + ${c}° = ${a + b + c}°。`], "ブーメラン形：へこんだ角 = 残り3つの角の和。") }); }
+    if (t === 1) { const xs = [R(25, 45), R(25, 45), R(25, 45), R(25, 45)], last = 180 - xs.reduce((s, v) => s + v, 0);
+      if (last < 15) return kakudo();
+      return mk("calc", 1, { q: `星形（五角星）の5つの先の角のうち4つが ${xs.join("°、")}° のとき、残りの先の角は何度?`, a: last,
+        h: "星形の5つの先の角の和は 180°。", e: ex([`三角形の外角の性質を使うと、5つの角は1つの三角形の内角に集まる。和は 180°。`, `180° − (${xs.join(" + ")})° = ${last}°。`], "星形の先の角の和は 180°。") }); }
+    const a = R(40, 100), b = R(40, 100), c = R(40, 100);
+    if (a + b + c >= 340) return kakudo();
+    return mk("calc", 1, { q: `四角形の3つの内角が ${a}°、${b}°、${c}° のとき、残りの内角の外角は何度?`, a: a + b + c - 180,
+      h: "四角形の内角の和は 360°。外角 = 180° − 内角。", e: ex([`残りの内角は 360° − ${a}° − ${b}° − ${c}° = ${360 - a - b - c}°。`, `外角は 180° − ${360 - a - b - c}° = ${a + b + c - 180}°。`], "四角形の内角の和は 360°、外角の和も 360°。") });
+  }
+  function kakumatome() { return pick([heikosen, sankakukaku, takakkei, kakudo])() }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome };
 })();

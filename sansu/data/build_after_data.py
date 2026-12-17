@@ -141,6 +141,17 @@ GEN = {
     "chu2-regular-30": "kansuriyo", # 一次関数の利用②
     "chu2-regular-74": "kansumatome", # 1年のまとめ：一次関数
     "chu2-regular-75": "kansumatome",
+    "chu2-regular-31": "heikosen",  # 平行線と角(1)
+    "chu2-regular-32": "heikosen",
+    "chu2-regular-33": "heikosen",
+    "chu2-regular-34": "sankakukaku", # 三角形の内角と外角
+    "chu2-regular-35": "sankakukaku",
+    "chu2-regular-36": "takakkei",  # 多角形の内角と外角
+    "chu2-regular-37": "takakkei",
+    "chu2-regular-38": "kakudo",    # 角の大きさを求める
+    "chu2-regular-39": "kakudo",
+    "chu2-regular-40": "kakumatome",# 平行線と角、多角形と角 まとめ
+    "chu2-regular-76": "kakumatome",# 1年のまとめ：平行線と角
 }
 
 # 2026-12-14 に公開した最初の6講の記録キー → 新しいキー

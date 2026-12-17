@@ -72,6 +72,15 @@ GEN = {
     "chu1-regular-75": "hmatome",   # 1年のまとめ：比例と反比例
     "chu1-regular-76": "zmatome",   # 1年のまとめ：平面図形①
     "chu1-regular-77": "zmatome",   # 1年のまとめ：平面図形②
+    "chu1-regular-51": "tamen",     # 多面体（2026-12-18）
+    "chu1-regular-52": "tamen",     # いろいろな立体
+    "chu1-regular-55": "kaitentai", # 回転体
+    "chu1-regular-57": "tenkai",    # 立体の展開図
+    "chu1-regular-58": "hyomen",    # 立体の表面積
+    "chu1-regular-59": "taiseki",   # 立体の体積
+    "chu1-regular-60": "kmatome",   # 空間図形のまとめ
+    "chu1-regular-78": "kmatome",   # 1年のまとめ：空間図形①
+    "chu1-regular-79": "kmatome",   # 1年のまとめ：空間図形②
 }
 
 # 2026-12-14 に公開した最初の6講の記録キー → 新しいキー

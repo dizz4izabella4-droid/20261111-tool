@@ -1400,7 +1400,9 @@ window.AFTER_CLASS = {
      "no": 51,
      "label": "第51回",
      "title": "多面体",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "tamen",
+     "count": 10
     },
     {
      "id": "chu1-regular-52",
@@ -1409,7 +1411,9 @@ window.AFTER_CLASS = {
      "no": 52,
      "label": "第52回",
      "title": "いろいろな立体",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "tamen",
+     "count": 10
     },
     {
      "id": "chu1-regular-53",
@@ -1436,7 +1440,9 @@ window.AFTER_CLASS = {
      "no": 55,
      "label": "第55回",
      "title": "回転体",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kaitentai",
+     "count": 10
     },
     {
      "id": "chu1-regular-56",
@@ -1454,7 +1460,9 @@ window.AFTER_CLASS = {
      "no": 57,
      "label": "第57回",
      "title": "立体の展開図",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "tenkai",
+     "count": 10
     },
     {
      "id": "chu1-regular-58",
@@ -1463,7 +1471,9 @@ window.AFTER_CLASS = {
      "no": 58,
      "label": "第58回",
      "title": "立体の表面積",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "hyomen",
+     "count": 10
     },
     {
      "id": "chu1-regular-59",
@@ -1472,7 +1482,9 @@ window.AFTER_CLASS = {
      "no": 59,
      "label": "第59回",
      "title": "立体の体積",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "taiseki",
+     "count": 10
     },
     {
      "id": "chu1-regular-60",
@@ -1481,7 +1493,9 @@ window.AFTER_CLASS = {
      "no": 60,
      "label": "第60回",
      "title": "空間図形のまとめ",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kmatome",
+     "count": 10
     },
     {
      "id": "chu1-regular-61",
@@ -1657,7 +1671,9 @@ window.AFTER_CLASS = {
      "no": 78,
      "label": "第78回",
      "title": "空間図形①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kmatome",
+     "count": 10
     },
     {
      "id": "chu1-regular-79",
@@ -1666,7 +1682,9 @@ window.AFTER_CLASS = {
      "no": 79,
      "label": "第79回",
      "title": "空間図形②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kmatome",
+     "count": 10
     },
     {
      "id": "chu1-regular-80",

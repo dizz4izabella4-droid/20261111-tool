@@ -770,5 +770,125 @@
   function eqmatome1() { return pick([kihon, shobun, kakko, bunsu, toshiki])() }
   function eqmatome2() { return pick([daikin, kabusoku, nenrei, hayasa, hirei, iroiro])() }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2 };
+  /* ---------- 中1 12月 第51・52回 多面体・いろいろな立体 ---------- */
+  function tamen() {
+    const t = R(0, 2);
+    if (t === 0) { // 角柱・角錐の面・辺・頂点
+      const n = R(3, 8), prism = Math.random() < .5, NM = { 3: "三", 4: "四", 5: "五", 6: "六", 7: "七", 8: "八" }[n], ask = R(0, 2);
+      const F = prism ? n + 2 : n + 1, E = prism ? 3 * n : 2 * n, V = prism ? 2 * n : n + 1, v = [F, E, V][ask], wn = ["面", "辺", "頂点"][ask];
+      const st = prism ? [[`底面が2つ、側面が ${n} つ。`, `${n} + 2 = ${F}。`], [`上の底面に ${n} 本、下の底面に ${n} 本、側面の辺が ${n} 本。`, `${n} × 3 = ${E}。`], [`上の底面に ${n} 個、下の底面に ${n} 個。`, `${n} × 2 = ${V}。`]][ask]
+        : [[`底面が1つ、側面が ${n} つ。`, `${n} + 1 = ${F}。`], [`底面に ${n} 本、側面の辺が ${n} 本。`, `${n} × 2 = ${E}。`], [`底面に ${n} 個、それと上の頂点1個。`, `${n} + 1 = ${V}。`]][ask];
+      return mk("calc", 1, { q: `${NM}角${prism ? "柱" : "錐"}の${wn}の数は?`, a: v,
+        h: prism ? "角柱は、底面が2つ・側面が底面の辺の数だけある。" : "角錐は、底面が1つ・側面が底面の辺の数だけある。",
+        e: ex(st, "面の数 − 辺の数 + 頂点の数 = 2（オイラーの多面体定理）で確かめられる。") });
+    }
+    if (t === 1) { // 正多面体
+      const P = pick([["正四面体", 4, 6, 4], ["正六面体（立方体）", 6, 12, 8], ["正八面体", 8, 12, 6], ["正十二面体", 12, 30, 20], ["正二十面体", 20, 30, 12]]), ask = R(0, 2);
+      const FACE = { 4: "正三角形", 6: "正方形", 8: "正三角形", 12: "正五角形", 20: "正三角形" }[P[1]], k = { 4: 3, 6: 4, 8: 3, 12: 5, 20: 3 }[P[1]];
+      return mk("calc", 1, { q: `${P[0]}の${["面", "辺", "頂点"][ask]}の数は?`, a: P[1 + ask],
+        h: `${P[0]}の面は${FACE}で、${P[1]} 個ある。`,
+        e: ex(ask === 0 ? [`${P[0]}は、${FACE}が ${P[1]} 個でできている。`] : ask === 1 ? [`面の辺を全部数えると ${P[1]} × ${k} = ${P[1] * k}。`, `1本の辺は2つの面で共有するので、${P[1] * k} ÷ 2 = ${P[2]}。`] : [`面の数 − 辺の数 + 頂点の数 = 2 を使う。`, `${P[1]} − ${P[2]} + 頂点 = 2 より、頂点は ${P[3]}。`], "正多面体は、正四面体・正六面体・正八面体・正十二面体・正二十面体の5種類だけ。") });
+    }
+    // オイラーの多面体定理
+    const n = R(3, 9), prism = Math.random() < .5, F = prism ? n + 2 : n + 1, E = prism ? 3 * n : 2 * n, V = prism ? 2 * n : n + 1, ask = R(0, 2);
+    const known = [["面", F], ["辺", E], ["頂点", V]], miss = known[ask], rest = known.filter((_, i) => i !== ask);
+    return mk("calc", 1, { q: `ある多面体は、${rest[0][0]}が ${rest[0][1]}、${rest[1][0]}が ${rest[1][1]} ある。${miss[0]}の数は?（面 − 辺 + 頂点 = 2 を使う）`, a: miss[1],
+      h: "多面体では、面の数 − 辺の数 + 頂点の数 = 2 がいつも成り立つ。",
+      e: ex([`面 − 辺 + 頂点 = 2 に、分かっている数を入れる。`, ask === 0 ? `面 − ${E} + ${V} = 2 より、面 = 2 + ${E} − ${V} = ${F}。` : ask === 1 ? `${F} − 辺 + ${V} = 2 より、辺 = ${F} + ${V} − 2 = ${E}。` : `${F} − ${E} + 頂点 = 2 より、頂点 = 2 − ${F} + ${E} = ${V}。`], "オイラーの多面体定理。へこみのない多面体ならどれでも成り立つ。") });
+  }
+
+  /* ---------- 中1 12月 第55回 回転体 ---------- */
+  function kaitentai() {
+    const t = R(0, 1);
+    if (t === 0) { // 長方形 → 円柱
+      const r = R(1, 8), h = R(2, 12), v = r * r * h;
+      return mk("calc", 1, { q: `縦 ${h} cm、横 ${r} cm の長方形を、縦の辺を軸にして1回転させた。できる立体の体積は □π cm³。□に入る数は?`, a: v,
+        h: "長方形を1辺を軸に回すと円柱。軸からの横の長さが底面の半径になる。",
+        e: ex([`できる立体は、半径 ${r} cm、高さ ${h} cm の円柱。`, `底面積は π × ${r}² = ${r * r}π。`, `体積は ${r * r}π × ${h} = ${v}π。`], "回転体は、軸をふくむ平面で切ると、もとの図形と軸で対称な形が出る。") });
+    }
+    // 直角三角形 → 円錐
+    const r = R(1, 9), h = pick([3, 6, 9, 12, 3 * R(1, 4)]), v = r * r * h / 3;
+    return mk("calc", 1, { q: `直角をはさむ2辺が ${h} cm と ${r} cm の直角三角形を、${h} cm の辺を軸にして1回転させた。できる立体の体積は □π cm³。□に入る数は?`, a: v,
+      h: "直角三角形を直角をはさむ1辺を軸に回すと円錐。体積は 1/3 × 底面積 × 高さ。",
+      e: ex([`できる立体は、底面の半径 ${r} cm、高さ ${h} cm の円錐。`, `底面積は π × ${r}² = ${r * r}π。`, `体積は 1/3 × ${r * r}π × ${h} = ${v}π。`], "錐体の体積は、同じ底面・高さの柱体の 1/3。") });
+  }
+
+  /* ---------- 中1 12月 第57回 立体の展開図 ---------- */
+  function tenkai() {
+    const t = R(0, 2);
+    if (t === 0) { // 円柱の展開図：側面の長方形の横
+      const r = R(1, 9);
+      return mk("calc", 1, { q: `底面の半径が ${r} cm の円柱の展開図で、側面の長方形の横の長さは □π cm。□に入る数は?`, a: 2 * r,
+        h: "側面の長方形の横の長さは、底面の円周と同じ。",
+        e: ex([`底面の円周は 2 × π × ${r} = ${2 * r}π。`, `側面の横の長さも ${2 * r}π cm。`], "展開図で、組み立てたときに重なる辺の長さは等しい。") });
+    }
+    if (t === 1) { // 円錐の展開図：中心角
+      const L = pick([6, 8, 9, 10, 12, 15, 18, 20, 24]), rs = []; for (let r = 1; r < L; r++) if (360 * r % L === 0) rs.push(r);
+      const r = pick(rs), a = 360 * r / L;
+      return mk("calc", 1, { q: `母線の長さが ${L} cm、底面の半径が ${r} cm の円錐の展開図で、側面のおうぎ形の中心角は何度?`, a,
+        h: "おうぎ形の弧の長さ = 底面の円周。中心角 = 360° × 半径 / 母線。",
+        e: ex([`弧の長さは底面の円周と同じ 2π × ${r} = ${2 * r}π。`, `母線を半径とする円の円周は 2π × ${L} = ${2 * L}π。`, `中心角は 360 × ${2 * r}π / ${2 * L}π = 360 × ${r}/${L} = ${a}°。`], "中心角 = 360° × (底面の半径) ÷ (母線)。") });
+    }
+    // 角柱の展開図：面の数・側面の長方形の横
+    const n = R(3, 8), s = R(2, 9), NM = { 3: "三", 4: "四", 5: "五", 6: "六", 7: "七", 8: "八" }[n];
+    return mk("calc", 1, { q: `1辺 ${s} cm の正${NM}角形を底面とする正${NM}角柱の展開図で、側面をひとつながりの長方形にかいた。その長方形の横の長さは何 cm?`, a: n * s, s: n * s + "cm",
+      h: "側面の長方形の横は、底面のまわりの長さと同じ。",
+      e: ex([`底面のまわりの長さは ${s} × ${n} = ${n * s} cm。`, `側面の横の長さも ${n * s} cm。`], "角柱の側面をつなげると、横が底面の周の長さ、縦が高さの長方形になる。") });
+  }
+
+  /* ---------- 中1 1月 第58回 立体の表面積 ---------- */
+  function hyomen() {
+    const t = R(0, 2);
+    if (t === 0) {
+      const a = R(2, 9), b = R(2, 9), c = R(2, 9), v = 2 * (a * b + b * c + c * a);
+      return mk("calc", 1, { q: `縦 ${a} cm、横 ${b} cm、高さ ${c} cm の直方体の表面積は何 cm²?`, a: v,
+        h: "直方体の面は、同じ長方形が2枚ずつ3組。",
+        e: ex([`${a} × ${b} = ${a * b}、${b} × ${c} = ${b * c}、${c} × ${a} = ${c * a}。`, `(${a * b} + ${b * c} + ${c * a}) × 2 = ${v}。`], "表面積 = 側面積 + 底面積 × 2。") });
+    }
+    if (t === 1) {
+      const r = R(1, 8), h = R(2, 12), ask = R(0, 1), side = 2 * r * h, v = ask ? side : side + 2 * r * r;
+      return mk("calc", 1, { q: `底面の半径 ${r} cm、高さ ${h} cm の円柱の${ask ? "側面積" : "表面積"}は □π cm²。□に入る数は?`, a: v,
+        h: "側面は、横が底面の円周（2πr）、縦が高さの長方形。",
+        e: ex([`側面積は 2π × ${r} × ${h} = ${side}π。`, ...(ask ? [] : [`底面積は π × ${r}² = ${r * r}π。2つで ${2 * r * r}π。`, `表面積は ${side}π + ${2 * r * r}π = ${v}π。`])], "円柱の表面積 = 側面積 + 底面積 × 2。") });
+    }
+    const s = R(2, 10), h = R(2, 12), v = s * s + 4 * (s * h / 2);
+    if ((s * h) % 2) return hyomen();
+    return mk("calc", 1, { q: `底面が1辺 ${s} cm の正方形で、側面が底辺 ${s} cm・高さ ${h} cm の二等辺三角形4つの正四角錐がある。表面積は何 cm²?`, a: v,
+      h: "角錐の表面積 = 底面積 + 側面の三角形の面積の合計。",
+      e: ex([`底面積は ${s} × ${s} = ${s * s}。`, `側面1つは ${s} × ${h} ÷ 2 = ${s * h / 2}。4つで ${2 * s * h}。`, `${s * s} + ${2 * s * h} = ${v}。`], "角錐の底面は1つだけ。") });
+  }
+
+  /* ---------- 中1 1月 第59回 立体の体積 ---------- */
+  function taiseki() {
+    const t = R(0, 3);
+    if (t === 0) {
+      const a = R(2, 9), b = R(2, 9), h = R(2, 10), tri = Math.random() < .5;
+      if (tri && (a * b) % 2) return taiseki();
+      const v = tri ? a * b / 2 * h : a * b * h;
+      return mk("calc", 1, { q: tri ? `底面が、直角をはさむ2辺 ${a} cm・${b} cm の直角三角形で、高さ ${h} cm の三角柱の体積は何 cm³?` : `縦 ${a} cm、横 ${b} cm、高さ ${h} cm の直方体の体積は何 cm³?`, a: v,
+        h: "角柱の体積 = 底面積 × 高さ。",
+        e: ex([tri ? `底面積は ${a} × ${b} ÷ 2 = ${a * b / 2}。` : `底面積は ${a} × ${b} = ${a * b}。`, `${tri ? a * b / 2 : a * b} × ${h} = ${v}。`], "柱体の体積 = 底面積 × 高さ。") });
+    }
+    if (t === 1) {
+      const r = R(1, 8), h = R(2, 12), v = r * r * h;
+      return mk("calc", 1, { q: `底面の半径 ${r} cm、高さ ${h} cm の円柱の体積は □π cm³。□に入る数は?`, a: v,
+        h: "円柱の体積 = πr² × 高さ。",
+        e: ex([`底面積は π × ${r}² = ${r * r}π。`, `${r * r}π × ${h} = ${v}π。`], "円柱も柱体なので、底面積 × 高さ。") });
+    }
+    if (t === 2) {
+      const s = R(2, 10), h = pick([3, 6, 9, 12, 15]), v = s * s * h / 3;
+      return mk("calc", 1, { q: `底面が1辺 ${s} cm の正方形、高さ ${h} cm の正四角錐の体積は何 cm³?`, a: v,
+        h: "角錐の体積 = 1/3 × 底面積 × 高さ。",
+        e: ex([`底面積は ${s} × ${s} = ${s * s}。`, `1/3 × ${s * s} × ${h} = ${v}。`], "錐体の体積は、同じ底面・高さの柱体の 1/3。") });
+    }
+    const r = R(1, 9), h = pick([3, 6, 9, 12]), v = r * r * h / 3;
+    return mk("calc", 1, { q: `底面の半径 ${r} cm、高さ ${h} cm の円錐の体積は □π cm³。□に入る数は?`, a: v,
+      h: "円錐の体積 = 1/3 × πr² × 高さ。",
+      e: ex([`底面積は π × ${r}² = ${r * r}π。`, `1/3 × ${r * r}π × ${h} = ${v}π。`], "1/3 を忘れないこと。") });
+  }
+
+  /* ---------- 中1 1月 第60回 空間図形のまとめ・第78・79回 1年のまとめ ---------- */
+  function kmatome() { return pick([tamen, kaitentai, tenkai, hyomen, taiseki])() }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome };
 })();

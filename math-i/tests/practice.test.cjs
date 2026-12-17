@@ -70,4 +70,15 @@ eq(5,5,Math.round(10*Math.sin(Math.PI/6))+' m');eq(6,5,[60,70,80,70,70].reduce((
 for(let x=480;x<=520;x+=.25)if((Math.abs(x-500)<=5)!==(495<=x&&x<=505))ng('7-5 '+x);eq(7,5,'495≦x≦505');
 if(!solve(x=>x>0&&x*x<16,x=>0<x&&x<4))ng('8-5');eq(8,5,'0＜x＜4');
 eq(9,5,Math.round(.5*8*10*Math.sin(Math.PI/6))+' m²');
+
+// よくあるまちがい（k=6）
+if(!poly(x=>(x+3)**2-(x*x+6*x+9)))ng('0-6');eq(0,6,'x²＋6x＋9');
+eq(1,6,String(Math.sqrt(9)+Math.sqrt(16)));
+if(!solve(x=>-x>=4,x=>x<=-4))ng('2-6');eq(2,6,'x≦−4');
+{const c=[8,6,3].filter(x=>x%2===0&&x%4!==0);if(c.length!==1||c[0]!==6)ng('3-6');eq(3,6,'x＝6')}
+eq(4,6,'(−4, 0)');if(Math.abs(Math.sin(Math.PI/3)-Math.sqrt(3)/2)>1e-12)ng('5-6');eq(5,6,'√3/2');
+{const d=[1,2,3,100];if(d.reduce((a,b)=>a+b)/4!==26.5||(d[1]+d[2])/2!==2.5)ng('6-6');eq(6,6,'中央値（2.5）')}
+eq(7,6,String(Math.abs(-2)+Math.abs(3)));
+if(!solve(x=>x*x>9,x=>x<-3||x>3))ng('8-6');eq(8,6,'x＜−3, 3＜x');
+eq(9,6,String(Math.round(.5*6*6*Math.sin(5*Math.PI/6)*1e9)/1e9));
 console.log(bad?`練習問題 NG ${bad}件`:`練習問題 OK（${PX.flat().length}問）`);process.exit(bad?1:0);

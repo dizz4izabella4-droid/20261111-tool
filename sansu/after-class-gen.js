@@ -890,5 +890,110 @@
   /* ---------- 中1 1月 第60回 空間図形のまとめ・第78・79回 1年のまとめ ---------- */
   function kmatome() { return pick([tamen, kaitentai, tenkai, hyomen, taiseki])() }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome };
+  /* ---------- 中1 2月 第61〜70回 資料の活用・標本調査 ---------- */
+  const fmtD = v => String(Math.round(v * 1000) / 1000);
+  function dosu() { // 第61回 度数の分布
+    const w = pick([5, 10]), lo = pick([10, 20, 30, 40, 140, 150]), N = R(8, 14), xs = Array.from({ length: N }, () => R(lo, lo + 4 * w - 1)).sort((a, b) => a - b);
+    const t = R(0, 2), k = R(0, 3), a = lo + k * w, b = a + w;
+    if (t === 0) { const c = xs.filter(x => x >= a && x < b).length;
+      return mk("calc", 1, { q: `次の ${N} 個のデータで、${a} 以上 ${b} 未満の階級の度数は?　データ：${xs.join("、")}`, a: c,
+        h: "「以上」はその数をふくむ、「未満」はふくまない。あてはまる数を数える。",
+        e: ex([`${a} 以上 ${b} 未満にあてはまるのは ${xs.filter(x => x >= a && x < b).join("、") || "なし"}。`, `度数は ${c}。`], "度数分布表では、境目の数がどちらの階級に入るかに注意（その数「以上」の階級に入る）。") }); }
+    if (t === 1) return mk("calc", 1, { q: `度数分布表で、階級が ${a} 以上 ${b} 未満、${b} 以上 ${b + w} 未満、… となっている。階級の幅は?`, a: w,
+      h: "階級の幅 = 区間の大きいほうの数 − 小さいほうの数。",
+      e: ex([`${b} − ${a} = ${w}。`], "階級の幅は、どの階級も同じにする。") });
+    return mk("calc", 1, { q: `${a} 以上 ${b} 未満の階級の階級値は?`, a: (a + b) / 2,
+      h: "階級値は、その階級のまん中の値。",
+      e: ex([`(${a} + ${b}) ÷ 2 = ${(a + b) / 2}。`], "階級値は、その階級に入るデータの代表として使う。") });
+  }
+  function ruiseki() { // 第62回 ヒストグラムと度数折れ線（度数分布表を読む）
+    const w = pick([5, 10]), lo = pick([0, 10, 20, 40, 150]), n = R(4, 6), f = Array.from({ length: n }, () => R(1, 9)), lab = f.map((_, i) => `${lo + i * w}〜${lo + (i + 1) * w}`);
+    const tbl = lab.map((l, i) => `${l}：${f[i]}`).join("、"), total = f.reduce((s, v) => s + v, 0), t = R(0, 2), k = R(1, n - 1);
+    const head = `度数分布表（階級は「以上〜未満」）が ${tbl} のとき、`;
+    if (t === 0) return mk("calc", 1, { q: head + "度数の合計は?", a: total,
+      h: "全部の階級の度数をたす。", e: ex([`${f.join(" + ")} = ${total}。`], "度数の合計は、データの個数と同じ。") });
+    if (t === 1) { const c = f.slice(0, k + 1).reduce((s, v) => s + v, 0);
+      return mk("calc", 1, { q: head + `${lab[k]} の階級までの累積度数は?`, a: c,
+        h: "累積度数は、最初の階級からその階級までの度数をたしたもの。",
+        e: ex([`${f.slice(0, k + 1).join(" + ")} = ${c}。`], "累積度数を見ると「〜未満は何人か」がすぐ分かる。") }); }
+    const mx = Math.max(...f), idx = f.indexOf(mx);
+    if (f.filter(v => v === mx).length > 1) return ruiseki();
+    const v = lo + idx * w + w / 2;
+    return mk("calc", 1, { q: head + "ヒストグラムでいちばん高い長方形の階級の、階級値は?", a: v,
+      h: "いちばん度数が大きい階級を探し、そのまん中の値を求める。",
+      e: ex([`度数がいちばん大きいのは ${lab[idx]}（${mx}）。`, `階級値は (${lo + idx * w} + ${lo + (idx + 1) * w}) ÷ 2 = ${v}。`], "度数折れ線は、ヒストグラムの長方形の上の辺のまん中（階級値）を結んだ線。") });
+  }
+  function sotai() { // 第63回 相対度数
+    const total = pick([20, 25, 40, 50, 80, 100]), c = R(1, Math.min(total - 1, 30)), t = R(0, 1);
+    if (t === 0) return mk("calc", 1, { q: `全体の度数が ${total} で、ある階級の度数が ${c} のとき、その階級の相対度数は?（小数で）`, a: c / total,
+      h: "相対度数 = その階級の度数 ÷ 度数の合計。",
+      e: ex([`${c} ÷ ${total} = ${fmtD(c / total)}。`], "相対度数の合計は 1 になる。") });
+    const r = pick([0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4]), v = Math.round(r * total);
+    if (Math.abs(v - r * total) > 1e-9) return sotai();
+    return mk("calc", 1, { q: `全体の度数が ${total} で、ある階級の相対度数が ${r} のとき、その階級の度数は?`, a: v,
+      h: "度数 = 相対度数 × 度数の合計。",
+      e: ex([`${r} × ${total} = ${v}。`], "相対度数を使うと、合計がちがう集団どうしをくらべられる。") });
+  }
+  function daihyo() { // 第64回 モードとメジアン（代表値・範囲）
+    const N = pick([5, 6, 7, 8, 9]), xs = Array.from({ length: N }, () => R(1, 20)), s = [...xs].sort((a, b) => a - b), t = R(0, 3);
+    const list = xs.join("、");
+    if (t === 0) { const med = N % 2 ? s[(N - 1) / 2] : (s[N / 2 - 1] + s[N / 2]) / 2;
+      return mk("calc", 1, { q: `次のデータの中央値（メジアン）は?　データ：${list}`, a: med,
+        h: "小さい順に並べて、まん中の値。個数が偶数なら、まん中の2つの平均。",
+        e: ex([`小さい順に並べる：${s.join("、")}。`, N % 2 ? `${N} 個なので ${(N + 1) / 2} 番目の ${med}。` : `${N} 個なので ${N / 2} 番目と ${N / 2 + 1} 番目の平均。(${s[N / 2 - 1]} + ${s[N / 2]}) ÷ 2 = ${med}。`], "中央値は、極端に大きい・小さい値があっても変わりにくい。") }); }
+    if (t === 1) { // 最頻値：1つだけ多い値を入れる
+      const m = R(1, 20), ys = [...xs.slice(0, N - 2), m, m, m].map((v, i) => v), cnt = {}; ys.forEach(v => cnt[v] = (cnt[v] || 0) + 1);
+      const mx = Math.max(...Object.values(cnt)), modes = Object.keys(cnt).filter(k => cnt[k] === mx);
+      if (modes.length !== 1) return daihyo();
+      const sh = ys.sort(() => Math.random() - .5);
+      return mk("calc", 1, { q: `次のデータの最頻値（モード）は?　データ：${sh.join("、")}`, a: +modes[0],
+        h: "いちばん多く出てくる値。",
+        e: ex([`${modes[0]} が ${mx} 回でいちばん多い。`, `最頻値は ${modes[0]}。`], "度数分布表では、度数がいちばん大きい階級の階級値を最頻値にする。") }); }
+    if (t === 2) { const sum = xs.reduce((a, b) => a + b, 0); if (sum % N) return daihyo();
+      return mk("calc", 1, { q: `次のデータの平均値は?　データ：${list}`, a: sum / N,
+        h: "平均値 = 合計 ÷ 個数。",
+        e: ex([`合計は ${sum}。`, `${sum} ÷ ${N} = ${sum / N}。`], "平均値・中央値・最頻値をまとめて代表値という。") }); }
+    return mk("calc", 1, { q: `次のデータの範囲は?　データ：${list}`, a: s[N - 1] - s[0],
+      h: "範囲 = 最大値 − 最小値。",
+      e: ex([`最大値 ${s[N - 1]}、最小値 ${s[0]}。`, `${s[N - 1]} − ${s[0]} = ${s[N - 1] - s[0]}。`], "範囲は、データの散らばりのようすを表す。") });
+  }
+  function kinji() { // 第65回 近似値
+    const t = R(0, 1);
+    if (t === 0) { const u = pick([1, 10, 100]), m = R(12, 99) * u, lowAsk = Math.random() < .5, lo = m - u / 2, hi = m + u / 2;
+      const unit = u === 1 ? "一の位" : u === 10 ? "十の位" : "百の位";
+      return mk("calc", 1, { q: `ある長さを${unit}までの概数にした（${unit}の下を四捨五入した）ら ${m} cm だった。本当の長さ a の範囲は □ ≦ a < □。${lowAsk ? "左" : "右"}の□に入る数は?`, a: lowAsk ? lo : hi,
+        h: "四捨五入して m になる数は、m のすぐ下の位の半分だけ前後にずれた範囲にある。",
+        e: ex([`${unit}の下の位を四捨五入して ${m} になるのは ${lo} 以上 ${hi} 未満。`, `${lo} ≦ a < ${hi}。${lowAsk ? "左" : "右"}は ${lowAsk ? lo : hi}。`], "「以上」はふくむ、「未満」はふくまない。") }); }
+    const m = R(120, 980) / 10, tv = Math.round((m + pick([-4, -3, -2, -1, 1, 2, 3, 4]) / 100) * 100) / 100, err = Math.round((m - tv) * 100) / 100;
+    return mk("calc", 1, { q: `本当の値が ${tv} の量を、近似値 ${m} で表した。誤差（近似値 − 本当の値）は?`, a: err,
+      h: "誤差 = 近似値 − 真の値。",
+      e: ex([`${m} − ${tv} = ${err}。`], "誤差は正にも負にもなる。") });
+  }
+  function yuko() { // 第66回 有効数字
+    const t = R(0, 1);
+    if (t === 0) { const n = R(2, 4), d = R(1, 9) + "" + Array.from({ length: n - 1 }, () => R(0, 9)).join(""), e = R(2, 5);
+      const str = d[0] + (n > 1 ? "." + d.slice(1) : "");
+      return mk("calc", 1, { q: `ある距離を測った値を ${str} × 10${["", "", "²", "³", "⁴", "⁵"][e]} m と表した。有効数字は何けた?`, a: n,
+        h: "a × 10ⁿ の形の a の部分の数字が有効数字。",
+        e: ex([`${str} の数字は ${d.split("").join("、")} の ${n} 個。`, `有効数字は ${n} けた。`], "有効数字をはっきりさせるため、整数部分が1けたの数 × 10 の累乗で表す。") }); }
+    const n = R(2, 3), base = R(10 ** (n - 1), 10 ** n - 1), z = R(1, 3), v = base * 10 ** z, e = n - 1 + z;
+    return mk("calc", 1, { q: `${v} m の有効数字が ${n} けたのとき、整数部分が1けたの数 × 10 の累乗で表すと、10 の何乗?`, a: e,
+      h: `${String(base)[0]}.${String(base).slice(1)} × 10□ の形にする。`,
+      e: ex([`有効数字は ${String(base).split("").join("、")}。`, `${v} = ${String(base)[0]}.${String(base).slice(1)} × 10 の ${e} 乗。`], "小数点を何けた動かしたかが、10 の指数になる。") });
+  }
+  function hyohon() { // 第67回 標本調査の利用
+    const t = R(0, 1);
+    if (t === 0) { const k = R(2, 8), n = pick([20, 30, 40, 50, 60]), ratio = R(3, 12), m = k * ratio, total = m * n / k;
+      return mk("calc", 1, { q: `池の魚 ${m} 匹に印をつけて放した。数日後に ${n} 匹とったら、印のついた魚が ${k} 匹いた。池の魚はおよそ何匹と推定できる?`, a: total,
+        h: "とった魚の中の印の割合と、池全体の印の割合が同じと考える。",
+        e: ex([`とった魚では ${n} 匹中 ${k} 匹に印 → 割合は ${k}/${n}。`, `池全体を x 匹とすると、${m} : x = ${k} : ${n}。`, `x = ${m} × ${n} ÷ ${k} = ${total}。`], "標本調査では、標本の割合で母集団全体を推定する。") }); }
+    const N = pick([200, 300, 400, 500, 600, 800, 1000]), s = pick([20, 25, 40, 50]), k = R(1, s - 1), v = N * k / s;
+    if (!Number.isInteger(v)) return hyohon();
+    return mk("calc", 1, { q: `全校生徒 ${N} 人から ${s} 人を無作為に選んで調べたら、${k} 人が電車通学だった。全校で電車通学の生徒はおよそ何人と推定できる?`, a: v,
+      h: "標本での割合 × 母集団の人数。",
+      e: ex([`標本の割合は ${k}/${s}。`, `${N} × ${k}/${s} = ${v}。`], "標本は、かたよりがないように無作為に選ぶ。") });
+  }
+  function smatome() { return pick([dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon])() }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome };
 })();

@@ -1504,7 +1504,9 @@ window.AFTER_CLASS = {
      "no": 61,
      "label": "第61回",
      "title": "度数の分布",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "dosu",
+     "count": 10
     },
     {
      "id": "chu1-regular-62",
@@ -1513,7 +1515,9 @@ window.AFTER_CLASS = {
      "no": 62,
      "label": "第62回",
      "title": "ヒストグラムと度数折れ線",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "ruiseki",
+     "count": 10
     },
     {
      "id": "chu1-regular-63",
@@ -1522,7 +1526,9 @@ window.AFTER_CLASS = {
      "no": 63,
      "label": "第63回",
      "title": "相対度数",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "sotai",
+     "count": 10
     },
     {
      "id": "chu1-regular-64",
@@ -1531,7 +1537,9 @@ window.AFTER_CLASS = {
      "no": 64,
      "label": "第64回",
      "title": "モードとメジアン",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "daihyo",
+     "count": 10
     },
     {
      "id": "chu1-regular-65",
@@ -1540,7 +1548,9 @@ window.AFTER_CLASS = {
      "no": 65,
      "label": "第65回",
      "title": "近似値",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kinji",
+     "count": 10
     },
     {
      "id": "chu1-regular-66",
@@ -1549,7 +1559,9 @@ window.AFTER_CLASS = {
      "no": 66,
      "label": "第66回",
      "title": "有効数字",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "yuko",
+     "count": 10
     },
     {
      "id": "chu1-regular-67",
@@ -1558,7 +1570,9 @@ window.AFTER_CLASS = {
      "no": 67,
      "label": "第67回",
      "title": "標本調査の利用",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "hyohon",
+     "count": 10
     },
     {
      "id": "chu1-regular-68",
@@ -1567,7 +1581,9 @@ window.AFTER_CLASS = {
      "no": 68,
      "label": "第68回",
      "title": "資料の活用のまとめ①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "smatome",
+     "count": 10
     },
     {
      "id": "chu1-regular-69",
@@ -1576,7 +1592,9 @@ window.AFTER_CLASS = {
      "no": 69,
      "label": "第69回",
      "title": "資料の活用のまとめ②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "smatome",
+     "count": 10
     },
     {
      "id": "chu1-regular-70",
@@ -1585,7 +1603,9 @@ window.AFTER_CLASS = {
      "no": 70,
      "label": "第70回",
      "title": "資料の活用のまとめ",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "smatome",
+     "count": 10
     },
     {
      "id": "chu1-regular-71",
@@ -1693,7 +1713,9 @@ window.AFTER_CLASS = {
      "no": 80,
      "label": "第80回",
      "title": "資料の活用，標本調査",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "smatome",
+     "count": 10
     }
    ]
   },

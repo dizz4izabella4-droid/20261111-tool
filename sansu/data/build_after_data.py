@@ -81,6 +81,17 @@ GEN = {
     "chu1-regular-60": "kmatome",   # 空間図形のまとめ
     "chu1-regular-78": "kmatome",   # 1年のまとめ：空間図形①
     "chu1-regular-79": "kmatome",   # 1年のまとめ：空間図形②
+    "chu1-regular-61": "dosu",      # 度数の分布（2026-12-18）
+    "chu1-regular-62": "ruiseki",   # ヒストグラムと度数折れ線
+    "chu1-regular-63": "sotai",     # 相対度数
+    "chu1-regular-64": "daihyo",    # モードとメジアン
+    "chu1-regular-65": "kinji",     # 近似値
+    "chu1-regular-66": "yuko",      # 有効数字
+    "chu1-regular-67": "hyohon",    # 標本調査の利用
+    "chu1-regular-68": "smatome",   # 資料の活用のまとめ①
+    "chu1-regular-69": "smatome",   # 資料の活用のまとめ②
+    "chu1-regular-70": "smatome",   # 資料の活用のまとめ
+    "chu1-regular-80": "smatome",   # 1年のまとめ：資料の活用，標本調査
 }
 
 # 2026-12-14 に公開した最初の6講の記録キー → 新しいキー

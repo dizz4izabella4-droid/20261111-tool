@@ -952,7 +952,9 @@ window.AFTER_CLASS = {
      "no": 15,
      "label": "第15回",
      "title": "面積の表し方、式の値",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "atai",
+     "count": 10
     },
     {
      "id": "chu1-regular-16",
@@ -961,7 +963,9 @@ window.AFTER_CLASS = {
      "no": 16,
      "label": "第16回",
      "title": "1次式の計算(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "ichiji",
+     "count": 10
     },
     {
      "id": "chu1-regular-17",
@@ -970,7 +974,9 @@ window.AFTER_CLASS = {
      "no": 17,
      "label": "第17回",
      "title": "1次式の計算(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "ichiji",
+     "count": 10
     },
     {
      "id": "chu1-regular-18",
@@ -979,7 +985,9 @@ window.AFTER_CLASS = {
      "no": 18,
      "label": "第18回",
      "title": "1次式の計算(3)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "ichiji",
+     "count": 10
     },
     {
      "id": "chu1-regular-19",
@@ -988,7 +996,9 @@ window.AFTER_CLASS = {
      "no": 19,
      "label": "第19回",
      "title": "文字式と規則性",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kisoku",
+     "count": 10
     },
     {
      "id": "chu1-regular-20",

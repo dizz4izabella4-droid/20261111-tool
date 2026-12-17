@@ -481,5 +481,61 @@
       e: ex([`${p}% = ${p / 100}。`, `${x} × ${p / 100} = ${v} 人。`], "百分率は 100 でわると小数の割合になる。") });
   }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai };
+  /* ---------- 中1 6月 第15回 面積の表し方、式の値 ---------- */
+  function atai() {
+    const t = R(0, 2);
+    if (t === 0) {
+      const a = R(2, 10) * 2, h = R(2, 12), v = a * h / 2;
+      return mk("alg", 1, { q: `底辺 a cm、高さ h cm の三角形の面積は ah/2 cm²。a = ${a}、h = ${h} のとき何 cm²?`, a: v,
+        h: "三角形の面積 = 底辺 × 高さ ÷ 2。",
+        e: ex([`${a} × ${h} = ${a * h}。`, `${a * h} ÷ 2 = ${v} cm²。`], "公式を文字で書いておけば、数を入れるだけで計算できる。") });
+    }
+    if (t === 1) {
+      const a = R(2, 12), b = R(2, 12), h = R(1, 6) * 2, v = (a + b) * h / 2;
+      return mk("alg", 1, { q: `上底 a cm、下底 b cm、高さ h cm の台形の面積は (a + b)h/2 cm²。a = ${a}、b = ${b}、h = ${h} のとき何 cm²?`, a: v,
+        h: "台形の面積 = (上底 + 下底) × 高さ ÷ 2。",
+        e: ex([`${a} + ${b} = ${a + b}。`, `${a + b} × ${h} = ${(a + b) * h}。`, `÷ 2 で ${v} cm²。`], "かっこの中を先に計算する。") });
+    }
+    const a = nz(-4, 4), b = nz(-6, 6), x = nz(-4, 4), y = nz(-4, 4), v = a * x + b * y;
+    return mk("alg", 1, { q: `x = ${ms(x)}、y = ${ms(y)} のとき、${cx(a)}${tcx(b, "y")} の値は?`, a: v,
+      h: "負の数を代入するときは、かっこをつける。",
+      e: ex([`${ms(a)} × (${ms(x)}) = ${ms(a * x)}。`, `${ms(b)} × (${ms(y)}) = ${ms(b * y)}。`, `${ms(a * x)}${tm(b * y)} = ${ms(v)}。`], "文字が2つあっても、1つずつ代入してから計算する。") });
+  }
+
+  /* ---------- 中1 6月 第16〜18回 1次式の計算 ---------- */
+  function ichiji() {
+    const t = R(0, 2), askX = Math.random() < .5;
+    if (t === 0) { // 数 × (1次式)
+      const k = nz(-6, 6), a = nz(-5, 5), b = nz(-9, 9), A = k * a, B = k * b;
+      if (k === 1) return ichiji();
+      return mk("alg", 1, { q: `${ms(k)}(${cx(a)}${tm(b)}) を計算したとき、${askX ? "x の係数" : "数の項"}は?`, a: askX ? A : B,
+        h: "分配法則：かっこの外の数を、中のすべての項にかける。",
+        e: ex([`${ms(k)} × ${a < 0 ? "(" + cx(a) + ")" : cx(a)} = ${cx(A)}。`, `${ms(k)} × (${ms(b)}) = ${ms(B)}。`, `${cx(A)}${tm(B)}。${askX ? "x の係数は " + ms(A) : "数の項は " + ms(B)}。`], "負の数をかけるときは、後ろの項の符号も変わる。") });
+    }
+    if (t === 1) { // (1次式) ÷ 数
+      const k = pick([-4, -3, -2, 2, 3, 4, 5]), a = nz(-5, 5), b = nz(-6, 6), P = k * a, Q = k * b;
+      return mk("alg", 1, { q: `(${cx(P)}${tm(Q)}) ÷ ${k < 0 ? "(" + ms(k) + ")" : k} を計算したとき、${askX ? "x の係数" : "数の項"}は?`, a: askX ? a : b,
+        h: "それぞれの項を、その数でわる。",
+        e: ex([`${cx(P)} ÷ ${k < 0 ? "(" + ms(k) + ")" : k} = ${cx(a)}。`, `${ms(Q)} ÷ ${k < 0 ? "(" + ms(k) + ")" : k} = ${ms(b)}。`, `${cx(a)}${tm(b)}。${askX ? "x の係数は " + ms(a) : "数の項は " + ms(b)}。`], "わり算は、わる数の逆数をかけるのと同じ。") });
+    }
+    // m(ax+b) ± n(cx+d)
+    const m = R(2, 5), a = nz(-4, 4), b = nz(-6, 6), n = R(2, 4), c = nz(-4, 4), d = nz(-6, 6), sub = Math.random() < .5;
+    const sn = sub ? -n : n, A = m * a + sn * c, B = m * b + sn * d;
+    if (A === 0 || B === 0) return ichiji();
+    return mk("alg", 1, { q: `${m}(${cx(a)}${tm(b)}) ${sub ? "−" : "+"} ${n}(${cx(c)}${tm(d)}) を計算したとき、${askX ? "x の係数" : "数の項"}は?`, a: askX ? A : B,
+      h: "かっこを外してから、x の項どうし・数の項どうしをまとめる。",
+      e: ex([`かっこを外す。${cx(m * a)}${tm(m * b)}${tcx(sn * c)}${tm(sn * d)}。`, `x の項：${cx(m * a)}${tcx(sn * c)} = ${cx(A)}。数の項：${ms(m * b)}${tm(sn * d)} = ${ms(B)}。`, `${cx(A)}${tm(B)}。${askX ? "x の係数は " + ms(A) : "数の項は " + ms(B)}。`], "「−(かっこ)」は、中のすべての項の符号を変えて外す。") });
+  }
+
+  /* ---------- 中1 6月 第19回 文字式と規則性 ---------- */
+  function kisoku() {
+    const kind = pick([[3, 1, "正方形", "マッチ棒"], [2, 1, "三角形", "マッチ棒"], [4, 0, "正方形を離して", "マッチ棒"], [5, 1, "正五角形", "マッチ棒"]]);
+    const [p, q, shape] = kind, n = R(5, 30), v = p * n + q;
+    const first = p + q;
+    return mk("alg", 1, { q: `マッチ棒で${shape === "正方形を離して" ? "離れた正方形" : shape}をつくり、横に1列に${shape === "正方形を離して" ? "" : "つなげて"}並べる。1個のとき ${first} 本、1個ふえるごとに ${p} 本ふえるので、n 個のときの本数は ${p}n${q ? " + " + q : ""}（本）。n = ${n} のとき何本?`, a: v,
+      h: "式に n の値を代入する。",
+      e: ex([`${p} × ${n} = ${p * n}。`, q ? `${p * n} + ${q} = ${v} 本。` : `${v} 本。`], "「1個ふえるごとに何本ふえるか」が n の係数になる。") });
+  }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku };
 })();

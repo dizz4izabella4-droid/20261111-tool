@@ -28,6 +28,11 @@ GEN = {
     "chu1-regular-10": "riyo",      # 正負の数の利用
     "chu1-regular-13": "tani",      # 代金・単位に関する表し方
     "chu1-regular-14": "wariai",    # 速さ・割合の表し方
+    "chu1-regular-15": "atai",      # 面積の表し方、式の値
+    "chu1-regular-16": "ichiji",    # 1次式の計算(1)
+    "chu1-regular-17": "ichiji",    # 1次式の計算(2)
+    "chu1-regular-18": "ichiji",    # 1次式の計算(3)
+    "chu1-regular-19": "kisoku",    # 文字式と規則性
     "chu1-regular-22": "kihon",     # 方程式の解き方
     "chu1-regular-23": "shobun",    # 小数・分数をふくむ方程式
     "chu1-regular-24": "daikin",    # 代金に関する問題

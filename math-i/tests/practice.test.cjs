@@ -60,4 +60,14 @@ if(!solve(x=>x*x-3*x<0,x=>0<x&&x<3))ng('8-3');eq(8,3,'0＜x＜3');
 if(!solve(x=>(x-2)**2<=0,x=>x===2))ng('8-4');eq(8,4,'x＝2');
 if(Math.abs(.5*6*10*Math.sin(Math.PI/6)-15)>1e-9)ng('9-3');eq(9,3,'15');
 if(Math.abs(.5*4*4*Math.sin(Math.PI/4)-4*Math.SQRT2)>1e-9)ng('9-4');eq(9,4,'4√2');
+
+// 文章題（おさらいを除いた番号で6問目＝k=5）
+if(!poly(x=>(x+3)*(x+1)-(x*x+4*x+3)))ng('0-5');eq(0,5,'x²＋4x＋3');
+if(Math.abs(Math.sqrt(18)-3*Math.SQRT2)>1e-12)ng('1-5');eq(1,5,'3√2 cm');
+eq(2,5,Math.floor(1000/120)+'個');eq(3,5,(30-(18+15-8))+'人');
+{let mx=-1e9;for(let t=0;t<=4;t+=.001)mx=Math.max(mx,-5*t*t+20*t);eq(4,5,Math.round(mx)+' m')}
+eq(5,5,Math.round(10*Math.sin(Math.PI/6))+' m');eq(6,5,[60,70,80,70,70].reduce((a,b)=>a+b)/5+'点');
+for(let x=480;x<=520;x+=.25)if((Math.abs(x-500)<=5)!==(495<=x&&x<=505))ng('7-5 '+x);eq(7,5,'495≦x≦505');
+if(!solve(x=>x>0&&x*x<16,x=>0<x&&x<4))ng('8-5');eq(8,5,'0＜x＜4');
+eq(9,5,Math.round(.5*8*10*Math.sin(Math.PI/6))+' m²');
 console.log(bad?`練習問題 NG ${bad}件`:`練習問題 OK（${PX.flat().length}問）`);process.exit(bad?1:0);

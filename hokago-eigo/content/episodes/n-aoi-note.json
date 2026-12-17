@@ -29,8 +29,8 @@
   "preHear": [
     {
       "en": "I can play the guitar.",
-      "ja": "ギターを弾けます、ですね。",
-      "speaker": "brown",
+      "ja": "ギターを弾けます。",
+      "speaker": "you",
       "item": "can_ability"
     }
   ],
@@ -44,48 +44,28 @@
       "id": "l1",
       "speaker": "aoi",
       "en": "Here you are. I can plays the guitar.",
-      "ja": "はい、どうぞ。わたし、ギター弾けます。",
-      "items": {
-        "known": [
-          "here_you_are"
-        ]
-      },
-      "marks": [
-        {
-          "text": "Here you are.",
-          "item": "here_you_are"
-        }
-      ],
+      "ja": "はい、どうぞ。私、ギターを弾けます。",
+      "items": {},
+      "marks": [],
       "help": {
         "chunks": [
-          "Here you are.",
-          "I can plays the guitar."
+          "Here you are. I can plays the guitar."
         ],
-        "note": "アオイの後半の英文には一つ間違いがあります。"
+        "note": "ノートの文に一つだけ間違いがあります。"
       }
     },
     {
       "id": "l2",
       "speaker": "brown",
-      "en": "I can play the guitar.",
-      "ja": "ギターを弾けます、ですね。",
-      "items": {
-        "known": [
-          "can_ability"
-        ]
-      },
-      "marks": [
-        {
-          "text": "I can",
-          "item": "can_ability"
-        }
-      ],
+      "en": "One small change: use play after can.",
+      "ja": "一か所だけ直しましょう。can の後ろは play です。",
+      "items": {},
+      "marks": [],
       "help": {
         "chunks": [
-          "I can",
-          "play the guitar."
+          "One small change: use play after can."
         ],
-        "note": "アオイのまちがい：can の後ろは plays ではなく play です。"
+        "note": "can の後ろは動詞の原形です。plays ではなく play と書きます。"
       }
     },
     {
@@ -100,23 +80,22 @@
       },
       "marks": [
         {
-          "text": "I can",
+          "text": "I can play",
           "item": "can_ability"
         }
       ],
       "help": {
         "chunks": [
-          "I can",
-          "play the guitar."
+          "I can play the guitar."
         ],
-        "note": "先生と同じ文を言ってみよう。"
+        "note": "can の後ろは play のままです。"
       }
     },
     {
       "id": "l4",
       "speaker": "aoi",
-      "en": "I can play the guitar.",
-      "ja": "わたし、ギター弾けます。",
+      "en": "Then we can play together!",
+      "ja": "じゃあ、一緒に弾けるね！",
       "items": {
         "known": [
           "can_ability"
@@ -124,60 +103,49 @@
       },
       "marks": [
         {
-          "text": "I can",
+          "text": "can play",
           "item": "can_ability"
         }
       ],
       "help": {
         "chunks": [
-          "I can",
-          "play the guitar."
+          "Then we can play together!"
         ],
-        "note": "can の後ろは動詞の元の形です。"
+        "note": "主語が we でも can の後は play です。"
       }
     },
     {
       "id": "l5",
       "speaker": "brown",
-      "en": "Very good!",
-      "ja": "二人とも、とても上手ですよ！",
+      "en": "What song will you play?",
+      "ja": "二人で何の曲を弾きますか？",
       "items": {},
       "marks": [],
       "help": {
         "chunks": [
-          "Very good!"
+          "What song will you play?"
         ],
-        "note": "上手にできたときに使うほめ言葉です。"
+        "note": "場面を思い浮かべながら聞いてみましょう。"
       }
     },
     {
       "id": "l6",
       "speaker": "aoi",
-      "en": "I like English.",
-      "ja": "わたし、英語好きです。",
-      "items": {
-        "known": [
-          "i_like"
-        ]
-      },
-      "marks": [
-        {
-          "text": "I like",
-          "item": "i_like"
-        }
-      ],
+      "en": "Let's start with an easy one.",
+      "ja": "まずは簡単な曲にしようよ。",
+      "items": {},
+      "marks": [],
       "help": {
         "chunks": [
-          "I like",
-          "English."
+          "Let's start with an easy one."
         ],
-        "note": "I like は好きなものを言う形です。"
+        "note": "場面を思い浮かべながら聞いてみましょう。"
       }
     }
   ],
   "interact": {
     "line": "l3",
-    "prompt": "先生にギターを弾けると伝える練習をしよう。",
+    "prompt": "ギターが弾けることを、アオイと先生に伝えよう。",
     "options": [
       {
         "en": "I can play the guitar.",

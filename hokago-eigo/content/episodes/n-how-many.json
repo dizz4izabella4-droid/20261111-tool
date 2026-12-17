@@ -26,14 +26,14 @@
   "preHear": [
     {
       "en": "One guitar, two guitars!",
-      "ja": "ギター一本、二本！",
+      "ja": "ギターが一本、二本！",
       "speaker": "mio",
       "item": "b1_plural"
     },
     {
       "en": "How many picks?",
-      "ja": "ピックは何枚ですか？",
-      "speaker": "brown",
+      "ja": "ピックは何枚？",
+      "speaker": "you",
       "item": "b1_how_many"
     }
   ],
@@ -47,7 +47,7 @@
       "id": "l1",
       "speaker": "mio",
       "en": "One guitar, two guitars!",
-      "ja": "ギター一本、二本！",
+      "ja": "ギターが一本、二本！",
       "items": {
         "new": [
           "b1_plural"
@@ -55,40 +55,29 @@
       },
       "marks": [
         {
-          "text": "two guitars",
+          "text": "guitars",
           "item": "b1_plural"
         }
       ],
       "help": {
         "chunks": [
-          "One guitar,",
-          "two guitars!"
+          "One guitar, two guitars!"
         ],
-        "note": "一つなら guitar、二つ以上なら guitars です。"
+        "note": "一本なら guitar、二本なら guitars です。"
       }
     },
     {
       "id": "l2",
-      "speaker": "brown",
-      "en": "How many picks?",
-      "ja": "ピックは何枚ですか？",
-      "items": {
-        "new": [
-          "b1_how_many"
-        ]
-      },
-      "marks": [
-        {
-          "text": "How many",
-          "item": "b1_how_many"
-        }
-      ],
+      "speaker": "aoi",
+      "en": "Look, there are some picks on the shelf.",
+      "ja": "見て、棚にもピックがあるよ。",
+      "items": {},
+      "marks": [],
       "help": {
         "chunks": [
-          "How many",
-          "picks?"
+          "Look, there are some picks on the shelf."
         ],
-        "note": "How many の後ろに複数形を置きます。"
+        "note": "場面を思い浮かべながら聞いてみましょう。"
       }
     },
     {
@@ -109,17 +98,16 @@
       ],
       "help": {
         "chunks": [
-          "How many",
-          "picks?"
+          "How many picks?"
         ],
-        "note": "目の前の物の数を聞く短い形です。"
+        "note": "How many の後ろには数えられるものの複数形を置きます。"
       }
     },
     {
       "id": "l4",
-      "speaker": "aoi",
-      "en": "How many picks?",
-      "ja": "ピック、何枚あるの？",
+      "speaker": "mio",
+      "en": "Three picks. One for each of us!",
+      "ja": "三枚。ちょうど一人一枚だね！",
       "items": {
         "new": [
           "b1_plural"
@@ -133,53 +121,43 @@
       ],
       "help": {
         "chunks": [
-          "How many",
-          "picks?"
+          "Three picks. One for each of us!"
         ],
-        "note": "picks の最後の s に気をつけよう。"
+        "note": "three の後ろは複数形の picks です。"
       }
     },
     {
       "id": "l5",
-      "speaker": "brown",
-      "en": "Great job!",
-      "ja": "二人ともよくできました！",
+      "speaker": "aoi",
+      "en": "Can I have the blue one?",
+      "ja": "青いの、もらっていい？",
       "items": {},
       "marks": [],
       "help": {
         "chunks": [
-          "Great job!"
+          "Can I have the blue one?"
         ],
-        "note": "「よくできたね」とほめる言葉です。"
+        "note": "場面を思い浮かべながら聞いてみましょう。"
       }
     },
     {
       "id": "l6",
       "speaker": "mio",
-      "en": "Three picks!",
-      "ja": "三枚！ あったあった！",
-      "items": {
-        "new": [
-          "b1_plural"
-        ]
-      },
-      "marks": [
-        {
-          "text": "Three picks",
-          "item": "b1_plural"
-        }
-      ],
+      "en": "Sure. I'll take the red one.",
+      "ja": "いいよ。私は赤にする。",
+      "items": {},
+      "marks": [],
       "help": {
         "chunks": [
-          "Three picks!"
+          "Sure. I'll take the red one."
         ],
-        "note": "数と物の名前だけでも答えられます。"
+        "note": "場面を思い浮かべながら聞いてみましょう。"
       }
     }
   ],
   "interact": {
     "line": "l3",
-    "prompt": "ピックの枚数を聞く練習をしよう。",
+    "prompt": "ピックが何枚あるか、ミオに聞いてみよう。",
     "options": [
       {
         "en": "How many picks?",

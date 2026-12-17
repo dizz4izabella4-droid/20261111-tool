@@ -28,8 +28,8 @@
   "preHear": [
     {
       "en": "Do you like rock music?",
-      "ja": "ロック音楽は好きですか？",
-      "speaker": "brown",
+      "ja": "ロックは好き？",
+      "speaker": "you",
       "item": "b1_do_you_like"
     }
   ],
@@ -43,48 +43,28 @@
       "id": "l1",
       "speaker": "mio",
       "en": "I like music.",
-      "ja": "私、音楽が好きなんだ！",
-      "items": {
-        "known": [
-          "i_like"
-        ]
-      },
-      "marks": [
-        {
-          "text": "I like",
-          "item": "i_like"
-        }
-      ],
+      "ja": "音楽、好きなんだ。",
+      "items": {},
+      "marks": [],
       "help": {
         "chunks": [
-          "I like",
-          "music."
+          "I like music."
         ],
-        "note": "I like の後ろに好きなものを置きます。"
+        "note": "場面を思い浮かべながら聞いてみましょう。"
       }
     },
     {
       "id": "l2",
-      "speaker": "brown",
-      "en": "Do you like rock music?",
-      "ja": "ロック音楽は好きですか？",
-      "items": {
-        "new": [
-          "b1_do_you_like"
-        ]
-      },
-      "marks": [
-        {
-          "text": "Do you like",
-          "item": "b1_do_you_like"
-        }
-      ],
+      "speaker": "aoi",
+      "en": "That sounds like rock!",
+      "ja": "ロックっぽいね！",
+      "items": {},
+      "marks": [],
       "help": {
         "chunks": [
-          "Do you like",
-          "rock music?"
+          "That sounds like rock!"
         ],
-        "note": "Do you like で人の好みを聞けます。"
+        "note": "場面を思い浮かべながら聞いてみましょう。"
       }
     },
     {
@@ -105,78 +85,57 @@
       ],
       "help": {
         "chunks": [
-          "Do you like",
-          "rock music?"
+          "Do you like rock music?"
         ],
-        "note": "Do you like の後ろに聞きたいものを置きます。"
+        "note": "Do you like の後ろに、好きか聞きたいものを置きます。"
       }
     },
     {
       "id": "l4",
-      "speaker": "aoi",
-      "en": "Do you like rock music?",
-      "ja": "ロック、好きなの？",
-      "items": {
-        "new": [
-          "b1_do_you_like"
-        ]
-      },
-      "marks": [
-        {
-          "text": "Do you like",
-          "item": "b1_do_you_like"
-        }
-      ],
-      "help": {
-        "chunks": [
-          "Do you like",
-          "rock music?"
-        ],
-        "note": "アオイも同じ文を練習しています。"
-      }
-    },
-    {
-      "id": "l5",
-      "speaker": "brown",
-      "en": "Excellent!",
-      "ja": "二人ともすばらしいですね！",
+      "speaker": "mio",
+      "en": "Yes, I do. This is my favorite song.",
+      "ja": "うん。これ、いちばん好きな曲。",
       "items": {},
       "marks": [],
       "help": {
         "chunks": [
-          "Excellent!"
+          "Yes, I do. This is my favorite song."
         ],
-        "note": "よくできたときのほめ言葉です。"
+        "note": "場面を思い浮かべながら聞いてみましょう。"
+      }
+    },
+    {
+      "id": "l5",
+      "speaker": "aoi",
+      "en": "Can you play it?",
+      "ja": "弾ける？",
+      "items": {},
+      "marks": [],
+      "help": {
+        "chunks": [
+          "Can you play it?"
+        ],
+        "note": "場面を思い浮かべながら聞いてみましょう。"
       }
     },
     {
       "id": "l6",
       "speaker": "mio",
-      "en": "Yes, I do! I like rock music.",
-      "ja": "うん、大好き！ ロックが好きだよ。",
-      "items": {
-        "known": [
-          "yes_i_do"
-        ]
-      },
-      "marks": [
-        {
-          "text": "Yes, I do",
-          "item": "yes_i_do"
-        }
-      ],
+      "en": "Yes. Listen to this!",
+      "ja": "うん。ちょっと聴いてて！",
+      "items": {},
+      "marks": [],
       "help": {
         "chunks": [
-          "Yes, I do",
-          "! I like rock music."
+          "Yes. Listen to this!"
         ],
-        "note": "Yes, I do. で質問に「うん」と答えられます。"
+        "note": "場面を思い浮かべながら聞いてみましょう。"
       }
     }
   ],
   "interact": {
     "line": "l3",
-    "prompt": "ミオにロックが好きか聞く練習をしよう。",
+    "prompt": "ミオにロックが好きか聞いてみよう。",
     "options": [
       {
         "en": "Do you like rock music?",

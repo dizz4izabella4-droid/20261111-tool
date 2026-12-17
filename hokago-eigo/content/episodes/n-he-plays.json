@@ -26,15 +26,15 @@
   },
   "preHear": [
     {
-      "en": "He plays the drums.",
-      "ja": "ソラはドラムを叩くんだよ！",
+      "en": "He plays the drums in our band.",
+      "ja": "うちのバンドでドラムを叩いてるよ。",
       "speaker": "mio",
       "item": "b1_he_plays"
     },
     {
       "en": "Does he play the drums?",
-      "ja": "彼はドラムを叩きますか？",
-      "speaker": "brown",
+      "ja": "ソラってドラムを叩くの？",
+      "speaker": "you",
       "item": "b1_does_he"
     }
   ],
@@ -47,49 +47,29 @@
     {
       "id": "l1",
       "speaker": "mio",
-      "en": "He plays the drums.",
-      "ja": "ソラはドラムを叩くんだよ！",
-      "items": {
-        "new": [
-          "b1_he_plays"
-        ]
-      },
-      "marks": [
-        {
-          "text": "He plays",
-          "item": "b1_he_plays"
-        }
-      ],
+      "en": "Look, that's Sora.",
+      "ja": "ほら、あれがソラ。",
+      "items": {},
+      "marks": [],
       "help": {
         "chunks": [
-          "He plays",
-          "the drums."
+          "Look, that's Sora."
         ],
-        "note": "He の後ろでは play に s が付きます。"
+        "note": "場面を思い浮かべながら聞いてみましょう。"
       }
     },
     {
       "id": "l2",
-      "speaker": "brown",
-      "en": "Does he play the drums?",
-      "ja": "彼はドラムを叩きますか？",
-      "items": {
-        "new": [
-          "b1_does_he"
-        ]
-      },
-      "marks": [
-        {
-          "text": "Does he",
-          "item": "b1_does_he"
-        }
-      ],
+      "speaker": "aoi",
+      "en": "He has drumsticks!",
+      "ja": "ドラムのスティック持ってる！",
+      "items": {},
+      "marks": [],
       "help": {
         "chunks": [
-          "Does he",
-          "play the drums?"
+          "He has drumsticks!"
         ],
-        "note": "Does があるので play に s は付けません。"
+        "note": "場面を思い浮かべながら聞いてみましょう。"
       }
     },
     {
@@ -110,68 +90,66 @@
       ],
       "help": {
         "chunks": [
-          "Does he",
-          "play the drums?"
+          "Does he play the drums?"
         ],
-        "note": "自分以外の一人について、Does he から聞けます。"
+        "note": "Does がある疑問文では、後ろは plays ではなく play です。"
       }
     },
     {
       "id": "l4",
-      "speaker": "aoi",
-      "en": "Does he play the drums?",
-      "ja": "ソラ、ドラム叩くの？",
+      "speaker": "mio",
+      "en": "Yes. He plays the drums in our band.",
+      "ja": "うん。うちのバンドでドラムを叩いてるよ。",
       "items": {
         "new": [
-          "b1_does_he"
+          "b1_he_plays"
         ]
       },
       "marks": [
         {
-          "text": "Does he",
-          "item": "b1_does_he"
+          "text": "He plays",
+          "item": "b1_he_plays"
         }
       ],
       "help": {
         "chunks": [
-          "Does he",
-          "play the drums?"
+          "Yes. He plays the drums in our band."
         ],
-        "note": "play の最後に s を付けないのがポイントです。"
+        "note": "He に続く肯定文では play に s が付きます。"
       }
     },
     {
       "id": "l5",
-      "speaker": "brown",
-      "en": "Very good!",
-      "ja": "二人ともよくできました！",
+      "speaker": "sora",
+      "en": "Hi! Come and listen.",
+      "ja": "やあ！ 聴いていかない？",
       "items": {},
       "marks": [],
       "help": {
         "chunks": [
-          "Very good!"
+          "Hi! Come and listen."
         ],
-        "note": "上手に言えたことをほめています。"
+        "note": "場面を思い浮かべながら聞いてみましょう。"
       }
     },
     {
       "id": "l6",
-      "speaker": "sora",
-      "en": "Yes. I play the drums.",
-      "ja": "うん。ぼくはドラムを叩くよ。",
+      "speaker": "aoi",
+      "en": "Sure! Let's go.",
+      "ja": "もちろん！ 行こう。",
       "items": {},
       "marks": [],
       "help": {
         "chunks": [
-          "Yes. I play the drums."
+          "Sure! Let's go."
         ],
-        "note": "I の後ろでは play に s を付けません。"
+        "note": "場面を思い浮かべながら聞いてみましょう。"
       }
     }
   ],
   "interact": {
     "line": "l3",
-    "prompt": "ソラの担当楽器について聞く練習をしよう。",
+    "prompt": "ソラの担当がドラムなのか、ミオに確かめよう。",
     "options": [
       {
         "en": "Does he play the drums?",

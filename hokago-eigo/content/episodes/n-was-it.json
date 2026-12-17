@@ -27,14 +27,14 @@
   "preHear": [
     {
       "en": "Was it fun?",
-      "ja": "楽しかったですか？",
-      "speaker": "brown",
+      "ja": "楽しかった？",
+      "speaker": "you",
       "item": "b1_was_it"
     },
     {
-      "en": "Good job! I was nervous, too.",
-      "ja": "二人とも上手ですよ！ 私も緊張していました。",
-      "speaker": "brown",
+      "en": "I was nervous at first.",
+      "ja": "最初は緊張したけどね。",
+      "speaker": "aoi",
       "item": "b1_i_was"
     }
   ],
@@ -47,25 +47,15 @@
     {
       "id": "l1",
       "speaker": "brown",
-      "en": "Was it fun?",
-      "ja": "楽しかったですか？",
-      "items": {
-        "new": [
-          "b1_was_it"
-        ]
-      },
-      "marks": [
-        {
-          "text": "Was it",
-          "item": "b1_was_it"
-        }
-      ],
+      "en": "That was our last song.",
+      "ja": "これで最後の曲でしたね。",
+      "items": {},
+      "marks": [],
       "help": {
         "chunks": [
-          "Was it",
-          "fun?"
+          "That was our last song."
         ],
-        "note": "Was it は過去のことを聞く形です。"
+        "note": "場面を思い浮かべながら聞いてみましょう。"
       }
     },
     {
@@ -86,41 +76,39 @@
       ],
       "help": {
         "chunks": [
-          "Was it",
-          "fun?"
+          "Was it fun?"
         ],
-        "note": "was を最初に置いて質問します。"
+        "note": "終わった出来事について「〜だった？」と聞く形です。"
       }
     },
     {
       "id": "l3",
       "speaker": "aoi",
-      "en": "Was it fun?",
-      "ja": "楽しかった、ですか？",
+      "en": "Yes! I was nervous at first.",
+      "ja": "うん！ 最初は緊張したけどね。",
       "items": {
         "new": [
-          "b1_was_it"
+          "b1_i_was"
         ]
       },
       "marks": [
         {
-          "text": "Was it",
-          "item": "b1_was_it"
+          "text": "I was",
+          "item": "b1_i_was"
         }
       ],
       "help": {
         "chunks": [
-          "Was it",
-          "fun?"
+          "Yes! I was nervous at first."
         ],
-        "note": "アオイも同じ文を練習しています。"
+        "note": "I was で過去の自分の状態を表せます。"
       }
     },
     {
       "id": "l4",
       "speaker": "brown",
-      "en": "Good job! I was nervous, too.",
-      "ja": "二人とも上手ですよ！ 私も緊張していました。",
+      "en": "I was nervous before my first concert, too.",
+      "ja": "私も初めての演奏会の前は緊張しましたよ。",
       "items": {
         "new": [
           "b1_i_was"
@@ -134,65 +122,43 @@
       ],
       "help": {
         "chunks": [
-          "Good job!",
-          "I was",
-          "nervous, too."
+          "I was nervous before my first concert, too."
         ],
-        "note": "I was は過去の自分の状態を表します。"
+        "note": "before はここでは「〜の前に」です。"
       }
     },
     {
       "id": "l5",
       "speaker": "aoi",
-      "en": "I was nervous.",
-      "ja": "わたし、緊張してました。",
-      "items": {
-        "new": [
-          "b1_i_was"
-        ]
-      },
-      "marks": [
-        {
-          "text": "I was",
-          "item": "b1_i_was"
-        }
-      ],
+      "en": "Really? I'm happy now.",
+      "ja": "ほんとですか？ 今はうれしいです。",
+      "items": {},
+      "marks": [],
       "help": {
         "chunks": [
-          "I was",
-          "nervous."
+          "Really? I'm happy now."
         ],
-        "note": "nervous は「緊張している」の意味です。"
+        "note": "場面を思い浮かべながら聞いてみましょう。"
       }
     },
     {
       "id": "l6",
       "speaker": "brown",
-      "en": "I'm happy now.",
-      "ja": "今はうれしいですよ。",
-      "items": {
-        "known": [
-          "be_happy"
-        ]
-      },
-      "marks": [
-        {
-          "text": "I'm happy",
-          "item": "be_happy"
-        }
-      ],
+      "en": "Let's play together again.",
+      "ja": "また一緒に演奏しましょう。",
+      "items": {},
+      "marks": [],
       "help": {
         "chunks": [
-          "I'm happy",
-          "now."
+          "Let's play together again."
         ],
-        "note": "I'm は今の状態です。I was と区別しよう。"
+        "note": "場面を思い浮かべながら聞いてみましょう。"
       }
     }
   ],
   "interact": {
     "line": "l2",
-    "prompt": "演奏会が楽しかったか聞く練習をしよう。",
+    "prompt": "演奏会が楽しかったか、アオイに聞いてみよう。",
     "options": [
       {
         "en": "Was it fun?",

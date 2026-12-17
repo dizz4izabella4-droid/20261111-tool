@@ -33,4 +33,23 @@ if(!solve(x=>x*x-4>0,x=>x<-2||x>2))ng('8-0');eq(8,0,'x＜−2, 2＜x');
 if(!solve(x=>(x-1)*(x-4)<=0,x=>1<=x&&x<=4))ng('8-1');eq(8,1,'1≦x≦4');
 if(!solve(x=>x*x+1>0,()=>true))ng('8-2');eq(8,2,'すべての実数');
 eq(9,0,String(6*4/2));eq(9,1,String(.5*6*8*Math.sin(Math.PI/2)));if(Math.abs(.5*4*5*Math.sin(Math.PI/3)-5*Math.sqrt(3))>1e-9)ng('9-2');eq(9,2,'5√3');
+
+// 2026-12-17 追加の4・5問目
+if(!poly(x=>(x-4)**2-(x*x-8*x+16)))ng('0-3');eq(0,3,'x²−8x＋16');
+if(!poly(x=>(2*x+3)*(x+1)-(2*x*x+5*x+3)))ng('0-4');eq(0,4,'(2x＋3)(x＋1)');
+if(Math.abs(Math.sqrt(2)*Math.sqrt(8)-4)>1e-12)ng('1-3');eq(1,3,'4');
+if(Math.abs(Math.sqrt(18)+Math.sqrt(2)-4*Math.sqrt(2))>1e-12)ng('1-4');eq(1,4,'4√2');
+if(!solve(x=>x/2>3,x=>x>6))ng('2-3');eq(2,3,'x＞6');
+{let n=0;for(let x=-10;x<=10;x++)if(x>1&&x<=4)n++;eq(2,4,n+'個')}
+eq(3,3,'{'+[1,2,3,4,5].filter(x=>![1,2].includes(x)).join(',')+'}');
+if(!solve(x=>!(x>3)||x>1,()=>true))ng('3-4');eq(3,4,'正しい');
+eq(4,3,'x＝−1');{let mn=1e9;for(let x=-5;x<=5;x+=.01)mn=Math.min(mn,(x-2)**2+1);if(Math.abs(mn-1)>1e-6)ng('4-4');eq(4,4,'1')}
+if(![10,25,60,77].every(d=>{const t=d*Math.PI/180;return Math.abs(Math.sin(t)**2+Math.cos(t)**2-1)<1e-12}))ng('5-3');eq(5,3,'1');
+eq(5,4,String(Math.round(8*Math.cos(Math.PI/3)*1e9)/1e9));
+eq(6,3,'5');eq(6,4,String(9-1));
+eq(7,3,String(Math.abs(3-5)));if(!solve(x=>Math.abs(x+2)>=3,x=>x<=-5||x>=1))ng('7-4');eq(7,4,'x≦−5, 1≦x');
+if(!solve(x=>x*x-3*x<0,x=>0<x&&x<3))ng('8-3');eq(8,3,'0＜x＜3');
+if(!solve(x=>(x-2)**2<=0,x=>x===2))ng('8-4');eq(8,4,'x＝2');
+if(Math.abs(.5*6*10*Math.sin(Math.PI/6)-15)>1e-9)ng('9-3');eq(9,3,'15');
+if(Math.abs(.5*4*4*Math.sin(Math.PI/4)-4*Math.SQRT2)>1e-9)ng('9-4');eq(9,4,'4√2');
 console.log(bad?`練習問題 NG ${bad}件`:`練習問題 OK（${PX.flat().length}問）`);process.exit(bad?1:0);

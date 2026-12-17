@@ -11,7 +11,7 @@ PX.forEach((u,i)=>u.forEach((q,k)=>{const id=i+'-'+k;
  if(!(q.a>=0&&q.a<q.o.length))ng(id+' 正解番号');}));
 // 計算で答えを確かめる（正解の選択肢の文字列と照合）
 // 番号は「中学のおさらい（b:1）」を除いた並び
-const PM=PX.map(u=>u.filter(q=>!q.b)),PB=PX.map(u=>u.filter(q=>q.b));
+const PM=PX.map(u=>u.filter(q=>!q.b&&!q.x)),PE=PX.map(u=>u.filter(q=>q.x)),PB=PX.map(u=>u.filter(q=>q.b));
 PX.forEach((u,i)=>{if(!u[0].b||PB[i].length!==1)ng(i+' おさらいは各単元の最初に1問')});
 const pick=(A,i,k)=>A[i][k].o[A[i][k].a];
 const ans=(i,k)=>pick(PM,i,k);
@@ -93,4 +93,13 @@ if(!solve(x=>2*x-1>3&&x+2<=8,x=>2<x&&x<=6))ng('2-7');eq(2,7,'2＜x≦6');
 {const r=[];for(let x=-10;x<=10;x+=.5)if(Math.abs(x-3)===2*x)r.push(x);if(r.join()!=='1')ng('7-7 '+r);eq(7,7,'x＝1')}
 {const ok=k=>{for(let x=-20;x<=20;x+=.01)if(!(x*x-4*x+k>0))return false;return true};if(ok(4)||!ok(4.01)||ok(3.9))ng('8-7');eq(8,7,'k＞4')}
 if(3*3+4*4!==5*5)ng('9-7');eq(9,7,String(3*4/2));
+// 基本の追加分（x:1）
+const ex=(i,v)=>{if(pick(PE,i,0)!==v)ng(`追加${i} 正解が ${pick(PE,i,0)}、計算では ${v}`)};
+if(!poly(x=>(x+1)*(x+6)-(x*x+7*x+6)))ng('x0');ex(0,'x²＋7x＋6');
+if(Math.abs(Math.sqrt(20)-2*Math.sqrt(5))>1e-12)ng('x1');ex(1,'2√5');
+if(!solve(x=>3*x<12,x=>x<4))ng('x2');ex(2,'x＜4');
+ex(3,'{'+[1,3,5].filter(x=>[3,5,7].includes(x)).join(',')+'}');ex(4,'(1, 5)');
+if(Math.abs(Math.cos(Math.PI/6)-Math.sqrt(3)/2)>1e-12)ng('x5');ex(5,'√3/2');
+ex(6,String([3,8,1,6,2].sort((a,b)=>a-b)[2]));ex(7,String(Math.abs(-3)+2));
+if(!solve(x=>(x-2)*(x-5)<0,x=>2<x&&x<5))ng('x8');ex(8,'2＜x＜5');ex(9,String(.5*6*4));
 console.log(bad?`練習問題 NG ${bad}件`:`練習問題 OK（${PX.flat().length}問）`);process.exit(bad?1:0);

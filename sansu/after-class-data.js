@@ -879,7 +879,9 @@ window.AFTER_CLASS = {
      "no": 8,
      "label": "第8回",
      "title": "除法",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "waru",
+     "count": 10
     },
     {
      "id": "chu1-regular-9",
@@ -888,7 +890,9 @@ window.AFTER_CLASS = {
      "no": 9,
      "label": "第9回",
      "title": "四則の混じった計算",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "seifu",
+     "count": 10
     },
     {
      "id": "chu1-regular-10",

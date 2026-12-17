@@ -23,6 +23,8 @@ GEN = {
     "chu1-regular-5": "kagen",      # 加法と減法の混じった計算
     "chu1-regular-6": "joho",       # 乗法
     "chu1-regular-7": "ruijo",      # 累乗
+    "chu1-regular-8": "waru",       # 除法
+    "chu1-regular-9": "seifu",      # 四則の混じった計算（夏期1回と同じ出題）
     "chu1-regular-22": "kihon",     # 方程式の解き方
     "chu1-regular-23": "shobun",    # 小数・分数をふくむ方程式
     "chu1-regular-24": "daikin",    # 代金に関する問題

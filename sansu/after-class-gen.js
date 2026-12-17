@@ -407,5 +407,20 @@
         kind === 1 ? `負の数が ${e} 個で${e % 2 ? "奇数個なので −" : "偶数個なので +"}。答えは ${ms(base)}。` : kind === 2 ? `前の − をつけて ${ms(base)}。` : `答えは ${base}。`], "−の数を累乗するときは、かっこがあるかどうかを必ず見る。") });
   }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo };
+  /* ---------- 中1 5月 第8回 除法 ---------- */
+  function waru() {
+    const Pp = n => n < 0 ? "(−" + (-n) + ")" : "(+" + n + ")";
+    if (Math.random() < .3) { // 乗除の混じった3項
+      const b = pick([-4, -3, -2, 2, 3, 4]), k = nz(-6, 6), c = nz(-5, 5), a = k * b, v = k * c, n = [a, b, c].filter(x => x < 0).length;
+      return mk("calc", 1, { q: `${Pp(a)} ÷ ${Pp(b)} × ${Pp(c)} = ?`, a: v,
+        h: "わり算は、わる数の逆数をかけるかけ算に直せる。符号は負の数の個数で決める。",
+        e: ex([`負の数は ${n} 個。${n % 2 ? "奇数個なので −" : "偶数個なので +"}。`, `絶対値で、左から順に。${Math.abs(a)} ÷ ${Math.abs(b)} = ${Math.abs(k)}、${Math.abs(k)} × ${Math.abs(c)} = ${Math.abs(v)}。`, `答えは ${ms(v)}。`], "かけ算とわり算だけの式は、符号を先に決めてから数を計算する。") });
+    }
+    const b = nz(-9, 9), k = nz(-9, 9), a = k * b, v = k;
+    return mk("calc", 1, { q: `${Pp(a)} ÷ ${Pp(b)} = ?`, a: v,
+      h: "同じ符号のわり算は +、ちがう符号のわり算は −。絶対値でわる。",
+      e: ex([`符号が${(a > 0) === (b > 0) ? "同じなので +" : "ちがうので −"}。`, `絶対値でわる。${Math.abs(a)} ÷ ${Math.abs(b)} = ${Math.abs(v)}。`, `答えは ${ms(v)}。`], "符号のきまりはかけ算と同じ。") });
+  }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru };
 })();

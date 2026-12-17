@@ -2695,7 +2695,9 @@ window.AFTER_CLASS = {
      "no": 1,
      "label": "第1回",
      "title": "多項式の計算",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "takoshiki",
+     "count": 10
     },
     {
      "id": "chu3-regular-2",
@@ -2704,7 +2706,9 @@ window.AFTER_CLASS = {
      "no": 2,
      "label": "第2回",
      "title": "多項式の乗法",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "jouho",
+     "count": 10
     },
     {
      "id": "chu3-regular-3",
@@ -2713,7 +2717,9 @@ window.AFTER_CLASS = {
      "no": 3,
      "label": "第3回",
      "title": "乗法公式(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kousiki1",
+     "count": 10
     },
     {
      "id": "chu3-regular-4",
@@ -2722,7 +2728,9 @@ window.AFTER_CLASS = {
      "no": 4,
      "label": "第4回",
      "title": "乗法公式(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kousiki2",
+     "count": 10
     },
     {
      "id": "chu3-regular-5",
@@ -2731,7 +2739,9 @@ window.AFTER_CLASS = {
      "no": 5,
      "label": "第5回",
      "title": "いろいろな式の展開",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "shikitenkai",
+     "count": 10
     },
     {
      "id": "chu3-regular-6",
@@ -2740,7 +2750,9 @@ window.AFTER_CLASS = {
      "no": 6,
      "label": "第6回",
      "title": "因数分解",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "inbun",
+     "count": 10
     },
     {
      "id": "chu3-regular-7",
@@ -2749,7 +2761,9 @@ window.AFTER_CLASS = {
      "no": 7,
      "label": "第7回",
      "title": "公式を利用する因数分解(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "inbun1",
+     "count": 10
     },
     {
      "id": "chu3-regular-8",
@@ -2758,7 +2772,9 @@ window.AFTER_CLASS = {
      "no": 8,
      "label": "第8回",
      "title": "公式を利用する因数分解(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "inbun2",
+     "count": 10
     },
     {
      "id": "chu3-regular-9",
@@ -2767,7 +2783,9 @@ window.AFTER_CLASS = {
      "no": 9,
      "label": "第9回",
      "title": "いろいろな因数分解",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "iroinbun",
+     "count": 10
     },
     {
      "id": "chu3-regular-10",
@@ -2776,7 +2794,9 @@ window.AFTER_CLASS = {
      "no": 10,
      "label": "第10回",
      "title": "式による証明",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kufu",
+     "count": 10
     },
     {
      "id": "chu3-regular-11",
@@ -2983,7 +3003,9 @@ window.AFTER_CLASS = {
      "no": 5,
      "label": "夏期5回",
      "title": "夏期講習 乗法公式の利用・複雑な計算",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "tenkaimatome",
+     "count": 10
     },
     {
      "id": "chu3-regular-29",

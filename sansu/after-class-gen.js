@@ -967,7 +967,7 @@
     const m = R(120, 980) / 10, tv = Math.round((m + pick([-4, -3, -2, -1, 1, 2, 3, 4]) / 100) * 100) / 100, err = Math.round((m - tv) * 100) / 100;
     return mk("calc", 1, { q: `本当の値が ${tv} の量を、近似値 ${m} で表した。誤差（近似値 − 本当の値）は?`, a: err,
       h: "誤差 = 近似値 − 真の値。",
-      e: ex([`${m} − ${tv} = ${err}。`], "誤差は正にも負にもなる。") });
+      e: ex([`${m} − ${tv} = ${ms(err)}。`], "誤差は正にも負にもなる。") });
   }
   function yuko() { // 第66回 有効数字
     const t = R(0, 1);
@@ -1425,7 +1425,7 @@
       return mk("calc", 1, { q: `星形（五角星）の5つの先の角のうち4つが ${xs.join("°、")}° のとき、残りの先の角は何度?`, a: last,
         h: "星形の5つの先の角の和は 180°。", e: ex([`三角形の外角の性質を使うと、5つの角は1つの三角形の内角に集まる。和は 180°。`, `180° − (${xs.join(" + ")})° = ${last}°。`], "星形の先の角の和は 180°。") }); }
     const a = R(40, 100), b = R(40, 100), c = R(40, 100);
-    if (a + b + c >= 340) return kakudo();
+    if (a + b + c >= 340 || a + b + c <= 185) return kakudo();
     return mk("calc", 1, { q: `四角形の3つの内角が ${a}°、${b}°、${c}° のとき、残りの内角の外角は何度?`, a: a + b + c - 180,
       h: "四角形の内角の和は 360°。外角 = 180° − 内角。", e: ex([`残りの内角は 360° − ${a}° − ${b}° − ${c}° = ${360 - a - b - c}°。`, `外角は 180° − ${360 - a - b - c}° = ${a + b + c - 180}°。`], "四角形の内角の和は 360°、外角の和も 360°。") });
   }
@@ -1563,5 +1563,76 @@
   function godomatome() { return pick([godo, godojoken, nitohen, chokkaku])() }
   function shihenmatome() { return pick([heikoshihen, naru, tokubetsu, menseki])() }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome, okoriyasusa, kakuritsu, iroiro, shibun, kakumatome2, godo, godojoken, nitohen, chokkaku, heikoshihen, naru, tokubetsu, menseki, godomatome, shihenmatome };
+  /* ---------- 中3 4〜5月 第1〜10回 式の展開と因数分解 ---------- */
+  const quad = (A, B, C) => { let s = A ? cx(A, "x²") : ""; if (B) s += s ? tcx(B) : cx(B); if (C) s += s ? tm(C) : ms(C); return s || "0" };
+  const bi = (a, b) => cx(a) + (b ? tm(b) : "");                         // ax + b
+  const askQ = (A, B, C) => { const k = pick([["x² の係数", A], ["x の係数", B], ["数の項", C]].filter(v => v[1])); return k };
+  function takoshiki() { // 第1回 多項式の計算
+    const m = nz(-5, 5), a = nz(-5, 5), b = nz(-9, 9), [nm, v] = askQ(m * a, m * b, 0);
+    return mk("alg", 1, { q: `${m === 1 ? "" : m === -1 ? "−" : ms(m)}x(${bi(a, b)}) を展開したとき、${nm}は?`, a: v,
+      h: "分配法則で、かっこの中の各項に前の単項式をかける。", e: ex([`${cx(m)} × ${a < 0 ? "(" + cx(a) + ")" : cx(a)} = ${cx(m * a, "x²")}、${cx(m)} × ${par(b)} = ${cx(m * b)}。`, `${quad(m * a, m * b, 0)}。${nm}は ${ms(v)}。`], "x × x = x²。符号もいっしょにかける。") });
+  }
+  function jouho() { // 第2回 多項式の乗法
+    const a = nz(-4, 4), b = nz(-6, 6), c = nz(-4, 4), d = nz(-6, 6), A = a * c, B = a * d + b * c, C = b * d;
+    if (!B) return jouho(); const [nm, v] = askQ(A, B, C);
+    return mk("alg", 1, { q: `(${bi(a, b)})(${bi(c, d)}) を展開したとき、${nm}は?`, a: v,
+      h: "前のかっこの各項を、うしろのかっこの各項にかける（4回のかけ算）。", e: ex([`${cx(A, "x²")}${tcx(a * d)}${tcx(b * c)}${tm(C)}。`, `同類項をまとめて ${quad(A, B, C)}。`, `${nm}は ${ms(v)}。`], "(a + b)(c + d) = ac + ad + bc + bd。") });
+  }
+  function kousiki1() { // 第3回 乗法公式(1)
+    const a = nz(-9, 9), b = nz(-9, 9); if (a + b === 0) return kousiki1(); const askB = Math.random() < .5;
+    return mk("alg", 1, { q: `(x${tm(a)})(x${tm(b)}) を展開したとき、${askB ? "x の係数" : "数の項"}は?`, a: askB ? a + b : a * b,
+      h: "(x + a)(x + b) = x² + (a + b)x + ab。", e: ex([`a + b = ${ms(a)}${tm(b)} = ${ms(a + b)}、ab = ${ms(a)} × ${par(b)} = ${ms(a * b)}。`, `${quad(1, a + b, a * b)}。`], "x の係数は「和」、数の項は「積」。") });
+  }
+  function kousiki2() { // 第4回 乗法公式(2)
+    const a = R(1, 9), k = R(1, 3), t = R(0, 2), askB = t !== 2 && Math.random() < .5;
+    if (t === 2) return mk("alg", 1, { q: `(${cx(k)} + ${a})(${cx(k)} − ${a}) を展開したとき、数の項は?`, a: -a * a,
+      h: "(a + b)(a − b) = a² − b²。", e: ex([`(${cx(k)})² − ${a}² = ${quad(k * k, 0, -a * a)}。`], "和と差の積は、2乗の差になる。x の項は消える。") });
+    const s = t === 0 ? 1 : -1;
+    return mk("alg", 1, { q: `(${cx(k)} ${s > 0 ? "+" : "−"} ${a})² を展開したとき、${askB ? "x の係数" : "数の項"}は?`, a: askB ? 2 * k * a * s : a * a,
+      h: s > 0 ? "(a + b)² = a² + 2ab + b²。" : "(a − b)² = a² − 2ab + b²。", e: ex([`(${cx(k)})² ${s > 0 ? "+" : "−"} 2 × ${cx(k)} × ${a} + ${a}²`, `= ${quad(k * k, 2 * k * a * s, a * a)}。`], "2ab の「2」を忘れやすいので注意。") });
+  }
+  function shikitenkai() { // 第5回 いろいろな式の展開
+    const a = nz(-6, 6), b = nz(-6, 6), c = nz(-6, 6), B = a + b - 2 * c, C = a * b - c * c;
+    if (!B || !C || a === b) return shikitenkai(); const askB = Math.random() < .5;
+    return mk("alg", 1, { q: `(x${tm(a)})(x${tm(b)}) − (x${tm(c)})² を計算したとき、${askB ? "x の係数" : "数の項"}は?`, a: askB ? B : C,
+      h: "それぞれ乗法公式で展開してから、ひき算する（うしろはかっこをつけたまま）。", e: ex([`(x${tm(a)})(x${tm(b)}) = ${quad(1, a + b, a * b)}。`, `(x${tm(c)})² = ${quad(1, 2 * c, c * c)}。`, `ひくと x² は消えて ${quad(0, B, C)}。`], "ひく式は全体をかっこに入れて、符号を全部変える。") });
+  }
+  function inbun() { // 第6回 因数分解（共通因数）
+    const g = R(2, 6), p = nz(-5, 5), q = nz(-7, 7); if (gcd(Math.abs(p), Math.abs(q)) !== 1 || p < 0) return inbun();
+    return mk("alg", 1, { q: `${quad(g * p, g * q, 0)} を因数分解すると □x(${bi(p, q)}) になる。□にあてはまる数は?`, a: g,
+      h: "各項に共通な因数（数と文字）をくくり出す。", e: ex([`${cx(g * p, "x²")} = ${g}x × ${cx(p)}、${cx(g * q)} = ${g}x × ${par(q)}。`, `共通因数 ${g}x でくくって ${g}x(${bi(p, q)})。`], "因数分解は展開の逆。くくり出したあと、かっこの中にまだ共通因数がないか確かめる。") });
+  }
+  function inbun1() { // 第7回 公式を利用する因数分解(1)
+    const a = nz(-9, 9), b = nz(-9, 9); if (a === b || a + b === 0) return inbun1();
+    return mk("alg", 1, { q: `x²${tcx(a + b)}${tm(a * b)} を因数分解すると (x + a)(x + b) になる。a、b のうち大きいほうは?`, a: Math.max(a, b),
+      h: `積が ${ms(a * b)}、和が ${ms(a + b)} になる2つの数をさがす。`, e: ex([`かけて ${ms(a * b)}、たして ${ms(a + b)} になる2数は ${ms(Math.min(a, b))} と ${ms(Math.max(a, b))}。`, `(x${tm(a)})(x${tm(b)})。大きいほうは ${ms(Math.max(a, b))}。`], "まず積になる組を書き出し、その中から和が合うものを選ぶ。") });
+  }
+  function inbun2() { // 第8回 公式を利用する因数分解(2)
+    const a = R(1, 12), t = R(0, 2);
+    if (t === 2) return mk("alg", 1, { q: `x² − ${a * a} を因数分解すると (x + □)(x − □) になる。□にあてはまる数は?`, a,
+      h: "a² − b² = (a + b)(a − b)。", e: ex([`${a * a} = ${a}²。`, `x² − ${a}² = (x + ${a})(x − ${a})。`], "2乗の差は、和と差の積になる。") });
+    const s = t === 0 ? 1 : -1;
+    return mk("alg", 1, { q: `x² ${s > 0 ? "+" : "−"} ${2 * a}x + ${a * a} を因数分解すると (x ${s > 0 ? "+" : "−"} □)² になる。□にあてはまる数は?`, a,
+      h: "x の係数の半分を2乗すると数の項になっているか確かめる。", e: ex([`${2 * a} ÷ 2 = ${a}、${a}² = ${a * a}。`, `(x ${s > 0 ? "+" : "−"} ${a})²。`], "a² ± 2ab + b² = (a ± b)²。") });
+  }
+  function iroinbun() { // 第9回 いろいろな因数分解
+    const g = R(2, 5), a = nz(-7, 7), b = nz(-7, 7); if (a === b || a + b === 0) return iroinbun();
+    return mk("alg", 1, { q: `${quad(g, g * (a + b), g * a * b)} を因数分解すると ${g}(x + a)(x + b) になる。a、b のうち小さいほうは?`, a: Math.min(a, b),
+      h: `まず共通因数 ${g} をくくり出してから、公式を使う。`, e: ex([`${g}(${quad(1, a + b, a * b)})。`, `かけて ${ms(a * b)}、たして ${ms(a + b)} の2数は ${ms(Math.min(a, b))} と ${ms(Math.max(a, b))}。`, `${g}(x${tm(a)})(x${tm(b)})。小さいほうは ${ms(Math.min(a, b))}。`], "因数分解は「共通因数 → 公式」の順。") });
+  }
+  function kufu() { // 第10回 式による証明・計算の工夫
+    const t = R(0, 2), n = pick([98, 99, 101, 102, 103, 49, 51, 199, 201]);
+    if (t === 0) { const base = Math.round(n / 50) * 50, d = n - base;
+      return mk("calc", 1, { q: `乗法公式を使って ${n}² を計算すると?`, a: n * n,
+        h: `${n} = ${base}${tm(d)} とみて (a ± b)² を使う。`, e: ex([`(${base}${tm(d)})² = ${base}² ${d > 0 ? "+" : "−"} 2 × ${base} × ${Math.abs(d)} + ${Math.abs(d)}²`, `= ${base * base}${tm(2 * base * d)} + ${d * d} = ${n * n}。`], "きりのよい数との差で考えると暗算しやすい。") }); }
+    if (t === 1) { const b = pick([50, 100, 200]), d = R(1, 4);
+      return mk("calc", 1, { q: `乗法公式を使って ${b + d} × ${b - d} を計算すると?`, a: b * b - d * d,
+        h: "(a + b)(a − b) = a² − b²。", e: ex([`(${b} + ${d})(${b} − ${d}) = ${b}² − ${d}²`, `= ${b * b} − ${d * d} = ${b * b - d * d}。`], "和と差の積は、2乗の差。") }); }
+    const m = R(5, 40);
+    return mk("calc", 1, { q: `連続する2つの奇数 2n − 1、2n + 1 の積に 1 をたすと 4n² になる。n = ${m} のとき、(${2 * m - 1} × ${2 * m + 1}) + 1 の値は?`, a: 4 * m * m,
+      h: "(2n − 1)(2n + 1) + 1 = 4n² − 1 + 1 = 4n²。", e: ex([`(2n − 1)(2n + 1) + 1 = 4n²。`, `4 × ${m}² = ${4 * m * m}。（${2 * m - 1} × ${2 * m + 1} = ${(2 * m - 1) * (2 * m + 1)} に 1 をたしても同じ）`], "式で示すと、どんな n でも成り立つことがわかる。") });
+  }
+  function tenkaimatome() { return pick([takoshiki, jouho, kousiki1, kousiki2, shikitenkai, inbun, inbun1, inbun2, iroinbun, kufu])() }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome, okoriyasusa, kakuritsu, iroiro, shibun, kakumatome2, godo, godojoken, nitohen, chokkaku, heikoshihen, naru, tokubetsu, menseki, godomatome, shihenmatome, takoshiki, jouho, kousiki1, kousiki2, shikitenkai, inbun, inbun1, inbun2, iroinbun, kufu, tenkaimatome };
 })();

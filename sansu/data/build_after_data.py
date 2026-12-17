@@ -186,6 +186,17 @@ GEN = {
     "chu2-regular-77": "godomatome",
     "chu2-regular-78": "godomatome",
     "chu2-regular-79": "shihenmatome",
+    "chu3-regular-1": "takoshiki",
+    "chu3-regular-2": "jouho",
+    "chu3-regular-3": "kousiki1",
+    "chu3-regular-4": "kousiki2",
+    "chu3-regular-5": "shikitenkai",
+    "chu3-regular-6": "inbun",
+    "chu3-regular-7": "inbun1",
+    "chu3-regular-8": "inbun2",
+    "chu3-regular-9": "iroinbun",
+    "chu3-regular-10": "kufu",
+    "chu3-summer-5": "tenkaimatome",  # 夏期 乗法公式の利用・複雑な計算
 }
 
 # 2026-12-14 に公開した最初の6講の記録キー → 新しいキー

@@ -104,3 +104,11 @@ b('perm',f(3),6); b('comb',comb(4,2),6); b('comp',1-F(1,2)**5,F(31,32)); b('exp'
 b('indep',F(3,6)*F(3,6),F(1,4)); b('div',len([d for d in range(1,13) if 12%d==0]),6)
 b('gcd',(gcd(8,12),24),(4,24)); b('rem',100%7,2); b('base',bin(6),'0b110'); b('euclid',gcd(48,18),6)
 for r in chk6: print(r)
+# --- 7回目（2026-12-17）練習0 追加分
+chk7=[]
+def z(name,val,exp): chk7.append((name,val==exp,val,exp))
+z('count',2*2,4); z('sumprod',3+2,5); z('sets',6+5-3,8); z('circ',f(3),6)
+z('sample',F(3,6),F(1,2)); z('event',F(len([n for n in range(1,11) if n%3==0 or n%5==0]),10),F(1,2))
+z('repeat',comb(2,1)*F(1,4),F(1,2)); z('cond',F(1,2),F(1,2)); z('freq',F(20,50),F(2,5))
+z('sim',3*2,6); z('ratio',F(6*1,3),2); z('insc',80//2,40)
+for r in chk7: print(r)

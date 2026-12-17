@@ -1280,5 +1280,102 @@
   }
   function riyomatome() { return pick([zogen, wariai2, shokuen])() }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome };
+  /* ---------- 中2 6〜8月 第21〜30回 一次関数 ---------- */
+  const lf = (a, b) => cx(a) + (b ? tm(b) : "");                       // 2x − 3
+  const par = n => n < 0 ? "(" + ms(n) + ")" : "" + n;
+  function ichiji() { // 第21回 一次関数
+    if (Math.random() < .5) { const a = nz(-5, 5), b = nz(-9, 9), x = nz(-5, 5);
+      return mk("func", 1, { q: `一次関数 y = ${lf(a, b)} で、x = ${ms(x)} のときの y の値は?`, a: a * x + b,
+        h: "x に数を代入して計算する。",
+        e: ex([`y = ${ms(a)} × ${par(x)}${tm(b)}`, `= ${ms(a * x)}${tm(b)} = ${ms(a * x + b)}。`], "y = ax + b の形で表される関数が一次関数。") }); }
+    const s = pick([["1 本", "円の鉛筆", "円の箱", "円"], ["1 個", "g のおもり", "g の箱", "g"]]), a = s[3] === "円" ? pick([40, 50, 60, 80]) : pick([20, 30, 50]), b = s[3] === "円" ? pick([100, 120, 150]) : pick([200, 300, 400]), x = R(3, 12);
+    return mk("func", 1, { q: `${s[0]} ${a} ${s[1]}を x ${s[0].slice(-1)}、${b} ${s[2]}に入れると、全体は y ${s[3]} で y = ${a}x + ${b} と表せる。x = ${x} のときの y は?`, a: a * x + b,
+      h: "式に x の値を代入する。",
+      e: ex([`y = ${a} × ${x} + ${b} = ${a * x} + ${b} = ${a * x + b}。`], "「1つあたり × 個数 ＋ 決まった量」は一次関数になる。") });
+  }
+  function henka() { // 第22回 一次関数の値の変化
+    const a = nz(-5, 5), b = nz(-9, 9), p = R(-4, 2), d = R(1, 5), q = p + d, t = R(0, 1);
+    if (!p || !(a * p + b)) return henka();
+    if (t === 0) return mk("func", 1, { q: `一次関数 y = ${lf(a, b)} で、x の値が ${ms(p)} から ${ms(q)} まで増加するとき、y の増加量は?`, a: a * d,
+      h: "y の増加量 = 変化の割合 × x の増加量。一次関数の変化の割合は a。",
+      e: ex([`x の増加量は ${ms(q)} − ${par(p)} = ${d}。`, `変化の割合は ${ms(a)} なので、y の増加量は ${ms(a)} × ${d} = ${ms(a * d)}。`], "y の増加量が負のときは、y は減っている。") });
+    return mk("func", 1, { q: `一次関数 y = ${lf(a, b)} で、x の値が ${ms(p)} から ${ms(q)} まで増加するときの変化の割合は?`, a,
+      h: "変化の割合 = y の増加量 ÷ x の増加量。一次関数では一定で a と等しい。",
+      e: ex([`x = ${ms(p)} のとき y = ${ms(a * p + b)}、x = ${ms(q)} のとき y = ${ms(a * q + b)}。`, `(${ms(a * q + b)} − ${par(a * p + b)}) ÷ (${ms(q)} − ${par(p)}) = ${ms(a * d)} ÷ ${d} = ${ms(a)}。`], "一次関数 y = ax + b の変化の割合は、いつも a。") });
+  }
+  function katamuki() { // 第23回 グラフの傾きと切片
+    const a = nz(-6, 6), b = nz(-9, 9), askA = Math.random() < .5, form = R(0, 1);
+    const f = form ? `y = ${ms(b)}${tcx(a)}` : `y = ${lf(a, b)}`;
+    return mk("func", 1, { q: `一次関数 ${f} のグラフの${askA ? "傾き" : "切片"}は?`, a: askA ? a : b,
+      h: "y = ax + b のグラフは、傾き a、切片 b の直線。",
+      e: ex([...(form ? [`y = ${lf(a, b)} と並べかえる。`] : []), `傾き（x の係数）は ${ms(a)}、切片（数の項）は ${ms(b)}。`], "切片はグラフが y 軸と交わる点の y 座標。傾きは x が 1 増えたときの y の増え方。") });
+  }
+  function yomikaki() { // 第24回 グラフの書き方・読み方
+    const t = R(0, 2);
+    if (t === 0) { const a = nz(-4, 4), k = nz(-4, 4), b = -a * k;
+      return mk("func", 1, { q: `一次関数 y = ${lf(a, b)} のグラフが x 軸と交わる点の x 座標は?`, a: k,
+        h: "x 軸上の点は y = 0。式に y = 0 を入れて x を求める。",
+        e: ex([`0 = ${lf(a, b)}。`, `${cx(a)} = ${ms(-b)}、x = ${ms(k)}。`], "y 軸との交点は (0, 切片)、x 軸との交点は y = 0 として求める。") }); }
+    if (t === 1) { const a = nz(-4, 4), b = nz(-6, 6), x1 = R(1, 3), y1 = a * x1 + b;
+      return mk("func", 1, { q: `グラフが y 軸と点 (0, ${ms(b)}) で交わり、点 (${x1}, ${ms(y1)}) を通る直線の傾きは?`, a,
+        h: "切片から右へ x1 進んだとき、y がいくつ変わったかを見る。",
+        e: ex([`x が 0 から ${x1} まで ${x1} 増えると、y は ${ms(b)} から ${ms(y1)} まで ${ms(y1 - b)} 変わる。`, `傾き = ${ms(y1 - b)} ÷ ${x1} = ${ms(a)}。`], "グラフから式を読むときは、まず切片、次に傾きを読む。") }); }
+    const a = nz(-3, 3), b = nz(-5, 5), x = nz(-3, 3);
+    return mk("func", 1, { q: `一次関数 y = ${lf(a, b)} のグラフ上で、x 座標が ${ms(x)} の点の y 座標は?`, a: a * x + b,
+      h: "グラフ上の点は、式を成り立たせる。x を代入する。",
+      e: ex([`y = ${ms(a)} × ${par(x)}${tm(b)} = ${ms(a * x + b)}。`], "グラフをかくときは、切片の点と、そこから傾きの分だけ進んだ点を結ぶ。") });
+  }
+  function katazahyo() { // 第25回 傾きと1点がわかるとき
+    const a = nz(-5, 5), b = nz(-9, 9), p = nz(-4, 4), q = a * p + b;
+    return mk("func", 1, { q: `傾きが ${ms(a)} で、点 (${ms(p)}, ${ms(q)}) を通る直線の式を y = ax + b とするとき、b の値は?`, a: b,
+      h: "y = (傾き)x + b に通る点の座標を代入して b を求める。",
+      e: ex([`y = ${cx(a)} + b に x = ${ms(p)}、y = ${ms(q)} を代入。`, `${ms(q)} = ${ms(a * p)} + b、b = ${ms(b)}。`, `式は y = ${lf(a, b)}。`], "平行な直線は傾きが同じ。「〜に平行」と言われたら傾きがわかる。") });
+  }
+  function nitento() { // 第26回 2点の座標がわかるとき
+    const a = nz(-4, 4), b = nz(-8, 8), p1 = R(-4, 2), p2 = p1 + R(1, 4), q1 = a * p1 + b, q2 = a * p2 + b, askA = Math.random() < .5;
+    if (!p1 || !q1) return nitento();
+    return mk("func", 1, { q: `2点 (${ms(p1)}, ${ms(q1)})、(${ms(p2)}, ${ms(q2)}) を通る直線の式を y = ax + b とするとき、${askA ? "a" : "b"} の値は?`, a: askA ? a : b,
+      h: "傾き a = (y の増加量) ÷ (x の増加量)。そのあと1点を代入して b を求める。",
+      e: ex([`a = (${ms(q2)} − ${par(q1)}) ÷ (${ms(p2)} − ${par(p1)}) = ${ms(q2 - q1)} ÷ ${p2 - p1} = ${ms(a)}。`, `y = ${cx(a)} + b に (${ms(p1)}, ${ms(q1)}) を代入。${ms(q1)} = ${ms(a * p1)} + b、b = ${ms(b)}。`, `式は y = ${lf(a, b)}。`], "2点の座標を y = ax + b に代入して、連立方程式で解いてもよい。") });
+  }
+  function hoteigraph() { // 第27回 方程式とグラフ
+    const t = R(0, 2);
+    if (t === 2) { const k = nz(-6, 6), c = pick([2, 3, 4, -2, -3]);
+      return mk("func", 1, { q: `方程式 ${c < 0 ? "−" + -c : c}y = ${ms(c * k)} のグラフは x 軸に平行な直線になる。この直線が y 軸と交わる点の y 座標は?`, a: k,
+        h: "y について解くと y = k。x がどんな値でも y は k。",
+        e: ex([`両辺を ${ms(c)} でわって y = ${ms(k)}。`, `y 軸との交点は (0, ${ms(k)})。`], "y = k は x 軸に平行、x = h は y 軸に平行な直線。") }); }
+    const a = nz(-4, 4), m = pick([1, 2, 3, -1, -2, -3]), b = nz(-5, 5); // y = m x + b を  (−m)x + y = b を c 倍
+    const c = pick([1, 2, 3, -1, -2]), A = -m * c, B = c, C = b * c, askA = t === 0;
+    if (!A) return hoteigraph();
+    return mk("func", 1, { q: `方程式 ${cxy(A, B)} = ${ms(C)} のグラフの${askA ? "傾き" : "切片"}は?`, a: askA ? m : b,
+      h: "y について解いて y = ax + b の形にする。",
+      e: ex([...(B === 1 ? [] : [`${cx(B, "y")} = ${lf(-A, C)}。`]), `y = ${lf(m, b)}。`, `傾きは ${ms(m)}、切片は ${ms(b)}。`], "2元1次方程式 ax + by = c のグラフは直線になる。") });
+  }
+  function kouten() { // 第28回 連立方程式とグラフ
+    const x = nz(-5, 5), y = nz(-6, 6), m1 = nz(-3, 3), m2 = nz(-3, 3);
+    if (m1 === m2) return kouten();
+    const b1 = y - m1 * x, b2 = y - m2 * x, askX = Math.random() < .5;
+    return mk("func", 1, { q: `2直線 y = ${lf(m1, b1)}、y = ${lf(m2, b2)} の交点の ${askX ? "x" : "y"} 座標は?`, a: askX ? x : y,
+      h: "交点の座標は、2つの式を連立方程式として解いた解。",
+      e: ex([`${lf(m1, b1)} = ${lf(m2, b2)}。`, `${m1 - m2 === 1 ? "x = " + ms(x) : cx(m1 - m2) + " = " + ms(b2 - b1) + "、x = " + ms(x)}。`, `y = ${ms(m1)} × ${par(x)}${b1 ? tm(b1) : ""} = ${ms(y)}。交点は (${ms(x)}, ${ms(y)})。`], "傾きが同じ2直線は平行で、交わらない（連立方程式の解がない）。") });
+  }
+  function kansuriyo() { // 第29・30回 一次関数の利用
+    const t = R(0, 2);
+    if (t === 0) { const b = R(2, 10), a = R(2, 6), x = R(3, 15), y = a * x + b;
+      return mk("func", 1, { q: `${b} L の水が入った水そうに、毎分 ${a} L ずつ水を入れる。水の量が ${y} L になるのは、入れ始めてから何分後?`, a: x,
+        h: "x 分後の水の量を y L とすると y = (毎分の量)x + (はじめの量)。",
+        e: ex([`y = ${a}x + ${b}。`, `${y} = ${a}x + ${b}、${a}x = ${y - b}、x = ${x}。`], "「はじめの量」が切片、「1分あたりの変化」が傾き。") }); }
+    if (t === 1) { const L = pick([20, 24, 30, 36]), r = pick([0.5, 1, 1.5, 2]), x = R(2, Math.floor((L - 2) / r)), y = L - r * x;
+      if (!Number.isInteger(y)) return kansuriyo();
+      return mk("func", 1, { q: `長さ ${L} cm のろうそくに火をつけると、毎分 ${r} cm ずつ短くなる。火をつけてから ${x} 分後のろうそくの長さは何 cm?`, a: y,
+        h: "x 分後の長さを y cm とすると y = −(毎分短くなる長さ)x + (はじめの長さ)。",
+        e: ex([`y = −${r === 1 ? "" : r}x + ${L}。`, `x = ${x} を代入して y = −${r} × ${x} + ${L} = ${y}。`], "減っていくときは、傾きが負の一次関数になる。") }); }
+    const base = pick([500, 600, 800, 1000]), per = pick([10, 15, 20, 30]), x = R(5, 40), y = base + per * x;
+    return mk("func", 1, { q: `ある電話の料金は、基本料金 ${base} 円に、通話 1 分につき ${per} 円が加わる。料金が ${y} 円のとき、通話時間は何分?`, a: x,
+      h: `通話時間を x 分、料金を y 円とすると y = ${per}x + ${base}。`,
+      e: ex([`y = ${per}x + ${base}。`, `${y} = ${per}x + ${base}、${per}x = ${y - base}、x = ${x}。`], "料金プランの比べ方：2つの一次関数のグラフの交点で、安いほうが入れかわる。") });
+  }
+  function kansumatome() { return pick([ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo])() }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome };
 })();

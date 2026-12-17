@@ -1971,7 +1971,9 @@ window.AFTER_CLASS = {
      "no": 21,
      "label": "第21回",
      "title": "一次関数",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "ichiji",
+     "count": 10
     },
     {
      "id": "chu2-regular-22",
@@ -1980,7 +1982,9 @@ window.AFTER_CLASS = {
      "no": 22,
      "label": "第22回",
      "title": "一次関数の値の変化",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "henka",
+     "count": 10
     },
     {
      "id": "chu2-regular-23",
@@ -1989,7 +1993,9 @@ window.AFTER_CLASS = {
      "no": 23,
      "label": "第23回",
      "title": "グラフの傾きと切片",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "katamuki",
+     "count": 10
     },
     {
      "id": "chu2-regular-24",
@@ -1998,7 +2004,9 @@ window.AFTER_CLASS = {
      "no": 24,
      "label": "第24回",
      "title": "一次関数のグラフの書き方・読み方",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "yomikaki",
+     "count": 10
     },
     {
      "id": "chu2-regular-25",
@@ -2007,7 +2015,9 @@ window.AFTER_CLASS = {
      "no": 25,
      "label": "第25回",
      "title": "傾きと座標がわかるとき",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "katazahyo",
+     "count": 10
     },
     {
      "id": "chu2-regular-26",
@@ -2016,7 +2026,9 @@ window.AFTER_CLASS = {
      "no": 26,
      "label": "第26回",
      "title": "2点の座標がわかるとき",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "nitento",
+     "count": 10
     },
     {
      "id": "chu2-regular-27",
@@ -2025,7 +2037,9 @@ window.AFTER_CLASS = {
      "no": 27,
      "label": "第27回",
      "title": "方程式とグラフ",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "hoteigraph",
+     "count": 10
     },
     {
      "id": "chu2-regular-28",
@@ -2034,7 +2048,9 @@ window.AFTER_CLASS = {
      "no": 28,
      "label": "第28回",
      "title": "連立方程式とグラフ",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kouten",
+     "count": 10
     },
     {
      "id": "chu2-summer-1",
@@ -2098,7 +2114,9 @@ window.AFTER_CLASS = {
      "no": 29,
      "label": "第29回",
      "title": "一次関数の利用①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kansuriyo",
+     "count": 10
     },
     {
      "id": "chu2-regular-30",
@@ -2107,7 +2125,9 @@ window.AFTER_CLASS = {
      "no": 30,
      "label": "第30回",
      "title": "一次関数の利用②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kansuriyo",
+     "count": 10
     },
     {
      "id": "chu2-regular-31",
@@ -2509,7 +2529,9 @@ window.AFTER_CLASS = {
      "no": 74,
      "label": "第74回",
      "title": "一次関数(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kansumatome",
+     "count": 10
     },
     {
      "id": "chu2-regular-75",
@@ -2518,7 +2540,9 @@ window.AFTER_CLASS = {
      "no": 75,
      "label": "第75回",
      "title": "一次関数(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kansumatome",
+     "count": 10
     },
     {
      "id": "chu2-regular-76",

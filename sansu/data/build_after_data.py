@@ -129,6 +129,18 @@ GEN = {
     "chu2-summer-3": "nedan",       # 夏期講習 代金・個数の問題
     "chu2-summer-4": "hayasa2",     # 夏期講習 速さの問題
     "chu2-summer-5": "riyomatome",  # 夏期講習 割合の問題
+    "chu2-regular-21": "ichiji",    # 一次関数
+    "chu2-regular-22": "henka",     # 一次関数の値の変化
+    "chu2-regular-23": "katamuki",  # グラフの傾きと切片
+    "chu2-regular-24": "yomikaki",  # 一次関数のグラフの書き方・読み方
+    "chu2-regular-25": "katazahyo", # 傾きと座標がわかるとき
+    "chu2-regular-26": "nitento",   # 2点の座標がわかるとき
+    "chu2-regular-27": "hoteigraph",# 方程式とグラフ
+    "chu2-regular-28": "kouten",    # 連立方程式とグラフ
+    "chu2-regular-29": "kansuriyo", # 一次関数の利用①
+    "chu2-regular-30": "kansuriyo", # 一次関数の利用②
+    "chu2-regular-74": "kansumatome", # 1年のまとめ：一次関数
+    "chu2-regular-75": "kansumatome",
 }
 
 # 2026-12-14 に公開した最初の6講の記録キー → 新しいキー

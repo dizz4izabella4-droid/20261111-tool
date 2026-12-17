@@ -493,6 +493,7 @@ main[data-phase="wrap"] > .stamp:not([hidden]) { display: flex; }
 .check-chip.is-number { text-align: center; font-size: 22px; font-weight: 800; }
 .check-chip.is-right { background: #e4f2ea; border-color: #7fb398; }
 .check-chip:disabled:not(.is-right) { opacity: .4; box-shadow: none; }
+.practice-answer summary{cursor:pointer;font-weight:700;margin:.3em 0}
 </style>
   <title>数学A 図解教室</title>
 </head>
@@ -5299,7 +5300,14 @@ function renderLesson() {
     const list = element("div", "extras-list");
     extras.forEach(([label, body]) => {
       const item = element("div", "extra-item");
-      item.append(element("h3", "", label), element("p", "", body));
+      const cut = body.indexOf("\n答え：");
+      if (label.startsWith("練習") && cut > 0) {
+        const answer = element("details", "practice-answer");
+        answer.append(element("summary", "", "答えを見る"), element("p", "", body.slice(cut + 1)));
+        item.append(element("h3", "", label), element("p", "", body.slice(0, cut)), answer);
+      } else {
+        item.append(element("h3", "", label), element("p", "", body));
+      }
       list.append(item);
     });
     more.append(element("summary", "", "もっと詳しく（" + extras.length + "）"), list);

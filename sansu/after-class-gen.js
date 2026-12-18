@@ -1361,6 +1361,14 @@
       e: ex(kagenSteps(s, askX), "係数をそろえるために、式全体（右辺も）に同じ数をかける。") });
   }
   function dainyu() { // 第13回 代入法
+    if (Math.random() < .4) { // x = … の形を代入（2026-12-18）
+      const x = nz(-6, 6), y = nz(-6, 6), m = nz(-4, 4), n = x - m * y, a = nz(-5, 5), b = nz(-5, 5);
+      if (a * m + b === 0) return dainyu();
+      const c = a * x + b * y, askX = Math.random() < .5, rhs = cx(m, "y") + (n ? tm(n) : "");
+      return mk("alg", 1, { q: `連立方程式 x = ${rhs}、${eqs(a, b, c)} を代入法で解くと、${askX ? "x" : "y"} の値は?`, a: askX ? x : y,
+        h: "x = … の式を、もう1つの式の x にかっこをつけて代入する。",
+        e: ex([`${a < 0 ? "−" : ""}${Math.abs(a) === 1 ? "" : Math.abs(a)}(${rhs})${tcx(b, "y")} = ${ms(c)}。`, `かっこを外して ${cx(a * m + b, "y")}${a * n ? tm(a * n) : ""} = ${ms(c)}、${cx(a * m + b, "y")} = ${ms(c - a * n)}、y = ${ms(y)}。`, `x = ${ms(m)} × ${y < 0 ? "(" + ms(y) + ")" : y}${n ? tm(n) : ""} = ${ms(x)}。`], "x について解いた式があるときは、x に代入すると早い。") });
+    }
     const x = nz(-6, 6), y = nz(-6, 6), m = nz(-4, 4), n = y - m * x, a = nz(-5, 5), b = nz(-5, 5);
     if (a + b * m === 0) return dainyu();
     const c = a * x + b * y, askX = Math.random() < .5, rhs = cx(m) + (n ? tm(n) : "");
@@ -2019,6 +2027,12 @@
       h: "分配法則でかっこを外し、それぞれ簡単にする。", e: ex([`√${p} × √${p * b} = √${p * p * b} = ${rt(p, b)}。`, `√${p} × ${c}√${p} = ${c * p}。`, `${rt(p, b)} + ${c * p}。d = ${c * p}。`], "√a × √a = a。") });
   }
   function yuri() { // 第18回 有理数と無理数
+    if (Math.random() < .35) { // √n が有理数になる n の個数（2026-12-18）
+      const N = R(20, 90), k = Math.floor(Math.sqrt(N)), sq = Array.from({ length: k }, (_, i) => (i + 1) * (i + 1));
+      return mk("calc", 1, { q: `1 から ${N} までの整数 n のうち、√n が有理数になる n はいくつ?`, a: k,
+        h: "√n が有理数になるのは、n が平方数（1、4、9、…）のとき。",
+        e: ex([`n が平方数なら √n は整数になる。`, `${N} 以下の平方数は ${sq.join("、")}。`, `${k} 個。`], "平方数でない整数の √ は無理数。") });
+    }
     const pool = [["√4", 0], ["√5", 1], ["0.3", 0], ["π", 1], ["−√9", 0], ["2/3", 0], ["√8", 1], ["√0.16", 0], ["−√7", 1], ["√(1/4)", 0], ["1.25", 0], ["√12", 1]];
     const sel = pool.sort(() => Math.random() - .5).slice(0, 6), n = sel.filter(v => v[1]).length;
     return mk("calc", 1, { q: `次の数のうち、無理数はいくつ?　${sel.map(v => v[0]).join("、")}`, a: n,
@@ -2075,6 +2089,12 @@
       h: `かっこの中を1つのものとみて、x${tm(p)} = ±${n}。`, e: ex([`x${tm(p)} = ±${n}。`, `x = ${ms(-p)} ± ${n}、x = ${ms(s1)}、${ms(s2)}。`], "(x + p)² = q の形は、展開せずに平方根で解く。") });
   }
   function henkei2() { // 第24回 変形して解く方法
+    if (Math.random() < .4) { // 変形して解を求める（2026-12-18）
+      const p = nz(-5, 5), r = R(1, 5), c = p * p - r * r; if (!c) return henkei2();
+      return mk("alg", 1, { q: `二次方程式 ${qeq(1, 2 * p, c)} を (x${tm(p)})² = □ の形に変形して解いたとき、大きいほうの解は?`, a: -p + r,
+        h: "数の項を右辺に移し、両辺に (x の係数の半分)² をたす。そのあと平方根を考える。",
+        e: ex([`x²${tcx(2 * p)} = ${ms(-c)}。両辺に ${p * p} をたして (x${tm(p)})² = ${r * r}。`, `x${tm(p)} = ±${r}。`, `x = ${ms(-p - r)}、${ms(-p + r)}。大きいほうは ${ms(-p + r)}。`], "(x + p)² = k なら x + p = ±√k。") });
+    }
     const p = nz(-6, 6), c = nz(-9, 9), K = p * p - c; if (K <= 0) return henkei2();
     return mk("alg", 1, { q: `二次方程式 ${qeq(1, 2 * p, c)} を (x${tm(p)})² = □ の形に変形したとき、□は?`, a: K,
       h: "数の項を右辺に移し、両辺に (x の係数の半分)² をたす。", e: ex([`x²${tcx(2 * p)} = ${ms(-c)}。`, `両辺に (${ms(2 * p)} ÷ 2)² = ${p * p} をたす。x²${tcx(2 * p)} + ${p * p} = ${ms(-c)} + ${p * p}。`, `(x${tm(p)})² = ${K}。`], "左辺を (x + p)² の形にする変形を、平方完成という。") });

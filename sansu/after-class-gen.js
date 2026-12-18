@@ -1438,6 +1438,16 @@
       e: ex([`${cx(a)}${b < 0 ? " − " : " + "}${Math.abs(b) === 1 ? "" : Math.abs(b)}(${rhs}) = ${ms(c)}。`, `かっこを外して ${cx(a + b * m)}${b * n ? tm(b * n) : ""} = ${ms(c)}、${cx(a + b * m)} = ${ms(c - b * n)}、x = ${ms(x)}。`, `y = ${ms(m)} × ${x < 0 ? "(" + ms(x) + ")" : x}${n ? tm(n) : ""} = ${ms(y)}。`, `${askX ? "x" : "y"} の値は ${ms(askX ? x : y)}。`], "代入するときは、式全体をかっこでくくる。") });
   }
   function renkakko() { // 第14回 かっこ・小数をふくむ連立方程式
+    if (Math.random() < .25) { // 小数第2位まで：両辺を 100 倍（2026-12-18）
+      const s = rsys(5), askX = Math.random() < .5;
+      if (Math.abs(s.c1) >= 100 || Math.abs(s.a1) >= 10 || Math.abs(s.b1) >= 10) return renkakko();
+      const H = n => (n < 0 ? "−" : "") + "0.0" + Math.abs(n), Ht = n => (n < 0 ? " − " : " + ") + "0.0" + Math.abs(n), Hc = n => (n < 0 ? "−" : "") + (Math.abs(n) / 100).toString().replace(/^0$/, "0");
+      if (!s.c1) return renkakko();
+      const q1 = `${H(s.a1)}x${Ht(s.b1)}y = ${Hc(s.c1)}`;
+      return mk("alg", 1, { q: `連立方程式 ${q1}（ア）、${eqs(s.a2, s.b2, s.c2)}（イ）の解で、${askX ? "x" : "y"} の値は?`, a: askX ? s.x : s.y,
+        h: "小数第2位までの式は、両辺を 100 倍して係数を整数にする。",
+        e: ex([`ア×100 で ${eqs(s.a1, s.b1, s.c1)}。`, ...kagenSteps(s, askX)], "100 倍するときは、右辺も忘れずに 100 倍する。") });
+    }
     const s = rsys(5), askX = Math.random() < .5, dec = Math.random() < .5;
     if (dec) { // ① を 0.1 倍した形で出す
       const q1 = `${D(s.a1)}x${tD(s.b1)}y = ${D(s.c1)}`.replace(/^1x/, "x").replace(/^−1x/, "−x");

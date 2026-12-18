@@ -476,6 +476,13 @@
 
   /* ---------- 中1 4月 第6回 乗法 ---------- */
   function joho() {
+    if (Math.random() < .2) { // 小数をふくむ乗法（2026-12-18）
+      const [d, k] = pick([[0.5, 2], [0.2, 5], [0.4, 5], [0.25, 4], [1.5, 2], [0.6, 5]]), m = R(1, 4) * k, s1 = pick([1, -1]), s2 = pick([1, -1]), v = Math.round(s1 * d * s2 * m * 100) / 100;
+      const P = n => n < 0 ? "(−" + (-n) + ")" : "(+" + n + ")";
+      return mk("calc", 1, { q: `${P(s1 * d)} × ${P(s2 * m)} = ?`, a: v,
+        h: "符号を先に決めてから、絶対値どうしをかける。",
+        e: ex([`${s1 * s2 < 0 ? "異符号なので −" : "同符号なので +"}。`, `${d} × ${m} = ${Math.abs(v)}。`, `答えは ${ms(v)}。`], "小数があっても、符号の決め方は同じ。") });
+    }
     const Pp = n => n < 0 ? "(−" + (-n) + ")" : "(+" + n + ")", n = pick([2, 2, 3, 4]), xs = [];
     for (let i = 0; i < n; i++) xs.push(n === 2 ? nz(-12, 12) : n === 3 ? nz(-6, 6) : pick([-3, -2, -1, 2, 3]));
     const v = xs.reduce((p, q) => p * q, 1), k = xs.filter(x => x < 0).length, ab = xs.map(Math.abs);
@@ -2011,6 +2018,12 @@
       [`2 人の選び方は ${all} 通り。`, `A をふくむのは A と残りの ${N - 1} 人の組で ${N - 1} 通り。`], "代表の選び方は順番を考えない。AB と BA は同じ。");
   }
   function shibun() { // 第69回 四分位範囲
+    if (Math.random() < .25) { // 箱ひげ図の5つの値から（2026-12-18）
+      const mn = R(1, 20), q1 = mn + R(2, 10), md = q1 + R(1, 10), q3 = md + R(1, 10), mx = q3 + R(2, 15), ask = pick([["四分位範囲", q3 - q1], ["範囲", mx - mn]]);
+      return mk("calc", 1, { q: `箱ひげ図から、最小値 ${mn}、第1四分位数 ${q1}、中央値 ${md}、第3四分位数 ${q3}、最大値 ${mx} と読みとれた。${ask[0]}は?`, a: ask[1],
+        h: ask[0] === "範囲" ? "範囲 = 最大値 − 最小値。" : "四分位範囲 = 第3四分位数 − 第1四分位数（箱の長さ）。",
+        e: ex([ask[0] === "範囲" ? `${mx} − ${mn} = ${mx - mn}。` : `${q3} − ${q1} = ${q3 - q1}。`], "箱の長さが四分位範囲、ひげの端から端までが範囲。") });
+    }
     const n = pick([7, 8, 9, 10, 11]), d = Array.from({ length: n }, () => R(1, 30)).sort((a, b) => a - b);
     const med = a => a.length % 2 ? a[(a.length - 1) / 2] : (a[a.length / 2 - 1] + a[a.length / 2]) / 2;
     const h = Math.floor(n / 2), lo = d.slice(0, h), hi = d.slice(n - h), Q1 = med(lo), Q2 = med(d), Q3 = med(hi);
@@ -2155,6 +2168,13 @@
   const bi = (a, b) => cx(a) + (b ? tm(b) : "");                         // ax + b
   const askQ = (A, B, C) => { const k = pick([["x² の係数", A], ["x の係数", B], ["数の項", C]].filter(v => v[1])); return k };
   function takoshiki() { // 第1回 多項式の計算
+    if (Math.random() < .2) { // 単項式 × 多項式 を2つ（2026-12-18）
+      const m = nz(-4, 4), a = nz(-6, 6), n = nz(-4, 4), b = nz(-6, 6), X2 = m + n, X1 = m * a + n * b; if (!X2 || !X1 || m === 1 && n === 1) return takoshiki(); const askX = Math.random() < .5;
+      const t1 = `${m === 1 ? "" : m === -1 ? "−" : ms(m)}x(x${tm(a)})`, t2 = `${n < 0 ? "− " + (n === -1 ? "" : -n) : "+ " + (n === 1 ? "" : n)}x(x${tm(b)})`;
+      return mk("alg", 1, { q: `${t1} ${t2} を計算したとき、${askX ? "x の係数" : "x² の係数"}は?`, a: askX ? X1 : X2,
+        h: "それぞれ分配法則で展開してから、同類項をまとめる。",
+        e: ex([`${t1} = ${quad(m, m * a, 0)}。`, `${n === 1 ? "" : n === -1 ? "−" : ms(n)}x(x${tm(b)}) = ${quad(n, n * b, 0)}。`, `まとめて ${quad(X2, X1, 0)}。${askX ? "x の係数" : "x² の係数"}は ${ms(askX ? X1 : X2)}。`], "ひく式は、符号ごと展開してからまとめる。") });
+    }
     if (Math.random() < .35) { const m = pick([2, 3, 4, 5, -2, -3]), a = nz(-5, 5), b = nz(-9, 9), askA = Math.random() < .5; // 多項式 ÷ 単項式
       return mk("alg", 1, { q: `(${quad(m * a, m * b, 0)}) ÷ ${m < 0 ? "(" + cx(m) + ")" : cx(m)} を計算したとき、${askA ? "x の係数" : "数の項"}は?`, a: askA ? a : b,
         h: "かっこの中の各項を、それぞれわる数でわる。",
@@ -2177,11 +2197,11 @@
       h: "前のかっこの各項を、うしろのかっこの各項にかける（4回のかけ算）。", e: ex([`${cx(A, "x²")}${tcx(a * d)}${tcx(b * c)}${tm(C)}。`, `同類項をまとめて ${quad(A, B, C)}。`, `${nm}は ${ms(v)}。`], "(a + b)(c + d) = ac + ad + bc + bd。") });
   }
   function kousiki1() { // 第3回 乗法公式(1)
-    if (Math.random() < .2) { // (kx + a)(kx + b)（2026-12-18）
-      const k = R(2, 4), a = nz(-7, 7), b = nz(-7, 7); if (a + b === 0) return kousiki1(); const askB = Math.random() < .5;
-      return mk("alg", 1, { q: `(${k}x${tm(a)})(${k}x${tm(b)}) を展開したとき、${askB ? "x の係数" : "数の項"}は?`, a: askB ? k * (a + b) : a * b,
-        h: `${k}x をひとまとまりと見て、(□ + a)(□ + b) = □² + (a + b)□ + ab を使う。`,
-        e: ex([`${k}x を A とすると (A${tm(a)})(A${tm(b)}) = A²${tcx(a + b, "A")}${tm(a * b)}。`, `A を ${k}x にもどして ${quad(k * k, k * (a + b), a * b)}。`, `${askB ? "x の係数" : "数の項"}は ${ms(askB ? k * (a + b) : a * b)}。`], "x の係数が 1 でなくても、項をひとまとまりと見れば公式が使える。") });
+    if (Math.random() < .2) { // 展開してから同類項をまとめる（2026-12-18）
+      const a = nz(-7, 7), b = nz(-7, 7), c = nz(-9, 9), B = a + b + c; if (!B || a + b === 0) return kousiki1();
+      return mk("alg", 1, { q: `(x${tm(a)})(x${tm(b)})${tcx(c)} を計算したとき、x の係数は?`, a: B,
+        h: "先に乗法公式で展開してから、x の項をまとめる。",
+        e: ex([`(x${tm(a)})(x${tm(b)}) = ${quad(1, a + b, a * b)}。`, `${quad(1, a + b, a * b)}${tcx(c)} = ${quad(1, B, a * b)}。`, `x の係数は ${ms(B)}。`], "展開したあと、同類項をまとめるのを忘れない。") });
     }
     if (Math.random() < .35) { const a = nz(-9, 9), b = nz(-9, 9); if (a + b === 0) return kousiki1(); // 逆向き
       return mk("alg", 1, { q: `(x${tm(a)})(x + □) を展開すると ${quad(1, a + b, a * b)} になる。□に入る数は?`, a: b,

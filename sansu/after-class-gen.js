@@ -2203,6 +2203,14 @@
   const qeq = (A, B, C) => `${quad(A, B, C)} = 0`;
   const rr = () => { let r, s; do { r = R(-9, 9); s = R(-9, 9) } while (r === s || !r || !s || r + s === 0); return [r, s] };
   function nijihotei() { // 第21回 二次方程式
+    if (Math.random() < .3) { // 解をえらぶ（2026-12-18）
+      const r = nz(-6, 6), s2 = nz(-6, 6); if (r === s2) return nijihotei();
+      const B = -(r + s2), C = r * s2, pool = []; for (let v = -6; v <= 6; v++) if (v !== r && v !== s2 && v * v + B * v + C !== 0) pool.push(v);
+      const opts = [r, ...pool.sort(() => Math.random() - .5).slice(0, 3)].sort(() => Math.random() - .5);
+      return mk("alg", 1, { q: `${opts.map(ms).join("、")} のうち、二次方程式 ${qeq(1, B, C)} の解になっているのはどれ?`, a: r,
+        h: "それぞれの数を x に代入して、左辺が 0 になるかを調べる。",
+        e: ex([...opts.map(v => `x = ${ms(v)}：${ms(v * v + B * v + C)}${v === r ? "（0 になる）" : ""}。`), `解になっているのは ${ms(r)}。`], "代入して等式が成り立つ x の値が、方程式の解。") });
+    }
     const [r, s] = rr(), B = -(r + s), C = r * s;
     if (R(0, 1) && r !== s) return mk("alg", 1, { q: `x = ${ms(r)} が二次方程式 x² + ax${tm(C)} = 0 の解のとき、もう1つの解は?`, a: s,
       h: "まず解を代入して a を求め、方程式を解く。", e: ex([`x = ${ms(r)} を代入。${r * r}${tcx(r, "a")}${tm(C)} = 0、a = ${ms(B)}。`, `${qeq(1, B, C)}、(x${tm(-r)})(x${tm(-s)}) = 0。`, `もう1つの解は ${ms(s)}。`], "a を求めたら、もとの方程式にもどして解く。") });
@@ -2319,6 +2327,12 @@
       h: "x = 0 が変域にふくまれるときは、y = 0 が最大か最小になる。グラフをかいて考える。", e: ex([`x = ${ms(p)} のとき y = ${ms(a * p * p)}、x = ${q} のとき y = ${ms(a * q * q)}。`, ...(p <= 0 ? [`x = 0 が変域にふくまれるので y = 0 もとる。`] : []), `y の変域は ${ms(min)} ≦ y ≦ ${ms(max)}。${askMax ? "最大値" : "最小値"}は ${ms(askMax ? max : min)}。`], "両端の値だけで決めない。x = 0 をふくむかを確かめる。") });
   }
   function nijiwariai() { // 第35回 変化の割合
+    if (Math.random() < .25) { // y の増加量（2026-12-18）
+      const a = nz(-4, 4), p = R(-4, 3), q = p + R(1, 4), dy = a * (q * q - p * p); if (!dy || !p || !q) return nijiwariai();
+      return mk("func", 1, { q: `${ax2(a)} で、x の値が ${ms(p)} から ${ms(q)} まで増加するとき、y の増加量は?`, a: dy,
+        h: "y の増加量 = (x = 後の値のときの y) − (x = 前の値のときの y)。",
+        e: ex([`x = ${ms(p)} のとき y = ${ms(a * p * p)}、x = ${ms(q)} のとき y = ${ms(a * q * q)}。`, `y の増加量は ${ms(a * q * q)} − ${par(a * p * p)} = ${ms(dy)}。`], "増加量は、減っているときは負の数になる。") });
+    }
     const a = nz(-4, 4), p = R(-4, 3), d = R(1, 4), q = p + d;
     if (!p || !q || !(p + q)) return nijiwariai();
     if (R(0, 2) === 0) return mk("func", 1, { q: `y = ax² で、x の値が ${ms(p)} から ${ms(q)} まで増加するときの変化の割合は ${ms(a * (p + q))} である。a の値は?`, a,
@@ -2371,6 +2385,12 @@
       h: "対応する辺の長さの比をいちばん簡単な整数の比にする。", e: ex([`BC : EF = ${m * u} : ${n * u} = ${m} : ${n}。`], "相似比は、対応する辺の比。") });
   }
   function sojijoken() { // 第43・44回 三角形の相似条件・証明
+    if (Math.random() < .25) { // 相似比で対応する辺（2026-12-18）
+      const [m, n] = pick([[2, 3], [3, 4], [2, 5], [3, 5], [4, 5], [3, 2], [5, 3]]), u = R(1, 4), w = R(1, 4), AB = m * u, DE = n * u, BC = m * w, EF = n * w;
+      return mk("calc", 1, { q: `△ABC ∽ △DEF で、AB = ${AB} cm、DE = ${DE} cm、BC = ${BC} cm のとき、EF は何 cm?`, a: EF,
+        h: "対応する辺の比（相似比）は等しい。AB : DE = BC : EF。",
+        e: ex([`相似比は AB : DE = ${AB} : ${DE} = ${m} : ${n}。`, `${BC} : EF = ${m} : ${n} なので、EF = ${BC} × ${n} ÷ ${m} = ${EF} cm。`], "∽ の記号も、対応する頂点の順に書く。") });
+    }
     if (R(0, 1) === 0) { const k = pick([[2, 1], [3, 1], [3, 2], [4, 3], [5, 2]]), [m, n] = k, x = R(1, 4), y = R(1, 4), ask = R(0, 1);
       const AB = m * x, AD = n * x, BC = m * y, DE = n * y;
       return mk("calc", 1, { q: `点 D が辺 AB 上、点 E が辺 AC 上にあり、∠ADE = ∠ACB である。AC = ${AB} cm、AD = ${AD} cm、${ask ? `CB = ${BC} cm のとき、ED` : `ED = ${DE} cm のとき、CB`} は何 cm?`, a: ask ? DE : BC,

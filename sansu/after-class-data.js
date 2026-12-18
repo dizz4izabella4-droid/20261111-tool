@@ -3410,7 +3410,9 @@ window.AFTER_CLASS = {
      "no": 61,
      "label": "第61回",
      "title": "三平方の定理",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "sanhei",
+     "count": 10
     },
     {
      "id": "chu3-regular-62",
@@ -3419,7 +3421,9 @@ window.AFTER_CLASS = {
      "no": 62,
      "label": "第62回",
      "title": "三平方の定理の逆",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "sanheigyaku",
+     "count": 10
     },
     {
      "id": "chu3-regular-63",
@@ -3428,7 +3432,9 @@ window.AFTER_CLASS = {
      "no": 63,
      "label": "第63回",
      "title": "三角形・四角形への利用",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "sanheizukei",
+     "count": 10
     },
     {
      "id": "chu3-regular-64",
@@ -3437,7 +3443,9 @@ window.AFTER_CLASS = {
      "no": 64,
      "label": "第64回",
      "title": "平面図形への利用",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "sanheiheimen",
+     "count": 10
     },
     {
      "id": "chu3-regular-65",
@@ -3446,7 +3454,9 @@ window.AFTER_CLASS = {
      "no": 65,
      "label": "第65回",
      "title": "いろいろな図形の面積",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "sanheimenseki",
+     "count": 10
     },
     {
      "id": "chu3-regular-66",
@@ -3455,7 +3465,9 @@ window.AFTER_CLASS = {
      "no": 66,
      "label": "第66回",
      "title": "折り返しの問題",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "orikaeshi",
+     "count": 10
     },
     {
      "id": "chu3-regular-67",
@@ -3464,7 +3476,9 @@ window.AFTER_CLASS = {
      "no": 67,
      "label": "第67回",
      "title": "直方体の対角線",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "taikakusen",
+     "count": 10
     },
     {
      "id": "chu3-regular-68",
@@ -3473,7 +3487,9 @@ window.AFTER_CLASS = {
      "no": 68,
      "label": "第68回",
      "title": "立体の体積や表面積",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "rittai",
+     "count": 10
     },
     {
      "id": "chu3-regular-69",
@@ -3482,7 +3498,9 @@ window.AFTER_CLASS = {
      "no": 69,
      "label": "第69回",
      "title": "表面上の最短距離",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "saitan",
+     "count": 10
     },
     {
      "id": "chu3-regular-70",
@@ -3491,7 +3509,9 @@ window.AFTER_CLASS = {
      "no": 70,
      "label": "第70回",
      "title": "切り口の面積",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kirikuchi",
+     "count": 10
     },
     {
      "id": "chu3-regular-71",
@@ -3500,7 +3520,9 @@ window.AFTER_CLASS = {
      "no": 71,
      "label": "第71回",
      "title": "3年間のまとめ：単元別まとめ(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "tenkaimatome",
+     "count": 10
     },
     {
      "id": "chu3-regular-72",
@@ -3509,7 +3531,9 @@ window.AFTER_CLASS = {
      "no": 72,
      "label": "第72回",
      "title": "3年間のまとめ：単元別まとめ(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "konmatome",
+     "count": 10
     },
     {
      "id": "chu3-regular-73",
@@ -3518,7 +3542,9 @@ window.AFTER_CLASS = {
      "no": 73,
      "label": "第73回",
      "title": "3年間のまとめ：単元別まとめ(3)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "nijimatome",
+     "count": 10
     },
     {
      "id": "chu3-regular-74",
@@ -3527,7 +3553,9 @@ window.AFTER_CLASS = {
      "no": 74,
      "label": "第74回",
      "title": "３年間のまとめ：単元別まとめ(4)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "nijibunsho",
+     "count": 10
     },
     {
      "id": "chu3-regular-75",
@@ -3536,7 +3564,9 @@ window.AFTER_CLASS = {
      "no": 75,
      "label": "第75回",
      "title": "３年間のまとめ：単元別まとめ(5)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "nijikmatome",
+     "count": 10
     },
     {
      "id": "chu3-regular-76",
@@ -3545,7 +3575,9 @@ window.AFTER_CLASS = {
      "no": 76,
      "label": "第76回",
      "title": "３年間のまとめ：単元別まとめ(6)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "sojimatome",
+     "count": 10
     },
     {
      "id": "chu3-regular-77",
@@ -3554,7 +3586,9 @@ window.AFTER_CLASS = {
      "no": 77,
      "label": "第77回",
      "title": "３年間のまとめ：単元別まとめ(7)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "enmatome",
+     "count": 10
     },
     {
      "id": "chu3-regular-78",
@@ -3563,7 +3597,9 @@ window.AFTER_CLASS = {
      "no": 78,
      "label": "第78回",
      "title": "３年間のまとめ：単元別まとめ(8)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "sanheimatome",
+     "count": 10
     },
     {
      "id": "chu3-regular-79",
@@ -3572,7 +3608,9 @@ window.AFTER_CLASS = {
      "no": 79,
      "label": "第79回",
      "title": "3年生のまとめ:単元別まとめ(9)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "sannenmatome",
+     "count": 10
     },
     {
      "id": "chu3-regular-80",
@@ -3581,7 +3619,9 @@ window.AFTER_CLASS = {
      "no": 80,
      "label": "第80回",
      "title": "3年間のまとめ：単元別まとめ(10)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "sannenmatome",
+     "count": 10
     }
    ]
   }

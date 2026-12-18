@@ -1954,5 +1954,118 @@
   }
   function enmatome() { return pick([sessen, engen, enshukaku, enshuteiri, enshugyaku, enriyo, ensoji])() }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome, okoriyasusa, kakuritsu, iroiro, shibun, kakumatome2, godo, godojoken, nitohen, chokkaku, heikoshihen, naru, tokubetsu, menseki, godomatome, shihenmatome, takoshiki, jouho, kousiki1, kousiki2, shikitenkai, inbun, inbun1, inbun2, iroinbun, kufu, tenkaimatome, heihokon, kondaisho, soinsukon, konjojo, yuurika, kongen, bunpaikon, yuri, kinjichi, konmatome, nijihotei, inbunkai, heihokai, henkei2, kainokoshiki, kazumon, zukeimon, nijimatome, nijibunsho, nijikansu, nijigraph, heniki, nijiwariai, nijiriyo, iroirokansu, nijikmatome, soji, sojijoken, sankakuhi, chuten, heikosenhi, menseki2, sojimatome, sessen, engen, enshukaku, enshuteiri, enshugyaku, enriyo, ensoji, enmatome };
+  /* ---------- 中3 1〜2月 第61〜70回 三平方の定理 ---------- */
+  const TRI = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29]];
+  const tri = (mx = 40) => { let t; do { const b = pick(TRI), k = R(1, 4); t = b.map(v => v * k) } while (t[2] > mx); return t };
+  function sanhei() { // 第61回 三平方の定理
+    const t = R(0, 2);
+    if (t === 0) { const [a, b, c] = tri();
+      return mk("calc", 1, { q: `直角をはさむ2辺が ${a} cm と ${b} cm の直角三角形で、斜辺の長さは何 cm?`, a: c,
+        h: "a² + b² = c²（c は斜辺）。", e: ex([`${a}² + ${b}² = ${a * a} + ${b * b} = ${c * c}。`, `c = √${c * c} = ${c}。`], "三平方の定理：直角をはさむ2辺の2乗の和 = 斜辺の2乗。") }); }
+    if (t === 1) { const [a, b, c] = tri();
+      return mk("calc", 1, { q: `斜辺が ${c} cm、ほかの1辺が ${a} cm の直角三角形で、残りの辺の長さは何 cm?`, a: b,
+        h: "残りの辺を x として x² + a² = c²。", e: ex([`x² = ${c}² − ${a}² = ${c * c} − ${a * a} = ${b * b}。`, `x > 0 なので x = ${b}。`], "斜辺がどれかを先に確かめる。") }); }
+    const a = R(1, 9), b = R(a, 9), [p, q] = simp(a * a + b * b);
+    if (p < 2 || q === 1) return sanhei();
+    return mk("calc", 1, { q: `直角をはさむ2辺が ${a} cm と ${b} cm の直角三角形で、斜辺の長さを □√${q} cm と表すと、□は?`, a: p,
+      h: "c² = a² + b² を求め、√ の中をできるだけ小さい自然数にする。", e: ex([`c² = ${a * a} + ${b * b} = ${a * a + b * b}。`, `c = √${a * a + b * b} = ${rt(p, q)}。`], "答えが整数にならないときは a√b の形にする。") });
+  }
+  function sanheigyaku() { // 第62回 三平方の定理の逆
+    const [a, b, c] = tri(), on = R(0, 1), d = on ? 0 : pick([-1, 1]), cc = c + d;
+    return mk("calc", 1, { q: `3辺の長さが ${a} cm、${b} cm、${cc} cm の三角形は直角三角形?　番号で答える。（1：直角三角形　2：直角三角形ではない）`, a: on ? 1 : 2,
+      h: "いちばん長い辺を c として、a² + b² = c² になるかを調べる（三平方の定理の逆）。", e: ex([`${a}² + ${b}² = ${a * a + b * b}、${cc}² = ${cc * cc}。`, on ? "等しいので直角三角形。" : "等しくないので直角三角形ではない。"], "いちばん長い辺の向かいの角が直角になる。") });
+  }
+  function sanheizukei() { // 第63回 三角形・四角形への利用
+    const t = R(0, 3), a = R(2, 9);
+    if (t === 0) return mk("calc", 1, { q: `直角二等辺三角形で、等しい2辺が ${a} cm のとき、斜辺の長さを □√2 cm と表すと、□は?`, a,
+      h: "辺の比は 1 : 1 : √2。", e: ex([`斜辺 = ${a} × √2 = ${a}√2。`], "45°・45°・90° の三角形は 1 : 1 : √2。") });
+    if (t === 1) return mk("calc", 1, { q: `30°、60°、90° の直角三角形で、斜辺が ${2 * a} cm のとき、60° の角の向かいの辺の長さを □√3 cm と表すと、□は?`, a,
+      h: "辺の比は 1 : 2 : √3（いちばん短い辺 : 斜辺 : 残りの辺）。", e: ex([`いちばん短い辺（30° の向かい）は ${2 * a} ÷ 2 = ${a}。`, `60° の向かいの辺は ${a} × √3 = ${a}√3。`], "30°・60°・90° の三角形は 1 : 2 : √3。") });
+    if (t === 2) { const [x, y, z] = tri();
+      return mk("calc", 1, { q: `たて ${x} cm、横 ${y} cm の長方形の対角線の長さは何 cm?`, a: z,
+        h: "対角線で2つの直角三角形に分けられる。", e: ex([`${x}² + ${y}² = ${z * z}。`, `対角線 = √${z * z} = ${z}。`], "長方形の対角線は三平方の定理で求める。") }); }
+    return mk("calc", 1, { q: `1辺が ${2 * a} cm の正三角形の高さを □√3 cm と表すと、□は?`, a,
+      h: "高さで2つの 30°、60°、90° の三角形に分けられる。", e: ex([`底辺の半分は ${a}。高さ² = ${2 * a}² − ${a}² = ${3 * a * a}。`, `高さ = √${3 * a * a} = ${a}√3。`], "正三角形の高さは 1辺 × √3/2。") });
+  }
+  function sanheiheimen() { // 第64回 平面図形への利用
+    const t = R(0, 2), [a, b, c] = tri(30);
+    if (t === 0) { const x1 = R(-6, 6), y1 = R(-6, 6), sx = pick([1, -1]), sy = pick([1, -1]), x2 = x1 + sx * a, y2 = y1 + sy * b;
+      return mk("calc", 1, { q: `2点 A(${ms(x1)}, ${ms(y1)})、B(${ms(x2)}, ${ms(y2)}) の間の距離は?`, a: c,
+        h: "x 座標の差と y 座標の差を2辺とする直角三角形を考える。", e: ex([`x 座標の差は ${a}、y 座標の差は ${b}。`, `AB² = ${a}² + ${b}² = ${c * c}、AB = ${c}。`], "座標の差を2乗して足し、√ をとる。") }); }
+    if (t === 1) return mk("calc", 1, { q: `半径 ${c} cm の円で、中心からの距離が ${a} cm の弦の長さは何 cm?`, a: 2 * b,
+      h: `中心から弦にひいた垂線は弦を2等分する。半分の長さを x とすると x² + ${a}² = ${c}²。`, e: ex([`弦の半分を x とすると x² = ${c * c} − ${a * a} = ${b * b}、x = ${b}。`, `弦 = ${b} × 2 = ${2 * b}。`], "半径・中心からの距離・弦の半分で直角三角形ができる。") });
+    return mk("calc", 1, { q: `半径 ${a} cm の円 O に、中心から ${c} cm はなれた点 P から接線をひく。接点を A とするとき、PA は何 cm?`, a: b,
+      h: "∠OAP = 90°。OP が斜辺。", e: ex([`PA² = ${c}² − ${a}² = ${c * c} − ${a * a} = ${b * b}。`, `PA = ${b}。`], "接線と半径は垂直。") });
+  }
+  const HPAIR = { 4: [3], 8: [6, 15], 12: [5, 9, 16], 24: [7, 10, 18, 32] };
+  function sanheimenseki() { // 第65回 いろいろな図形の面積
+    const t = R(0, 2);
+    if (t === 0) { const [a, b, c] = tri(30);
+      return mk("calc", 1, { q: `2辺が ${c} cm で、底辺が ${2 * a} cm の二等辺三角形の面積は何 cm²?`, a: a * b,
+        h: "頂点から底辺に垂線をひくと、底辺が2等分される。", e: ex([`高さ² = ${c}² − ${a}² = ${b * b}、高さ = ${b}。`, `面積 = ${2 * a} × ${b} ÷ 2 = ${a * b}。`], "二等辺三角形は高さで2つの合同な直角三角形に分ける。") }); }
+    if (t === 1) { const a = R(2, 6);
+      return mk("calc", 1, { q: `1辺が ${2 * a} cm の正三角形の面積を □√3 cm² と表すと、□は?`, a: a * a,
+        h: "高さは 1辺 × √3/2。", e: ex([`高さ = ${a}√3。`, `面積 = ${2 * a} × ${a}√3 ÷ 2 = ${a * a}√3。`], "正三角形の面積 = √3/4 × 1辺²。") }); }
+    const h = pick([8, 12, 24]), L = HPAIR[h], p = pick(L), q = pick(L.filter(v => v !== p));
+    if (p === q) return sanheimenseki();
+    const c1 = Math.sqrt(p * p + h * h), c2 = Math.sqrt(q * q + h * h);
+    return mk("calc", 1, { q: `3辺が ${c1} cm、${c2} cm、${p + q} cm の三角形の面積は何 cm²?`, a: (p + q) * h / 2,
+      h: `${p + q} cm の辺を底辺にして高さ h をひき、底辺を x と ${p + q} − x に分けて h² を2通りに表す。`, e: ex([`h² = ${c1}² − x² = ${c2}² − (${p + q} − x)²。`, `これを解くと x = ${p}、h² = ${c1 * c1} − ${p * p} = ${h * h}、h = ${h}。`, `面積 = ${p + q} × ${h} ÷ 2 = ${(p + q) * h / 2}。`], "高さを2つの直角三角形で表して方程式にする。") });
+  }
+  function orikaeshi() { // 第66回 折り返しの問題
+    if (R(0, 1) === 0) { const [p0, q0, c] = tri(40), [a, b] = pick([[p0, q0], [q0, p0]]); if (a * a <= (c - b) ** 2) return orikaeshi();
+      const x = (a * a - (c - b) ** 2) / (2 * a);
+      if (!Number.isInteger(2 * x)) return orikaeshi();
+      const ask = R(0, 1);
+      return mk("calc", 1, { q: `AB = ${a} cm、AD = ${c} cm の長方形 ABCD を、頂点 D が辺 BC 上の点 E に重なるように、A を通る線 AF で折る（F は辺 CD 上）。${ask ? "CF" : "BE"} は何 cm?`, a: ask ? x : b,
+        h: ask ? "EF = DF = AB − CF。△ECF で三平方の定理。" : "AE = AD。△ABE で三平方の定理。", e: ex([`AE = AD = ${c}。BE² = ${c}² − ${a}² = ${b * b}、BE = ${b}。`].concat(ask ? [`EC = ${c} − ${b} = ${c - b}。CF = x とすると EF = ${a} − x。`, `x² + ${c - b}² = (${a} − x)²、${2 * a}x = ${a * a - (c - b) ** 2}、x = ${x}。`] : []), "折り返した部分は、もとの部分と合同。") }); }
+    const ac = R(4, 20), bc = R(2, ac - 1), x = (ac * ac + bc * bc) / (2 * ac);
+    if (!Number.isInteger(2 * x)) return orikaeshi();
+    return mk("calc", 1, { q: `∠C = 90°、AC = ${ac} cm、BC = ${bc} cm の直角三角形 ABC を、頂点 A が頂点 B に重なるように折る。折り目が辺 AC と交わる点を D とするとき、AD は何 cm?`, a: x,
+      h: "AD = BD。CD = AC − AD。△BCD で三平方の定理。", e: ex([`AD = BD = x とすると CD = ${ac} − x。`, `${bc}² + (${ac} − x)² = x²。`, `${bc * bc + ac * ac} − ${2 * ac}x = 0、x = ${x}。`], "折り返すと長さが等しくなる辺を見つける。") });
+  }
+  const QUAD = [[1, 2, 2, 3], [2, 3, 6, 7], [1, 4, 8, 9], [4, 4, 7, 9], [2, 6, 9, 11], [6, 6, 7, 11], [3, 4, 12, 13], [2, 10, 11, 15]];
+  function taikakusen() { // 第67回 直方体の対角線
+    if (R(0, 3) === 0) { const a = R(2, 9);
+      return mk("calc", 1, { q: `1辺が ${a} cm の立方体の対角線の長さを □√3 cm と表すと、□は?`, a,
+        h: "対角線² = たて² + 横² + 高さ²。", e: ex([`対角線² = ${a}² × 3 = ${3 * a * a}。`, `対角線 = ${a}√3。`], "立方体の対角線は 1辺 × √3。") }); }
+    const k = R(1, 2), [a, b, c, d] = pick(QUAD).map(v => v * k), s = pick([[a, b, c], [b, c, a], [c, a, b]]);
+    return mk("calc", 1, { q: `たて ${s[0]} cm、横 ${s[1]} cm、高さ ${s[2]} cm の直方体の対角線の長さは何 cm?`, a: d,
+      h: "対角線² = たて² + 横² + 高さ²。", e: ex([`${s[0]}² + ${s[1]}² + ${s[2]}² = ${a * a + b * b + c * c}。`, `対角線 = √${d * d} = ${d}。`], "底面の対角線を求めてから、もう一度三平方の定理を使っても同じ。") });
+  }
+  const PYR = []; for (let m = 1; m <= 6; m++) for (let h = 1; h <= 12; h++) { const e = Math.sqrt(h * h + 2 * m * m); if (Number.isInteger(e)) PYR.push([2 * m, e, h]) }
+  function rittai() { // 第68回 立体の体積や表面積
+    const t = R(0, 2);
+    if (t === 0) { const [a, b, c] = tri(30);
+      return mk("calc", 1, { q: `底面の半径が ${a} cm、母線の長さが ${c} cm の円すいの高さは何 cm?`, a: b,
+        h: "高さ・半径・母線で直角三角形ができる。母線が斜辺。", e: ex([`高さ² = ${c}² − ${a}² = ${b * b}。`, `高さ = ${b}。`], "円すいの断面の直角三角形を見つける。") }); }
+    if (t === 1) { const [a, b, c] = tri(30), v = a * a * b / 3;
+      if (!Number.isInteger(v) || v > 5000) return rittai();
+      return mk("calc", 1, { q: `底面の半径が ${a} cm、母線の長さが ${c} cm の円すいの体積を □π cm³ と表すと、□は?`, a: v,
+        h: "まず高さを三平方の定理で求め、体積 = 1/3 × 底面積 × 高さ。", e: ex([`高さ = √(${c * c} − ${a * a}) = ${b}。`, `体積 = 1/3 × π × ${a}² × ${b} = ${v}π。`], "円すいの体積は円柱の 1/3。") }); }
+    const [s, e, h] = pick(PYR);
+    return mk("calc", 1, { q: `底面が1辺 ${s} cm の正方形で、ほかの辺（側面の辺）がすべて ${e} cm の正四角すいの高さは何 cm?`, a: h,
+      h: "頂点から底面の対角線の交点に垂線をおろす。対角線の半分を求める。", e: ex([`底面の対角線は ${s}√2、その半分は ${rt(s / 2, 2)}。`, `高さ² = ${e}² − (${rt(s / 2, 2)})² = ${e * e} − ${s * s / 2} = ${h * h}。`, `高さ = ${h}。`], "正四角すいの高さは、側面の辺と対角線の半分でできる直角三角形から。") });
+  }
+  function saitan() { // 第69回 表面上の最短距離
+    const T = tri(30), ab = T[pick([0, 1])], h = T[0] === ab ? T[1] : T[0], d = T[2];
+    if (ab < 3) return saitan();
+    const a = R(1, ab - 1), b = ab - a;
+    if (h < Math.max(a, b)) return saitan();
+    return mk("calc", 1, { q: `底面のたてが ${a} cm、横が ${b} cm、高さが ${h} cm の直方体がある。下の1つの角から、となり合う2つの側面を通って、反対側の上の角まで糸をかける。糸の長さがいちばん短くなるとき、その長さは何 cm?`, a: d,
+      h: `2つの側面を展開すると、横 ${ab} cm、たて ${h} cm の長方形になる。糸はその対角線。`, e: ex([`展開すると横 ${a} + ${b} = ${ab}、たて ${h} の長方形。`, `糸の長さ² = ${ab}² + ${h}² = ${d * d}、長さ = ${d}。`], "立体の表面の最短距離は、展開図の上の直線。") });
+  }
+  function kirikuchi() { // 第70回 切り口の面積
+    const t = R(0, 1);
+    if (t === 0) { const m = R(1, 5);
+      return mk("calc", 1, { q: `1辺が ${2 * m} cm の立方体 ABCD-EFGH を、3点 B、D、E を通る平面で切る。切り口の面積を □√3 cm² と表すと、□は?`, a: 2 * m * m,
+        h: "切り口は正三角形。1辺は正方形の対角線。", e: ex([`BD = DE = EB = ${2 * m}√2（正方形の対角線）。`, `高さ = ${2 * m}√2 × √3/2 = ${rt(m, 6)}。`, `面積 = ${2 * m}√2 × ${rt(m, 6)} ÷ 2 = ${2 * m * m}√3。`], "切り口の形をまず見きわめる。") }); }
+    const a = R(2, 9);
+    return mk("calc", 1, { q: `1辺が ${a} cm の立方体 ABCD-EFGH を、4点 A、C、G、E を通る平面で切る。切り口の面積を □√2 cm² と表すと、□は?`, a: a * a,
+      h: "切り口は長方形。たては AE、横は AC（正方形の対角線）。", e: ex([`AC = ${a}√2、AE = ${a}。`, `面積 = ${a} × ${a}√2 = ${a * a}√2。`], "切り口の各辺の長さを三平方の定理で求める。") });
+  }
+  function sanheimatome() { return pick([sanhei, sanheigyaku, sanheizukei, sanheiheimen, sanheimenseki, orikaeshi, taikakusen, rittai, saitan, kirikuchi])() }
+  function sannenmatome() { return pick([tenkaimatome, konmatome, nijimatome, nijikmatome, sojimatome, enmatome, sanheimatome])() }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome, okoriyasusa, kakuritsu, iroiro, shibun, kakumatome2, godo, godojoken, nitohen, chokkaku, heikoshihen, naru, tokubetsu, menseki, godomatome, shihenmatome, takoshiki, jouho, kousiki1, kousiki2, shikitenkai, inbun, inbun1, inbun2, iroinbun, kufu, tenkaimatome, heihokon, kondaisho, soinsukon, konjojo, yuurika, kongen, bunpaikon, yuri, kinjichi, konmatome, nijihotei, inbunkai, heihokai, henkei2, kainokoshiki, kazumon, zukeimon, nijimatome, nijibunsho, nijikansu, nijigraph, heniki, nijiwariai, nijiriyo, iroirokansu, nijikmatome, soji, sojijoken, sankakuhi, chuten, heikosenhi, menseki2, sojimatome, sessen, engen, enshukaku, enshuteiri, enshugyaku, enriyo, ensoji, enmatome, sanhei, sanheigyaku, sanheizukei, sanheiheimen, sanheimenseki, orikaeshi, taikakusen, rittai, saitan, kirikuchi, sanheimatome, sannenmatome };
 })();

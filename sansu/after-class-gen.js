@@ -642,6 +642,13 @@
 
   /* ---------- 中1 9月 第33回 座標 ---------- */
   function zahyo() {
+    if (Math.random() < .2) { // 座標と三角形の面積（2026-12-18）
+      const a = nz(-6, 2), b = a + R(2, 8), cx0 = R(-5, 5), h = nz(-6, 6), S = (b - a) * Math.abs(h) / 2;
+      if (!Number.isInteger(S)) return zahyo();
+      return mk("calc", 1, { q: `3点 A(${ms(a)}, 0)、B(${ms(b)}, 0)、C(${ms(cx0)}, ${ms(h)}) を頂点とする △ABC の面積は?（1目もりは 1 cm）`, a: S,
+        h: "AB を底辺にすると、高さは C の y 座標の絶対値。",
+        e: ex([`底辺 AB = ${ms(b)} − ${par(a)} = ${b - a} cm。`, `高さは C の y 座標から ${Math.abs(h)} cm。`, `面積は ${b - a} × ${Math.abs(h)} ÷ 2 = ${S} cm²。`], "x 軸上の2点の間の長さは、x 座標の差。") });
+    }
     if (R(0, 3) === 0) { const x = R(-8, 8), y = R(-8, 8), dx = nz(-6, 6), dy = nz(-6, 6), askX = Math.random() < .5, X = x + dx, Y = y + dy;
       const mv = `${dx > 0 ? "右" : "左"}へ ${Math.abs(dx)}、${dy > 0 ? "上" : "下"}へ ${Math.abs(dy)}`;
       return mk("calc", 1, { q: `点 (${ms(x)}, ${ms(y)}) を${mv}だけ移動した点の ${askX ? "x" : "y"} 座標は?`, a: askX ? X : Y,
@@ -1673,6 +1680,12 @@
       e: ex([`y = ${ms(a)} × ${par(x)}${tm(b)} = ${ms(a * x + b)}。`], "グラフをかくときは、切片の点と、そこから傾きの分だけ進んだ点を結ぶ。") });
   }
   function katazahyo() { // 第25回 傾きと1点がわかるとき
+    if (Math.random() < .25) { // 切片と1点から傾き（2026-12-18）
+      const a = nz(-5, 5), b = nz(-9, 9), p = nz(-4, 4), q = a * p + b;
+      return mk("func", 1, { q: `切片が ${ms(b)} で、点 (${ms(p)}, ${ms(q)}) を通る直線の式を y = ax + b とするとき、a の値は?`, a,
+        h: "y = ax + (切片) に通る点の座標を代入して a を求める。",
+        e: ex([`y = ax${tm(b)} に x = ${ms(p)}、y = ${ms(q)} を代入。`, `${ms(q)} = ${cx(p, "a")}${tm(b)}、${cx(p, "a")} = ${ms(q - b)}、a = ${ms(a)}。`, `式は y = ${lf(a, b)}。`], "切片がわかっているときは、b を先に入れてから a を求める。") });
+    }
     const a = nz(-5, 5), b = nz(-9, 9), p = nz(-4, 4), q = a * p + b;
     if (R(0, 1)) { const b0 = nz(-9, 9); if (b0 === b) return katazahyo();
       return mk("func", 1, { q: `直線 y = ${lf(a, b0)} に平行で、点 (${ms(p)}, ${ms(q)}) を通る直線の式を y = ax + b とするとき、b の値は?`, a: b,
@@ -1683,6 +1696,13 @@
       e: ex([`y = ${cx(a)} + b に x = ${ms(p)}、y = ${ms(q)} を代入。`, `${ms(q)} = ${ms(a * p)} + b、b = ${ms(b)}。`, `式は y = ${lf(a, b)}。`], "平行な直線は傾きが同じ。「〜に平行」と言われたら傾きがわかる。") });
   }
   function nitento() { // 第26回 2点の座標がわかるとき
+    if (Math.random() < .25) { // 2点を通る直線と x 軸の交点（2026-12-18）
+      const a = nz(-4, 4), x0 = nz(-6, 6), b = -a * x0, p1 = nz(-4, 4), p2 = p1 + R(1, 4), q1 = a * p1 + b, q2 = a * p2 + b;
+      if (!b || p1 === x0 || p2 === x0) return nitento();
+      return mk("func", 1, { q: `2点 (${ms(p1)}, ${ms(q1)})、(${ms(p2)}, ${ms(q2)}) を通る直線が x 軸と交わる点の x 座標は?`, a: x0,
+        h: "直線の式を求めてから、y = 0 を代入する。",
+        e: ex([`傾きは ${ms(q2 - q1)} ÷ ${p2 - p1} = ${ms(a)}。`, `(${ms(p1)}, ${ms(q1)}) を代入して b = ${ms(b)}。式は y = ${lf(a, b)}。`, `y = 0 を代入。0 = ${lf(a, b)}、x = ${ms(x0)}。`], "x 軸上の点は、y 座標が 0。") });
+    }
     const a = nz(-4, 4), b = nz(-8, 8), p1 = R(-4, 2), p2 = p1 + R(1, 4), q1 = a * p1 + b, q2 = a * p2 + b, askA = Math.random() < .5;
     if (!p1 || !q1) return nitento();
     if (R(0, 2) === 0) { const p3 = nz(-6, 6); if (p3 === p1 || p3 === p2) return nitento();

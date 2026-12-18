@@ -2915,7 +2915,9 @@ window.AFTER_CLASS = {
      "no": 21,
      "label": "第21回",
      "title": "二次方程式",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "nijihotei",
+     "count": 10
     },
     {
      "id": "chu3-regular-22",
@@ -2924,7 +2926,9 @@ window.AFTER_CLASS = {
      "no": 22,
      "label": "第22回",
      "title": "因数分解を利用した解き方",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "inbunkai",
+     "count": 10
     },
     {
      "id": "chu3-regular-23",
@@ -2933,7 +2937,9 @@ window.AFTER_CLASS = {
      "no": 23,
      "label": "第23回",
      "title": "平方根を利用した解き方",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "heihokai",
+     "count": 10
     },
     {
      "id": "chu3-regular-24",
@@ -2942,7 +2948,9 @@ window.AFTER_CLASS = {
      "no": 24,
      "label": "第24回",
      "title": "変形して解く方法",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "henkei2",
+     "count": 10
     },
     {
      "id": "chu3-regular-25",
@@ -2951,7 +2959,9 @@ window.AFTER_CLASS = {
      "no": 25,
      "label": "第25回",
      "title": "解の公式",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kainokoshiki",
+     "count": 10
     },
     {
      "id": "chu3-regular-26",
@@ -2960,7 +2970,9 @@ window.AFTER_CLASS = {
      "no": 26,
      "label": "第26回",
      "title": "数に関する問題",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kazumon",
+     "count": 10
     },
     {
      "id": "chu3-regular-27",
@@ -2969,7 +2981,9 @@ window.AFTER_CLASS = {
      "no": 27,
      "label": "第27回",
      "title": "図形に関する問題",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "zukeimon",
+     "count": 10
     },
     {
      "id": "chu3-regular-28",
@@ -2978,7 +2992,9 @@ window.AFTER_CLASS = {
      "no": 28,
      "label": "第28回",
      "title": "二次方程式といろいろな問題",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "nijibunsho",
+     "count": 10
     },
     {
      "id": "chu3-summer-1",
@@ -3042,7 +3058,9 @@ window.AFTER_CLASS = {
      "no": 29,
      "label": "第29回",
      "title": "二次方程式の文章問題のまとめ",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "nijibunsho",
+     "count": 10
     },
     {
      "id": "chu3-regular-30",
@@ -3051,7 +3069,9 @@ window.AFTER_CLASS = {
      "no": 30,
      "label": "第30回",
      "title": "二次方程式のまとめ",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "nijimatome",
+     "count": 10
     },
     {
      "id": "chu3-regular-31",

@@ -1717,5 +1717,61 @@
   }
   function konmatome() { return pick([heihokon, kondaisho, soinsukon, konjojo, yuurika, kongen, bunpaikon, yuri, kinjichi])() }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome, okoriyasusa, kakuritsu, iroiro, shibun, kakumatome2, godo, godojoken, nitohen, chokkaku, heikoshihen, naru, tokubetsu, menseki, godomatome, shihenmatome, takoshiki, jouho, kousiki1, kousiki2, shikitenkai, inbun, inbun1, inbun2, iroinbun, kufu, tenkaimatome, heihokon, kondaisho, soinsukon, konjojo, yuurika, kongen, bunpaikon, yuri, kinjichi, konmatome };
+  /* ---------- 中3 6〜8月 第21〜30回 二次方程式 ---------- */
+  const qeq = (A, B, C) => `${quad(A, B, C)} = 0`;
+  const rr = () => { let r, s; do { r = R(-9, 9); s = R(-9, 9) } while (r === s || !r || !s || r + s === 0); return [r, s] };
+  function nijihotei() { // 第21回 二次方程式
+    const [r, s] = rr(), B = -(r + s), C = r * s;
+    return mk("alg", 1, { q: `x = ${ms(r)} が二次方程式 x² + ax${tm(C)} = 0 の解のとき、a の値は?`, a: B,
+      h: "解を方程式に代入すると、等式が成り立つ。", e: ex([`x = ${ms(r)} を代入。${r * r}${tcx(r, "a")}${tm(C)} = 0。`, `${cx(r, "a")} = ${ms(-r * r - C)}、a = ${ms(B)}。`, `（方程式は ${qeq(1, B, C)} で、もう1つの解は ${ms(s)}）`], "二次方程式の解は、ふつう2つある。") });
+  }
+  function inbunkai() { // 第22回 因数分解を利用した解き方
+    const t = R(0, 1);
+    if (t === 0) { const [r, s] = rr(), big = Math.random() < .5;
+      return mk("alg", 1, { q: `二次方程式 ${qeq(1, -(r + s), r * s)} の解のうち、${big ? "大きい" : "小さい"}ほうは?`, a: big ? Math.max(r, s) : Math.min(r, s),
+        h: "左辺を因数分解して、AB = 0 なら A = 0 または B = 0 を使う。", e: ex([`(x${tm(-r)})(x${tm(-s)}) = 0。`, `x = ${ms(r)}、${ms(s)}。${big ? "大きい" : "小さい"}ほうは ${ms(big ? Math.max(r, s) : Math.min(r, s))}。`], "かけて 0 になるのは、どちらかが 0 のとき。") }); }
+    const k = nz(-9, 9);
+    return mk("alg", 1, { q: `二次方程式 ${qeq(1, -k, 0)} の解のうち、0 でないほうは?`, a: k,
+      h: "共通因数 x でくくる。", e: ex([`x(x${tm(-k)}) = 0。`, `x = 0、${ms(k)}。0 でないほうは ${ms(k)}。`], "両辺を x でわってはいけない（x = 0 の解がなくなる）。") });
+  }
+  function heihokai() { // 第23回 平方根を利用した解き方
+    const t = R(0, 1);
+    if (t === 0) { const a = pick([1, 2, 3, 4]), n = R(2, 9);
+      return mk("alg", 1, { q: `二次方程式 ${a === 1 ? "" : a}x² = ${a * n * n} の解のうち、正のほうは?`, a: n,
+        h: "x² = k の形にして、x = ±√k。", e: ex([...(a === 1 ? [] : [`両辺を ${a} でわって x² = ${n * n}。`]), `x = ±${n}。正のほうは ${n}。`], "平方根は正と負の2つあるので、解も2つ。") }); }
+    const p = nz(-6, 6), n = R(1, 6), big = Math.random() < .5, s1 = -p + n, s2 = -p - n;
+    return mk("alg", 1, { q: `二次方程式 (x${tm(p)})² = ${n * n} の解のうち、${big ? "大きい" : "小さい"}ほうは?`, a: big ? s1 : s2,
+      h: `かっこの中を1つのものとみて、x${tm(p)} = ±${n}。`, e: ex([`x${tm(p)} = ±${n}。`, `x = ${ms(-p)} ± ${n}、x = ${ms(s1)}、${ms(s2)}。`], "(x + p)² = q の形は、展開せずに平方根で解く。") });
+  }
+  function henkei2() { // 第24回 変形して解く方法
+    const p = nz(-6, 6), c = nz(-9, 9), K = p * p - c; if (K <= 0) return henkei2();
+    return mk("alg", 1, { q: `二次方程式 ${qeq(1, 2 * p, c)} を (x${tm(p)})² = □ の形に変形したとき、□は?`, a: K,
+      h: "数の項を右辺に移し、両辺に (x の係数の半分)² をたす。", e: ex([`x²${tcx(2 * p)} = ${ms(-c)}。`, `両辺に (${ms(2 * p)} ÷ 2)² = ${p * p} をたす。x²${tcx(2 * p)} + ${p * p} = ${ms(-c)} + ${p * p}。`, `(x${tm(p)})² = ${K}。`], "左辺を (x + p)² の形にする変形を、平方完成という。") });
+  }
+  function kainokoshiki() { // 第25回 解の公式
+    for (;;) { const a = pick([1, 1, 2, 3]), b = nz(-7, 7), c = nz(-6, 6), D = b * b - 4 * a * c; if (D <= 0 || Number.isInteger(Math.sqrt(D))) continue;
+      return mk("alg", 1, { q: `二次方程式 ${qeq(a, b, c)} を解の公式で解くとき、√ の中の数 b² − 4ac は?`, a: D,
+        h: "ax² + bx + c = 0 の解は x = (−b ± √(b² − 4ac))/2a。", e: ex([`a = ${a}、b = ${ms(b)}、c = ${ms(c)}。`, `b² − 4ac = ${par(b)}² − 4 × ${a} × ${par(c)} = ${b * b}${tm(-4 * a * c)} = ${D}。`, `x = (${ms(-b)} ± √${D})/${2 * a}。`], "符号に注意して代入する。b が負なら −b は正。") }); }
+  }
+  function kazumon() { // 第26回 数に関する問題
+    const t = R(0, 1), n = R(3, 15);
+    if (t === 0) return mk("alg", 1, { q: `連続する2つの自然数があり、その積は ${n * (n + 1)} である。小さいほうの自然数は?`, a: n,
+      h: "小さいほうを x とすると、大きいほうは x + 1。", e: ex([`x(x + 1) = ${n * (n + 1)}、x² + x − ${n * (n + 1)} = 0。`, `(x − ${n})(x + ${n + 1}) = 0、x = ${n}、−${n + 1}。`, `x は自然数なので ${n}。`], "解が問題に合うか（自然数かなど）を必ず確かめる。") });
+    const k = R(2, 6), m = n * n - k * n; if (m <= 0) return kazumon();
+    return mk("alg", 1, { q: `ある自然数を2乗した数は、もとの数の ${k} 倍より ${m} 大きい。もとの自然数は?`, a: n,
+      h: `もとの数を x として x² = ${k}x + ${m}。`, e: ex([`x² − ${k}x − ${m} = 0。`, `(x − ${n})(x + ${m / n}) = 0、x = ${n}、−${m / n}。`, `自然数なので ${n}。`], "負の解は「自然数」の条件に合わないので捨てる。") });
+  }
+  function zukeimon() { // 第27回 図形に関する問題
+    const t = R(0, 1);
+    if (t === 0) { const x = R(2, 12), y = x + R(1, 8);
+      return mk("alg", 1, { q: `周の長さが ${2 * (x + y)} cm、面積が ${x * y} cm² の長方形がある。短いほうの辺は何 cm?`, a: x,
+        h: `短い辺を x cm とすると、長い辺は ${x + y} − x cm。`, e: ex([`x(${x + y} − x) = ${x * y}。`, `x² − ${x + y}x + ${x * y} = 0、(x − ${x})(x − ${y}) = 0。`, `x = ${x}、${y}。短いほうは ${x} cm。`], "2つの解が縦と横に対応することもある。") }); }
+    const w = R(1, 3), L = R(10, 20), W = R(8, 16), S = (L - w) * (W - w);
+    return mk("alg", 1, { q: `縦 ${W} m、横 ${L} m の長方形の土地に、縦と横に同じ幅の道を1本ずつ通したら、道を除いた面積が ${S} m² になった。道の幅は何 m?`, a: w,
+      h: "道を端に寄せて考えると、残りは (縦 − x)(横 − x) の長方形。", e: ex([`(${W} − x)(${L} − x) = ${S}。`, `x² − ${W + L}x + ${W * L - S} = 0。`, `(x − ${w})(x − ${W + L - w}) = 0。x < ${Math.min(W, L)} なので x = ${w}。`], "道を移動しても残りの面積は変わらない。") });
+  }
+  function nijimatome() { return pick([nijihotei, inbunkai, heihokai, henkei2, kainokoshiki])() }
+  function nijibunsho() { return pick([kazumon, zukeimon])() }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome, okoriyasusa, kakuritsu, iroiro, shibun, kakumatome2, godo, godojoken, nitohen, chokkaku, heikoshihen, naru, tokubetsu, menseki, godomatome, shihenmatome, takoshiki, jouho, kousiki1, kousiki2, shikitenkai, inbun, inbun1, inbun2, iroinbun, kufu, tenkaimatome, heihokon, kondaisho, soinsukon, konjojo, yuurika, kongen, bunpaikon, yuri, kinjichi, konmatome, nijihotei, inbunkai, heihokai, henkei2, kainokoshiki, kazumon, zukeimon, nijimatome, nijibunsho };
 })();

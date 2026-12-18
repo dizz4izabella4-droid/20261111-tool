@@ -211,6 +211,16 @@ GEN = {
     "chu3-summer-2": "yuurika",
     "chu3-summer-3": "konjojo",
     "chu3-summer-4": "kongen",
+    "chu3-regular-21": "nijihotei",
+    "chu3-regular-22": "inbunkai",
+    "chu3-regular-23": "heihokai",
+    "chu3-regular-24": "henkei2",
+    "chu3-regular-25": "kainokoshiki",
+    "chu3-regular-26": "kazumon",
+    "chu3-regular-27": "zukeimon",
+    "chu3-regular-28": "nijibunsho",
+    "chu3-regular-29": "nijibunsho",
+    "chu3-regular-30": "nijimatome",
 }
 
 # 2026-12-14 に公開した最初の6講の記録キー → 新しいキー

@@ -1892,6 +1892,12 @@
       e: ex([...(B === 1 ? [] : [`${cx(B, "y")} = ${lf(-A, C)}。`]), `y = ${lf(m, b)}。`, `傾きは ${ms(m)}、切片は ${ms(b)}。`], "2元1次方程式 ax + by = c のグラフは直線になる。") });
   }
   function kouten() { // 第28回 連立方程式とグラフ
+    if (Math.random() < .2) { // 交点の座標から式の定数（2026-12-18）
+      const p = nz(-4, 4), q = nz(-6, 6), m = nz(-3, 3), b = q - m * p, n = nz(-3, 3), c = q - n * p, askA = Math.random() < .5; if (m === n || !b || !c) return kouten();
+      return mk("func", 1, { q: askA ? `2直線 y = ax${tm(b)} と y = ${lf(n, c)} の交点が (${ms(p)}, ${ms(q)}) のとき、a の値は?` : `2直線 y = ${lf(m, b)} と y = ${cx(n)} + c の交点が (${ms(p)}, ${ms(q)}) のとき、c の値は?`, a: askA ? m : c,
+        h: "交点は2つの直線の両方の上にある。交点の座標を、文字のある式に代入する。",
+        e: ex(askA ? [`(${ms(p)}, ${ms(q)}) は y = ax${tm(b)} の上にある。`, `${ms(q)} = ${ms(p)}a${tm(b)}、${ms(p)}a = ${ms(q - b)}、a = ${ms(m)}。`] : [`(${ms(p)}, ${ms(q)}) は y = ${cx(n)} + c の上にある。`, `${ms(q)} = ${ms(n * p)} + c、c = ${ms(c)}。`], "交点の座標は、どちらの式にも代入できる。") });
+    }
     if (Math.random() < .3) { // ax + by = c の形の2直線
       const x = nz(-4, 4), y = nz(-4, 4), a1 = R(1, 3), b1 = nz(-3, 3), a2 = R(1, 3), b2 = nz(-3, 3), D = a1 * b2 - a2 * b1;
       if (!D) return kouten();
@@ -2282,6 +2288,12 @@
       h: s > 0 ? "(a + b)² = a² + 2ab + b²。" : "(a − b)² = a² − 2ab + b²。", e: ex([`(${cx(k)})² ${s > 0 ? "+" : "−"} 2 × ${cx(k)} × ${a} + ${a}²`, `= ${quad(k * k, 2 * k * a * s, a * a)}。`], "2ab の「2」を忘れやすいので注意。") });
   }
   function shikitenkai() { // 第5回 いろいろな式の展開
+    if (Math.random() < .2) { // (x + y + a)(x + y − a)（2026-12-18）
+      const a = R(1, 9), askC = Math.random() < .5;
+      return mk("alg", 1, { q: `(x + y + ${a})(x + y − ${a}) を展開したとき、${askC ? "数の項" : "xy の係数"}は?`, a: askC ? -a * a : 2,
+        h: "x + y を A とおくと、(A + a)(A − a) = A² − a²。",
+        e: ex([`x + y = A とおくと (A + ${a})(A − ${a}) = A² − ${a * a}。`, `A を戻して (x + y)² − ${a * a} = x² + 2xy + y² − ${a * a}。`, `${askC ? "数の項は −" + a * a : "xy の係数は 2"}。`], "同じかたまりが出てくる式は、文字におきかえると公式が使える。") });
+    }
     if (Math.random() < .35) { const k = R(2, 4), a = nz(-6, 6), b = nz(-6, 6); if (a + b === 0) return shikitenkai(); const askB = Math.random() < .5; // (kx + a)(kx + b)
       return mk("alg", 1, { q: `(${cx(k)}${tm(a)})(${cx(k)}${tm(b)}) を展開したとき、${askB ? "x の係数" : "数の項"}は?`, a: askB ? k * (a + b) : a * b,
         h: `${cx(k)} を1つの文字とみて、(X + a)(X + b) = X² + (a + b)X + ab を使う。`,
@@ -2307,6 +2319,12 @@
       h: "各項に共通な因数（数と文字）をくくり出す。", e: ex([`${cx(g * p, "x²")} = ${g}x × ${cx(p)}、${cx(g * q)} = ${g}x × ${par(q)}。`, `共通因数 ${g}x でくくって ${g}x(${bi(p, q)})。`], "因数分解は展開の逆。くくり出したあと、かっこの中にまだ共通因数がないか確かめる。") });
   }
   function inbun1() { // 第7回 公式を利用する因数分解(1)
+    if (Math.random() < .2) { // x² + pxy + qy²（2026-12-18）
+      const a = nz(-7, 7), b = nz(-7, 7); if (a === b || a + b === 0) return inbun1();
+      return mk("alg", 1, { q: `x²${tcx(a + b, "xy")}${tcx(a * b, "y²")} を因数分解すると (x + ay)(x + by) になる。a、b のうち大きいほうは?`, a: Math.max(a, b),
+        h: `y をふくめて考える。積が ${ms(a * b)}、和が ${ms(a + b)} になる2つの数をさがす。`,
+        e: ex([`かけて ${ms(a * b)}、たして ${ms(a + b)} になる2数は ${ms(Math.min(a, b))} と ${ms(Math.max(a, b))}。`, `(x${tcx(a, "y")})(x${tcx(b, "y")})。大きいほうは ${ms(Math.max(a, b))}。`], "y が入っていても、数の組の見つけ方は同じ。") });
+    }
     if (Math.random() < .35) { const a = nz(-9, 9), b = nz(-9, 9); if (a === b || a + b === 0) return inbun1(); // x の係数を求める
       return mk("alg", 1, { q: `x² + □x${tm(a * b)} を因数分解すると (x${tm(a)})(x${tm(b)}) になる。□にあてはまる数は?`, a: a + b,
         h: "(x + a)(x + b) = x² + (a + b)x + ab。x の係数は2数の和。",

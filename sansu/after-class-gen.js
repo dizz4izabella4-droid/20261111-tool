@@ -2972,6 +2972,11 @@
       h: "DE ∥ BC なら AD : AB = DE : BC。AB は AD と DB の和。", e: ex([`AD : AB = ${m} : ${m + n}。`, `DE = ${bc} × ${m}/${m + n} = ${bc * m / (m + n)}。`], "DE : BC は AD : DB ではなく AD : AB。") });
   }
   function chuten() { // 第47回 中点連結定理
+    if (Math.random() < .2) { // MN から BC（2026-12-18）
+      const mn = R(3, 15);
+      return mk("calc", 1, { q: `△ABC の辺 AB、AC の中点をそれぞれ M、N とする。MN = ${mn} cm のとき、BC は何 cm?`, a: 2 * mn, h: "中点連結定理：MN ∥ BC、MN = BC の半分。",
+        e: ex([`MN = BC ÷ 2 なので、BC = MN × 2。`, `BC = ${mn} × 2 = ${2 * mn} cm。`], "2辺の中点を結ぶ線分は、残りの辺に平行で、長さはその半分。") });
+    }
     if (Math.random() < .25) { // 台形の2辺の中点を結ぶ（2026-12-18）
       const a = R(2, 12), b = a + 2 * R(1, 6), askBC = Math.random() < .4, mn = (a + b) / 2;
       return mk("calc", 1, { q: askBC ? `AD ∥ BC の台形 ABCD で、辺 AB、DC の中点をそれぞれ M、N とする。AD = ${a} cm、MN = ${mn} cm のとき、BC は何 cm?` : `AD ∥ BC の台形 ABCD で、辺 AB、DC の中点をそれぞれ M、N とする。AD = ${a} cm、BC = ${b} cm のとき、MN は何 cm?`, a: askBC ? b : mn,
@@ -3199,10 +3204,10 @@
       h: "高さで2つの 30°、60°、90° の三角形に分けられる。", e: ex([`底辺の半分は ${a}。高さ² = ${2 * a}² − ${a}² = ${3 * a * a}。`, `高さ = √${3 * a * a} = ${a}√3。`], "正三角形の高さは 1辺 × √3/2。") });
   }
   function sanheiheimen() { // 第64回 平面図形への利用
-    if (Math.random() < .2) { // 二等辺三角形の面積（2026-12-18）
-      const [a, b, c] = tri(30); if (a * b > 400) return sanheiheimen();
-      return mk("calc", 1, { q: `AB = AC = ${c} cm、BC = ${2 * a} cm の二等辺三角形 ABC の面積は何 cm²?`, a: a * b,
-        h: "A から BC に垂線 AH をひくと、H は BC の中点。△ABH で三平方の定理。", e: ex([`BH = ${2 * a} ÷ 2 = ${a} cm。`, `AH² = ${c}² − ${a}² = ${b * b}、AH = ${b} cm。`, `面積 = ${2 * a} × ${b} ÷ 2 = ${a * b} cm²。`], "二等辺三角形の高さは、底辺の中点への垂線で求める。") });
+    if (Math.random() < .2) { // ひし形の対角線から1辺（2026-12-18）
+      const [a, b, c] = tri(30);
+      return mk("calc", 1, { q: `対角線の長さが ${2 * a} cm と ${2 * b} cm のひし形の1辺の長さは何 cm?`, a: c,
+        h: "ひし形の対角線は、それぞれの中点で垂直に交わる。", e: ex([`対角線の半分は ${a} cm と ${b} cm。`, `1辺² = ${a}² + ${b}² = ${c * c}。`, `1辺 = ${c} cm。`], "ひし形は、対角線で4つの合同な直角三角形に分かれる。") });
     }
     const t = R(0, 3), [a, b, c] = tri(30);
     if (t === 3) { const m = R(2, 8), area = Math.random() < .5; // 正三角形の高さ・面積

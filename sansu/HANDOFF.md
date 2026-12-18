@@ -125,3 +125,4 @@ Node.js 18 以上・通信なし。入力する JS は、このリポジトリ�
 - **関数名の重なりに注意**：同じ名前の function を2つ書くと、JavaScript では後のほうが前のほうを上書きし、エラーも出ない。12/18 の中2 追加で `kagen`・`ichiji`・`iroiro` が中1と重なり、中1 第5・16〜18・29回と中1のまとめが中2の問題を出していたので、中2 側を `renkagen`・`ichijikansu`・`iroirokaku` に名前を変えて直した。新しく関数を足したら `grep -oE "^  function [a-zA-Z0-9_]+" after-class-gen.js | sort | uniq -d` が何も出さないことを確かめる。
 - 2回目：中3 `yuurika` に √(b·k²) を先に簡単にしてから有理化、中2 `takakkei` に1つの内角から何角形か・内角が外角の k 倍、中2 `chokkaku` に直角三角形の垂線と角、中2 `naru` に対角線の中点の条件、中1 `taisho` に長方形・ひし形などの対称の軸（平行四辺形は 0 本）、中2 `zukeiri` に球の体積・表面積と三角形の面積の倍、中3 `kirikuchi` に直方体の長方形の切り口。
 - 3回目：中1 `ruijo` に (−a)² と b² の和・積、中3 `inbun2` に p²x² − q² の因数分解、中3 `menseki2` に面積比・体積比から相似比、相似な立体の表面積。
+- 4回目：中3 `soinsukon` に √X × √Y を a√b に、中3 `kinjichi` に √0.0b の近似値、中3 `sanheimenseki` に斜辺を底辺とした高さ、中3 `rittai` に球の切り口の面積。

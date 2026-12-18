@@ -130,3 +130,4 @@ Node.js 18 以上・通信なし。入力する JS は、このリポジトリ�
 - 6回目（小6）：`s6moji` におつりの式、`s6kakudai` に実際の長さから地図の長さ、`s6taiseki` に体積と底面積から高さ、`s6hanpi` に道のりが同じときの速さと時間。
 - 7回目（中2）：`kakuritsu` に2つのさいころの和・「出ない」確率、`tokubetsu` に長方形の対角線の半分・ひし形の ∠ABD。
 - 8回目：中1 `hireiq`・`hanpi` に y から x を求める、中2 `hayasa2` に往復の道のり、`wariai2` に生徒数の増減、`shokuen` に水でうすめる問題。
+- 9回目：中3 `sankakuhi` に AB 全体から AD、`heikosenhi` に全体の長さを比で分ける、中1 `ougi` に弧の長さから中心角。

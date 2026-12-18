@@ -685,6 +685,13 @@
 
   /* ---------- 中1 11月 第49回 おうぎ形 ---------- */
   function ougi() {
+    if (Math.random() < .25) { // 面積と中心角から半径（2026-12-18）
+      const r = R(2, 12), ang = pick([30, 45, 60, 90, 120, 135, 150, 180, 240, 270]), S = r * r * ang / 360;
+      if (!Number.isInteger(S)) return ougi();
+      return mk("calc", 1, { q: `中心角 ${ang}°、面積が ${S}π cm² のおうぎ形の半径は何 cm?`, a: r,
+        h: "半径を r cm として、πr² × 中心角/360 = 面積 の式をつくる。",
+        e: ex([`πr² × ${ang}/360 = ${S}π。`, `r² = ${S} × 360 ÷ ${ang} = ${r * r}。`, `${r} × ${r} = ${r * r} なので r = ${r}。`], "おうぎ形の面積は、円の面積の 中心角/360。") });
+    }
     if (R(0, 2) === 0) { const r = R(2, 12), ang = pick([30, 45, 60, 90, 120, 135, 150, 180, 240, 270]), L = 2 * r * ang / 360;
       if (!Number.isInteger(L)) return ougi();
       return mk("calc", 1, { q: `半径 ${r} cm、弧の長さが ${L}π cm のおうぎ形の中心角は何度?`, a: ang,
@@ -1429,6 +1436,12 @@
     return st;
   }
   function renkai() { // 第11回 連立方程式とその解
+    if (Math.random() < .25) { // 解から係数 a（2026-12-18）
+      const x = nz(-5, 5), y = nz(-5, 5), a = nz(-5, 5), b = nz(-5, 5), c1 = a * x + y, c2 = x + b * y, askA = Math.random() < .5;
+      return mk("alg", 1, { q: `連立方程式 ax + y = ${ms(c1)}、x + by = ${ms(c2)} の解が x = ${ms(x)}、y = ${ms(y)} のとき、${askA ? "a" : "b"} の値は?`, a: askA ? a : b,
+        h: "解を2つの式に代入すると、a・b についての方程式ができる。",
+        e: ex(askA ? [`ax + y = ${ms(c1)} に代入。${cx(x, "a")}${tm(y)} = ${ms(c1)}。`, `${cx(x, "a")} = ${ms(c1 - y)}、a = ${ms(a)}。`] : [`x + by = ${ms(c2)} に代入。${ms(x)}${tcx(y, "b")} = ${ms(c2)}。`, `${cx(y, "b")} = ${ms(c2 - x)}、b = ${ms(b)}。`], "解は、どちらの式にも代入できる。") });
+    }
     const t = R(0, 1);
     if (t === 0) { const a = nz(-5, 5), b = pick([1, -1, 2, -2, 3, -3]), y = nz(-6, 6), x = nz(-6, 6), c = a * x + b * y;
       return mk("alg", 1, { q: `x = ${ms(x)}、y = □ が 2元1次方程式 ${eqs(a, b, c)} の解のとき、□ にあてはまる数は?`, a: y,

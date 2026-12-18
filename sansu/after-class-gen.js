@@ -2860,6 +2860,11 @@
     return fq(`${a}/${b} ÷ ${c}/${d} の答えは?`, a * d, b * c, "わる数の逆数をかける。", [`${c}/${d} の逆数は ${c === 1 ? d : d + "/" + c}。`, `${a}/${b} × ${c === 1 ? d : d + "/" + c} = ${a * d}/${b * c}${gcd(a * d, b * c) > 1 ? " = " + fd(a * d, b * c) : ""}。`], "分数のわり算は、わる数をひっくり返してかける。");
   }
   function s6konzai() { // 7月 小数・分数・整数の混じった計算
+    if (Math.random() < .25) { // 小数 + 分数（2026-12-18）
+      const dec = pick([1, 2, 3, 4, 5, 6, 7, 8, 9]), c = R(1, 8), d = pick([3, 6, 7, 9]); if (gcd(c, d) !== 1 || c >= d) return s6konzai();
+      const N = dec * d + 10 * c, D = 10 * d;
+      return fq(`0.${dec} + ${c}/${d} の答えは?`, N, D, `小数を分数になおす。0.${dec} = ${dec}/10。`, [`0.${dec} = ${dec}/10。`, `通分して ${dec * d}/${D} + ${10 * c}/${D} = ${N}/${D}${gcd(N, D) > 1 ? " = " + fd(N, D) : ""}。`], "3 や 7 でわる分数は小数でぴったり表せないので、分数にそろえる。");
+    }
     const t = R(0, 2), dec = pick([2, 4, 5, 6, 8]), c = R(1, 8), d = R(2, 9);
     if (gcd(c, d) !== 1) return s6konzai();
     if (t === 2) { const A = R(11, 39); if (A % 10 === 0) return s6konzai(); const ad = A % 10 === 5 ? `${A / 10}` : `${A / 10}`;
@@ -2879,6 +2884,14 @@
   }
   function s6bunmatome() { return pick([s6bunkake, s6bunwari, s6konzai, s6bai])() }
   function s6hi() { // 8月 比と比の値
+    if (Math.random() < .25) { // 小数の比を簡単に（2026-12-18）
+      const m = R(1, 9), n = R(1, 9), u = R(1, 5); if (m === n || gcd(m, n) !== 1) return s6hi();
+      const A = m * u, B = n * u; if (A % 10 === 0 || B % 10 === 0) return s6hi();
+      const fa = (A / 10).toString(), fb = (B / 10).toString();
+      return mk("calc", 1, { q: `${fa} : ${fb} をいちばん簡単な整数の比にすると ${m} : □。□は?`, a: n,
+        h: "両方を 10 倍して整数の比にしてから、同じ数でわる。",
+        e: ex([`10 倍して ${A} : ${B}。`, `${u === 1 ? "これ以上われないので" : "両方を " + u + " でわって"} ${m} : ${n}。`], "比の両方に同じ数をかけたり、同じ数でわったりしても、比は等しい。") });
+    }
     const t = R(0, 2), m = R(1, 7), n = R(1, 7), u = R(2, 6);
     if (gcd(m, n) !== 1 || m === n) return s6hi();
     if (t === 2) { const a = R(2, 9), b = R(2, 9); if (a === b) return s6hi(); const L = lcm(a, b), g = gcd(a, b);

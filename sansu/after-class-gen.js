@@ -1972,6 +1972,13 @@
       h: "分配法則で、かっこの中の各項に前の単項式をかける。", e: ex([`${cx(m)} × ${a < 0 ? "(" + cx(a) + ")" : cx(a)} = ${cx(m * a, "x²")}、${cx(m)} × ${par(b)} = ${cx(m * b)}。`, `${quad(m * a, m * b, 0)}。${nm}は ${ms(v)}。`], "x × x = x²。符号もいっしょにかける。") });
   }
   function jouho() { // 第2回 多項式の乗法
+    if (Math.random() < .3) { // (x + a)(x² + bx + c) の x² の係数・x の係数（2026-12-18）
+      const a = nz(-5, 5), b = nz(-5, 5), c = nz(-6, 6), C2 = a + b, C1 = a * b + c, askX2 = Math.random() < .5, v = askX2 ? C2 : C1;
+      if (!C2 || !C1) return jouho();
+      return mk("alg", 1, { q: `(x${tm(a)})(${quad(1, b, c)}) を展開したとき、${askX2 ? "x² の係数" : "x の係数"}は?`, a: v,
+        h: "前のかっこの x と数を、うしろのかっこの3つの項にそれぞれかける（6回のかけ算）。",
+        e: ex([`x × (${quad(1, b, c)}) = x³${tcx(b, "x²")}${tcx(c)}。`, `${ms(a)} × (${quad(1, b, c)}) = ${cx(a, "x²")}${tcx(a * b)}${tm(a * c)}。`, `x² の項：${cx(b, "x²")}${tcx(a, "x²")} = ${cx(C2, "x²")}。x の項：${cx(c)}${tcx(a * b)} = ${cx(C1)}。${askX2 ? "x² の係数" : "x の係数"}は ${ms(v)}。`], "かけ忘れがないように、項の数 × 項の数 の回数かける。") });
+    }
     const a = nz(-4, 4), b = nz(-6, 6), c = nz(-4, 4), d = nz(-6, 6), A = a * c, B = a * d + b * c, C = b * d;
     if (!B) return jouho(); const [nm, v] = askQ(A, B, C);
     return mk("alg", 1, { q: `(${bi(a, b)})(${bi(c, d)}) を展開したとき、${nm}は?`, a: v,

@@ -132,3 +132,4 @@ Node.js 18 以上・通信なし。入力する JS は、このリポジトリ�
 - 8回目：中1 `hireiq`・`hanpi` に y から x を求める、中2 `hayasa2` に往復の道のり、`wariai2` に生徒数の増減、`shokuen` に水でうすめる問題。
 - 9回目：中3 `sankakuhi` に AB 全体から AD、`heikosenhi` に全体の長さを比で分ける、中1 `ougi` に弧の長さから中心角。
 - 10回目：中1 `kaitentai` に半円を回した球、`sotai` に残りの相対度数、中2 `nitohen` に頂点の外角。中2 `menseki` の台形の4つの三角形は、面積の組が実際にありえる値（△ABO² = △ADO × △BCO）になるよう直した。
+- 11回目：中1 `zahyo` に点の平行移動、中3 `kondaisho` に √X と √Y の間の整数の個数、`konjojo` に √ の乗除がまざった式、`heniki`・`nijiwariai` に変域・変化の割合から a を求める。

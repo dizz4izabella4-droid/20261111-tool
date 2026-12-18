@@ -543,6 +543,10 @@
 
   /* ---------- 中1 9月 第33回 座標 ---------- */
   function zahyo() {
+    if (R(0, 3) === 0) { const x = R(-8, 8), y = R(-8, 8), dx = nz(-6, 6), dy = nz(-6, 6), askX = Math.random() < .5, X = x + dx, Y = y + dy;
+      const mv = `${dx > 0 ? "右" : "左"}へ ${Math.abs(dx)}、${dy > 0 ? "上" : "下"}へ ${Math.abs(dy)}`;
+      return mk("calc", 1, { q: `点 (${ms(x)}, ${ms(y)}) を${mv}だけ移動した点の ${askX ? "x" : "y"} 座標は?`, a: askX ? X : Y,
+        h: "右・左は x 座標、上・下は y 座標が変わる。", e: ex([`x 座標は ${ms(x)}${tm(dx)} = ${ms(X)}。`, `y 座標は ${ms(y)}${tm(dy)} = ${ms(Y)}。`, `移動した点は (${ms(X)}, ${ms(Y)})。`], "右と上はたす、左と下はひく。") }); }
     const x = nz(-8, 8), y = nz(-8, 8), t = R(0, 2), askX = Math.random() < .5;
     const nm = ["x 軸", "y 軸", "原点"][t], X = t === 1 || t === 2 ? -x : x, Y = t === 0 || t === 2 ? -y : y, v = askX ? X : Y;
     return mk("calc", 1, { q: `点 (${ms(x)}, ${ms(y)}) を ${nm} について対称に移した点の ${askX ? "x" : "y"} 座標は?`, a: v,
@@ -1729,7 +1733,11 @@
     return mk("calc", 1, { q: `(${neg ? "−" : ""}√${s})² の値は?`, a: s, h: "(√a)² = a。負の数も2乗すると正。", e: ex([`(${neg ? "−" : ""}√${s}) × (${neg ? "−" : ""}√${s}) = ${s}。`], "(√a)² = (−√a)² = a。") });
   }
   function kondaisho() { // 第12回 平方根の大小
-    const t = R(0, 1), n = R(2, 9);
+    const t = R(0, 2), n = R(2, 9);
+    if (t === 2) { const X = R(2, 40), Y = R(X + 10, 99), L = []; for (let k = 1; k * k < Y; k++) if (k * k > X) L.push(k);
+      if (!L.length || Number.isInteger(Math.sqrt(X)) || Number.isInteger(Math.sqrt(Y))) return kondaisho();
+      return mk("calc", 1, { q: `√${X} より大きく √${Y} より小さい整数は何個?`, a: L.length,
+        h: "整数 k を2乗して、${X} < k² < ${Y} となる k を数える。".replace("${X}", X).replace("${Y}", Y), e: ex([`${X} < k² < ${Y} となる k² は ${L.map(k => k * k).join("、")}。`, `k は ${L.join("、")} の ${L.length} 個。`], "2乗した数（平方数）を書き出すと数えやすい。") }); }
     if (t === 0) return mk("calc", 1, { q: `${n} < √a < ${n + 1} をみたす自然数 a は何個?`, a: 2 * n,
       h: "それぞれ2乗して、a の範囲を数の不等式にする。", e: ex([`2乗すると ${n * n} < a < ${(n + 1) ** 2}。`, `a は ${n * n + 1} から ${(n + 1) ** 2 - 1} までの ${2 * n} 個。`], "正の数どうしなら、2乗しても大小は変わらない。") });
     const s = R(10, 99), f = Math.floor(Math.sqrt(s)); if (f * f === s) return kondaisho();
@@ -1749,7 +1757,10 @@
       h: `${m} を素因数分解して、2乗になっていない素因数をかける。`, e: ex([`${m} = ${k > 1 ? k + "² × " : ""}${b}。`, `n = ${b} のとき ${m}n = ${m * b} = ${k * b}²。`], "√ の中が平方数（ある数の2乗）になれば、√ がはずれる。") });
   }
   function konjojo() { // 第14回 根号をふくむ式の乗除（夏期3回）
-    const t = R(0, 1);
+    const t = R(0, 2);
+    if (t === 2) { const [p, q, r] = [2, 3, 5, 7].sort(() => Math.random() - .5);
+      return mk("calc", 1, { q: `√${p * q} × √${q * r} ÷ √${p * r} を計算すると?`, a: q,
+        h: "根号の中をまとめて1つの分数にし、約分する。", e: ex([`√(${p * q} × ${q * r} ÷ ${p * r})。`, `= √(${p} × ${q} × ${q} × ${r} ÷ (${p} × ${r})) = √${q * q} = ${q}。`], "かけ算・わり算がまざっても、根号の中どうしで計算できる。") }); }
     if (t === 0) { const p = pick(SQF), q = pick(SQF); if (p === q) return konjojo(); const [a, b] = simp(p * q); if (a === 1) return konjojo();
       return mk("calc", 1, { q: `√${p} × √${q} を計算して a√b（b はできるだけ小さい）の形にしたとき、a は?`, a,
         h: "√a × √b = √(ab)。そのあと根号の中を簡単にする。", e: ex([`√${p} × √${q} = √${p * q}。`, `${p * q} = ${a}² × ${b} なので ${rt(a, b)}。a = ${a}。`], "かけてから簡単にするより、先に素因数分解しておくと楽なこともある。") }); }
@@ -1885,6 +1896,9 @@
       h: "y = ax² のグラフは y 軸について対称。", e: ex([`どちらも y = ${ms(a)} × ${p * p} = ${ms(a * p * p)}。`, `和は ${ms(2 * a * p * p)}。`], "x と −x で y の値は同じ（y 軸について対称）。") });
   }
   function heniki() { // 第34回 二次関数の値の変化（変域）
+    if (R(0, 2) === 0) { const a = R(1, 3), p = R(1, 4), q = R(1, 4), M = a * Math.max(p, q) ** 2;
+      return mk("func", 1, { q: `y = ax² で、x の変域が −${p} ≦ x ≦ ${q} のとき、y の変域は 0 ≦ y ≦ ${M} になる。a の値は?`, a,
+        h: "y の最小値が 0 なので a > 0。x の絶対値がいちばん大きいところで y が最大になる。", e: ex([`a > 0 で、|x| が最大なのは x = ${p >= q ? "−" + p : q}。`, `${M} = a × ${Math.max(p, q) ** 2}、a = ${a}。`], "変域の問題は、グラフの形（上に開くか）を先に決める。") }); }
     const a = nz(-3, 3), p = R(-4, 1), q = R(Math.max(p + 1, 1), 4), max = Math.max(a * p * p, a * q * q, ...(p <= 0 && q >= 0 ? [0] : [])), min = Math.min(a * p * p, a * q * q, ...(p <= 0 && q >= 0 ? [0] : [])), askMax = Math.random() < .5;
     return mk("func", 1, { q: `${ax2(a)} で、x の変域が ${ms(p)} ≦ x ≦ ${q} のとき、y の${askMax ? "最大値" : "最小値"}は?`, a: askMax ? max : min,
       h: "x = 0 が変域にふくまれるときは、y = 0 が最大か最小になる。グラフをかいて考える。", e: ex([`x = ${ms(p)} のとき y = ${ms(a * p * p)}、x = ${q} のとき y = ${ms(a * q * q)}。`, ...(p <= 0 ? [`x = 0 が変域にふくまれるので y = 0 もとる。`] : []), `y の変域は ${ms(min)} ≦ y ≦ ${ms(max)}。${askMax ? "最大値" : "最小値"}は ${ms(askMax ? max : min)}。`], "両端の値だけで決めない。x = 0 をふくむかを確かめる。") });
@@ -1892,6 +1906,8 @@
   function nijiwariai() { // 第35回 変化の割合
     const a = nz(-4, 4), p = R(-4, 3), d = R(1, 4), q = p + d;
     if (!p || !q || !(p + q)) return nijiwariai();
+    if (R(0, 2) === 0) return mk("func", 1, { q: `y = ax² で、x の値が ${ms(p)} から ${ms(q)} まで増加するときの変化の割合は ${ms(a * (p + q))} である。a の値は?`, a,
+      h: "変化の割合を a を使って表し、方程式を解く。", e: ex([`変化の割合 = (a × ${q * q} − a × ${p * p}) ÷ ${d} = ${cx(p + q, "a")}。`.replace("= 1a", "= a").replace("= −1a", "= −a"), `${cx(p + q, "a")} = ${ms(a * (p + q))}、a = ${ms(a)}。`.replace(/^1a/, "a").replace(/^−1a/, "−a")], "y = ax² の変化の割合は a(p + q)。") });
     return mk("func", 1, { q: `${ax2(a)} で、x の値が ${ms(p)} から ${ms(q)} まで増加するときの変化の割合は?`, a: a * (p + q),
       h: "変化の割合 = y の増加量 ÷ x の増加量。y = ax² では一定ではない。", e: ex([`x = ${ms(p)} のとき y = ${ms(a * p * p)}、x = ${ms(q)} のとき y = ${ms(a * q * q)}。`, `(${ms(a * q * q)} − ${par(a * p * p)}) ÷ ${d} = ${ms(a * (q * q - p * p))} ÷ ${d} = ${ms(a * (p + q))}。`], "y = ax² で x が p から q まで変わるときの変化の割合は a(p + q) になる。") });
   }

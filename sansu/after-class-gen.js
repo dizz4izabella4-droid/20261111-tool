@@ -408,6 +408,13 @@
 
   /* ---------- 中1 4月 第4回 減法 ---------- */
   function genpo() {
+    if (Math.random() < .3) { // ある数を求める逆向き（2026-12-18）
+      const Pq = n => n < 0 ? "(−" + (-n) + ")" : "(+" + n + ")", b = nz(-12, 12), c = nz(-12, 12), x = c + b;
+      if (!x) return genpo();
+      return mk("calc", 1, { q: `ある数から ${Pq(b)} をひいたら ${ms(c)} になった。ある数は?`, a: x,
+        h: "ある数 − ひいた数 = 答え だから、ある数 = 答え + ひいた数。",
+        e: ex([`ある数 − ${Pq(b)} = ${ms(c)}。`, `ある数 = ${ms(c)} + ${Pq(b)}。`, `= ${ms(x)}。`], "ひき算の逆はたし算。符号に気をつけてたし算に直す。") });
+    }
     const Pp = n => n < 0 ? "(−" + (-n) + ")" : "(+" + n + ")", a = nz(-15, 15), b = nz(-15, 15), v = a - b;
     if (R(0, 2) === 0) { const c = nz(-15, 15), w = v + c;
       return mk("calc", 1, { q: `${Pp(a)} − ${Pp(b)} + ${Pp(c)} = ?`, a: w,
@@ -419,6 +426,17 @@
 
   /* ---------- 中1 4月 第5回 加法と減法の混じった計算 ---------- */
   function kagen() {
+    if (Math.random() < .3) { // 小数の加法と減法（2026-12-18）
+      const Pd = n => (n < 0 ? "(−" : "(+") + (Math.abs(n) / 10).toFixed(1) + ")", D = n => (n < 0 ? "−" : "") + (Math.abs(n) / 10).toString(), Dt = n => (n < 0 ? " − " : " + ") + (Math.abs(n) / 10).toString();
+      const xs = [nz(-60, 60), nz(-60, 60), nz(-60, 60)], os = ["", pick(["+", "−"]), pick(["+", "−"])];
+      if (xs.some(x => x % 10 === 0)) return kagen();
+      const terms = xs.map((x, i) => os[i] === "−" ? -x : x), v = terms.reduce((p, q) => p + q, 0);
+      if (!v) return kagen();
+      const q = xs.map((x, i) => i ? ` ${os[i]} ${Pd(x)}` : D(x)).join("");
+      return mk("calc", 1, { q: `${q} = ?`, a: v / 10,
+        h: "整数のときと同じ。ひき算をたし算に直して、かっこを外してから計算する。",
+        e: ex([`かっこのない式に直す。${terms.map((x, i) => i ? Dt(x) : D(x)).join("")}。`, `左から計算して ${D(v)}。`], "小数でも、符号の決め方は整数と同じ。") });
+    }
     const Pp = n => n < 0 ? "(−" + (-n) + ")" : "(+" + n + ")", n = R(3, 4), xs = [], os = [];
     for (let i = 0; i < n; i++) { xs.push(nz(-12, 12)); os.push(i ? pick(["+", "−"]) : "") }
     const terms = xs.map((x, i) => os[i] === "−" ? -x : x), v = terms.reduce((p, q) => p + q, 0);

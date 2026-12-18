@@ -270,6 +270,14 @@
   }
   function hayasa() {
     if (Math.random() < .5) return iroiro(3);
+    if (Math.random() < .4) { // 往復の時間から道のり
+      const cand = [];
+      for (const a of [40, 50, 60, 70, 80]) for (const b of [60, 80, 90, 100, 120]) if (b > a) for (let T = 10; T <= 60; T++) { const x = T * a * b / (a + b); if (Number.isInteger(x) && x % 10 === 0 && x <= 2400) cand.push([a, b, T, x]) }
+      const [a, b, T, x] = pick(cand), L = lcm(a, b);
+      return mk("alg", 1, { q: `家から公園まで、行きは分速${a}m、帰りは分速${b}mで歩いたら、往復で${T}分かかった。家から公園までの道のりは何m?`, a: x, s: x + "m",
+        h: `道のりを x m とおく。行きの時間 + 帰りの時間 = ${T}。`,
+        e: ex([`道のりを x m とおく。行きは x/${a} 分、帰りは x/${b} 分。`, `x/${a} + x/${b} = ${T}。`, `両辺に ${L} をかけて ${cx(L / a)} + ${cx(L / b)} = ${T * L}、${cx(L / a + L / b)} = ${T * L}。`, `x = ${x}（m）。`], "道のりが同じで速さがちがうときは、時間 = 道のり ÷ 速さ で2つの時間を表す。") });
+    }
     const cand = [];
     for (const a of [40, 50, 60, 70, 80]) for (const b of [60, 70, 80, 90, 100, 120]) if (b > a) for (let c = 2; c <= 10; c++) { const x = c * a * b / (b - a); if (Number.isInteger(x) && x <= 3000 && x % 10 === 0) cand.push([a, b, c, x]) }
     const [a, b, c, x] = pick(cand);
@@ -737,7 +745,11 @@
 
   /* ---------- 中1 10〜11月 第43〜46回 作図（角の二等分線・垂線でできる角） ---------- */
   function sakuzu() {
-    const t = R(0, 2);
+    const t = R(0, 3);
+    if (t === 3) { const ab = 2 * R(3, 12);
+      return mk("calc", 1, { q: `長さ ${ab} cm の線分 AB の垂直二等分線を作図し、AB との交点を M とした。AM は何 cm?`, a: ab / 2,
+        h: "垂直二等分線は、線分の中点を通り、線分に垂直な直線。",
+        e: ex([`M は AB の中点。`, `AM = ${ab} ÷ 2 = ${ab / 2} cm。`], "垂直二等分線上の点は、A と B から等しい距離にある。") }); }
     if (t === 0) {
       const a = R(10, 85) * 2;
       return mk("calc", 1, { q: `${a}° の角に二等分線を作図した。できた角の1つは何度?`, a: a / 2,

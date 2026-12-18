@@ -1216,6 +1216,14 @@
   /* ---------- 中2 4〜5月 第1〜10回 式の計算 ---------- */
   const cxy = (a, b) => (a ? cx(a) : "") + (b ? (a ? tcx(b, "y") : cx(b, "y")) : "");    // 3x − 2y
   function shikika() { // 第1・2回 式の加減
+    if (Math.random() < .35) { // 3項の式の加減で数の項を問う（2026-12-18）
+      const a = nz(-6, 6), b = nz(-6, 6), c = nz(-9, 9), d = nz(-6, 6), e = nz(-6, 6), f = nz(-9, 9), sub = Math.random() < .5, C = sub ? c - f : c + f;
+      if (!C || (sub ? a - d : a + d) === 0 || (sub ? b - e : b + e) === 0) return shikika();
+      const P = (u, v, w) => `${cxy(u, v)}${tm(w)}`;
+      return mk("alg", 1, { q: `(${P(a, b, c)}) ${sub ? "−" : "+"} (${P(d, e, f)}) を計算したとき、数の項は?`, a: C,
+        h: sub ? "ひくかっこは、中の符号を全部変えてから外す。" : "かっこを外して、同類項（x・y・数の項）ごとにまとめる。",
+        e: ex([sub ? `${P(a, b, c)}${tcx(-d)}${tcx(-e, "y")}${tm(-f)}。` : `${P(a, b, c)}${tcx(d)}${tcx(e, "y")}${tm(f)}。`, `数の項：${ms(c)}${tm(sub ? -f : f)} = ${ms(C)}。`, `${P(sub ? a - d : a + d, sub ? b - e : b + e, C)}。数の項は ${ms(C)}。`], "数の項も同類項。x・y の項とは別にまとめる。") });
+    }
     const a = nz(-7, 7), b = nz(-7, 7), c = nz(-7, 7), d = nz(-7, 7), sub = Math.random() < .5, askX = Math.random() < .5;
     const A = sub ? a - c : a + c, B = sub ? b - d : b + d;
     if (!A || !B) return shikika();
@@ -1259,6 +1267,12 @@
       e: ex([`係数：${ms(a)} ÷ ${k < 0 ? "(" + ms(k) + ")" : k} = ${ms(c)}。`, `文字：x${SUP[p]}y ÷ x = x${SUP[p - 1]}y。`, `係数は ${ms(c)}。`], "わる式の係数の符号にも注意する。") });
   }
   function shikiatai() { // 第6回 式の値
+    if (Math.random() < .4) { // 単項式の除法を簡単にしてから代入（2026-12-18）
+      const k = pick([2, 3, 4, 5, 6]), b = pick([2, 3, 4]), sg = pick([1, -1]), a = sg * k * b, x = nz(-4, 4), y = nz(-4, 4), v = sg * k * x * y;
+      return mk("alg", 1, { q: `x = ${ms(x)}、y = ${ms(y)} のとき、${ms(a)}x²y ÷ ${b}x の値は?`, a: v,
+        h: "先に式を簡単にしてから代入すると、計算が楽になる。",
+        e: ex([`式を簡単にする。${ms(a)}x²y ÷ ${b}x = ${cx(sg * k, "xy")}。`, `代入する。${ms(sg * k)} × ${x < 0 ? "(" + ms(x) + ")" : x} × ${y < 0 ? "(" + ms(y) + ")" : y} = ${ms(v)}。`], "そのまま代入すると x² の計算が増えてまちがえやすい。") });
+    }
     const a = nz(-4, 4), b = nz(-4, 4), c = nz(-4, 4), d = nz(-4, 4), m = pick([2, 3]), x = nz(-3, 3), y = nz(-3, 3);
     const A = m * a - c, B = m * b - d, v = A * x + B * y;
     if (!A || !B) return shikiatai();
@@ -1919,6 +1933,13 @@
       h: "x の係数の半分を2乗すると数の項になっているか確かめる。", e: ex([`${2 * a} ÷ 2 = ${a}、${a}² = ${a * a}。`, `(x ${s > 0 ? "+" : "−"} ${a})²。`], "a² ± 2ab + b² = (a ± b)²。") });
   }
   function iroinbun() { // 第9回 いろいろな因数分解
+    if (Math.random() < .4) { // 置きかえ：(x + m)² + B(x + m) + C（2026-12-18）
+      const m = nz(-4, 4), a = nz(-6, 6), b = nz(-6, 6); if (a === b || a + b === 0 || m + a === 0 || m + b === 0) return iroinbun();
+      const P = m + a, Q = m + b, inner = `x${tm(m)}`, B = a + b, Bs = B === 1 ? "" : B === -1 ? "−" : ms(B);
+      return mk("alg", 1, { q: `(${inner})² ${B < 0 ? "−" : "+"} ${Math.abs(B) === 1 ? "" : Math.abs(B)}(${inner}) ${a * b < 0 ? "−" : "+"} ${Math.abs(a * b)} を因数分解すると (x + a)(x + b) になる。a、b のうち小さいほうは?`, a: Math.min(P, Q),
+        h: `${inner} を M と置きかえて、M² ${B < 0 ? "−" : "+"} ${Math.abs(B) === 1 ? "" : Math.abs(B)}M ${a * b < 0 ? "−" : "+"} ${Math.abs(a * b)} を因数分解する。`,
+        e: ex([`${inner} = M とすると、M²${tcx(B, "M")}${tm(a * b)}。`, `かけて ${ms(a * b)}、たして ${ms(B)} の2数は ${ms(Math.min(a, b))} と ${ms(Math.max(a, b))}。(M${tm(a)})(M${tm(b)})。`, `M をもとにもどして (x${tm(m)}${tm(a)})(x${tm(m)}${tm(b)}) = (x${tm(P)})(x${tm(Q)})。小さいほうは ${ms(Math.min(P, Q))}。`], "同じ式のかたまりが何度も出てきたら、1つの文字に置きかえる。") });
+    }
     const g = R(2, 5), a = nz(-7, 7), b = nz(-7, 7); if (a === b || a + b === 0) return iroinbun();
     return mk("alg", 1, { q: `${quad(g, g * (a + b), g * a * b)} を因数分解すると ${g}(x + a)(x + b) になる。a、b のうち小さいほうは?`, a: Math.min(a, b),
       h: `まず共通因数 ${g} をくくり出してから、公式を使う。`, e: ex([`${g}(${quad(1, a + b, a * b)})。`, `かけて ${ms(a * b)}、たして ${ms(a + b)} の2数は ${ms(Math.min(a, b))} と ${ms(Math.max(a, b))}。`, `${g}(x${tm(a)})(x${tm(b)})。小さいほうは ${ms(Math.min(a, b))}。`], "因数分解は「共通因数 → 公式」の順。") });

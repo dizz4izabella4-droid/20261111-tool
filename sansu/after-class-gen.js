@@ -1994,6 +1994,12 @@
   /* ---------- 中2 10〜1月 第41〜60回 合同・三角形・四角形 ---------- */
   const JOKEN = "1：3組の辺がそれぞれ等しい　2：2組の辺とその間の角がそれぞれ等しい　3：1組の辺とその両端の角がそれぞれ等しい";
   function godo() { // 第41・42回 合同な図形
+    if (Math.random() < .2) { // 頂点の順がちがう合同で角を求める（2026-12-18）
+      const A = R(30, 90), B = R(30, 90), C = 180 - A - B; if (C < 20) return godo();
+      return mk("calc", 1, { q: `△ABC ≡ △EFD で、∠A = ${A}°、∠B = ${B}° のとき、∠D は何度?`, a: C,
+        h: "≡ の記号は対応する頂点の順に書く。D は何番目の頂点かを見る。",
+        e: ex(["A と E、B と F、C と D が対応する。", `∠D = ∠C = 180° − ${A}° − ${B}° = ${C}°。`], "記号の順番から、対応する頂点を読みとる。") });
+    }
     const b = R(40, 80), c = R(30, 80), ab = R(3, 12), t = R(0, 2);
     if (b + c >= 160) return godo();
     if (t === 2) { const pr = pick([["ABC", "EFD"], ["ABC", "FDE"], ["ABC", "DFE"]]), v = pick([["BC", 1, 2], ["CA", 2, 0], ["AB", 0, 1]]), L = R(3, 15);
@@ -2246,6 +2252,12 @@
     return mk("calc", 1, { q: `(${neg ? "−" : ""}√${s})² の値は?`, a: s, h: "(√a)² = a。負の数も2乗すると正。", e: ex([`(${neg ? "−" : ""}√${s}) × (${neg ? "−" : ""}√${s}) = ${s}。`], "(√a)² = (−√a)² = a。") });
   }
   function kondaisho() { // 第12回 平方根の大小
+    if (Math.random() < .2) { // √a < n をみたす自然数の個数（2026-12-18）
+      const n = R(2, 9);
+      return mk("calc", 1, { q: `√a < ${n} をみたす自然数 a は何個?`, a: n * n - 1,
+        h: "両方を2乗して、a の範囲を数の不等式にする。",
+        e: ex([`2乗すると a < ${n * n}。`, `自然数 a は 1 から ${n * n - 1} までの ${n * n - 1} 個。`], "正の数どうしなら、2乗しても大小は変わらない。") });
+    }
     const t = R(0, 2), n = R(2, 9);
     if (t === 2) { const X = R(2, 40), Y = R(X + 10, 99), L = []; for (let k = 1; k * k < Y; k++) if (k * k > X) L.push(k);
       if (!L.length || Number.isInteger(Math.sqrt(X)) || Number.isInteger(Math.sqrt(Y))) return kondaisho();
@@ -2258,6 +2270,14 @@
       h: "√の中の数をはさむ、となり合う平方数をさがす。", e: ex([`${f}² = ${f * f}、${f + 1}² = ${(f + 1) ** 2}。`, `${f * f} < ${s} < ${(f + 1) ** 2} なので ${f} < √${s} < ${f + 1}。答えは ${f}。`], `整数を √ の形に直して（${f} = √${f * f}）比べてもよい。`) });
   }
   function soinsukon() { // 第13回 素因数分解の利用
+    if (Math.random() < .2) { // √(m/n) が自然数になる n の個数（2026-12-18）
+      const m = pick([12, 18, 20, 24, 28, 36, 45, 48, 50, 63, 72, 75, 80, 90, 98, 108, 144, 150, 180, 200]), L = [];
+      for (let n = 1; n <= m; n++) if (m % n === 0 && Number.isInteger(Math.sqrt(m / n))) L.push(n);
+      if (L.length < 2) return soinsukon();
+      return mk("calc", 1, { q: `√(${m}/n) が自然数になるような自然数 n は何個?`, a: L.length,
+        h: `${m}/n が平方数（1、4、9、16、…）になる n をさがす。${m} を素因数分解すると見つけやすい。`,
+        e: ex([`${m}/n が平方数になるのは、${m}/n = ${L.map(n => m / n).sort((a, b) => a - b).join("、")} のとき。`, `n = ${L.slice().sort((a, b) => a - b).join("、")} の ${L.length} 個。`], "√ の中が平方数になれば、√ がはずれて自然数になる。") });
+    }
     const t = R(0, 2);
     if (t === 2) { const b = pick([2, 3, 5, 7]), s = pick([2, 3, 5, 7].filter(x => x !== b)), a = R(1, 3), X = b * s, Y = s * a * a;
       return mk("calc", 1, { q: `√${X} × √${Y} を a√b（b はできるだけ小さい自然数）の形にしたとき、a は?`, a: a * s,

@@ -134,3 +134,4 @@ Node.js 18 以上・通信なし。入力する JS は、このリポジトリ�
 - 10回目：中1 `kaitentai` に半円を回した球、`sotai` に残りの相対度数、中2 `nitohen` に頂点の外角。中2 `menseki` の台形の4つの三角形は、面積の組が実際にありえる値（△ABO² = △ADO × △BCO）になるよう直した。
 - 11回目：中1 `zahyo` に点の平行移動、中3 `kondaisho` に √X と √Y の間の整数の個数、`konjojo` に √ の乗除がまざった式、`heniki`・`nijiwariai` に変域・変化の割合から a を求める。
 - 12回目：中3 `kazumon` に連続する2つの偶数、`zukeimon` に四すみを切り取った箱、中2 `katazahyo` に平行な直線、中1 `ensessen` に ∠AOB から ∠APB。
+- 13回目：中1 `hgraph`・`hngraph` に y 座標から x 座標、`toei` に正四角錐の投影図、中3 `nijihotei` にもう1つの解、`iroirokansu` にタクシー料金。

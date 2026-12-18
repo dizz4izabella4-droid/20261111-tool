@@ -1241,6 +1241,13 @@
       e: ex([`${pre(m)}(${cxy(a, b)}) = ${cxy(m * a, m * b)}。`, `${n < 0 ? "+" : "−"}${Math.abs(n)}(${cxy(c, d)}) = ${cxy(-n * c, -n * d)}。`, `まとめて ${cxy(A, B)}。${askX ? "x" : "y"} の係数は ${ms(askX ? A : B)}。`], "かっこの前の数は、符号もいっしょにかける。") });
   }
   function bunshiki() { // 第4回 分数をふくむ式の計算
+    if (Math.random() < .35) { // 整式 − 分数の式（2026-12-18）
+      const q = pick([2, 3, 4, 5]), a = nz(-4, 4), b = nz(-4, 4), c = nz(-4, 5), d = nz(-4, 5), A = q * a - c, B = q * b - d, askX = Math.random() < .5;
+      if (!A || !B || gcd(gcd(Math.abs(A), Math.abs(B)), q) !== 1) return bunshiki();
+      return mk("alg", 1, { q: `${cxy(a, b)} − (${cxy(c, d)})/${q} を計算すると (□x + □y)/${q} の形になる。${askX ? "x" : "y"} の係数（分子）は?`, a: askX ? A : B,
+        h: `${cxy(a, b)} を分母 ${q} の分数 ${q}(${cxy(a, b)})/${q} に直してから計算する。`,
+        e: ex([`通分する。分子は ${q}(${cxy(a, b)}) − (${cxy(c, d)})。`, `= ${cxy(q * a, q * b)}${tcx(-c)}${tcx(-d, "y")} = ${cxy(A, B)}。`, `答えは (${cxy(A, B)})/${q}。${askX ? "x" : "y"} の係数は ${ms(askX ? A : B)}。`], "分数の前のひき算は、分子全体にかっこをつけてから符号を変える。") });
+    }
     const p = pick([2, 3, 4, 5, 6]), q = pick([2, 3, 4, 5, 6].filter(v => v !== p)), L = lcm(p, q), a = nz(-4, 5), b = nz(-4, 5), c = nz(-4, 5), d = nz(-4, 5), sub = Math.random() < .5;
     const A = a * L / p + (sub ? -1 : 1) * c * L / q, B = b * L / p + (sub ? -1 : 1) * d * L / q;
     if (!A || !B || gcd(gcd(Math.abs(A), Math.abs(B)), L) !== 1) return bunshiki();
@@ -1369,6 +1376,13 @@
       e: ex(kagenSteps(s, askX), "求めた解を2つの式に代入して、両方成り立つか確かめよう。") });
   }
   function renkagen() { // 第12回 加減法
+    if (Math.random() < .35) { // 解を使った式の値（2026-12-18）
+      const s = rsys(6), add = Math.random() < .5, v = add ? s.x + s.y : s.x - s.y, st = kagenSteps(s, true);
+      st[st.length - 1] = `解は x = ${ms(s.x)}、y = ${ms(s.y)}。x ${add ? "+" : "−"} y = ${ms(s.x)} ${add ? "+" : "−"} ${s.y < 0 ? "(" + ms(s.y) + ")" : s.y} = ${ms(v)}。`;
+      return mk("alg", 1, { q: `連立方程式 ${eqs(s.a1, s.b1, s.c1)}（ア）、${eqs(s.a2, s.b2, s.c2)}（イ）の解を使って、x ${add ? "+" : "−"} y の値を求めると?`, a: v,
+        h: "まず加減法で x と y を求めてから、x " + (add ? "+" : "−") + " y を計算する。",
+        e: ex(st, "解を求めたら、もとの2つの式に代入して確かめると安心。") });
+    }
     const s = rsys(6), askX = Math.random() < .5;
     return mk("alg", 1, { q: `連立方程式 ${eqs(s.a1, s.b1, s.c1)}（ア）、${eqs(s.a2, s.b2, s.c2)}（イ）を加減法で解くと、${askX ? "x" : "y"} の値は?`, a: askX ? s.x : s.y,
       h: "消したい文字の係数の絶対値をそろえ、符号が同じならひく、ちがえばたす。",

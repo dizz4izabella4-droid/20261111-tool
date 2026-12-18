@@ -3112,6 +3112,13 @@
       h: "等しいのが「辺の比」か「角」か、角は2辺の間かを見る。", e: ex([`等しいのは ${it}。`, t === 1 ? "3組の辺の比なので 1。" : t === 2 ? `2組の辺の比と、その間の角 ∠${P[i]} なので 2。` : "2組の角なので 3。"], "相似の証明では「2組の角」がいちばんよく使われる。") });
   }
   function sankakuhi() { // 第45・46回 三角形と比
+    if (Math.random() < .15) { // 角の二等分線と比（2026-12-18）
+      const p = R(2, 7), q = R(2, 7), sc = R(2, 4), k = R(1, sc - 1); if (p === q || gcd(p, q) !== 1) return sankakuhi();
+      const AB = p * sc, AC = q * sc, BC = (p + q) * k; if (BC <= Math.abs(AB - AC)) return sankakuhi();
+      return mk("calc", 1, { q: `△ABC で、∠A の二等分線が辺 BC と点 D で交わる。AB = ${AB} cm、AC = ${AC} cm、BC = ${BC} cm のとき、BD は何 cm?`, a: p * k,
+        h: "角の二等分線は、向かいの辺を、となり合う2辺の比に分ける（BD : DC = AB : AC）。",
+        e: ex([`BD : DC = AB : AC = ${AB} : ${AC} = ${p} : ${q}。`, `BD = ${BC} × ${p}/${p + q} = ${p * k} cm。`], "C を通り AD に平行な直線をひくと、平行線と比の性質から BD : DC = AB : AC が分かる。") });
+    }
     if (Math.random() < .2) { // AD・DB・DE から BC（2026-12-18）
       const p = R(1, 5), q = R(1, 5), u = R(1, 4), de = p * u, bc = (p + q) * u;
       return mk("calc", 1, { q: `△ABC の辺 AB、AC 上に点 D、E があり、DE ∥ BC。AD = ${p * 2} cm、DB = ${q * 2} cm、DE = ${de} cm のとき、BC は何 cm?`, a: bc,
@@ -3631,6 +3638,12 @@
   }
   function s6bunmatome() { return pick([s6bunkake, s6bunwari, s6konzai, s6bai])() }
   function s6hi() { // 8月 比と比の値
+    if (Math.random() < .15) { // 部分と全体の比（2026-12-18）
+      const u = R(2, 8), m = R(1, 6), f = R(1, 6); if (gcd(m, f) !== 1 || m === f) return s6hi();
+      return mk("calc", 1, { q: `クラスの男子は ${m * u} 人、女子は ${f * u} 人。男子の人数とクラス全体の人数の比を、いちばん簡単な整数の比で表すと ${m} : □。□は?`, a: m + f,
+        h: "全体 = 男子 + 女子。全体の人数を出してから比をつくる。",
+        e: ex([`全体は ${m * u} + ${f * u} = ${(m + f) * u} 人。`, `${m * u} : ${(m + f) * u} を ${u} でわって ${m} : ${m + f}。`], "比の問題では、どの量とどの量の比かを先に確かめる。") });
+    }
     if (Math.random() < .25) { // 小数の比を簡単に（2026-12-18）
       const m = R(1, 9), n = R(1, 9), u = R(1, 5); if (m === n || gcd(m, n) !== 1) return s6hi();
       const A = m * u, B = n * u; if (A % 10 === 0 || B % 10 === 0) return s6hi();

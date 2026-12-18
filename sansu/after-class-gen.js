@@ -262,6 +262,13 @@
   }
   function nenrei() {
     if (Math.random() < .5) return iroiro(4);
+    if (Math.random() < .3) { // 何年後に k 倍（2026-12-18）
+      const k = R(2, 4), x = R(2, 12), c = R(3, 14), m = k * (c + x) - x;
+      if (m < 28 || m > 50 || m - c < 20) return nenrei();
+      return mk("alg", 1, { q: `いま、母は${m}歳、子は${c}歳です。母の年齢が子の年齢の${k}倍になるのは何年後?`, a: x, s: x + "年後",
+        h: `x 年後とすると、母は (${m} + x) 歳、子は (${c} + x) 歳。`,
+        e: ex([`x 年後とおく。母は (${m} + x) 歳、子は (${c} + x) 歳。`, `${m} + x = ${k}(${c} + x)。かっこを外して ${m} + x = ${k * c} + ${k}x。`, `移項する。x − ${k}x = ${k * c} − ${m} → −${k - 1 === 1 ? "" : k - 1}x = −${m - k * c}。x = ${x}（年後）。`], "「何年後」は、2人とも同じだけ年をたして考える。") });
+    }
     if (Math.random() < .4) { // 年齢の和と差
       const x = R(5, 15), D = R(22, 35), S = 2 * x + D, askF = Math.random() < .5;
       return mk("alg", 1, { q: `いま、母と子の年齢の和は${S}歳で、母は子より${D}歳年上です。${askF ? "母" : "子"}はいま何歳?`, a: askF ? x + D : x, s: (askF ? x + D : x) + "歳",
@@ -2284,6 +2291,13 @@
       h: "√ の中が平方数なら √ がはずれて有理数。分数で表せない数が無理数。", e: ex([`有理数：${sel.filter(v => !v[1]).map(v => v[0]).join("、") || "なし"}。`, `無理数：${sel.filter(v => v[1]).map(v => v[0]).join("、") || "なし"}。${n} 個。`], "√4 = 2、√0.16 = 0.4 のように、√ があっても有理数のことがある。") });
   }
   function kinjichi() { // 第19回 平方根の近似値
+    if (Math.random() < .25) { // 分母の有理化をしてから近似値（2026-12-18）
+      const [b, v] = pick([[2, 1.414], [3, 1.732], [5, 2.236]]), m = pick([1, 2, 3, 4, 6].filter(t => t % b !== 0 || t === b)), ans = Math.round(m * v / b * 10000) / 10000;
+      if (m === b) return kinjichi();
+      return mk("calc", 1, { q: `√${b} = ${v} として、${m}/√${b} の値は?`, a: ans,
+        h: `分母を有理化して ${m === 1 ? "" : m}√${b}/${b} の形にしてから代入する。`,
+        e: ex([`${m}/√${b} = ${m}×√${b}/(√${b}×√${b}) = ${m === 1 ? "" : m}√${b}/${b}。`, `${m === 1 ? "" : m + " × "}${v} ÷ ${b} = ${ans}。`], "分母に √ があると計算しにくいので、有理化してから近似値を代入する。") });
+    }
     const [b, v] = pick([[2, 1.414], [3, 1.732], [5, 2.236], [7, 2.646]]), t = R(0, 2);
     if (t === 2) { const ans = Math.round(v * 10000) / 100000;
       return mk("calc", 1, { q: `√${b} = ${v} として、√0.0${b} の値は?`, a: ans,
@@ -2511,6 +2525,12 @@
       h: "DE ∥ BC なら AD : AB = DE : BC。AB は AD と DB の和。", e: ex([`AD : AB = ${m} : ${m + n}。`, `DE = ${bc} × ${m}/${m + n} = ${bc * m / (m + n)}。`], "DE : BC は AD : DB ではなく AD : AB。") });
   }
   function chuten() { // 第47回 中点連結定理
+    if (Math.random() < .25) { // 台形の2辺の中点を結ぶ（2026-12-18）
+      const a = R(2, 12), b = a + 2 * R(1, 6), askBC = Math.random() < .4, mn = (a + b) / 2;
+      return mk("calc", 1, { q: askBC ? `AD ∥ BC の台形 ABCD で、辺 AB、DC の中点をそれぞれ M、N とする。AD = ${a} cm、MN = ${mn} cm のとき、BC は何 cm?` : `AD ∥ BC の台形 ABCD で、辺 AB、DC の中点をそれぞれ M、N とする。AD = ${a} cm、BC = ${b} cm のとき、MN は何 cm?`, a: askBC ? b : mn,
+        h: "対角線 AC をひき、MN と AC の交点を P とする。△ABC と △CDA で中点連結定理を使う。",
+        e: ex(askBC ? [`MN = (AD + BC) ÷ 2 なので、AD + BC = ${mn} × 2 = ${2 * mn}。`, `BC = ${2 * mn} − ${a} = ${b} cm。`] : [`AC をひき、MN との交点を P とする。△ABC で MP = BC/2 = ${b / 2} cm、△CDA で PN = AD/2 = ${a / 2} cm。`, `MN = ${b / 2} + ${a / 2} = ${mn} cm。`], "台形の2辺の中点を結ぶ線分の長さは、上底と下底の和の半分。") });
+    }
     const bc = 2 * R(2, 15), t = R(0, 2);
     if (t === 2) { const p = R(4, 20), q = R(4, 20);
       return mk("calc", 1, { q: `四角形 ABCD の対角線の長さが AC = ${p} cm、BD = ${q} cm のとき、4つの辺の中点を順に結んでできる四角形の周の長さは何 cm?`, a: p + q,

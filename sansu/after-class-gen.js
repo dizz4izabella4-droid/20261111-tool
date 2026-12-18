@@ -1707,9 +1707,13 @@
       h: "√ の中が平方数なら √ がはずれて有理数。分数で表せない数が無理数。", e: ex([`有理数：${sel.filter(v => !v[1]).map(v => v[0]).join("、") || "なし"}。`, `無理数：${sel.filter(v => v[1]).map(v => v[0]).join("、") || "なし"}。${n} 個。`], "√4 = 2、√0.16 = 0.4 のように、√ があっても有理数のことがある。") });
   }
   function kinjichi() { // 第19回 平方根の近似値
-    const [b, v] = pick([[2, 1.414], [3, 1.732], [5, 2.236], [7, 2.646]]), k = pick([100, 10000]), m = Math.sqrt(k);
-    return mk("calc", 1, { q: `√${b} = ${v} として、√${b * k} の値は?`, a: Math.round(v * m * 1000) / 1000,
-      h: `√${b * k} = √(${b} × ${k}) = ${m}√${b}。`, e: ex([`√${b * k} = ${m}√${b}。`, `${m} × ${v} = ${Math.round(v * m * 1000) / 1000}。`], "100 倍すると √ は 10 倍。10000 倍すると 100 倍。") });
+    const [b, v] = pick([[2, 1.414], [3, 1.732], [5, 2.236], [7, 2.646]]), t = R(0, 1);
+    if (t === 0) { const m = R(2, 5), ans = Math.round(v * m * 1000) / 1000;
+      return mk("calc", 1, { q: `√${b} = ${v} として、√${b * m * m} の値は?`, a: ans,
+        h: `√${b * m * m} を a√${b} の形にしてから、近似値を代入する。`, e: ex([`√${b * m * m} = ${m}√${b}。`, `${m} × ${v} = ${ans}。`], "根号の中を簡単にしてから代入する。") }); }
+    const k = pick([100, 10000]), m = Math.sqrt(k), ans = Math.round(v * m * 1000) / 1000;
+    return mk("calc", 1, { q: `√${b} = ${v} として、√${b * k} の値は?`, a: ans,
+      h: `√${b * k} = √(${b} × ${k}) = ${m}√${b}。`, e: ex([`√${b * k} = ${m}√${b}。`, `${m} × ${v} = ${ans}。`], "100 倍すると √ は 10 倍。10000 倍すると 100 倍。") });
   }
   function konmatome() { return pick([heihokon, kondaisho, soinsukon, konjojo, yuurika, kongen, bunpaikon, yuri, kinjichi])() }
 

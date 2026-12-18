@@ -201,6 +201,12 @@
 
   /* ---------- 中1 7月・夏期：方程式の解き方（基本の形） ---------- */
   function kihon() {
+    if (Math.random() < .2) { // 解から係数 a（2026-12-18）
+      const a = nz(-6, 7), x = nz(-6, 6), b = nz(-12, 12), c = a * x + b;
+      return mk("alg", 1, { q: `x についての方程式 ax${tm(b)} = ${ms(c)} の解が x = ${ms(x)} のとき、a の値は?`, a,
+        h: "解を方程式に代入すると、a についての方程式になる。",
+        e: ex([`x = ${ms(x)} を代入。${cx(x, "a")}${tm(b)} = ${ms(c)}。`, `${cx(x, "a")} = ${ms(c - b)}。`, `a = ${ms(a)}。`], "解は、方程式を成り立たせる x の値。") });
+    }
     const t = R(0, 2);
     if (t === 0) { // ax + b = c
       const a = pick([-6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7]), x = nz(-9, 9), b = nz(-12, 12), c = a * x + b;
@@ -685,6 +691,13 @@
 
   /* ---------- 中1 9月 第36回 反比例する量 ---------- */
   function hanpi() {
+    if (Math.random() < .25) { // 歯車（2026-12-18）
+      const a = pick([12, 18, 20, 24, 30, 36]), r = R(2, 6), T = a * r, ds = []; for (let d = 6; d <= 60; d++) if (T % d === 0 && d !== a) ds.push(d);
+      const x = pick(ds), y = T / x;
+      return mk("func", 1, { q: `歯の数が ${a} の歯車 A が ${r} 回転すると、かみ合っている歯の数が x の歯車 B は y 回転する。x = ${x} のとき、y の値は?`, a: y,
+        h: "かみ合う歯の数（歯の数 × 回転数）は、A と B で等しい。xy = 一定 なので反比例。",
+        e: ex([`A がかみ合わせる歯の数は ${a} × ${r} = ${T}。`, `xy = ${T} より y = ${T}/x。`, `x = ${x} のとき y = ${T} ÷ ${x} = ${y}。`], "x × y が一定になる2つの量は反比例している。") });
+    }
     const A = pick([12, 18, 24, 30, 36, 48, 60]) * pick([1, -1]), ds = []; for (let d = 1; d <= Math.abs(A); d++) if (A % d === 0) ds.push(d, -d);
     const x1 = pick(ds), x2 = pick(ds.filter(d => d !== x1)), y1 = A / x1, ask = R(0, 2);
     if (ask === 2) return mk("func", 1, { q: `y = ${ms(A)}/x で、y = ${ms(A / x2)} のときの x の値は?`, a: x2,

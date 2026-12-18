@@ -932,8 +932,11 @@
   }
   function ruiseki() { // 第62回 ヒストグラムと度数折れ線（度数分布表を読む）
     const w = pick([5, 10]), lo = pick([0, 10, 20, 40, 150]), n = R(4, 6), f = Array.from({ length: n }, () => R(1, 9)), lab = f.map((_, i) => `${lo + i * w}〜${lo + (i + 1) * w}`);
-    const tbl = lab.map((l, i) => `${l}：${f[i]}`).join("、"), total = f.reduce((s, v) => s + v, 0), t = R(0, 2), k = R(1, n - 1);
+    const tbl = lab.map((l, i) => `${l}：${f[i]}`).join("、"), total = f.reduce((s, v) => s + v, 0), t = R(0, 3), k = R(1, n - 1);
     const head = `度数分布表（階級は「以上〜未満」）が ${tbl} のとき、`;
+    if (t === 3) { if (![10, 20, 25, 40, 50].includes(total)) return ruiseki(); const c = f.slice(0, k + 1).reduce((s, v) => s + v, 0), r = c / total;
+      return mk("calc", 1, { q: head + `${lab[k]} の階級の累積相対度数は?（小数で）`, a: r,
+        h: "累積相対度数 = 累積度数 ÷ 度数の合計。", e: ex([`累積度数は ${f.slice(0, k + 1).join(" + ")} = ${c}、合計は ${total}。`, `${c} ÷ ${total} = ${fmtD(r)}。`], "累積相対度数を見ると「〜未満は全体のどれだけか」がわかる。") }); }
     if (t === 0) return mk("calc", 1, { q: head + "度数の合計は?", a: total,
       h: "全部の階級の度数をたす。", e: ex([`${f.join(" + ")} = ${total}。`], "度数の合計は、データの個数と同じ。") });
     if (t === 1) { const c = f.slice(0, k + 1).reduce((s, v) => s + v, 0);
@@ -1400,6 +1403,9 @@
   function nitento() { // 第26回 2点の座標がわかるとき
     const a = nz(-4, 4), b = nz(-8, 8), p1 = R(-4, 2), p2 = p1 + R(1, 4), q1 = a * p1 + b, q2 = a * p2 + b, askA = Math.random() < .5;
     if (!p1 || !q1) return nitento();
+    if (R(0, 2) === 0) { const p3 = nz(-6, 6); if (p3 === p1 || p3 === p2) return nitento();
+      return mk("func", 1, { q: `2点 (${ms(p1)}, ${ms(q1)})、(${ms(p2)}, ${ms(q2)}) を通る直線上で、x = ${ms(p3)} の点の y 座標は?`, a: a * p3 + b,
+        h: "まず直線の式を求めてから、x を代入する。", e: ex([`傾きは ${ms(q2 - q1)} ÷ ${p2 - p1} = ${ms(a)}。`, `(${ms(p1)}, ${ms(q1)}) を代入して b = ${ms(b)}、式は y = ${lf(a, b)}。`, `x = ${ms(p3)} のとき y = ${ms(a * p3)}${tm(b)} = ${ms(a * p3 + b)}。`], "式がわかれば、直線上のどんな点の座標も求められる。") }); }
     return mk("func", 1, { q: `2点 (${ms(p1)}, ${ms(q1)})、(${ms(p2)}, ${ms(q2)}) を通る直線の式を y = ax + b とするとき、${askA ? "a" : "b"} の値は?`, a: askA ? a : b,
       h: "傾き a = (y の増加量) ÷ (x の増加量)。そのあと1点を代入して b を求める。",
       e: ex([`a = (${ms(q2)} − ${par(q1)}) ÷ (${ms(p2)} − ${par(p1)}) = ${ms(q2 - q1)} ÷ ${p2 - p1} = ${ms(a)}。`, `y = ${cx(a)} + b に (${ms(p1)}, ${ms(q1)}) を代入。${ms(q1)} = ${ms(a * p1)} + b、b = ${ms(b)}。`, `式は y = ${lf(a, b)}。`], "2点の座標を y = ax + b に代入して、連立方程式で解いてもよい。") });
@@ -2136,6 +2142,10 @@
       h: "c² = a² + b² を求め、√ の中をできるだけ小さい自然数にする。", e: ex([`c² = ${a * a} + ${b * b} = ${a * a + b * b}。`, `c = √${a * a + b * b} = ${rt(p, q)}。`], "答えが整数にならないときは a√b の形にする。") });
   }
   function sanheigyaku() { // 第62回 三平方の定理の逆
+    if (R(0, 2) === 0) { const [a, b, c] = tri(30), L = [[a, b, c], [a, b, c + 1], [a + 1, b, c]].map(s => s.slice().sort((x, y) => x - y)).sort(() => Math.random() - .5), ans = L.findIndex(s => s[0] ** 2 + s[1] ** 2 === s[2] ** 2) + 1;
+      if (L.filter(s => s[0] ** 2 + s[1] ** 2 === s[2] ** 2).length !== 1) return sanheigyaku();
+      return mk("calc", 1, { q: `3辺の長さが次のような三角形のうち、直角三角形はどれ?　番号で答える。（1：${L[0].join("、")}　2：${L[1].join("、")}　3：${L[2].join("、")}）`, a: ans,
+        h: "それぞれ、いちばん長い辺の2乗が、ほかの2辺の2乗の和になるかを調べる。", e: ex(L.map((s, i) => `${i + 1}：${s[0]}² + ${s[1]}² = ${s[0] ** 2 + s[1] ** 2}、${s[2]}² = ${s[2] ** 2}${s[0] ** 2 + s[1] ** 2 === s[2] ** 2 ? "（等しい）" : ""}。`), "三平方の定理の逆：a² + b² = c² なら直角三角形。") }); }
     const [a, b, c] = tri(), on = R(0, 1), d = on ? 0 : pick([-1, 1]), cc = c + d;
     return mk("calc", 1, { q: `3辺の長さが ${a} cm、${b} cm、${cc} cm の三角形は直角三角形?　番号で答える。（1：直角三角形　2：直角三角形ではない）`, a: on ? 1 : 2,
       h: "いちばん長い辺を c として、a² + b² = c² になるかを調べる（三平方の定理の逆）。", e: ex([`${a}² + ${b}² = ${a * a + b * b}、${cc}² = ${cc * cc}。`, on ? "等しいので直角三角形。" : "等しくないので直角三角形ではない。"], "いちばん長い辺の向かいの角が直角になる。") });

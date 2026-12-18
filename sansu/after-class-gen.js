@@ -995,6 +995,13 @@
 
   /* ---------- 中1 12月 第55回 回転体 ---------- */
   function kaitentai() {
+    if (Math.random() < .2) { // どの辺が半径・高さになるか（2026-12-18）
+      const p = R(2, 9), q = R(2, 9), axisP = Math.random() < .5, askR = Math.random() < .5; if (p === q) return kaitentai();
+      const r = axisP ? q : p, h = axisP ? p : q;
+      return mk("calc", 1, { q: `縦 ${p} cm、横 ${q} cm の長方形を、${axisP ? "縦" : "横"}の辺を軸にして1回転させてできる円柱の${askR ? "底面の半径" : "高さ"}は何 cm?`, a: askR ? r : h,
+        h: "軸にした辺が円柱の高さ、軸に垂直な辺が底面の半径になる。",
+        e: ex([`軸にした${axisP ? "縦" : "横"}の辺（${h} cm）が高さになる。`, `軸に垂直な${axisP ? "横" : "縦"}の辺（${r} cm）が回って、底面の円の半径になる。`, `${askR ? "底面の半径" : "高さ"}は ${askR ? r : h} cm。`], "どの辺を軸にするかで、できる円柱の形が変わる。") });
+    }
     const t = R(0, 2);
     if (t === 2) { const r = R(1, 6), vol = r % 3 === 0;
       return mk("calc", 1, { q: `半径 ${r} cm の半円を、直径を軸にして1回転させた。できる立体の${vol ? "体積は □π cm³" : "表面積は □π cm²"}。□に入る数は?`, a: vol ? 4 * r ** 3 / 3 : 4 * r * r,
@@ -2592,6 +2599,12 @@
 
   /* ---------- 中3 11〜1月 第51〜60回 円 ---------- */
   function sessen() { // 第51回 接線
+    if (Math.random() < .25) { // 円に外接する四角形の辺（2026-12-18）
+      const w = R(2, 8), x = R(2, 8), y = R(2, 8), z = R(2, 8), AB = w + x, BC = x + y, CD = y + z, DA = z + w;
+      return mk("calc", 1, { q: `四角形 ABCD の4つの辺がすべて円 O に接している。AB = ${AB} cm、BC = ${BC} cm、CD = ${CD} cm のとき、DA は何 cm?`, a: DA,
+        h: "各頂点からひいた2本の接線の長さは等しい。それぞれの頂点から接点までの長さを文字でおく。",
+        e: ex(["A、B、C、D から接点までの長さを a、b、c、d とすると、AB = a + b、BC = b + c、CD = c + d、DA = d + a。", `AB + CD = a + b + c + d = BC + DA。`, `DA = ${AB} + ${CD} − ${BC} = ${DA} cm。`], "円に外接する四角形では、向かい合う辺の和が等しい。") });
+    }
     const t = R(0, 2);
     if (t === 0) { const p = R(4, 16) * 5;
       return mk("calc", 1, { q: `円 O の外の点 P から円に2本の接線をひき、接点を A、B とする。∠APB = ${p}° のとき、∠AOB は何度?`, a: 180 - p,
@@ -2816,6 +2829,12 @@
       h: `2つの側面を展開すると、横 ${ab} cm、たて ${h} cm の長方形になる。糸はその対角線。`, e: ex([`展開すると横 ${a} + ${b} = ${ab}、たて ${h} の長方形。`, `糸の長さ² = ${ab}² + ${h}² = ${d * d}、長さ = ${d}。`], "立体の表面の最短距離は、展開図の上の直線。") });
   }
   function kirikuchi() { // 第70回 切り口の面積
+    if (Math.random() < .25) { // 直方体を A、B、G、H を通る平面で切る（2026-12-18）
+      const [b, h, c] = tri(20), a = R(2, 12);
+      return mk("calc", 1, { q: `直方体 ABCD-EFGH（AB = ${a} cm、BC = ${b} cm、AE = ${h} cm）を、4点 A、B、G、H を通る平面で切る。切り口の面積は何 cm²?`, a: a * c,
+        h: "切り口は長方形 ABGH。AB と、側面の長方形 BCGF の対角線 BG が辺になる。",
+        e: ex([`BG² = BC² + CG² = ${b}² + ${h}² = ${c * c}、BG = ${c}。`, `面積 = AB × BG = ${a} × ${c} = ${a * c} cm²。`], "切り口の辺が面の対角線になるときは、その面で三平方の定理を使う。") });
+    }
     const t = R(0, 2);
     if (t === 2) { const [a, b, c] = tri(20), h = R(2, 9);
       return mk("calc", 1, { q: `たて ${a} cm、横 ${b} cm、高さ ${h} cm の直方体 ABCD-EFGH（AB = ${a} cm、BC = ${b} cm、AE = ${h} cm）を、4点 A、C、G、E を通る平面で切る。切り口の面積は何 cm²?`, a: c * h,

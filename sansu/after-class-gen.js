@@ -1250,6 +1250,13 @@
       e: ex([sub ? `${cxy(a, b)}${tcx(-c)}${tcx(-d, "y")}。` : `${cxy(a, b)}${tcx(c)}${tcx(d, "y")}。`, `x の項：${cx(A)}、y の項：${cx(B, "y")}。`, `${cxy(A, B)}。${askX ? "x" : "y"} の係数は ${ms(askX ? A : B)}。`], "文字が同じでも、次数がちがう項（x と x²）はまとめられない。") });
   }
   function bunpai() { // 第3回 分配法則の利用
+    if (Math.random() < .3) { // かっこと「÷ 数」の組み合わせ（2026-12-18）
+      const m = pick([2, 3, 4, -2, -3]), k = pick([2, 3, 4, 5]), a = nz(-5, 5), b = nz(-5, 5), c = nz(-5, 5), d = nz(-5, 5), A = m * a + c, B = m * b + d, askX = Math.random() < .5;
+      if (!A || !B) return bunpai();
+      return mk("alg", 1, { q: `${m < 0 ? "−" + -m : m}(${cxy(a, b)}) + (${cxy(k * c, k * d)}) ÷ ${k} を計算したとき、${askX ? "x" : "y"} の係数は?`, a: askX ? A : B,
+        h: "かっこには前の数をかけ、わり算はそれぞれの項を ÷ する。そのあと同類項をまとめる。",
+        e: ex([`${m < 0 ? "−" + -m : m}(${cxy(a, b)}) = ${cxy(m * a, m * b)}。`, `(${cxy(k * c, k * d)}) ÷ ${k} = ${cxy(c, d)}。`, `まとめて ${cxy(A, B)}。${askX ? "x" : "y"} の係数は ${ms(askX ? A : B)}。`], "÷ k は × 1/k と同じ。かっこの中の全部の項をわる。") });
+    }
     const m = pick([2, 3, 4, 5, -2, -3]), n = pick([2, 3, 4, -2, -3]), a = nz(-5, 5), b = nz(-5, 5), c = nz(-5, 5), d = nz(-5, 5), askX = Math.random() < .5;
     const A = m * a - n * c, B = m * b - n * d;
     if (!A || !B) return bunpai();
@@ -1439,6 +1446,13 @@
       e: ex([`アのかっこを外してまとめると ${eqs(s.a1, s.b1, s.c1)}。`, ...kagenSteps(s, askX)], "まず式を整理してから、加減法か代入法を使う。") });
   }
   function renbunsu() { // 第15回 分数をふくむ連立方程式
+    if (Math.random() < .3) { // 分母をはらうためにかける数（2026-12-18）
+      const p = pick([2, 3, 4, 5, 6]), q = pick([2, 3, 4, 6, 8, 9, 10].filter(v => v !== p)), L = lcm(p, q), a = R(1, 5), b = nz(-5, 5), c = nz(-6, 6);
+      if (gcd(a, p) !== 1 || gcd(Math.abs(b), q) !== 1) return renbunsu();
+      return mk("alg", 1, { q: `${a === 1 ? "" : a}x/${p} ${b < 0 ? "−" : "+"} ${Math.abs(b) === 1 ? "" : Math.abs(b)}y/${q} = ${ms(c)} の分母をはらうとき、両辺にかけるいちばん小さい自然数は?`, a: L,
+        h: "分母の最小公倍数をかけると、すべての項が整数になる。",
+        e: ex([`分母は ${p} と ${q}。`, `${p} と ${q} の最小公倍数は ${L}。`, `両辺に ${L} をかけて ${eqs(a * L / p, b * L / q, c * L)}。`], "右辺にもかけるのを忘れない。") });
+    }
     const p = pick([2, 3, 4]), q = pick([2, 3, 5].filter(v => v !== p)), L = p * q / gcd(p, q), sa = nz(-3, 3), sb = nz(-3, 3);
     const s = rsys(6), askX = Math.random() < .5;
     // ① sa·x/p + sb·y/q = c/… → 整数にするため L 倍した形 (sa L/p) x + (sb L/q) y = C を ① とする
@@ -2211,6 +2225,12 @@
       h: "y = ax² のグラフは y 軸について対称。", e: ex([`どちらも y = ${ms(a)} × ${p * p} = ${ms(a * p * p)}。`, `和は ${ms(2 * a * p * p)}。`], "x と −x で y の値は同じ（y 軸について対称）。") });
   }
   function heniki() { // 第34回 二次関数の値の変化（変域）
+    if (Math.random() < .25) { // a < 0 で y の変域から a（2026-12-18）
+      const a = -R(1, 3), p = R(1, 4), q = R(1, 4), m = a * Math.max(p, q) ** 2;
+      return mk("func", 1, { q: `y = ax² で、x の変域が −${p} ≦ x ≦ ${q} のとき、y の変域は ${ms(m)} ≦ y ≦ 0 になる。a の値は?`, a,
+        h: "y の最大値が 0 なので a < 0。x の絶対値がいちばん大きいところで y が最小になる。",
+        e: ex([`a < 0 で、|x| が最大なのは x = ${p >= q ? "−" + p : q}。`, `${ms(m)} = a × ${Math.max(p, q) ** 2}。`, `a = ${ms(a)}。`], "x = 0 をふくむ変域では、y = 0 が最大か最小になる。") });
+    }
     if (R(0, 2) === 0) { const a = R(1, 3), p = R(1, 4), q = R(1, 4), M = a * Math.max(p, q) ** 2;
       return mk("func", 1, { q: `y = ax² で、x の変域が −${p} ≦ x ≦ ${q} のとき、y の変域は 0 ≦ y ≦ ${M} になる。a の値は?`, a,
         h: "y の最小値が 0 なので a > 0。x の絶対値がいちばん大きいところで y が最大になる。", e: ex([`a > 0 で、|x| が最大なのは x = ${p >= q ? "−" + p : q}。`, `${M} = a × ${Math.max(p, q) ** 2}、a = ${a}。`], "変域の問題は、グラフの形（上に開くか）を先に決める。") }); }

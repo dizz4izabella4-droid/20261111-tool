@@ -1414,8 +1414,11 @@
       e: ex([`y = ${a} × ${x} + ${b} = ${a * x} + ${b} = ${a * x + b}。`], "「1つあたり × 個数 ＋ 決まった量」は一次関数になる。") });
   }
   function henka() { // 第22回 一次関数の値の変化
-    const a = nz(-5, 5), b = nz(-9, 9), p = R(-4, 2), d = R(1, 5), q = p + d, t = R(0, 1);
+    const a = nz(-5, 5), b = nz(-9, 9), p = R(-4, 2), d = R(1, 5), q = p + d, t = R(0, 2);
     if (!p || !(a * p + b)) return henka();
+    if (t === 2) return mk("func", 1, { q: `一次関数 y = ${lf(a, b)} で、y の増加量が ${ms(a * d)} のとき、x の増加量は?`, a: d,
+      h: "y の増加量 = 変化の割合 × x の増加量。だから x の増加量 = y の増加量 ÷ 変化の割合。",
+      e: ex([`変化の割合は ${ms(a)}。`, `x の増加量は ${ms(a * d)} ÷ ${par(a)} = ${d}。`], "変化の割合が負なら、x が増えると y は減る。") });
     if (t === 0) return mk("func", 1, { q: `一次関数 y = ${lf(a, b)} で、x の値が ${ms(p)} から ${ms(q)} まで増加するとき、y の増加量は?`, a: a * d,
       h: "y の増加量 = 変化の割合 × x の増加量。一次関数の変化の割合は a。",
       e: ex([`x の増加量は ${ms(q)} − ${par(p)} = ${d}。`, `変化の割合は ${ms(a)} なので、y の増加量は ${ms(a)} × ${d} = ${ms(a * d)}。`], "y の増加量が負のときは、y は減っている。") });
@@ -1424,6 +1427,10 @@
       e: ex([`x = ${ms(p)} のとき y = ${ms(a * p + b)}、x = ${ms(q)} のとき y = ${ms(a * q + b)}。`, `(${ms(a * q + b)} − ${par(a * p + b)}) ÷ (${ms(q)} − ${par(p)}) = ${ms(a * d)} ÷ ${d} = ${ms(a)}。`], "一次関数 y = ax + b の変化の割合は、いつも a。") });
   }
   function katamuki() { // 第23回 グラフの傾きと切片
+    if (Math.random() < .3) { const a = nz(-4, 4), x0 = nz(-6, 6), b = -a * x0; // x 軸との交点
+      return mk("func", 1, { q: `一次関数 y = ${lf(a, b)} のグラフが x 軸と交わる点の x 座標は?`, a: x0,
+        h: "x 軸上の点は y 座標が 0。y = 0 を代入して x を求める。",
+        e: ex([`y = 0 を代入して 0 = ${lf(a, b)}。`, `${cx(a)} = ${ms(-b)}、x = ${ms(x0)}。`], "y 軸との交点は切片 (0, b)、x 軸との交点は y = 0 として求める。") }); }
     const a = nz(-6, 6), b = nz(-9, 9), askA = Math.random() < .5, form = R(0, 1);
     const f = form ? `y = ${ms(b)}${tcx(a)}` : `y = ${lf(a, b)}`;
     return mk("func", 1, { q: `一次関数 ${f} のグラフの${askA ? "傾き" : "切片"}は?`, a: askA ? a : b,
@@ -1479,6 +1486,15 @@
       e: ex([...(B === 1 ? [] : [`${cx(B, "y")} = ${lf(-A, C)}。`]), `y = ${lf(m, b)}。`, `傾きは ${ms(m)}、切片は ${ms(b)}。`], "2元1次方程式 ax + by = c のグラフは直線になる。") });
   }
   function kouten() { // 第28回 連立方程式とグラフ
+    if (Math.random() < .3) { // ax + by = c の形の2直線
+      const x = nz(-4, 4), y = nz(-4, 4), a1 = R(1, 3), b1 = nz(-3, 3), a2 = R(1, 3), b2 = nz(-3, 3), D = a1 * b2 - a2 * b1;
+      if (!D) return kouten();
+      const c1 = a1 * x + b1 * y, c2 = a2 * x + b2 * y, askX = Math.random() < .5, m1 = Math.abs(b2), m2 = Math.abs(b1), same = (b1 > 0) === (b2 > 0), sg = same ? -1 : 1;
+      const mul = (n, k) => k === 1 ? n : n + "×" + k, K = a1 * m1 + sg * a2 * m2, C = c1 * m1 + sg * c2 * m2;
+      return mk("func", 1, { q: `2直線 ${cxy(a1, b1)} = ${ms(c1)}（ア）、${cxy(a2, b2)} = ${ms(c2)}（イ）の交点の ${askX ? "x" : "y"} 座標は?`, a: askX ? x : y,
+        h: "交点の座標は、2つの式を連立方程式として解いた解。",
+        e: ex([`y を消す。${mul("ア", m1)} ${same ? "−" : "+"} ${mul("イ", m2)} で ${cx(K)} = ${ms(C)}、x = ${ms(x)}。`, `ア に代入して ${ms(a1 * x)}${tcx(b1, "y")} = ${ms(c1)}、y = ${ms(y)}。`, `交点は (${ms(x)}, ${ms(y)})。`], "グラフの交点は、連立方程式の解。") });
+    }
     const x = nz(-5, 5), y = nz(-6, 6), m1 = nz(-3, 3), m2 = nz(-3, 3);
     if (m1 === m2) return kouten();
     const b1 = y - m1 * x, b2 = y - m2 * x, askX = Math.random() < .5;

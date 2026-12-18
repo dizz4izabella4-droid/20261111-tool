@@ -1634,5 +1634,84 @@
   }
   function tenkaimatome() { return pick([takoshiki, jouho, kousiki1, kousiki2, shikitenkai, inbun, inbun1, inbun2, iroinbun, kufu])() }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome, okoriyasusa, kakuritsu, iroiro, shibun, kakumatome2, godo, godojoken, nitohen, chokkaku, heikoshihen, naru, tokubetsu, menseki, godomatome, shihenmatome, takoshiki, jouho, kousiki1, kousiki2, shikitenkai, inbun, inbun1, inbun2, iroinbun, kufu, tenkaimatome };
+  /* ---------- 中3 5〜8月 第11〜20回・夏期1〜4回 平方根 ---------- */
+  const rt = (a, b) => b === 1 ? String(a) : (a === 1 ? "" : a) + "√" + b;          // 3√2 / √5
+  const simp = n => { let a = 1, b = n; for (let k = 2; k * k <= b; k++) while (b % (k * k) === 0) { b /= k * k; a *= k } return [a, b] };
+  const SQF = [2, 3, 5, 6, 7, 10, 11, 13, 14, 15];
+  function heihokon() { // 第11回 平方根
+    const t = R(0, 3), n = R(2, 15);
+    if (t === 0) return mk("calc", 1, { q: `√${n * n} は?`, a: n, h: "2乗すると根号の中の数になる正の数。", e: ex([`${n}² = ${n * n} なので √${n * n} = ${n}。`], "√a は a の平方根のうち正のほう。") });
+    if (t === 1) return mk("calc", 1, { q: `${n * n} の平方根のうち、負のほうは?`, a: -n, h: "正の数の平方根は、正と負の2つある。", e: ex([`${n}² = ${n * n}、(−${n})² = ${n * n}。`, `平方根は ±${n}。負のほうは −${n}。`], "a の平方根は ±√a の2つ。") });
+    const s = pick(SQF), neg = t === 3;
+    return mk("calc", 1, { q: `(${neg ? "−" : ""}√${s})² の値は?`, a: s, h: "(√a)² = a。負の数も2乗すると正。", e: ex([`(${neg ? "−" : ""}√${s}) × (${neg ? "−" : ""}√${s}) = ${s}。`], "(√a)² = (−√a)² = a。") });
+  }
+  function kondaisho() { // 第12回 平方根の大小
+    const t = R(0, 1), n = R(2, 9);
+    if (t === 0) return mk("calc", 1, { q: `${n} < √a < ${n + 1} をみたす自然数 a は何個?`, a: 2 * n,
+      h: "それぞれ2乗して、a の範囲を数の不等式にする。", e: ex([`2乗すると ${n * n} < a < ${(n + 1) ** 2}。`, `a は ${n * n + 1} から ${(n + 1) ** 2 - 1} までの ${2 * n} 個。`], "正の数どうしなら、2乗しても大小は変わらない。") });
+    const s = R(10, 99), f = Math.floor(Math.sqrt(s)); if (f * f === s) return kondaisho();
+    return mk("calc", 1, { q: `√${s} より小さい自然数のうち、いちばん大きいものは?`, a: f,
+      h: "√の中の数をはさむ、となり合う平方数をさがす。", e: ex([`${f}² = ${f * f}、${f + 1}² = ${(f + 1) ** 2}。`, `${f * f} < ${s} < ${(f + 1) ** 2} なので ${f} < √${s} < ${f + 1}。答えは ${f}。`], `整数を √ の形に直して（${f} = √${f * f}）比べてもよい。`) });
+  }
+  function soinsukon() { // 第13回 素因数分解の利用
+    const t = R(0, 1);
+    if (t === 0) { const b = pick(SQF), a = R(2, 6), n = a * a * b;
+      return mk("calc", 1, { q: `√${n} を a√b（b はできるだけ小さい自然数）の形にしたとき、a は?`, a,
+        h: "根号の中を素因数分解して、2乗の因数を外に出す。", e: ex([`${n} = ${a}² × ${b}。`, `√${n} = ${rt(a, b)}。a = ${a}。`], "√(a²b) = a√b。") }); }
+    const b = pick([2, 3, 5, 6, 7, 10, 15]), k = R(1, 4), m = b * k * k;
+    return mk("calc", 1, { q: `√(${m}n) が自然数になるような、いちばん小さい自然数 n は?`, a: b,
+      h: `${m} を素因数分解して、2乗になっていない素因数をかける。`, e: ex([`${m} = ${k > 1 ? k + "² × " : ""}${b}。`, `n = ${b} のとき ${m}n = ${m * b} = ${k * b}²。`], "√ の中が平方数（ある数の2乗）になれば、√ がはずれる。") });
+  }
+  function konjojo() { // 第14回 根号をふくむ式の乗除（夏期3回）
+    const t = R(0, 1);
+    if (t === 0) { const p = pick(SQF), q = pick(SQF); if (p === q) return konjojo(); const [a, b] = simp(p * q); if (a === 1) return konjojo();
+      return mk("calc", 1, { q: `√${p} × √${q} を計算して a√b（b はできるだけ小さい）の形にしたとき、a は?`, a,
+        h: "√a × √b = √(ab)。そのあと根号の中を簡単にする。", e: ex([`√${p} × √${q} = √${p * q}。`, `${p * q} = ${a}² × ${b} なので ${rt(a, b)}。a = ${a}。`], "かけてから簡単にするより、先に素因数分解しておくと楽なこともある。") }); }
+    const b = pick(SQF), c = R(2, 9), d = 1;
+    return mk("calc", 1, { q: `√${b * c * c * d * d} ÷ √${b * d * d} は?`, a: c,
+      h: "√a ÷ √b = √(a ÷ b)。", e: ex([`√(${b * c * c * d * d} ÷ ${b * d * d}) = √${c * c} = ${c}。`], "わり算も根号の中どうしで計算できる。") });
+  }
+  function yuurika() { // 第15回 分母に根号がある式の変形（夏期2回）
+    const t = R(0, 1), b = pick([2, 3, 5, 6, 7]);
+    if (t === 0) { const a = b * R(1, 5);
+      return mk("calc", 1, { q: `${a}/√${b} の分母を有理化すると □√${b} になる。□は?`, a: a / b,
+        h: `分母と分子に √${b} をかける。`, e: ex([`${a}/√${b} = ${a}√${b}/${b}。`, `約分して ${rt(a / b, b)}。□ = ${a / b}。`], "分母に根号がない形にすることを、分母の有理化という。") }); }
+    const p = pick([2, 3, 5, 7].filter(v => v !== b)); if (gcd(p, b) !== 1) return yuurika();
+    return mk("calc", 1, { q: `√${p}/√${b} の分母を有理化すると √□/${b} になる。□は?`, a: p * b,
+      h: `分母と分子に √${b} をかける。`, e: ex([`(√${p} × √${b})/(√${b} × √${b}) = √${p * b}/${b}。`], "√a × √a = a なので、分母が整数になる。") });
+  }
+  function kongen() { // 第16回 根号をふくむ式の加減（夏期4回）
+    const t = R(0, 1), b = pick([2, 3, 5, 6, 7]);
+    if (t === 0) { const a = nz(-6, 9), c = nz(-6, 9); if (!(a + c)) return kongen();
+      return mk("calc", 1, { q: `${a < 0 ? "−" : ""}${rt(Math.abs(a), b)} ${c < 0 ? "−" : "+"} ${rt(Math.abs(c), b)} = □√${b}。□は?`, a: a + c,
+        h: "√ の中が同じものは、文字式の同類項のようにまとめる。", e: ex([`(${ms(a)}${tm(c)})√${b} = ${a + c === 1 ? "" : a + c === -1 ? "−" : ms(a + c)}√${b}。□ = ${ms(a + c)}。`], "√2 + √3 は √5 にならない。√ の中がちがうとまとめられない。") }); }
+    const p = R(1, 4), q = R(1, 4), s = Math.random() < .5 ? 1 : -1; if (p === q && s < 0) return kongen();
+    return mk("calc", 1, { q: `√${p * p * b} ${s > 0 ? "+" : "−"} √${q * q * b} = □√${b}。□は?`, a: p + s * q,
+      h: "それぞれを a√b の形にしてからまとめる。", e: ex([`√${p * p * b} = ${rt(p, b)}、√${q * q * b} = ${rt(q, b)}。`, `${rt(p, b)} ${s > 0 ? "+" : "−"} ${rt(q, b)} = ${p + s * q === 1 ? "" : p + s * q === -1 ? "−" : ms(p + s * q)}√${b}。`], "まず根号の中をできるだけ小さい数にする。") });
+  }
+  function bunpaikon() { // 第17回 分配法則を使った式の加減
+    const t = R(0, 2), b = pick([2, 3, 5, 6, 7]);
+    if (t === 0) { const c = R(1, 4); return mk("calc", 1, { q: `(√${b} + ${c})(√${b} − ${c}) の値は?`, a: b - c * c,
+      h: "(a + b)(a − b) = a² − b² を使う。", e: ex([`(√${b})² − ${c}² = ${b} − ${c * c} = ${ms(b - c * c)}。`], "乗法公式は、根号をふくむ式でも使える。") }); }
+    if (t === 1) { const c = R(1, 4), askR = Math.random() < .5;
+      return mk("calc", 1, { q: `(√${b} + ${c})² を計算すると a + b√${b} の形になる。${askR ? "a" : "b"} は?`, a: askR ? b + c * c : 2 * c,
+        h: "(a + b)² = a² + 2ab + b²。", e: ex([`(√${b})² + 2 × √${b} × ${c} + ${c}²`, `= ${b} + ${rt(2 * c, b)} + ${c * c} = ${b + c * c} + ${rt(2 * c, b)}。`], "2ab の項に √ が残る。") }); }
+    const p = pick([2, 3, 5].filter(v => v !== b)), c = R(2, 4);
+    return mk("calc", 1, { q: `√${p}(√${p * b} + ${c}√${p}) の値を a√${b} + d の形にしたとき、d は?`, a: c * p,
+      h: "分配法則でかっこを外し、それぞれ簡単にする。", e: ex([`√${p} × √${p * b} = √${p * p * b} = ${rt(p, b)}。`, `√${p} × ${c}√${p} = ${c * p}。`, `${rt(p, b)} + ${c * p}。d = ${c * p}。`], "√a × √a = a。") });
+  }
+  function yuri() { // 第18回 有理数と無理数
+    const pool = [["√4", 0], ["√5", 1], ["0.3", 0], ["π", 1], ["−√9", 0], ["2/3", 0], ["√8", 1], ["√0.16", 0], ["−√7", 1], ["√(1/4)", 0], ["1.25", 0], ["√12", 1]];
+    const sel = pool.sort(() => Math.random() - .5).slice(0, 6), n = sel.filter(v => v[1]).length;
+    return mk("calc", 1, { q: `次の数のうち、無理数はいくつ?　${sel.map(v => v[0]).join("、")}`, a: n,
+      h: "√ の中が平方数なら √ がはずれて有理数。分数で表せない数が無理数。", e: ex([`有理数：${sel.filter(v => !v[1]).map(v => v[0]).join("、") || "なし"}。`, `無理数：${sel.filter(v => v[1]).map(v => v[0]).join("、") || "なし"}。${n} 個。`], "√4 = 2、√0.16 = 0.4 のように、√ があっても有理数のことがある。") });
+  }
+  function kinjichi() { // 第19回 平方根の近似値
+    const [b, v] = pick([[2, 1.414], [3, 1.732], [5, 2.236], [7, 2.646]]), k = pick([100, 10000]), m = Math.sqrt(k);
+    return mk("calc", 1, { q: `√${b} = ${v} として、√${b * k} の値は?`, a: Math.round(v * m * 1000) / 1000,
+      h: `√${b * k} = √(${b} × ${k}) = ${m}√${b}。`, e: ex([`√${b * k} = ${m}√${b}。`, `${m} × ${v} = ${Math.round(v * m * 1000) / 1000}。`], "100 倍すると √ は 10 倍。10000 倍すると 100 倍。") });
+  }
+  function konmatome() { return pick([heihokon, kondaisho, soinsukon, konjojo, yuurika, kongen, bunpaikon, yuri, kinjichi])() }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome, okoriyasusa, kakuritsu, iroiro, shibun, kakumatome2, godo, godojoken, nitohen, chokkaku, heikoshihen, naru, tokubetsu, menseki, godomatome, shihenmatome, takoshiki, jouho, kousiki1, kousiki2, shikitenkai, inbun, inbun1, inbun2, iroinbun, kufu, tenkaimatome, heihokon, kondaisho, soinsukon, konjojo, yuurika, kongen, bunpaikon, yuri, kinjichi, konmatome };
 })();

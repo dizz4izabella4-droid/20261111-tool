@@ -197,6 +197,20 @@ GEN = {
     "chu3-regular-9": "iroinbun",
     "chu3-regular-10": "kufu",
     "chu3-summer-5": "tenkaimatome",  # 夏期 乗法公式の利用・複雑な計算
+    "chu3-regular-11": "heihokon",
+    "chu3-regular-12": "kondaisho",
+    "chu3-regular-13": "soinsukon",
+    "chu3-regular-14": "konjojo",
+    "chu3-regular-15": "yuurika",
+    "chu3-regular-16": "kongen",
+    "chu3-regular-17": "bunpaikon",
+    "chu3-regular-18": "yuri",
+    "chu3-regular-19": "kinjichi",
+    "chu3-regular-20": "konmatome",
+    "chu3-summer-1": "soinsukon",
+    "chu3-summer-2": "yuurika",
+    "chu3-summer-3": "konjojo",
+    "chu3-summer-4": "kongen",
 }
 
 # 2026-12-14 に公開した最初の6講の記録キー → 新しいキー

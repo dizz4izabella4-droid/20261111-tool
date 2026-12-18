@@ -2805,7 +2805,9 @@ window.AFTER_CLASS = {
      "no": 11,
      "label": "第11回",
      "title": "平方根",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "heihokon",
+     "count": 10
     },
     {
      "id": "chu3-regular-12",
@@ -2814,7 +2816,9 @@ window.AFTER_CLASS = {
      "no": 12,
      "label": "第12回",
      "title": "平方根の大小",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kondaisho",
+     "count": 10
     },
     {
      "id": "chu3-regular-13",
@@ -2823,7 +2827,9 @@ window.AFTER_CLASS = {
      "no": 13,
      "label": "第13回",
      "title": "素因数分解の利用",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "soinsukon",
+     "count": 10
     },
     {
      "id": "chu3-regular-14",
@@ -2832,7 +2838,9 @@ window.AFTER_CLASS = {
      "no": 14,
      "label": "第14回",
      "title": "根号をふくむ式の乗除",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "konjojo",
+     "count": 10
     },
     {
      "id": "chu3-regular-15",
@@ -2841,7 +2849,9 @@ window.AFTER_CLASS = {
      "no": 15,
      "label": "第15回",
      "title": "分母に根号がある式の変形",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "yuurika",
+     "count": 10
     },
     {
      "id": "chu3-regular-16",
@@ -2850,7 +2860,9 @@ window.AFTER_CLASS = {
      "no": 16,
      "label": "第16回",
      "title": "根号をふくむ式の加減",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kongen",
+     "count": 10
     },
     {
      "id": "chu3-regular-17",
@@ -2859,7 +2871,9 @@ window.AFTER_CLASS = {
      "no": 17,
      "label": "第17回",
      "title": "分配法則を使った式の加減",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "bunpaikon",
+     "count": 10
     },
     {
      "id": "chu3-regular-18",
@@ -2868,7 +2882,9 @@ window.AFTER_CLASS = {
      "no": 18,
      "label": "第18回",
      "title": "有理数と無理数",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "yuri",
+     "count": 10
     },
     {
      "id": "chu3-regular-19",
@@ -2877,7 +2893,9 @@ window.AFTER_CLASS = {
      "no": 19,
      "label": "第19回",
      "title": "平方根の近似値",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kinjichi",
+     "count": 10
     },
     {
      "id": "chu3-regular-20",
@@ -2886,7 +2904,9 @@ window.AFTER_CLASS = {
      "no": 20,
      "label": "第20回",
      "title": "平方根のまとめ",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "konmatome",
+     "count": 10
     },
     {
      "id": "chu3-regular-21",
@@ -2967,7 +2987,9 @@ window.AFTER_CLASS = {
      "no": 1,
      "label": "夏期1回",
      "title": "夏期講習 平方根の変形",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "soinsukon",
+     "count": 10
     },
     {
      "id": "chu3-summer-2",
@@ -2976,7 +2998,9 @@ window.AFTER_CLASS = {
      "no": 2,
      "label": "夏期2回",
      "title": "夏期講習 分母の有理化",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "yuurika",
+     "count": 10
     },
     {
      "id": "chu3-summer-3",
@@ -2985,7 +3009,9 @@ window.AFTER_CLASS = {
      "no": 3,
      "label": "夏期3回",
      "title": "夏期講習 根号をふくむ式の乗除",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "konjojo",
+     "count": 10
     },
     {
      "id": "chu3-summer-4",
@@ -2994,7 +3020,9 @@ window.AFTER_CLASS = {
      "no": 4,
      "label": "夏期4回",
      "title": "夏期講習 根号をふくむ式の加減",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "kongen",
+     "count": 10
     },
     {
      "id": "chu3-summer-5",

@@ -1191,6 +1191,13 @@
       e: ex([`${a} ÷ 2 = ${b}。`], "接線の作図では、接点を通る垂線の上に円の中心がある。") });
   }
   function kaiten() { // 第47回 平行移動・回転移動
+    if (Math.random() < .3) { // 同じ平行移動を別の点に（2026-12-18）
+      const x = nz(-5, 5), y = nz(-5, 5), dx = nz(-5, 5), dy = nz(-5, 5), bx = nz(-5, 5), by = nz(-5, 5), askX = Math.random() < .5, v = askX ? bx + dx : by + dy;
+      if (bx === x && by === y) return kaiten();
+      return mk("func", 1, { q: `平行移動で、点 A(${ms(x)}, ${ms(y)}) が点 A'(${ms(x + dx)}, ${ms(y + dy)}) に移った。同じ平行移動で、点 B(${ms(bx)}, ${ms(by)}) が移る点の${askX ? " x" : " y"} 座標は?`, a: v,
+        h: "まず A から A' へ、x と y がそれぞれいくつ増えたかを調べる。",
+        e: ex([`A → A' で、x は ${ms(dx)}、y は ${ms(dy)} 変わる。`, askX ? `B の x 座標：${ms(bx)}${tm(dx)} = ${ms(v)}。` : `B の y 座標：${ms(by)}${tm(dy)} = ${ms(v)}。`], "平行移動では、すべての点が同じ向きに同じ長さだけ動く。") });
+    }
     const t = R(0, 1);
     if (t === 0) { const x = nz(-6, 6), y = nz(-6, 6), dx = nz(-5, 5), dy = nz(-5, 5), askX = Math.random() < .5, v = askX ? x + dx : y + dy;
       const dir = `${dx > 0 ? "右に " + dx : "左に " + -dx}、${dy > 0 ? "上に " + dy : "下に " + -dy}`;
@@ -1837,6 +1844,12 @@
       h: "∠D は ∠A に対応する。三角形の内角の和は 180°。", e: ex([`∠A = 180° − ${b}° − ${c}° = ${180 - b - c}°。`, `∠D は ∠A に対応するので ${180 - b - c}°。`], "対応する頂点の順に注意する（△ABC ≡ △DEF なら A↔D、B↔E、C↔F）。") });
   }
   function godojoken() { // 第43〜46回 三角形の合同条件・証明の仕方
+    if (Math.random() < .25) { // 合同な三角形の残りの角（2026-12-18）
+      const ord = pick(["DEF", "EFD", "FDE"]), a = R(30, 90), b = R(30, 90), c = 180 - a - b; if (c < 20) return godojoken();
+      return mk("calc", 1, { q: `△ABC ≡ △${ord} で、∠A = ${a}°、∠B = ${b}° のとき、∠${ord[2]} は何度?`, a: c,
+        h: "≡ の記号は対応する頂点の順に書くので、∠" + ord[2] + " は ∠C と対応する。",
+        e: ex([`A と ${ord[0]}、B と ${ord[1]}、C と ${ord[2]} が対応する。`, `∠C = 180° − ${a}° − ${b}° = ${c}°。`, `∠${ord[2]} = ∠C = ${c}°。`], "合同な図形では、対応する角の大きさは等しい。") });
+    }
     if (R(0, 2) === 0) { const ord = pick([["DEF", ["DE", "EF", "FD"], ["D", "E", "F"]], ["EFD", ["EF", "FD", "DE"], ["E", "F", "D"]], ["FDE", ["FD", "DE", "EF"], ["F", "D", "E"]]]), w = R(0, 1), i = R(0, 2);
       const sd = ["AB", "BC", "CA"], vt = ["A", "B", "C"], v = w ? R(4, 15) : R(30, 110);
       return mk("calc", 1, { q: `△ABC ≡ △${ord[0]} で、${w ? `${sd[i]} = ${v} cm のとき、${ord[1][i]}` : `∠${vt[i]} = ${v}° のとき、∠${ord[2][i]}`} は${w ? "何 cm" : "何度"}?`, a: v,

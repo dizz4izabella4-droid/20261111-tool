@@ -1765,6 +1765,12 @@
       e: ex([...wSteps(S, p, q, U, x, y, items[0] + "の数", items[1] + "の数"), `${askX ? items[0] : items[1]}は ${askX ? x : y}${askX ? unit[0] : unit[1]}。`], "「合わせた数」と「合わせた代金」で式が2本できる。") });
   }
   function hayasa2() { // 第17回 速さ
+    if (Math.random() < .2) { // 池のまわりを反対向き・同じ向き（2026-12-18）
+      const b = R(5, 8) * 10, a = b + pick([10, 20, 30]), t1 = R(4, 12), L = (a + b) * t1; if (L % (a - b)) return hayasa2(); const t2 = L / (a - b), askA = Math.random() < .5;
+      return mk("alg", 1, { q: `1 周 ${L} m の池のまわりを、A さんと B さんが同じ地点から同時に歩き出す。反対向きに歩くと ${t1} 分後に出会い、同じ向きに歩くと ${t2} 分後に A さんが B さんにちょうど 1 周差で追いつく。${askA ? "A" : "B"} さんの分速は何 m?`, a: askA ? a : b,
+        h: "反対向き：2人の道のりの和が 1 周。同じ向き：2人の道のりの差が 1 周。",
+        e: ex([`A の分速を x m、B の分速を y m とすると、${t1}x + ${t1}y = ${L}、${t2}x − ${t2}y = ${L}。`, `x + y = ${a + b}、x − y = ${a - b}。`, `たして 2x = ${2 * a}、x = ${a}。y = ${b}。`], "出会う問題は「和」、追いつく問題は「差」で式を作る。") });
+    }
     if (Math.random() < .3) { // 時間を x・y にして解く（2026-12-18）
       const v1 = pick([50, 60, 70, 80]), v2 = pick([120, 150, 180, 200]), t1 = R(3, 15), t2 = R(3, 15), D = v1 * t1 + v2 * t2, T = t1 + t2, askX = Math.random() < .5;
       return mk("alg", 1, { q: `家から駅まで ${D} m ある。はじめは分速 ${v1} m で歩き、途中から分速 ${v2} m で走ったら、${T} 分で着いた。${askX ? "歩いた" : "走った"}時間は何分?`, a: askX ? t1 : t2,
@@ -2580,6 +2586,11 @@
       h: "√a ÷ √b = √(a ÷ b)。", e: ex([`√(${b * c * c * d * d} ÷ ${b * d * d}) = √${c * c} = ${c}。`], "わり算も根号の中どうしで計算できる。") });
   }
   function yuurika() { // 第15回 分母に根号がある式の変形（夏期2回）
+    if (Math.random() < .2) { // 分母が k√b の有理化（2026-12-18）
+      const b = pick([2, 3, 5, 6, 7]), k = pick([2, 3, 4, 5]), t = R(2, 5); if (gcd(t, k) !== 1) return yuurika();
+      return mk("calc", 1, { q: `${b * t}/(${k}√${b}) の分母を有理化すると □√${b}/${k} の形になる。□は?`, a: t,
+        h: `分母と分子に √${b} をかける。分母は ${k} × ${b} になる。`, e: ex([`${b * t}/(${k}√${b}) = ${b * t}√${b}/(${k} × ${b}) = ${b * t}√${b}/${k * b}。`, `約分して ${rt(t, b)}/${k}。`], "分母の √ の部分だけをかければ有理化できる。") });
+    }
     const t = R(0, 2), b = pick([2, 3, 5, 6, 7]);
     if (t === 2) { const k = pick([2, 3]), m = R(1, 4), c = k * b * m; if (b * k * k > 50) return yuurika();
       return mk("calc", 1, { q: `${c}/√${b * k * k} の分母を有理化すると □√${b} になる。□は?`, a: m,
@@ -2910,6 +2921,11 @@
       h: "等しいのが「辺の比」か「角」か、角は2辺の間かを見る。", e: ex([`等しいのは ${it}。`, t === 1 ? "3組の辺の比なので 1。" : t === 2 ? `2組の辺の比と、その間の角 ∠${P[i]} なので 2。` : "2組の角なので 3。"], "相似の証明では「2組の角」がいちばんよく使われる。") });
   }
   function sankakuhi() { // 第45・46回 三角形と比
+    if (Math.random() < .2) { // AD・DB・DE から BC（2026-12-18）
+      const p = R(1, 5), q = R(1, 5), u = R(1, 4), de = p * u, bc = (p + q) * u;
+      return mk("calc", 1, { q: `△ABC の辺 AB、AC 上に点 D、E があり、DE ∥ BC。AD = ${p * 2} cm、DB = ${q * 2} cm、DE = ${de} cm のとき、BC は何 cm?`, a: bc,
+        h: "AD : AB = DE : BC。AB = AD + DB。", e: ex([`AB = ${p * 2} + ${q * 2} = ${(p + q) * 2} cm。`, `AD : AB = ${p * 2} : ${(p + q) * 2} = ${p} : ${p + q}。`, `DE : BC = ${p} : ${p + q} なので BC = ${de} × ${p + q}${p > 1 ? " ÷ " + p : ""} = ${bc} cm。`], "DE : BC は AD : DB ではなく AD : AB と等しい。") });
+    }
     if (Math.random() < .25) { // DE と BC の長さから DB（2026-12-18）
       const m = R(1, 4), n = R(1, 4), u = R(1, 4), w = R(1, 3);
       return mk("calc", 1, { q: `△ABC の辺 AB、AC 上に点 D、E があり、DE ∥ BC。AD = ${m * u} cm、DE = ${m * w} cm、BC = ${(m + n) * w} cm のとき、DB は何 cm?`, a: n * u,

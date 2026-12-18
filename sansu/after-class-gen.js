@@ -2013,6 +2013,14 @@
   const lf = (a, b) => cx(a) + (b ? tm(b) : "");                       // 2x − 3
   const par = n => n < 0 ? "(" + ms(n) + ")" : "" + n;
   function ichijikansu() { // 第21回 一次関数
+    if (Math.random() < .2) { // 一次関数であるものの個数（2026-12-18）
+      const pool = [["y = 3x", 1], ["y = 2x + 1", 1], ["y = 5/x", 0], ["y = x²", 0], ["y = −x + 4", 1], ["y = 7 − 2x", 1], ["y = 12/x", 0], ["y = 0.5x − 3", 1], ["xy = 6", 0], ["y = 3x² + 1", 0]];
+      const sel = pool.slice().sort(() => Math.random() - .5).slice(0, 5), n = sel.filter(v => v[1]).length;
+      if (n === 0 || n === 5) return ichijikansu();
+      return mk("calc", 1, { q: `次の式のうち、y が x の一次関数であるものはいくつ?　${sel.map(v => v[0]).join("、")}`, a: n,
+        h: "y = ax + b（a、b は定数、a は 0 でない）の形に表せるかを見る。",
+        e: ex([`一次関数：${sel.filter(v => v[1]).map(v => v[0]).join("、")}。`, `一次関数でない：${sel.filter(v => !v[1]).map(v => v[0]).join("、")}。`, `${n} 個。`], "b = 0 の y = ax（比例）も一次関数。x² や x が分母にある式は一次関数ではない。") });
+    }
     if (Math.random() < .3) { // y の値から x（2026-12-18）
       const a = nz(-5, 5), b = nz(-9, 9), x = nz(-6, 6), y = a * x + b;
       return mk("func", 1, { q: `一次関数 y = ${lf(a, b)} で、y = ${ms(y)} になるときの x の値は?`, a: x,

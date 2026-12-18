@@ -757,6 +757,12 @@
 
   /* ---------- 中1 9月 第37回 反比例のグラフ ---------- */
   function hngraph() {
+    if (Math.random() < .25) { // 座標がともに整数の点の個数（2026-12-18）
+      const A = pick([6, 8, 10, 12, 16, 18, 20]) * pick([1, -1]), pos = []; for (let d = 1; d <= Math.abs(A); d++) if (A % d === 0) pos.push(d);
+      return mk("func", 1, { q: `反比例 y = ${A < 0 ? "−" + -A : A}/x のグラフ上の点で、x 座標と y 座標がどちらも整数になる点はいくつ?`, a: pos.length * 2,
+        h: `x が ${Math.abs(A)} の約数（正と負）のとき、y も整数になる。`,
+        e: ex([`${Math.abs(A)} の正の約数は ${pos.join("、")} の ${pos.length} 個。`, `x は正の約数と負の約数のどちらでもよいので ${pos.length} × 2 = ${pos.length * 2} 個。`], "x × y = a なので、x が a の約数なら y も整数。") });
+    }
     const A = pick([6, 8, 12, 18, 24]) * pick([1, -1]), ds = []; for (let d = 1; d <= Math.abs(A); d++) if (A % d === 0) ds.push(d, -d);
     const x = pick(ds), y = A / x, askA = Math.random() < .5, x2 = pick(ds.filter(d => d !== x));
     if (R(0, 2) === 0) return mk("func", 1, { q: `反比例 y = a/x のグラフが点 (${ms(x)}, ${ms(y)}) を通る。このグラフ上で y = ${ms(A / x2)} の点の x 座標は?`, a: x2,

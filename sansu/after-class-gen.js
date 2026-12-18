@@ -2844,6 +2844,11 @@
       h: "x = 0 が変域にふくまれるときは、y = 0 が最大か最小になる。グラフをかいて考える。", e: ex([`x = ${ms(p)} のとき y = ${ms(a * p * p)}、x = ${q} のとき y = ${ms(a * q * q)}。`, ...(p <= 0 ? [`x = 0 が変域にふくまれるので y = 0 もとる。`] : []), `y の変域は ${ms(min)} ≦ y ≦ ${ms(max)}。${askMax ? "最大値" : "最小値"}は ${ms(askMax ? max : min)}。`], "両端の値だけで決めない。x = 0 をふくむかを確かめる。") });
   }
   function nijiwariai() { // 第35回 変化の割合
+    if (Math.random() < .2) { // 平均の速さ（2026-12-18）
+      const a = pick([1, 2, 3, 4, 5]), p = R(1, 4), q = p + R(1, 4), v = a * (p + q);
+      return mk("func", 1, { q: `斜面をボールが転がり始めてから x 秒間に転がる距離を y m とすると、y = ${ax2(a).replace("y = ", "")} の関係がある。${p} 秒後から ${q} 秒後までの平均の速さは秒速何 m?`, a: v,
+        h: "平均の速さ = 進んだ距離 ÷ かかった時間。これは変化の割合と同じ。", e: ex([`x = ${p} のとき y = ${a * p * p}、x = ${q} のとき y = ${a * q * q}。`, `(${a * q * q} − ${a * p * p}) ÷ (${q} − ${p}) = ${a * (q * q - p * p)} ÷ ${q - p} = ${v}。`], "y = ax² で x が p から q まで増えるときの変化の割合は a(p + q) になる。") });
+    }
     if (Math.random() < .25) { // y の増加量（2026-12-18）
       const a = nz(-4, 4), p = R(-4, 3), q = p + R(1, 4), dy = a * (q * q - p * p); if (!dy || !p || !q) return nijiwariai();
       return mk("func", 1, { q: `${ax2(a)} で、x の値が ${ms(p)} から ${ms(q)} まで増加するとき、y の増加量は?`, a: dy,
@@ -2970,6 +2975,11 @@
       h: "中点を結んだ線分は、それぞれ向かいの辺の半分。", e: ex([`${a} + ${b} + ${c} = ${a + b + c} cm。`], "中点を結んだ三角形の周は、もとの周の半分。") });
   }
   function heikosenhi() { // 第48回 平行線と比
+    if (Math.random() < .2) { // 台形の対角線の交点（2026-12-18）
+      const p = R(1, 4), q = R(p + 1, 7), u = R(1, 3), ad = 2 * p, bc = 2 * q, ao = p * u, ask = Math.random() < .5;
+      return mk("calc", 1, { q: `AD ∥ BC の台形 ABCD で、AD = ${ad} cm、BC = ${bc} cm。対角線の交点を O とする。AO = ${ao} cm のとき、${ask ? "OC" : "AC"} は何 cm?`, a: ask ? q * u : (p + q) * u,
+        h: "AD ∥ BC なので △AOD ∽ △COB。AO : CO = AD : CB。", e: ex([`△AOD ∽ △COB（錯角が等しい）。`, `AO : OC = AD : BC = ${ad} : ${bc} = ${p} : ${q}。`, `OC = ${ao} × ${q}${p > 1 ? " ÷ " + p : ""} = ${q * u} cm。`, ...(ask ? [] : [`AC = ${ao} + ${q * u} = ${(p + q) * u} cm。`])], "台形の対角線は、上底と下底の比に分けられる。") });
+    }
     if (Math.random() < .3) { // 台形の中の平行線（2026-12-18）
       const m = R(1, 4), n = R(1, 4), a = R(2, 10), d = (m + n) * R(1, 3), b = a + d, EF = a + d * m / (m + n);
       return mk("calc", 1, { q: `AD ∥ BC の台形 ABCD で、AD = ${a} cm、BC = ${b} cm。辺 AB 上に AE : EB = ${m} : ${n} となる点 E をとり、E を通って BC に平行な直線が辺 DC と交わる点を F とする。EF は何 cm?`, a: EF,
@@ -3211,6 +3221,11 @@
       h: `${p + q} cm の辺を底辺にして高さ h をひき、底辺を x と ${p + q} − x に分けて h² を2通りに表す。`, e: ex([`h² = ${c1}² − x² = ${c2}² − (${p + q} − x)²。`, `これを解くと x = ${p}、h² = ${c1 * c1} − ${p * p} = ${h * h}、h = ${h}。`, `面積 = ${p + q} × ${h} ÷ 2 = ${(p + q) * h / 2}。`], "高さを2つの直角三角形で表して方程式にする。") });
   }
   function orikaeshi() { // 第66回 折り返しの問題
+    if (Math.random() < .08) { // 正方形の頂点を辺の中点に重ねる（2026-12-18）
+      const k = R(1, 3), s = 8 * k;
+      return mk("calc", 1, { q: `1辺 ${s} cm の正方形 ABCD を、頂点 A が辺 CD の中点 M に重なるように折る。折り目が辺 AD と交わる点を P とするとき、AP は何 cm?`, a: 5 * k,
+        h: "折り返すと PA = PM。△PDM は直角三角形。", e: ex([`AP = x とすると PM = x、PD = ${s} − x、DM = ${s / 2}。`, `△PDM で x² = (${s} − x)² + ${s / 2}²。`, `0 = ${s * s} − ${2 * s}x + ${s * s / 4}、${2 * s}x = ${s * s + s * s / 4}、x = ${5 * k}。`], "折り返した図形では、重なる辺の長さが等しいことを使って方程式を作る。") });
+    }
     if (R(0, 1) === 0) { const [p0, q0, c] = tri(40), [a, b] = pick([[p0, q0], [q0, p0]]); if (a * a <= (c - b) ** 2) return orikaeshi();
       const x = (a * a - (c - b) ** 2) / (2 * a);
       if (!Number.isInteger(2 * x)) return orikaeshi();

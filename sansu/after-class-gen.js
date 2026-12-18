@@ -1776,6 +1776,14 @@
     return st;
   }
   function renkai() { // 第11回 連立方程式とその解
+    if (Math.random() < .2) { // 2元1次方程式の自然数の解の個数（2026-12-18）
+      const a = R(1, 4), b = R(1, 4), c = R(8, 24), L = [];
+      for (let x = 1; a * x < c; x++) if ((c - a * x) % b === 0) L.push([x, (c - a * x) / b]);
+      if (L.length < 2 || L.length > 6) return renkai();
+      return mk("calc", 1, { q: `2元1次方程式 ${cxy(a, b)} = ${c} で、x も y も自然数になる解は何組?`, a: L.length,
+        h: "x に 1、2、3、… と順に入れて、y が自然数になるものをさがす。",
+        e: ex([`x = 1、2、3、… を代入して y を求める。`, `自然数になるのは ${L.map(([x, y]) => `(x, y) = (${x}, ${y})`).join("、")}。`, `${L.length} 組。`], "2元1次方程式だけでは解は1つに決まらない。もう1つ式があると決まる。") });
+    }
     if (Math.random() < .25) { // 解から係数 a（2026-12-18）
       const x = nz(-5, 5), y = nz(-5, 5), a = nz(-5, 5), b = nz(-5, 5), c1 = a * x + y, c2 = x + b * y, askA = Math.random() < .5;
       return mk("alg", 1, { q: `連立方程式 ax + y = ${ms(c1)}、x + by = ${ms(c2)} の解が x = ${ms(x)}、y = ${ms(y)} のとき、${askA ? "a" : "b"} の値は?`, a: askA ? a : b,
@@ -1822,6 +1830,15 @@
       e: ex([`${cx(a)}${b < 0 ? " − " : " + "}${Math.abs(b) === 1 ? "" : Math.abs(b)}(${rhs}) = ${ms(c)}。`, `かっこを外して ${cx(a + b * m)}${b * n ? tm(b * n) : ""} = ${ms(c)}、${cx(a + b * m)} = ${ms(c - b * n)}、x = ${ms(x)}。`, `y = ${ms(m)} × ${x < 0 ? "(" + ms(x) + ")" : x}${n ? tm(n) : ""} = ${ms(y)}。`, `${askX ? "x" : "y"} の値は ${ms(askX ? x : y)}。`], "代入するときは、式全体をかっこでくくる。") });
   }
   function renkakko() { // 第14回 かっこ・小数をふくむ連立方程式
+    if (Math.random() < .2) { // A = B = C の形（2026-12-18）
+      let s = null;
+      for (let i = 0; i < 2000 && !s; i++) { const t = rsys(5); if (t.c1 === t.c2 && t.c1 !== 0) s = t; }
+      if (!s) return renkakko();
+      const askX = Math.random() < .5;
+      return mk("alg", 1, { q: `連立方程式 ${cxy(s.a1, s.b1)} = ${cxy(s.a2, s.b2)} = ${ms(s.c1)} の解で、${askX ? "x" : "y"} の値は?`, a: askX ? s.x : s.y,
+        h: "A = B = C の形は、A = C と B = C の2つの式に分けて解く。",
+        e: ex([`${eqs(s.a1, s.b1, s.c1)}（ア）と ${eqs(s.a2, s.b2, s.c2)}（イ）の連立方程式にする。`, ...kagenSteps(s, askX)], "C が数のときは、A = C、B = C と組むと計算しやすい。") });
+    }
     if (Math.random() < .25) { // 小数第2位まで：両辺を 100 倍（2026-12-18）
       const s = rsys(5), askX = Math.random() < .5;
       if (Math.abs(s.c1) >= 100 || Math.abs(s.a1) >= 10 || Math.abs(s.b1) >= 10) return renkakko();

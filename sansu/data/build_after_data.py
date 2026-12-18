@@ -241,6 +241,16 @@ GEN = {
     "chu3-regular-48": "heikosenhi",
     "chu3-regular-49": "menseki2",
     "chu3-regular-50": "menseki2",
+    "chu3-regular-51": "sessen",
+    "chu3-regular-52": "engen",
+    "chu3-regular-53": "enshukaku",
+    "chu3-regular-54": "enshuteiri",
+    "chu3-regular-55": "enshugyaku",
+    "chu3-regular-56": "enriyo",
+    "chu3-regular-57": "ensoji",
+    "chu3-regular-58": "enmatome",
+    "chu3-regular-59": "enmatome",
+    "chu3-regular-60": "enmatome",
 }
 
 # 2026-12-14 に公開した最初の6講の記録キー → 新しいキー

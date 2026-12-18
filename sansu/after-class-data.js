@@ -3300,7 +3300,9 @@ window.AFTER_CLASS = {
      "no": 51,
      "label": "第51回",
      "title": "接線",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "sessen",
+     "count": 10
     },
     {
      "id": "chu3-regular-52",
@@ -3309,7 +3311,9 @@ window.AFTER_CLASS = {
      "no": 52,
      "label": "第52回",
      "title": "円と弦",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "engen",
+     "count": 10
     },
     {
      "id": "chu3-regular-53",
@@ -3318,7 +3322,9 @@ window.AFTER_CLASS = {
      "no": 53,
      "label": "第53回",
      "title": "円周角と中心角",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "enshukaku",
+     "count": 10
     },
     {
      "id": "chu3-regular-54",
@@ -3327,7 +3333,9 @@ window.AFTER_CLASS = {
      "no": 54,
      "label": "第54回",
      "title": "円周角の定理",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "enshuteiri",
+     "count": 10
     },
     {
      "id": "chu3-regular-55",
@@ -3336,7 +3344,9 @@ window.AFTER_CLASS = {
      "no": 55,
      "label": "第55回",
      "title": "円周角の定理の逆",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "enshugyaku",
+     "count": 10
     },
     {
      "id": "chu3-regular-56",
@@ -3345,7 +3355,9 @@ window.AFTER_CLASS = {
      "no": 56,
      "label": "第56回",
      "title": "円周角の定理の利用",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "enriyo",
+     "count": 10
     },
     {
      "id": "chu3-regular-57",
@@ -3354,7 +3366,9 @@ window.AFTER_CLASS = {
      "no": 57,
      "label": "第57回",
      "title": "円と相似",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "ensoji",
+     "count": 10
     },
     {
      "id": "chu3-regular-58",
@@ -3363,7 +3377,9 @@ window.AFTER_CLASS = {
      "no": 58,
      "label": "第58回",
      "title": "円のまとめ(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "enmatome",
+     "count": 10
     },
     {
      "id": "chu3-regular-59",
@@ -3372,7 +3388,9 @@ window.AFTER_CLASS = {
      "no": 59,
      "label": "第59回",
      "title": "円のまとめ(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "enmatome",
+     "count": 10
     },
     {
      "id": "chu3-regular-60",
@@ -3381,7 +3399,9 @@ window.AFTER_CLASS = {
      "no": 60,
      "label": "第60回",
      "title": "円のまとめ(3)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "enmatome",
+     "count": 10
     },
     {
      "id": "chu3-regular-61",

@@ -1874,5 +1874,85 @@
   }
   function sojimatome() { return pick([soji, sojijoken, sankakuhi, chuten, heikosenhi, menseki2])() }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome, okoriyasusa, kakuritsu, iroiro, shibun, kakumatome2, godo, godojoken, nitohen, chokkaku, heikoshihen, naru, tokubetsu, menseki, godomatome, shihenmatome, takoshiki, jouho, kousiki1, kousiki2, shikitenkai, inbun, inbun1, inbun2, iroinbun, kufu, tenkaimatome, heihokon, kondaisho, soinsukon, konjojo, yuurika, kongen, bunpaikon, yuri, kinjichi, konmatome, nijihotei, inbunkai, heihokai, henkei2, kainokoshiki, kazumon, zukeimon, nijimatome, nijibunsho, nijikansu, nijigraph, heniki, nijiwariai, nijiriyo, iroirokansu, nijikmatome, soji, sojijoken, sankakuhi, chuten, heikosenhi, menseki2, sojimatome };
+  /* ---------- 中3 11〜1月 第51〜60回 円 ---------- */
+  function sessen() { // 第51回 接線
+    const t = R(0, 2);
+    if (t === 0) { const p = R(4, 16) * 5;
+      return mk("calc", 1, { q: `円 O の外の点 P から円に2本の接線をひき、接点を A、B とする。∠APB = ${p}° のとき、∠AOB は何度?`, a: 180 - p,
+        h: "接線は接点を通る半径に垂直。四角形 PAOB の角の和は 360°。", e: ex([`∠PAO = ∠PBO = 90°。`, `∠AOB = 360° − 90° − 90° − ${p}° = ${180 - p}°。`], "接線と半径は接点で垂直に交わる。") }); }
+    if (t === 1) { const x = R(3, 15);
+      return mk("calc", 1, { q: `円 O の外の点 P から円に2本の接線 PA、PB をひく（A、B は接点）。PA = ${x} cm のとき、PB は何 cm?`, a: x,
+        h: "円の外の1点からひいた2本の接線の長さは等しい。", e: ex([`△PAO ≡ △PBO（直角三角形で、斜辺 PO と他の1辺 OA = OB が等しい）。`, `だから PB = PA = ${x} cm。`], "接線の長さは等しい。") }); }
+    const x = R(2, 9), y = R(2, 9), z = R(2, 9);
+    return mk("calc", 1, { q: `△ABC の3辺に円が接している（AB 上の接点 F、BC 上の接点 D、CA 上の接点 E）。AB = ${x + y} cm、BC = ${y + z} cm、CA = ${z + x} cm のとき、AF は何 cm?`, a: x,
+      h: "AF = AE、BF = BD、CD = CE。AF = x として式を作る。", e: ex([`AF = AE = x とすると、BF = BD = ${x + y} − x、CE = CD = ${z + x} − x。`, `BC = BD + CD なので (${x + y} − x) + (${z + x} − x) = ${y + z}。`, `${2 * x + y + z} − 2x = ${y + z}、x = ${x}。`], "1点からの接線の長さが等しいことを3回使う。") });
+  }
+  function engen() { // 第52回 円と弦
+    const t = R(0, 2);
+    if (t === 0) { const m = R(2, 12);
+      return mk("calc", 1, { q: `円 O の弦 AB に、中心 O から垂線 OM をひく。AB = ${2 * m} cm のとき、AM は何 cm?`, a: m,
+        h: "中心から弦にひいた垂線は、弦を2等分する。", e: ex([`OA = OB なので △OAB は二等辺三角形。`, `頂点からの垂線は底辺を2等分するので AM = ${2 * m} ÷ 2 = ${m} cm。`], "弦の垂直二等分線は円の中心を通る。") }); }
+    if (t === 1) { const a = R(10, 80);
+      return mk("calc", 1, { q: `円 O の弦 AB がある。∠OAB = ${a}° のとき、∠AOB は何度?`, a: 180 - 2 * a,
+        h: "OA = OB（半径）なので △OAB は二等辺三角形。", e: ex([`∠OBA = ∠OAB = ${a}°。`, `∠AOB = 180° − ${a}° × 2 = ${180 - 2 * a}°。`], "半径が2本あれば二等辺三角形。") }); }
+    const c = R(4, 30) * 5;
+    return mk("calc", 1, { q: `円 O で、弦 AB と弦 CD の長さが等しい。∠AOB = ${c}° のとき、∠COD は何度?`, a: c,
+      h: "1つの円で、等しい弦に対する中心角は等しい。", e: ex([`△OAB と △OCD は3辺がそれぞれ等しいので合同。`, `だから ∠COD = ∠AOB = ${c}°。`], "等しい弦 ↔ 等しい中心角 ↔ 等しい弧。") });
+  }
+  function enshukaku() { // 第53回 円周角と中心角
+    const t = R(0, 2);
+    if (t === 0) { const x = R(10, 85);
+      return mk("calc", 1, { q: `円 O で、弧 AB に対する中心角 ∠AOB = ${2 * x}° のとき、弧 AB に対する円周角 ∠APB は何度?（P は弧 AB 上にない円周上の点）`, a: x,
+        h: "円周角は、同じ弧に対する中心角の半分。", e: ex([`∠APB = ${2 * x}° ÷ 2 = ${x}°。`], "円周角 = 中心角 ÷ 2。") }); }
+    if (t === 1) { const x = R(10, 85);
+      return mk("calc", 1, { q: `円 O で、弧 AB に対する円周角 ∠ACB = ${x}° のとき、中心角 ∠AOB は何度?（∠AOB は弧 AB 側の角）`, a: 2 * x,
+        h: "中心角は、同じ弧に対する円周角の2倍。", e: ex([`∠AOB = ${x}° × 2 = ${2 * x}°。`], "中心角 = 円周角 × 2。") }); }
+    const a = R(15, 75);
+    return mk("calc", 1, { q: `AB を直径とする円の周上に点 C がある。∠CAB = ${a}° のとき、∠CBA は何度?`, a: 90 - a,
+      h: "直径に対する円周角は 90°。", e: ex([`∠ACB = 90°（半円の弧に対する円周角）。`, `∠CBA = 180° − 90° − ${a}° = ${90 - a}°。`], "直径を見たら 90° をさがす。") });
+  }
+  function enshuteiri() { // 第54回 円周角の定理
+    const t = R(0, 2);
+    if (t === 0) { const x = R(15, 80);
+      return mk("calc", 1, { q: `円周上に4点 A、B、C、D があり、C と D は直線 AB について同じ側にある。∠ACB = ${x}° のとき、∠ADB は何度?`, a: x,
+        h: "同じ弧に対する円周角は等しい。", e: ex([`∠ACB と ∠ADB は、どちらも弧 AB に対する円周角。`, `だから ∠ADB = ${x}°。`], "同じ弧の上に立つ円周角はみんな等しい。") }); }
+    if (t === 1) { const n = pick([4, 5, 6, 9, 10, 12]), k = R(1, Math.floor(n / 2) - (n % 2 === 0 ? 1 : 0)) || 1;
+      return mk("calc", 1, { q: `円周を ${n} 等分する点がある。そのうち ${k} 区間分の弧に対する円周角は何度?`, a: 180 * k / n,
+        h: "円周全体に対する中心角は 360°。円周角はその半分の 180° を等分して考える。", e: ex([`1区間の弧に対する中心角は 360° ÷ ${n} = ${360 / n}°、円周角は ${180 / n}°。`, `${k} 区間分なので ${180 / n}° × ${k} = ${180 * k / n}°。`], "円周角の大きさは弧の長さに比例する。") }); }
+    const a = R(1, 4), b = R(1, 4), x = R(4, 12) * 5;
+    if (a === b || x * b / a > 170 || (x * b) % a) return enshuteiri();
+    return mk("calc", 1, { q: `1つの円で、弧 AB と弧 CD の長さの比が ${a} : ${b}。弧 AB に対する円周角が ${x}° のとき、弧 CD に対する円周角は何度?`, a: x * b / a,
+      h: "円周角の大きさは弧の長さに比例する。", e: ex([`${a} : ${b} = ${x} : y。`, `y = ${x} × ${b} ÷ ${a} = ${x * b / a}°。`], "等しい弧 ↔ 等しい円周角。") });
+  }
+  function enshugyaku() { // 第55回 円周角の定理の逆
+    const t = R(0, 1);
+    if (t === 0) { const x = R(20, 80), y = pick([x, x, x + R(1, 9), x - R(1, 9)]), on = x === y ? 1 : 2;
+      return mk("calc", 1, { q: `2点 C、D が直線 AB について同じ側にあり、∠ACB = ${x}°、∠ADB = ${y}° のとき、4点 A、B、C、D は1つの円周上にある?　番号で答える。（1：ある　2：ない）`, a: on,
+        h: "同じ側にあって ∠ACB = ∠ADB なら、4点は1つの円周上にある（円周角の定理の逆）。", e: ex([on === 1 ? `∠ACB = ∠ADB = ${x}° なので、1つの円周上にある。` : `∠ACB と ∠ADB が等しくないので、1つの円周上にはない。`], "角が等しいかどうかで判断する。") }); }
+    const x = R(20, 70), y = R(20, 70);
+    return mk("calc", 1, { q: `四角形 ABCD で、対角線の交点を P とする。∠BAC = ∠BDC = ${x}°、∠ACD = ${y}° のとき、∠ABD は何度?`, a: y,
+      h: "∠BAC = ∠BDC なら、4点 A、B、C、D は1つの円周上にある。", e: ex([`A、D は直線 BC について同じ側にあり、∠BAC = ∠BDC なので、4点は1つの円周上。`, `∠ABD と ∠ACD は弧 AD に対する円周角なので ∠ABD = ${y}°。`], "円周角の定理の逆で円をかき、もう一度円周角の定理を使う。") });
+  }
+  function enriyo() { // 第56回 円周角の定理の利用
+    const t = R(0, 1);
+    if (t === 0) { const a = R(20, 70), b = R(20, 70);
+      return mk("calc", 1, { q: `円周上に4点 A、B、C、D があり、弦 AC と弦 BD が点 P で交わっている。∠ABD = ${a}°、∠BDC = ${b}° のとき、∠BPC は何度?`, a: a + b,
+        h: "∠BAC = ∠BDC（弧 BC に対する円周角）。∠BPC は △ABP の外角。", e: ex([`∠BAC = ∠BDC = ${b}°。`, `∠BPC = ∠BAP + ∠ABP = ${b}° + ${a}° = ${a + b}°。`], "等しい円周角を見つけて、三角形の外角を使う。") }); }
+    const a = R(15, 75);
+    return mk("calc", 1, { q: `AB を直径とする円の周上に点 C、D がある（D は直線 AC について B と同じ側）。∠ADC = ${a}° のとき、∠BAC は何度?`, a: 90 - a,
+      h: "∠ABC = ∠ADC（弧 AC に対する円周角）。直径に対する円周角は 90°。", e: ex([`∠ABC = ∠ADC = ${a}°。`, `∠ACB = 90° なので ∠BAC = 180° − 90° − ${a}° = ${90 - a}°。`], "直径と円周角を組み合わせる。") });
+  }
+  function ensoji() { // 第57回 円と相似
+    const t = R(0, 1), pc = R(2, 6), pd = R(pc + 1, 12), N = pc * pd, ds = [];
+    for (let d = 2; d * d < N; d++) if (N % d === 0 && d !== pc) ds.push(d);
+    if (!ds.length) return ensoji();
+    const pa = pick(ds), pb = N / pa;
+    if (t === 0) return mk("calc", 1, { q: `円の2つの弦 AB、CD が点 P で交わっている。PA = ${pa} cm、PB = ${pb} cm、PC = ${pc} cm のとき、PD は何 cm?`, a: pd,
+      h: "△PAC ∽ △PDB（2組の角がそれぞれ等しい）なので PA : PD = PC : PB。", e: ex([`△PAC ∽ △PDB より PA × PB = PC × PD。`, `${pa} × ${pb} = ${pc} × PD、PD = ${N} ÷ ${pc} = ${pd}。`], "円の中の相似は、円周角で角が等しい組を見つける。") });
+    return mk("calc", 1, { q: `円の外の点 P から2本の直線をひき、一方は円と A、B で（PA < PB）、もう一方は C、D で（PC < PD）交わる。PA = ${pa} cm、PB = ${pb} cm、PC = ${pc} cm のとき、PD は何 cm?`, a: pd,
+      h: "△PAD ∽ △PCB（∠P が共通、∠PDA = ∠PBC）なので PA : PC = PD : PB。", e: ex([`△PAD ∽ △PCB より PA × PB = PC × PD。`, `${pa} × ${pb} = ${pc} × PD、PD = ${N} ÷ ${pc} = ${pd}。`], "共通の角と円周角で相似を見つける。") });
+  }
+  function enmatome() { return pick([sessen, engen, enshukaku, enshuteiri, enshugyaku, enriyo, ensoji])() }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome, okoriyasusa, kakuritsu, iroiro, shibun, kakumatome2, godo, godojoken, nitohen, chokkaku, heikoshihen, naru, tokubetsu, menseki, godomatome, shihenmatome, takoshiki, jouho, kousiki1, kousiki2, shikitenkai, inbun, inbun1, inbun2, iroinbun, kufu, tenkaimatome, heihokon, kondaisho, soinsukon, konjojo, yuurika, kongen, bunpaikon, yuri, kinjichi, konmatome, nijihotei, inbunkai, heihokai, henkei2, kainokoshiki, kazumon, zukeimon, nijimatome, nijibunsho, nijikansu, nijigraph, heniki, nijiwariai, nijiriyo, iroirokansu, nijikmatome, soji, sojijoken, sankakuhi, chuten, heikosenhi, menseki2, sojimatome, sessen, engen, enshukaku, enshuteiri, enshugyaku, enriyo, ensoji, enmatome };
 })();

@@ -3080,7 +3080,9 @@ window.AFTER_CLASS = {
      "no": 31,
      "label": "第31回",
      "title": "二次関数",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "nijikansu",
+     "count": 10
     },
     {
      "id": "chu3-regular-32",
@@ -3089,7 +3091,9 @@ window.AFTER_CLASS = {
      "no": 32,
      "label": "第32回",
      "title": "二次関数のグラフ(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "nijigraph",
+     "count": 10
     },
     {
      "id": "chu3-regular-33",
@@ -3098,7 +3102,9 @@ window.AFTER_CLASS = {
      "no": 33,
      "label": "第33回",
      "title": "二次関数のグラフ(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "nijigraph",
+     "count": 10
     },
     {
      "id": "chu3-regular-34",
@@ -3107,7 +3113,9 @@ window.AFTER_CLASS = {
      "no": 34,
      "label": "第34回",
      "title": "二次関数の値の変化",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "heniki",
+     "count": 10
     },
     {
      "id": "chu3-regular-35",
@@ -3116,7 +3124,9 @@ window.AFTER_CLASS = {
      "no": 35,
      "label": "第35回",
      "title": "変化の割合",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "nijiwariai",
+     "count": 10
     },
     {
      "id": "chu3-regular-36",
@@ -3125,7 +3135,9 @@ window.AFTER_CLASS = {
      "no": 36,
      "label": "第36回",
      "title": "二次関数の利用(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "nijiriyo",
+     "count": 10
     },
     {
      "id": "chu3-regular-37",
@@ -3134,7 +3146,9 @@ window.AFTER_CLASS = {
      "no": 37,
      "label": "第37回",
      "title": "二次関数の利用(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "nijiriyo",
+     "count": 10
     },
     {
      "id": "chu3-regular-38",
@@ -3143,7 +3157,9 @@ window.AFTER_CLASS = {
      "no": 38,
      "label": "第38回",
      "title": "二次関数の利用(3)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "nijiriyo",
+     "count": 10
     },
     {
      "id": "chu3-regular-39",
@@ -3152,7 +3168,9 @@ window.AFTER_CLASS = {
      "no": 39,
      "label": "第39回",
      "title": "いろいろな関数",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "iroirokansu",
+     "count": 10
     },
     {
      "id": "chu3-regular-40",
@@ -3161,7 +3179,9 @@ window.AFTER_CLASS = {
      "no": 40,
      "label": "第40回",
      "title": "二次関数のまとめ",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "nijikmatome",
+     "count": 10
     },
     {
      "id": "chu3-regular-41",

@@ -1773,5 +1773,56 @@
   function nijimatome() { return pick([nijihotei, inbunkai, heihokai, henkei2, kainokoshiki])() }
   function nijibunsho() { return pick([kazumon, zukeimon])() }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome, okoriyasusa, kakuritsu, iroiro, shibun, kakumatome2, godo, godojoken, nitohen, chokkaku, heikoshihen, naru, tokubetsu, menseki, godomatome, shihenmatome, takoshiki, jouho, kousiki1, kousiki2, shikitenkai, inbun, inbun1, inbun2, iroinbun, kufu, tenkaimatome, heihokon, kondaisho, soinsukon, konjojo, yuurika, kongen, bunpaikon, yuri, kinjichi, konmatome, nijihotei, inbunkai, heihokai, henkei2, kainokoshiki, kazumon, zukeimon, nijimatome, nijibunsho };
+  /* ---------- 中3 9〜10月 第31〜40回 関数 y = ax² ---------- */
+  const ax2 = a => `y = ${cx(a, "x²")}`;
+  function nijikansu() { // 第31回 二次関数
+    const a = nz(-5, 5), p = nz(-4, 4), t = R(0, 1);
+    if (t === 0) return mk("func", 1, { q: `y は x の2乗に比例し、x = ${ms(p)} のとき y = ${ms(a * p * p)} である。比例定数は?`, a,
+      h: "y = ax² に x、y の値を代入して a を求める。", e: ex([`${ms(a * p * p)} = a × ${par(p)}² = ${p * p}a。`, `a = ${ms(a)}。`], "y = ax² の a を比例定数という。") });
+    const q = nz(-5, 5);
+    return mk("func", 1, { q: `${ax2(a)} で、x = ${ms(q)} のときの y の値は?`, a: a * q * q,
+      h: "x の値を2乗してから a をかける。", e: ex([`y = ${ms(a)} × ${par(q)}² = ${ms(a)} × ${q * q} = ${ms(a * q * q)}。`], "負の数も2乗すると正になる。") });
+  }
+  function nijigraph() { // 第32・33回 二次関数のグラフ
+    const t = R(0, 2), a = nz(-4, 4), p = nz(-3, 3);
+    if (t === 0) return mk("func", 1, { q: `y = ax² のグラフが点 (${ms(p)}, ${ms(a * p * p)}) を通るとき、a の値は?`, a,
+      h: "通る点の座標を代入する。", e: ex([`${ms(a * p * p)} = a × ${p * p}、a = ${ms(a)}。`], "a > 0 なら上に開き、a < 0 なら下に開く。") });
+    if (t === 1) return mk("func", 1, { q: `${ax2(a)} のグラフと x 軸について対称なグラフの式を y = bx² とするとき、b の値は?`, a: -a,
+      h: "x 軸について対称なら、y の符号が逆になる。", e: ex([`y の値がすべて符号反対になるので b = ${ms(-a)}。`], "y = ax² と y = −ax² のグラフは x 軸について対称。") });
+    return mk("func", 1, { q: `${ax2(a)} のグラフ上で、x 座標が ${ms(p)} の点と x 座標が ${ms(-p)} の点の y 座標の和は?`, a: 2 * a * p * p,
+      h: "y = ax² のグラフは y 軸について対称。", e: ex([`どちらも y = ${ms(a)} × ${p * p} = ${ms(a * p * p)}。`, `和は ${ms(2 * a * p * p)}。`], "x と −x で y の値は同じ（y 軸について対称）。") });
+  }
+  function heniki() { // 第34回 二次関数の値の変化（変域）
+    const a = nz(-3, 3), p = R(-4, 1), q = R(Math.max(p + 1, 1), 4), max = Math.max(a * p * p, a * q * q, ...(p <= 0 && q >= 0 ? [0] : [])), min = Math.min(a * p * p, a * q * q, ...(p <= 0 && q >= 0 ? [0] : [])), askMax = Math.random() < .5;
+    return mk("func", 1, { q: `${ax2(a)} で、x の変域が ${ms(p)} ≦ x ≦ ${q} のとき、y の${askMax ? "最大値" : "最小値"}は?`, a: askMax ? max : min,
+      h: "x = 0 が変域にふくまれるときは、y = 0 が最大か最小になる。グラフをかいて考える。", e: ex([`x = ${ms(p)} のとき y = ${ms(a * p * p)}、x = ${q} のとき y = ${ms(a * q * q)}。`, ...(p <= 0 ? [`x = 0 が変域にふくまれるので y = 0 もとる。`] : []), `y の変域は ${ms(min)} ≦ y ≦ ${ms(max)}。${askMax ? "最大値" : "最小値"}は ${ms(askMax ? max : min)}。`], "両端の値だけで決めない。x = 0 をふくむかを確かめる。") });
+  }
+  function nijiwariai() { // 第35回 変化の割合
+    const a = nz(-4, 4), p = R(-4, 3), d = R(1, 4), q = p + d;
+    if (!p || !q || !(p + q)) return nijiwariai();
+    return mk("func", 1, { q: `${ax2(a)} で、x の値が ${ms(p)} から ${ms(q)} まで増加するときの変化の割合は?`, a: a * (p + q),
+      h: "変化の割合 = y の増加量 ÷ x の増加量。y = ax² では一定ではない。", e: ex([`x = ${ms(p)} のとき y = ${ms(a * p * p)}、x = ${ms(q)} のとき y = ${ms(a * q * q)}。`, `(${ms(a * q * q)} − ${par(a * p * p)}) ÷ ${d} = ${ms(a * (q * q - p * p))} ÷ ${d} = ${ms(a * (p + q))}。`], "y = ax² で x が p から q まで変わるときの変化の割合は a(p + q) になる。") });
+  }
+  function nijiriyo() { // 第36〜38回 二次関数の利用
+    const t = R(0, 2);
+    if (t === 0) { const x = R(1, 6);
+      return mk("func", 1, { q: `ボールが落ち始めてから x 秒間に落ちる距離を y m とすると、y = 5x² で表される。${5 * x * x} m 落ちるのは何秒後?`, a: x,
+        h: "y に値を入れて x² を求める。x は正。", e: ex([`${5 * x * x} = 5x²、x² = ${x * x}。`, `x > 0 なので x = ${x}。`], "時間は正なので、負の解は捨てる。") }); }
+    if (t === 1) { const v = pick([20, 30, 40]), k = pick([2, 3]), d = pick([2, 3, 4, 5]);
+      return mk("func", 1, { q: `車の制動距離は速さの2乗に比例する。時速 ${v} km で ${d} m のとき、時速 ${v * k} km では何 m?`, a: d * k * k,
+        h: "速さが k 倍になると、制動距離は k² 倍。", e: ex([`速さは ${k} 倍。`, `制動距離は ${k}² = ${k * k} 倍で ${d} × ${k * k} = ${d * k * k} m。`], "y = ax² では、x が k 倍になると y は k² 倍。") }); }
+    const [r, s] = (() => { let r, s; do { r = R(-4, 4); s = R(-4, 4) } while (r >= s || r === -s); return [r, s] })(), big = Math.random() < .5;
+    const m = r + s, n = -r * s;
+    return mk("func", 1, { q: `放物線 y = x² と直線 y = ${lf(m, n) || "0"} の交点のうち、x 座標が${big ? "大きい" : "小さい"}ほうの x 座標は?`, a: big ? s : r,
+      h: "2つの式から y を消して、x の二次方程式を解く。", e: ex([`x² = ${lf(m, n)}、${qeq(1, -m, -n)}。`, `(x${tm(-r)})(x${tm(-s)}) = 0 → x = ${ms(r)}、${ms(s)}。`.replace("(x + 0)", "x").replace("(x − 0)", "x"), `${big ? "大きい" : "小さい"}ほうは ${ms(big ? s : r)}。`], "交点の座標は連立方程式の解。") });
+  }
+  function iroirokansu() { // 第39回 いろいろな関数
+    const b = pick([200, 300, 400]), u = pick([100, 150, 200]), h = R(1, 10) * 30 + 60 + R(0, 29);
+    const blocks = Math.ceil((h - 60) / 30), fee = b + u * blocks;
+    return mk("func", 1, { q: `ある駐車場の料金は、最初の1時間までが ${b} 円、そのあと 30 分ごとに ${u} 円ずつ加わる（30 分に満たなくても加わる）。${h} 分とめたときの料金は何円?`, a: fee,
+      h: "1時間をこえた分を 30 分ごとに区切って数える。はんぱも1区切り。", e: ex([`1時間（60 分）をこえた時間は ${h - 60} 分。`, `30 分ごとの区切りは ${blocks} 個（はんぱも数える）。`, `${b} + ${u} × ${blocks} = ${fee} 円。`], "グラフが階段のような形になる関数もある。") });
+  }
+  function nijikmatome() { return pick([nijikansu, nijigraph, heniki, nijiwariai, nijiriyo, iroirokansu])() }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome, okoriyasusa, kakuritsu, iroiro, shibun, kakumatome2, godo, godojoken, nitohen, chokkaku, heikoshihen, naru, tokubetsu, menseki, godomatome, shihenmatome, takoshiki, jouho, kousiki1, kousiki2, shikitenkai, inbun, inbun1, inbun2, iroinbun, kufu, tenkaimatome, heihokon, kondaisho, soinsukon, konjojo, yuurika, kongen, bunpaikon, yuri, kinjichi, konmatome, nijihotei, inbunkai, heihokai, henkei2, kainokoshiki, kazumon, zukeimon, nijimatome, nijibunsho, nijikansu, nijigraph, heniki, nijiwariai, nijiriyo, iroirokansu, nijikmatome };
 })();

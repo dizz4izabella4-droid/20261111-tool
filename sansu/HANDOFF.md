@@ -142,3 +142,4 @@ Node.js 18 以上・通信なし。入力する JS は、このリポジトリ�
 - 18回目：中1 `ruiseki` に累積相対度数、中2 `nitento` に2点を通る直線上の点の y 座標、中3 `sanheigyaku` に3つの組から直角三角形を選ぶ。
 - 19回目：中2 `menseki` に平行四辺形と △PBC、中3 `ensoji` に PA を求める、`nijikansu` に x の値から y、小6 `s6konzai` に 1 より大きい小数 ÷ 分数。
 - 20回目：中1 `dosu` にデータの範囲、中2 `sankakukaku` に直角三角形の鋭角、中3 `soji` に周の長さの比、`engen` に中心角から底角、小6 `s6tenta` に平行四辺形の対角線の半分。
+- 21回目：中1 `tani` に時間と分、`wariai` に % 増し、中3 `kufu` に 2乗の差の計算、`sanhei` に残りの辺を √ で表す。

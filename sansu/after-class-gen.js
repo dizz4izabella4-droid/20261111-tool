@@ -1840,6 +1840,10 @@
   const bi = (a, b) => cx(a) + (b ? tm(b) : "");                         // ax + b
   const askQ = (A, B, C) => { const k = pick([["x² の係数", A], ["x の係数", B], ["数の項", C]].filter(v => v[1])); return k };
   function takoshiki() { // 第1回 多項式の計算
+    if (Math.random() < .35) { const m = pick([2, 3, 4, 5, -2, -3]), a = nz(-5, 5), b = nz(-9, 9), askA = Math.random() < .5; // 多項式 ÷ 単項式
+      return mk("alg", 1, { q: `(${quad(m * a, m * b, 0)}) ÷ ${m < 0 ? "(" + cx(m) + ")" : cx(m)} を計算したとき、${askA ? "x の係数" : "数の項"}は?`, a: askA ? a : b,
+        h: "かっこの中の各項を、それぞれわる数でわる。",
+        e: ex([`${cx(m * a, "x²")} ÷ ${m < 0 ? "(" + cx(m) + ")" : cx(m)} = ${cx(a)}。`, `${cx(m * b)} ÷ ${m < 0 ? "(" + cx(m) + ")" : cx(m)} = ${ms(b)}。`, `答えは ${bi(a, b)}。${askA ? "x の係数は " + ms(a) : "数の項は " + ms(b)}。`], "x² ÷ x = x、x ÷ x = 1。符号にも注意する。") }); }
     const m = nz(-5, 5), a = nz(-5, 5), b = nz(-9, 9), [nm, v] = askQ(m * a, m * b, 0);
     return mk("alg", 1, { q: `${m === 1 ? "" : m === -1 ? "−" : ms(m)}x(${bi(a, b)}) を展開したとき、${nm}は?`, a: v,
       h: "分配法則で、かっこの中の各項に前の単項式をかける。", e: ex([`${cx(m)} × ${a < 0 ? "(" + cx(a) + ")" : cx(a)} = ${cx(m * a, "x²")}、${cx(m)} × ${par(b)} = ${cx(m * b)}。`, `${quad(m * a, m * b, 0)}。${nm}は ${ms(v)}。`], "x × x = x²。符号もいっしょにかける。") });
@@ -1851,6 +1855,10 @@
       h: "前のかっこの各項を、うしろのかっこの各項にかける（4回のかけ算）。", e: ex([`${cx(A, "x²")}${tcx(a * d)}${tcx(b * c)}${tm(C)}。`, `同類項をまとめて ${quad(A, B, C)}。`, `${nm}は ${ms(v)}。`], "(a + b)(c + d) = ac + ad + bc + bd。") });
   }
   function kousiki1() { // 第3回 乗法公式(1)
+    if (Math.random() < .35) { const a = nz(-9, 9), b = nz(-9, 9); if (a + b === 0) return kousiki1(); // 逆向き
+      return mk("alg", 1, { q: `(x${tm(a)})(x + □) を展開すると ${quad(1, a + b, a * b)} になる。□に入る数は?`, a: b,
+        h: "(x + a)(x + b) = x² + (a + b)x + ab。数の項 ab か、x の係数 a + b から求める。",
+        e: ex([`数の項は ${ms(a)} × □ = ${ms(a * b)}。`, `□ = ${ms(a * b)} ÷ ${par(a)} = ${ms(b)}。`, `確かめ：${ms(a)}${tm(b)} = ${ms(a + b)} で x の係数と合う。`], "x の係数と数の項の両方で確かめると安心。") }); }
     const a = nz(-9, 9), b = nz(-9, 9); if (a + b === 0) return kousiki1(); const askB = Math.random() < .5;
     return mk("alg", 1, { q: `(x${tm(a)})(x${tm(b)}) を展開したとき、${askB ? "x の係数" : "数の項"}は?`, a: askB ? a + b : a * b,
       h: "(x + a)(x + b) = x² + (a + b)x + ab。", e: ex([`a + b = ${ms(a)}${tm(b)} = ${ms(a + b)}、ab = ${ms(a)} × ${par(b)} = ${ms(a * b)}。`, `${quad(1, a + b, a * b)}。`], "x の係数は「和」、数の項は「積」。") });
@@ -1864,6 +1872,10 @@
       h: s > 0 ? "(a + b)² = a² + 2ab + b²。" : "(a − b)² = a² − 2ab + b²。", e: ex([`(${cx(k)})² ${s > 0 ? "+" : "−"} 2 × ${cx(k)} × ${a} + ${a}²`, `= ${quad(k * k, 2 * k * a * s, a * a)}。`], "2ab の「2」を忘れやすいので注意。") });
   }
   function shikitenkai() { // 第5回 いろいろな式の展開
+    if (Math.random() < .35) { const k = R(2, 4), a = nz(-6, 6), b = nz(-6, 6); if (a + b === 0) return shikitenkai(); const askB = Math.random() < .5; // (kx + a)(kx + b)
+      return mk("alg", 1, { q: `(${cx(k)}${tm(a)})(${cx(k)}${tm(b)}) を展開したとき、${askB ? "x の係数" : "数の項"}は?`, a: askB ? k * (a + b) : a * b,
+        h: `${cx(k)} を1つの文字とみて、(X + a)(X + b) = X² + (a + b)X + ab を使う。`,
+        e: ex([`X = ${cx(k)} とみると、X² + (${ms(a)}${tm(b)})X + ${par(a * b)}。`, `X に ${cx(k)} を戻して ${quad(k * k, k * (a + b), a * b)}。`, `${askB ? "x の係数は " + ms(k * (a + b)) : "数の項は " + ms(a * b)}。`], "係数のある文字も、まとまりとみれば乗法公式が使える。") }); }
     const a = nz(-6, 6), b = nz(-6, 6), c = nz(-6, 6), B = a + b - 2 * c, C = a * b - c * c;
     if (!B || !C || a === b) return shikitenkai(); const askB = Math.random() < .5;
     return mk("alg", 1, { q: `(x${tm(a)})(x${tm(b)}) − (x${tm(c)})² を計算したとき、${askB ? "x の係数" : "数の項"}は?`, a: askB ? B : C,

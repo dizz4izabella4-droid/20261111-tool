@@ -11,17 +11,20 @@ const N = +process.argv[2] || 3000;
 const py = fs.readFileSync(path.join(root, "data/build_after_data.py"), "utf8");
 const gens = [...new Set([...py.matchAll(/":\s*"([a-z0-9]+)"/g)].map(m => m[1]))].filter(k => typeof G[k] === "function");
 const bad = /NaN|undefined|Infinity|\+ −|− −|\+ \+| 1x|\(1x|−1x|= 1x|\+ 0(?![.\d])|− 0(?![.\d])|x\/1\b|\/1 |\/1。|\/1$|-\d|(^|[^\d.])1√|(^|[^\d.])1y|\.\d*(0000|9999)\d/m;
-let fmt = 0; const map = {};
+let fmt = 0, dup = 0; const map = {};
 for (const k of gens) {
   const S = new Set();
   for (let i = 0; i < N; i++) {
     const o = G[k](), t = [o.q, o.e, o.h].join("\n");
     if (bad.test(t)) { fmt++; if (fmt <= 5) console.log("表記", k, "|", o.q, "|", t.match(bad)[0]); }
+    const L = String(o.e || "").split("\n").filter(l => /^[①-⑳]/.test(l)).map(l => l.slice(2)); // 解き方の同じ行が続く（2026-12-18）
+    if (L.some((l, j) => j && l === L[j - 1])) { dup++; if (dup <= 5) console.log("解き方の重複", k, "|", o.q); }
     S.add(o.q.replace(/[\d.]+/g, "#").replace(/−/g, "").slice(0, 40));
   }
   for (const t of S) (map[t] = map[t] || new Set()).add(k);
 }
 console.log(`表記の問題 ${fmt} 件（${gens.length} 技能 × ${N} 問）`);
+console.log(`解き方の同じ行が続く問題 ${dup} 件`);
 const pairs = {};
 for (const [t, fs2] of Object.entries(map)) if (fs2.size > 1 && ![...fs2].some(f => /matome/.test(f))) { const k = [...fs2].sort().join(","); (pairs[k] = pairs[k] || []).push(t); }
 console.log(`同じ型が出る技能の組 ${Object.keys(pairs).length} 組`);

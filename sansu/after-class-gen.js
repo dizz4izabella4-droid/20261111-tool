@@ -801,6 +801,10 @@
 
   /* ---------- 中1 9月 第35回 比例のグラフ ---------- */
   function hgraph() {
+    if (Math.random() < .2) { // 比例定数が分数になる（2026-12-18）
+      const x = R(2, 7), y = R(1, 9); if (gcd(x, y) !== 1) return hgraph();
+      return fq(`比例 y = ax のグラフが点 (${x}, ${y}) を通る。a の値は?`, y, x, "通る点の x、y を y = ax に代入する。", [`${y} = a × ${x}。`, `a = ${y} ÷ ${x} = ${y}/${x}。`], "比例定数が分数になることもある。");
+    }
     const a = nz(-5, 5), x = nz(-6, 6), y = a * x, askA = Math.random() < .5, x2 = nz(-6, 6);
     if (R(0, 2) === 0) return mk("func", 1, { q: `比例 y = ax のグラフが点 (${ms(x)}, ${ms(y)}) を通る。このグラフ上で y = ${ms(a * x2)} の点の x 座標は?`, a: x2,
       h: "先に a を求め、y の値を代入して x を求める。", e: ex([`a = ${ms(y)} ÷ (${ms(x)}) = ${ms(a)}。`, `${ms(a * x2)} = ${ms(a)} × x、x = ${ms(x2)}。`], "グラフ上の点は、式を成り立たせる。") });
@@ -2173,6 +2177,12 @@
       h: "前のかっこの各項を、うしろのかっこの各項にかける（4回のかけ算）。", e: ex([`${cx(A, "x²")}${tcx(a * d)}${tcx(b * c)}${tm(C)}。`, `同類項をまとめて ${quad(A, B, C)}。`, `${nm}は ${ms(v)}。`], "(a + b)(c + d) = ac + ad + bc + bd。") });
   }
   function kousiki1() { // 第3回 乗法公式(1)
+    if (Math.random() < .2) { // (kx + a)(kx + b)（2026-12-18）
+      const k = R(2, 4), a = nz(-7, 7), b = nz(-7, 7); if (a + b === 0) return kousiki1(); const askB = Math.random() < .5;
+      return mk("alg", 1, { q: `(${k}x${tm(a)})(${k}x${tm(b)}) を展開したとき、${askB ? "x の係数" : "数の項"}は?`, a: askB ? k * (a + b) : a * b,
+        h: `${k}x をひとまとまりと見て、(□ + a)(□ + b) = □² + (a + b)□ + ab を使う。`,
+        e: ex([`${k}x を A とすると (A${tm(a)})(A${tm(b)}) = A²${tcx(a + b, "A")}${tm(a * b)}。`, `A を ${k}x にもどして ${quad(k * k, k * (a + b), a * b)}。`, `${askB ? "x の係数" : "数の項"}は ${ms(askB ? k * (a + b) : a * b)}。`], "x の係数が 1 でなくても、項をひとまとまりと見れば公式が使える。") });
+    }
     if (Math.random() < .35) { const a = nz(-9, 9), b = nz(-9, 9); if (a + b === 0) return kousiki1(); // 逆向き
       return mk("alg", 1, { q: `(x${tm(a)})(x + □) を展開すると ${quad(1, a + b, a * b)} になる。□に入る数は?`, a: b,
         h: "(x + a)(x + b) = x² + (a + b)x + ab。数の項 ab か、x の係数 a + b から求める。",
@@ -2206,6 +2216,12 @@
       h: "それぞれ乗法公式で展開してから、ひき算する（うしろはかっこをつけたまま）。", e: ex([`(x${tm(a)})(x${tm(b)}) = ${quad(1, a + b, a * b)}。`, `(x${tm(c)})² = ${quad(1, 2 * c, c * c)}。`, `ひくと x² は消えて ${quad(0, B, C)}。`], "ひく式は全体をかっこに入れて、符号を全部変える。") });
   }
   function inbun() { // 第6回 因数分解（共通因数）
+    if (Math.random() < .2) { // 3つの項から数の共通因数（2026-12-18）
+      const g = R(2, 7), p = R(1, 5), q = nz(-6, 6), r = nz(-6, 6); if (gcd(gcd(p, Math.abs(q)), Math.abs(r)) !== 1) return inbun();
+      return mk("alg", 1, { q: `${quad(g * p, g * q, g * r)} を因数分解すると □(${quad(p, q, r)}) になる。□にあてはまる数は?`, a: g,
+        h: "3つの項の係数すべてに共通な因数をさがす。",
+        e: ex([`係数 ${g * p}、${ms(g * q)}、${ms(g * r)} の最大公約数は ${g}。`, `${g} でくくって ${g}(${quad(p, q, r)})。□ = ${g}。`], "項が3つあっても、すべての項に共通な因数をくくり出す。") });
+    }
     if (Math.random() < .35) { const g = R(2, 6), p = R(1, 7), q = nz(-7, 7); if (gcd(p, Math.abs(q)) !== 1) return inbun(); // 文字が2つ
       return mk("alg", 1, { q: `${g * p}xy${tm(g * q)}x を因数分解すると □x(${cx(p, "y")}${tm(q)}) になる。□にあてはまる数は?`, a: g,
         h: "数の共通因数と、文字の共通因数（x）をいっしょにくくり出す。",
@@ -2452,6 +2468,12 @@
       h: "数の項を右辺に移し、両辺に (x の係数の半分)² をたす。", e: ex([`x²${tcx(2 * p)} = ${ms(-c)}。`, `両辺に (${ms(2 * p)} ÷ 2)² = ${p * p} をたす。x²${tcx(2 * p)} + ${p * p} = ${ms(-c)} + ${p * p}。`, `(x${tm(p)})² = ${K}。`], "左辺を (x + p)² の形にする変形を、平方完成という。") });
   }
   function kainokoshiki() { // 第25回 解の公式
+    if (Math.random() < .2) { // x の係数が偶数（p ± √q）（2026-12-18）
+      const m = nz(-5, 5), c = nz(-9, 9), q = m * m - c; if (q <= 1 || Number.isInteger(Math.sqrt(q))) return kainokoshiki();
+      return mk("alg", 1, { q: `二次方程式 ${qeq(1, 2 * m, c)} の解を x = p ± √q の形で表したとき、q の値は?`, a: q,
+        h: "解の公式に a = 1、b、c を入れて、約分する。",
+        e: ex([`x = (${ms(-2 * m)} ± √(${par(2 * m)}² − 4 × 1 × ${par(c)}))/2 = (${ms(-2 * m)} ± √${4 * q})/2。`, `√${4 * q} = 2√${q} なので、x = ${ms(-m)} ± √${q}。`, `q = ${q}。`], "x の係数が偶数のときは、最後に 2 で約分できる。") });
+    }
     if (Math.random() < .3) { const r = nz(-5, 5), u = pick([-9, -7, -5, -3, -1, 1, 3, 5, 7, 9]), b = -(u + 2 * r), c = r * u, sq = Math.abs(u - 2 * r), D = b * b - 8 * c;
       const half = `${u < 0 ? "−" : ""}${Math.abs(u)}/2`;
       return mk("alg", 1, { q: `二次方程式 ${qeq(2, b, c)} を解の公式で解くと、解の1つは整数になる。その整数の解は?`, a: r,

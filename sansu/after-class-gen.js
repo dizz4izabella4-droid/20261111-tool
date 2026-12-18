@@ -2150,6 +2150,20 @@
       e: ex([...(B === 1 ? [] : [`${cx(B, "y")} = ${lf(-A, C)}。`]), `y = ${lf(m, b)}。`, `傾きは ${ms(m)}、切片は ${ms(b)}。`], "2元1次方程式 ax + by = c のグラフは直線になる。") });
   }
   function kouten() { // 第28回 連立方程式とグラフ
+    if (Math.random() < .25) { // y 軸とで囲まれた三角形・3直線が1点で交わる（2026-12-18）
+      const x0 = nz(-4, 4), y0 = nz(-6, 6), m1 = nz(-3, 3), m2 = nz(-3, 3); if (m1 === m2) return kouten();
+      const b1 = y0 - m1 * x0, b2 = y0 - m2 * x0, L1 = `y = ${m1 ? lf(m1, b1) : b1}`, L2 = `y = ${m2 ? lf(m2, b2) : b2}`;
+      if (Math.random() < .5) {
+        const S = Math.abs(b1 - b2) * Math.abs(x0) / 2;
+        return mk("func", 1, { q: `2直線 ${L1}、${L2} と y 軸で囲まれた三角形の面積は?（1目もりを 1 とする）`, a: S,
+          h: "y 軸上の2つの切片の間を底辺、交点の x 座標の絶対値を高さとみる。",
+          e: ex([`2直線の交点は (${ms(x0)}, ${ms(y0)})。`, `y 軸上の底辺は ${Math.min(b1, b2) === 0 ? "" : ms(Math.max(b1, b2)) + " − " + (Math.min(b1, b2) < 0 ? "(" + ms(Math.min(b1, b2)) + ")" : Math.min(b1, b2)) + " = "}${Math.abs(b1 - b2)}、高さは ${Math.abs(x0)}。`, `面積 = ${Math.abs(b1 - b2)} × ${Math.abs(x0)} ÷ 2 = ${S}。`], "交点は連立方程式を解いて求める。") });
+      }
+      const c = nz(-6, 6); if ((y0 - c) % x0 !== 0) return kouten(); const a = (y0 - c) / x0; if (!a) return kouten();
+      return mk("func", 1, { q: `3つの直線 ${L1}、${L2}、y = ax${tm(c)} が1点で交わるとき、a の値は?`, a,
+        h: "まず2直線の交点を求め、それを3本目の式に代入する。",
+        e: ex([`${L1} と ${L2} の交点は (${ms(x0)}, ${ms(y0)})。`, `y = ax${tm(c)} に代入して ${ms(y0)} = ${ms(x0)}a${tm(c)}。`, `a = ${ms(a)}。`], "1点で交わる＝その点を3本とも通る。") });
+    }
     if (Math.random() < .2) { // 交点の座標から式の定数（2026-12-18）
       const p = nz(-4, 4), q = nz(-6, 6), m = nz(-3, 3), b = q - m * p, n = nz(-3, 3), c = q - n * p, askA = Math.random() < .5; if (m === n || !b || !c) return kouten();
       return mk("func", 1, { q: askA ? `2直線 y = ax${tm(b)} と y = ${lf(n, c)} の交点が (${ms(p)}, ${ms(q)}) のとき、a の値は?` : `2直線 y = ${lf(m, b)} と y = ${cx(n)} + c の交点が (${ms(p)}, ${ms(q)}) のとき、c の値は?`, a: askA ? m : c,

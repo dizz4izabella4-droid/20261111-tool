@@ -1568,6 +1568,12 @@
   const lf = (a, b) => cx(a) + (b ? tm(b) : "");                       // 2x − 3
   const par = n => n < 0 ? "(" + ms(n) + ")" : "" + n;
   function ichijikansu() { // 第21回 一次関数
+    if (Math.random() < .3) { // y の値から x（2026-12-18）
+      const a = nz(-5, 5), b = nz(-9, 9), x = nz(-6, 6), y = a * x + b;
+      return mk("func", 1, { q: `一次関数 y = ${lf(a, b)} で、y = ${ms(y)} になるときの x の値は?`, a: x,
+        h: "y に数を代入して、x についての方程式を解く。",
+        e: ex([`${ms(y)} = ${lf(a, b)}。`, `${ms(y)}${tm(-b)} = ${cx(a)}、${cx(a)} = ${ms(y - b)}。`, `x = ${ms(x)}。`], "y の値がわかっているときは、方程式として解けばよい。") });
+    }
     if (Math.random() < .5) { const a = nz(-5, 5), b = nz(-9, 9), x = nz(-5, 5);
       return mk("func", 1, { q: `一次関数 y = ${lf(a, b)} で、x = ${ms(x)} のときの y の値は?`, a: a * x + b,
         h: "x に数を代入して計算する。",

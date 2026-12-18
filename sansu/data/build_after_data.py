@@ -231,6 +231,16 @@ GEN = {
     "chu3-regular-38": "nijiriyo",
     "chu3-regular-39": "iroirokansu",
     "chu3-regular-40": "nijikmatome",
+    "chu3-regular-41": "soji",
+    "chu3-regular-42": "soji",
+    "chu3-regular-43": "sojijoken",
+    "chu3-regular-44": "sojijoken",
+    "chu3-regular-45": "sankakuhi",
+    "chu3-regular-46": "sankakuhi",
+    "chu3-regular-47": "chuten",
+    "chu3-regular-48": "heikosenhi",
+    "chu3-regular-49": "menseki2",
+    "chu3-regular-50": "menseki2",
 }
 
 # 2026-12-14 に公開した最初の6講の記録キー → 新しいキー

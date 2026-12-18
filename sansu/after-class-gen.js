@@ -1824,5 +1824,55 @@
   }
   function nijikmatome() { return pick([nijikansu, nijigraph, heniki, nijiwariai, nijiriyo, iroirokansu])() }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome, okoriyasusa, kakuritsu, iroiro, shibun, kakumatome2, godo, godojoken, nitohen, chokkaku, heikoshihen, naru, tokubetsu, menseki, godomatome, shihenmatome, takoshiki, jouho, kousiki1, kousiki2, shikitenkai, inbun, inbun1, inbun2, iroinbun, kufu, tenkaimatome, heihokon, kondaisho, soinsukon, konjojo, yuurika, kongen, bunpaikon, yuri, kinjichi, konmatome, nijihotei, inbunkai, heihokai, henkei2, kainokoshiki, kazumon, zukeimon, nijimatome, nijibunsho, nijikansu, nijigraph, heniki, nijiwariai, nijiriyo, iroirokansu, nijikmatome };
+  /* ---------- 中3 10〜11月 第41〜50回 相似 ---------- */
+  function soji() { // 第41・42回 相似な図形・相似比
+    const t = R(0, 2), k = pick([[1, 2], [2, 3], [3, 4], [2, 5], [3, 5], [1, 3]]), [m, n] = k, u = R(1, 5);
+    if (t === 0) return mk("calc", 1, { q: `△ABC ∽ △DEF で、相似比が ${m} : ${n}、AB = ${m * u} cm のとき、DE は何 cm?`, a: n * u,
+      h: "相似な図形の対応する辺の比は、相似比に等しい。", e: ex([`AB : DE = ${m} : ${n}。`, `${m * u} : DE = ${m} : ${n}、DE = ${m * u} × ${n} ÷ ${m} = ${n * u}。`], "対応する頂点の順に ∽ の記号を書く。") });
+    if (t === 1) { const b = R(30, 80), c = R(30, 80); if (b + c >= 160) return soji();
+      return mk("calc", 1, { q: `△ABC ∽ △DEF で、∠A = ${180 - b - c}°、∠B = ${b}° のとき、∠F は何度?`, a: c,
+        h: "相似な図形の対応する角は等しい。∠F は ∠C に対応する。", e: ex([`∠C = 180° − ${180 - b - c}° − ${b}° = ${c}°。`, `∠F = ∠C = ${c}°。`], "相似では角の大きさは変わらない。") }); }
+    return mk("calc", 1, { q: `△ABC ∽ △DEF で、BC = ${m * u} cm、EF = ${n * u} cm のとき、△ABC と △DEF の相似比を ${m} : □ で表すと、□は?`, a: n,
+      h: "対応する辺の長さの比をいちばん簡単な整数の比にする。", e: ex([`BC : EF = ${m * u} : ${n * u} = ${m} : ${n}。`], "相似比は、対応する辺の比。") });
+  }
+  function sojijoken() { // 第43・44回 三角形の相似条件・証明
+    const P = ["A", "B", "C"], Q = ["D", "E", "F"], i = R(0, 2), j = (i + 1) % 3, l = (i + 2) % 3, t = R(1, 3), k = pick([2, 3]);
+    const sr = (u, v) => `${P[u]}${P[v]} : ${Q[u]}${Q[v]} = 1 : ${k}`, ang = u => `∠${P[u]} = ∠${Q[u]}`;
+    const it = t === 1 ? `${P[i]}${P[j]} : ${Q[i]}${Q[j]} = ${P[j]}${P[l]} : ${Q[j]}${Q[l]} = ${P[l]}${P[i]} : ${Q[l]}${Q[i]} = 1 : ${k}` : t === 2 ? `${sr(i, j)}、${sr(i, l)}、${ang(i)}` : `${ang(i)}、${ang(j)}`;
+    return mk("calc", 1, { q: `△ABC と △DEF で ${it} のとき、使う相似条件はどれ?　番号で答える。（1：3組の辺の比がすべて等しい　2：2組の辺の比とその間の角がそれぞれ等しい　3：2組の角がそれぞれ等しい）`, a: t,
+      h: "等しいのが「辺の比」か「角」か、角は2辺の間かを見る。", e: ex([`等しいのは ${it}。`, t === 1 ? "3組の辺の比なので 1。" : t === 2 ? `2組の辺の比と、その間の角 ∠${P[i]} なので 2。` : "2組の角なので 3。"], "相似の証明では「2組の角」がいちばんよく使われる。") });
+  }
+  function sankakuhi() { // 第45・46回 三角形と比
+    const m = R(1, 4), n = R(1, 4), u = R(1, 4), t = R(0, 1);
+    if (t === 0) return mk("calc", 1, { q: `△ABC の辺 AB、AC 上に点 D、E があり、DE ∥ BC。AD = ${m * u} cm、DB = ${n * u} cm、AE = ${m * 2} cm のとき、EC は何 cm?`, a: n * 2,
+      h: "DE ∥ BC なら AD : DB = AE : EC。", e: ex([`AD : DB = ${m * u} : ${n * u} = ${m} : ${n}。`, `AE : EC = ${m} : ${n} なので EC = ${m * 2} × ${n} ÷ ${m} = ${n * 2}。`], "平行線があれば、辺は同じ比に分けられる。") });
+    const bc = (m + n) * R(1, 4);
+    return mk("calc", 1, { q: `△ABC の辺 AB、AC 上に点 D、E があり、DE ∥ BC。AD : DB = ${m} : ${n}、BC = ${bc} cm のとき、DE は何 cm?`, a: bc * m / (m + n),
+      h: "DE ∥ BC なら AD : AB = DE : BC。AB は AD と DB の和。", e: ex([`AD : AB = ${m} : ${m + n}。`, `DE = ${bc} × ${m}/${m + n} = ${bc * m / (m + n)}。`], "DE : BC は AD : DB ではなく AD : AB。") });
+  }
+  function chuten() { // 第47回 中点連結定理
+    const bc = 2 * R(2, 15), t = R(0, 1);
+    if (t === 0) return mk("calc", 1, { q: `△ABC の辺 AB、AC の中点をそれぞれ M、N とする。BC = ${bc} cm のとき、MN は何 cm?`, a: bc / 2,
+      h: "中点連結定理：MN ∥ BC、MN = BC/2。", e: ex([`MN = ${bc} ÷ 2 = ${bc / 2} cm。`], "2辺の中点を結ぶ線分は、残りの辺に平行で長さは半分。") });
+    const a = R(4, 15), b = R(4, 15), c = R(4, 15);
+    if (a + b <= c || b + c <= a || a + c <= b) return chuten();
+    return mk("calc", 1, { q: `3辺が ${2 * a} cm、${2 * b} cm、${2 * c} cm の三角形で、各辺の中点を結んでできる三角形の周の長さは何 cm?`, a: a + b + c,
+      h: "中点を結んだ線分は、それぞれ向かいの辺の半分。", e: ex([`${a} + ${b} + ${c} = ${a + b + c} cm。`], "中点を結んだ三角形の周は、もとの周の半分。") });
+  }
+  function heikosenhi() { // 第48回 平行線と比
+    const m = R(1, 5), n = R(1, 5), u = R(1, 4);
+    return mk("calc", 1, { q: `3本の平行な直線 ℓ、m、n に2本の直線が交わっている。一方の直線で区切られた長さが ${m * 2} cm と ${n * 2} cm、もう一方の直線で前と対応する長さが ${m * u} cm のとき、残りの長さは何 cm?`, a: n * u,
+      h: "平行線で区切られた線分の比は等しい。", e: ex([`${m * 2} : ${n * 2} = ${m * u} : x。`, `x = ${m * u} × ${n * 2} ÷ ${m * 2} = ${n * u}。`], "平行線と比の定理。2本の直線は交わっていなくてもよい。") });
+  }
+  function menseki2() { // 第49・50回 面積比・体積比
+    const m = R(1, 4), n = R(m + 1, 6), u = R(1, 4), t = R(0, 1);
+    if (gcd(m, n) !== 1) return menseki2();
+    if (t === 0) return mk("calc", 1, { q: `相似比が ${m} : ${n} の2つの相似な図形がある。小さいほうの面積が ${m * m * u} cm² のとき、大きいほうの面積は何 cm²?`, a: n * n * u,
+      h: "面積比は相似比の2乗。", e: ex([`面積比は ${m}² : ${n}² = ${m * m} : ${n * n}。`, `${m * m * u} × ${n * n} ÷ ${m * m} = ${n * n * u}。`], "相似比 m : n → 面積比 m² : n²、体積比 m³ : n³。") });
+    return mk("calc", 1, { q: `相似比が ${m} : ${n} の2つの相似な立体がある。小さいほうの体積が ${m ** 3 * u} cm³ のとき、大きいほうの体積は何 cm³?`, a: n ** 3 * u,
+      h: "体積比は相似比の3乗。", e: ex([`体積比は ${m}³ : ${n}³ = ${m ** 3} : ${n ** 3}。`, `${m ** 3 * u} × ${n ** 3} ÷ ${m ** 3} = ${n ** 3 * u}。`], "表面積比は2乗、体積比は3乗。") });
+  }
+  function sojimatome() { return pick([soji, sojijoken, sankakuhi, chuten, heikosenhi, menseki2])() }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome, okoriyasusa, kakuritsu, iroiro, shibun, kakumatome2, godo, godojoken, nitohen, chokkaku, heikoshihen, naru, tokubetsu, menseki, godomatome, shihenmatome, takoshiki, jouho, kousiki1, kousiki2, shikitenkai, inbun, inbun1, inbun2, iroinbun, kufu, tenkaimatome, heihokon, kondaisho, soinsukon, konjojo, yuurika, kongen, bunpaikon, yuri, kinjichi, konmatome, nijihotei, inbunkai, heihokai, henkei2, kainokoshiki, kazumon, zukeimon, nijimatome, nijibunsho, nijikansu, nijigraph, heniki, nijiwariai, nijiriyo, iroirokansu, nijikmatome, soji, sojijoken, sankakuhi, chuten, heikosenhi, menseki2, sojimatome };
 })();

@@ -3190,7 +3190,9 @@ window.AFTER_CLASS = {
      "no": 41,
      "label": "第41回",
      "title": "相似な図形",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "soji",
+     "count": 10
     },
     {
      "id": "chu3-regular-42",
@@ -3199,7 +3201,9 @@ window.AFTER_CLASS = {
      "no": 42,
      "label": "第42回",
      "title": "相似比",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "soji",
+     "count": 10
     },
     {
      "id": "chu3-regular-43",
@@ -3208,7 +3212,9 @@ window.AFTER_CLASS = {
      "no": 43,
      "label": "第43回",
      "title": "三角形の相似条件",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "sojijoken",
+     "count": 10
     },
     {
      "id": "chu3-regular-44",
@@ -3217,7 +3223,9 @@ window.AFTER_CLASS = {
      "no": 44,
      "label": "第44回",
      "title": "三角形の相似の証明",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "sojijoken",
+     "count": 10
     },
     {
      "id": "chu3-regular-45",
@@ -3226,7 +3234,9 @@ window.AFTER_CLASS = {
      "no": 45,
      "label": "第45回",
      "title": "三角形と比(1)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "sankakuhi",
+     "count": 10
     },
     {
      "id": "chu3-regular-46",
@@ -3235,7 +3245,9 @@ window.AFTER_CLASS = {
      "no": 46,
      "label": "第46回",
      "title": "三角形と比(2)",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "sankakuhi",
+     "count": 10
     },
     {
      "id": "chu3-regular-47",
@@ -3244,7 +3256,9 @@ window.AFTER_CLASS = {
      "no": 47,
      "label": "第47回",
      "title": "中点連結定理",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "chuten",
+     "count": 10
     },
     {
      "id": "chu3-regular-48",
@@ -3253,7 +3267,9 @@ window.AFTER_CLASS = {
      "no": 48,
      "label": "第48回",
      "title": "平行線と比",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "heikosenhi",
+     "count": 10
     },
     {
      "id": "chu3-regular-49",
@@ -3262,7 +3278,9 @@ window.AFTER_CLASS = {
      "no": 49,
      "label": "第49回",
      "title": "三角形の面積比",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "menseki2",
+     "count": 10
     },
     {
      "id": "chu3-regular-50",
@@ -3271,7 +3289,9 @@ window.AFTER_CLASS = {
      "no": 50,
      "label": "第50回",
      "title": "相似な立体",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "menseki2",
+     "count": 10
     },
     {
      "id": "chu3-regular-51",

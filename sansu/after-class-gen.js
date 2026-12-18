@@ -1169,6 +1169,12 @@
   /* ---------- 中1 2月 第61〜70回 資料の活用・標本調査 ---------- */
   const fmtD = v => String(Math.round(v * 1000) / 1000);
   function dosu() { // 第61回 度数の分布
+    if (Math.random() < .2) { // 度数分布表から「〜以上」の人数（2026-12-18）
+      const w = pick([5, 10]), lo = pick([0, 10, 20, 40, 150]), n = R(4, 6), f = Array.from({ length: n }, () => R(1, 9)), k = R(1, n - 1), b = lo + k * w;
+      const rows = f.map((v, i) => `${lo + i * w}〜${lo + (i + 1) * w}：${v}`).join("、"), c = f.slice(k).reduce((s, v) => s + v, 0);
+      return mk("calc", 1, { q: `度数分布表（階級は「以上〜未満」）が ${rows} のとき、${b} 以上の度数は?`, a: c, h: `${b} 以上の階級を全部さがして、度数をたす。`,
+        e: ex([`${b} 以上の階級は ${f.slice(k).map((_, i) => `${lo + (k + i) * w}〜${lo + (k + i + 1) * w}`).join("、")}。`, `${f.slice(k).join(" + ")} = ${c}。`], "「〜以上」は、その数の階級から上を全部ふくむ。") });
+    }
     const w = pick([5, 10]), lo = pick([10, 20, 30, 40, 140, 150]), N = R(8, 14), xs = Array.from({ length: N }, () => R(lo, lo + 4 * w - 1)).sort((a, b) => a - b);
     const t = R(0, 3), k = R(0, 3), a = lo + k * w, b = a + w;
     if (t === 3) return mk("calc", 1, { q: `次の ${N} 個のデータの範囲（最大値 − 最小値）は?　データ：${xs.join("、")}`, a: xs[N - 1] - xs[0],
@@ -2386,6 +2392,11 @@
       h: `まず共通因数 ${g} をくくり出してから、公式を使う。`, e: ex([`${g}(${quad(1, a + b, a * b)})。`, `かけて ${ms(a * b)}、たして ${ms(a + b)} の2数は ${ms(Math.min(a, b))} と ${ms(Math.max(a, b))}。`, `${g}(x${tm(a)})(x${tm(b)})。小さいほうは ${ms(Math.min(a, b))}。`], "因数分解は「共通因数 → 公式」の順。") });
   }
   function kufu() { // 第10回 式による証明・計算の工夫
+    if (Math.random() < .2) { // 因数分解してから式の値（2026-12-18）
+      const k = pick([1, 2, 3]), x = pick([10, 20, 50, 100].map(v => v - k).concat([10, 20, 50, 100].map(v => v + k))), v = x + k, ans = v * v;
+      return mk("calc", 1, { q: `x = ${x} のとき、x² + ${2 * k}x + ${k * k} の値は?`, a: ans, h: "そのまま代入するより、先に因数分解すると計算が楽になる。",
+        e: ex([`x² + ${2 * k}x + ${k * k} = (x + ${k})²。`, `(${x} + ${k})² = ${v}² = ${ans}。`], "式の形を見て、くふうできる形にしてから代入する。") });
+    }
     const t = R(0, 3), n = pick([98, 99, 101, 102, 103, 49, 51, 199, 201]);
     if (t === 3) { const s = pick([50, 60, 70, 80, 100]), d = R(1, 9), a = s + d, b = s - d;
       return mk("calc", 1, { q: `因数分解を使って ${a}² − ${b}² を計算すると?`, a: a * a - b * b,
@@ -3031,6 +3042,11 @@
       h: "高さで2つの 30°、60°、90° の三角形に分けられる。", e: ex([`底辺の半分は ${a}。高さ² = ${2 * a}² − ${a}² = ${3 * a * a}。`, `高さ = √${3 * a * a} = ${a}√3。`], "正三角形の高さは 1辺 × √3/2。") });
   }
   function sanheiheimen() { // 第64回 平面図形への利用
+    if (Math.random() < .2) { // 二等辺三角形の面積（2026-12-18）
+      const [a, b, c] = tri(30); if (a * b > 400) return sanheiheimen();
+      return mk("calc", 1, { q: `AB = AC = ${c} cm、BC = ${2 * a} cm の二等辺三角形 ABC の面積は何 cm²?`, a: a * b,
+        h: "A から BC に垂線 AH をひくと、H は BC の中点。△ABH で三平方の定理。", e: ex([`BH = ${2 * a} ÷ 2 = ${a} cm。`, `AH² = ${c}² − ${a}² = ${b * b}、AH = ${b} cm。`, `面積 = ${2 * a} × ${b} ÷ 2 = ${a * b} cm²。`], "二等辺三角形の高さは、底辺の中点への垂線で求める。") });
+    }
     const t = R(0, 3), [a, b, c] = tri(30);
     if (t === 3) { const m = R(2, 8), area = Math.random() < .5; // 正三角形の高さ・面積
       return mk("calc", 1, { q: `1辺が ${2 * m} cm の正三角形の${area ? "面積は □√3 cm²" : "高さは □√3 cm"}。□に入る数は?`, a: area ? m * m : m,

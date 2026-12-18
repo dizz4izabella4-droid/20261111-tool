@@ -28,7 +28,9 @@ window.AFTER_CLASS = {
      "no": 1,
      "label": "4月 第1回",
      "title": "線対称①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6senta",
+     "count": 10
     },
     {
      "id": "sho6-m4-2",
@@ -37,7 +39,9 @@ window.AFTER_CLASS = {
      "no": 2,
      "label": "4月 第2回",
      "title": "線対称②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6senta",
+     "count": 10
     },
     {
      "id": "sho6-m4-3",
@@ -46,7 +50,9 @@ window.AFTER_CLASS = {
      "no": 3,
      "label": "4月 第3回",
      "title": "点対称①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6tenta",
+     "count": 10
     },
     {
      "id": "sho6-m4-4",
@@ -55,7 +61,9 @@ window.AFTER_CLASS = {
      "no": 4,
      "label": "4月 第4回",
      "title": "点対称②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6tenta",
+     "count": 10
     },
     {
      "id": "sho6-m4-5",
@@ -64,7 +72,9 @@ window.AFTER_CLASS = {
      "no": 5,
      "label": "4月 第5回",
      "title": "文字と式①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6moji",
+     "count": 10
     },
     {
      "id": "sho6-m4-6",
@@ -73,7 +83,9 @@ window.AFTER_CLASS = {
      "no": 6,
      "label": "4月 第6回",
      "title": "文字と式②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6moji",
+     "count": 10
     },
     {
      "id": "sho6-m4-7",
@@ -82,7 +94,9 @@ window.AFTER_CLASS = {
      "no": 7,
      "label": "4月 第7回",
      "title": "文字と式③",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6moji",
+     "count": 10
     },
     {
      "id": "sho6-m5-1",
@@ -91,7 +105,9 @@ window.AFTER_CLASS = {
      "no": 1,
      "label": "5月 第1回",
      "title": "文字と式④",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6moji",
+     "count": 10
     },
     {
      "id": "sho6-m5-2",
@@ -100,7 +116,9 @@ window.AFTER_CLASS = {
      "no": 2,
      "label": "5月 第2回",
      "title": "分数のかけ算とわり算①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6bunkake",
+     "count": 10
     },
     {
      "id": "sho6-m5-3",
@@ -109,7 +127,9 @@ window.AFTER_CLASS = {
      "no": 3,
      "label": "5月 第3回",
      "title": "分数のかけ算とわり算②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6bunwari",
+     "count": 10
     },
     {
      "id": "sho6-m5-4",
@@ -118,7 +138,9 @@ window.AFTER_CLASS = {
      "no": 4,
      "label": "5月 第4回",
      "title": "分数のかけ算①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6bunkake",
+     "count": 10
     },
     {
      "id": "sho6-m5-5",
@@ -127,7 +149,9 @@ window.AFTER_CLASS = {
      "no": 5,
      "label": "5月 第5回",
      "title": "分数のかけ算②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6bunkake",
+     "count": 10
     },
     {
      "id": "sho6-m5-6",
@@ -136,7 +160,9 @@ window.AFTER_CLASS = {
      "no": 6,
      "label": "5月 第6回",
      "title": "分数のかけ算③",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6bunkake",
+     "count": 10
     },
     {
      "id": "sho6-m5-7",
@@ -145,7 +171,9 @@ window.AFTER_CLASS = {
      "no": 7,
      "label": "5月 第7回",
      "title": "分数のかけ算④",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6bunkake",
+     "count": 10
     },
     {
      "id": "sho6-m6-1",
@@ -154,7 +182,9 @@ window.AFTER_CLASS = {
      "no": 1,
      "label": "6月 第1回",
      "title": "分数のかけ算⑤",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6bunkake",
+     "count": 10
     },
     {
      "id": "sho6-m6-2",
@@ -163,7 +193,9 @@ window.AFTER_CLASS = {
      "no": 2,
      "label": "6月 第2回",
      "title": "分数のかけ算⑥",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6bunkake",
+     "count": 10
     },
     {
      "id": "sho6-m6-3",
@@ -172,7 +204,9 @@ window.AFTER_CLASS = {
      "no": 3,
      "label": "6月 第3回",
      "title": "分数のわり算①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6bunwari",
+     "count": 10
     },
     {
      "id": "sho6-m6-4",
@@ -181,7 +215,9 @@ window.AFTER_CLASS = {
      "no": 4,
      "label": "6月 第4回",
      "title": "分数のわり算②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6bunwari",
+     "count": 10
     },
     {
      "id": "sho6-m6-5",
@@ -190,7 +226,9 @@ window.AFTER_CLASS = {
      "no": 5,
      "label": "6月 第5回",
      "title": "分数のわり算③",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6bunwari",
+     "count": 10
     },
     {
      "id": "sho6-m6-6",
@@ -199,7 +237,9 @@ window.AFTER_CLASS = {
      "no": 6,
      "label": "6月 第6回",
      "title": "分数のわり算④",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6bunwari",
+     "count": 10
     },
     {
      "id": "sho6-m6-7",
@@ -208,7 +248,9 @@ window.AFTER_CLASS = {
      "no": 7,
      "label": "6月 第7回",
      "title": "分数のわり算⑤",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6bunwari",
+     "count": 10
     },
     {
      "id": "sho6-m7-1",
@@ -217,7 +259,9 @@ window.AFTER_CLASS = {
      "no": 1,
      "label": "7月 第1回",
      "title": "分数のわり算⑥",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6bunwari",
+     "count": 10
     },
     {
      "id": "sho6-m7-2",
@@ -226,7 +270,9 @@ window.AFTER_CLASS = {
      "no": 2,
      "label": "7月 第2回",
      "title": "小数・分数・整数の混じった計算①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6konzai",
+     "count": 10
     },
     {
      "id": "sho6-m7-3",
@@ -235,7 +281,9 @@ window.AFTER_CLASS = {
      "no": 3,
      "label": "7月 第3回",
      "title": "小数・分数・整数の混じった計算②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6konzai",
+     "count": 10
     },
     {
      "id": "sho6-m7-4",
@@ -244,7 +292,9 @@ window.AFTER_CLASS = {
      "no": 4,
      "label": "7月 第4回",
      "title": "分数の倍①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6bai",
+     "count": 10
     },
     {
      "id": "sho6-m7-5",
@@ -253,7 +303,9 @@ window.AFTER_CLASS = {
      "no": 5,
      "label": "7月 第5回",
      "title": "分数の倍②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6bai",
+     "count": 10
     },
     {
      "id": "sho6-m7-6",
@@ -262,7 +314,9 @@ window.AFTER_CLASS = {
      "no": 6,
      "label": "7月 第6回",
      "title": "分数の計算のまとめ①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6bunmatome",
+     "count": 10
     },
     {
      "id": "sho6-m7-7",
@@ -271,7 +325,9 @@ window.AFTER_CLASS = {
      "no": 7,
      "label": "7月 第7回",
      "title": "分数の計算のまとめ②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6bunmatome",
+     "count": 10
     },
     {
      "id": "sho6-m8-1",
@@ -325,7 +381,9 @@ window.AFTER_CLASS = {
      "no": 6,
      "label": "8月 第6回",
      "title": "比と比の値①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6hi",
+     "count": 10
     },
     {
      "id": "sho6-m8-7",
@@ -334,7 +392,9 @@ window.AFTER_CLASS = {
      "no": 7,
      "label": "8月 第7回",
      "title": "比と比の値②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6hi",
+     "count": 10
     },
     {
      "id": "sho6-m8-8",
@@ -343,7 +403,9 @@ window.AFTER_CLASS = {
      "no": 8,
      "label": "8月 第8回",
      "title": "等しい比の性質①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6hitoshii",
+     "count": 10
     },
     {
      "id": "sho6-m9-1",
@@ -352,7 +414,9 @@ window.AFTER_CLASS = {
      "no": 1,
      "label": "9月 第1回",
      "title": "等しい比の性質②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6hitoshii",
+     "count": 10
     },
     {
      "id": "sho6-m9-2",
@@ -361,7 +425,9 @@ window.AFTER_CLASS = {
      "no": 2,
      "label": "9月 第2回",
      "title": "比の利用①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6hiriyo",
+     "count": 10
     },
     {
      "id": "sho6-m9-3",
@@ -370,7 +436,9 @@ window.AFTER_CLASS = {
      "no": 3,
      "label": "9月 第3回",
      "title": "比の利用②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6hiriyo",
+     "count": 10
     },
     {
      "id": "sho6-m9-4",
@@ -379,7 +447,9 @@ window.AFTER_CLASS = {
      "no": 4,
      "label": "9月 第4回",
      "title": "比の表し方のまとめ①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6himatome",
+     "count": 10
     },
     {
      "id": "sho6-m9-5",
@@ -388,7 +458,9 @@ window.AFTER_CLASS = {
      "no": 5,
      "label": "9月 第5回",
      "title": "比の表し方のまとめ②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6himatome",
+     "count": 10
     },
     {
      "id": "sho6-m9-6",
@@ -397,7 +469,9 @@ window.AFTER_CLASS = {
      "no": 6,
      "label": "9月 第6回",
      "title": "拡大図と縮図①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6kakudai",
+     "count": 10
     },
     {
      "id": "sho6-m9-7",
@@ -406,7 +480,9 @@ window.AFTER_CLASS = {
      "no": 7,
      "label": "9月 第7回",
      "title": "拡大図と縮図②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6kakudai",
+     "count": 10
     },
     {
      "id": "sho6-m10-1",
@@ -415,7 +491,9 @@ window.AFTER_CLASS = {
      "no": 1,
      "label": "10月 第1回",
      "title": "拡大図と縮図③",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6kakudai",
+     "count": 10
     },
     {
      "id": "sho6-m10-2",
@@ -424,7 +502,9 @@ window.AFTER_CLASS = {
      "no": 2,
      "label": "10月 第2回",
      "title": "拡大図と縮図④",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6kakudai",
+     "count": 10
     },
     {
      "id": "sho6-m10-3",
@@ -433,7 +513,9 @@ window.AFTER_CLASS = {
      "no": 3,
      "label": "10月 第3回",
      "title": "円の面積①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6enmen",
+     "count": 10
     },
     {
      "id": "sho6-m10-4",
@@ -442,7 +524,9 @@ window.AFTER_CLASS = {
      "no": 4,
      "label": "10月 第4回",
      "title": "円の面積②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6enmen",
+     "count": 10
     },
     {
      "id": "sho6-m10-5",
@@ -451,7 +535,9 @@ window.AFTER_CLASS = {
      "no": 5,
      "label": "10月 第5回",
      "title": "円の面積③",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6enmen",
+     "count": 10
     },
     {
      "id": "sho6-m10-6",
@@ -460,7 +546,9 @@ window.AFTER_CLASS = {
      "no": 6,
      "label": "10月 第6回",
      "title": "円の面積④",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6enmen",
+     "count": 10
     },
     {
      "id": "sho6-m10-7",
@@ -469,7 +557,9 @@ window.AFTER_CLASS = {
      "no": 7,
      "label": "10月 第7回",
      "title": "角柱と円柱の体積①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6taiseki",
+     "count": 10
     },
     {
      "id": "sho6-m11-1",
@@ -478,7 +568,9 @@ window.AFTER_CLASS = {
      "no": 1,
      "label": "11月 第1回",
      "title": "角柱と円柱の体積②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6taiseki",
+     "count": 10
     },
     {
      "id": "sho6-m11-2",
@@ -487,7 +579,9 @@ window.AFTER_CLASS = {
      "no": 2,
      "label": "11月 第2回",
      "title": "角柱と円柱の体積③",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6taiseki",
+     "count": 10
     },
     {
      "id": "sho6-m11-3",
@@ -496,7 +590,9 @@ window.AFTER_CLASS = {
      "no": 3,
      "label": "11月 第3回",
      "title": "角柱と円柱の体積④",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6taiseki",
+     "count": 10
     },
     {
      "id": "sho6-m11-4",
@@ -505,7 +601,9 @@ window.AFTER_CLASS = {
      "no": 4,
      "label": "11月 第4回",
      "title": "比例と反比例①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6hirei",
+     "count": 10
     },
     {
      "id": "sho6-m11-5",
@@ -514,7 +612,9 @@ window.AFTER_CLASS = {
      "no": 5,
      "label": "11月 第5回",
      "title": "比例と反比例②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6hirei",
+     "count": 10
     },
     {
      "id": "sho6-m11-6",
@@ -523,7 +623,9 @@ window.AFTER_CLASS = {
      "no": 6,
      "label": "11月 第6回",
      "title": "比例と反比例③",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6hirei",
+     "count": 10
     },
     {
      "id": "sho6-m11-7",
@@ -532,7 +634,9 @@ window.AFTER_CLASS = {
      "no": 7,
      "label": "11月 第7回",
      "title": "比例と反比例④",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6hirei",
+     "count": 10
     },
     {
      "id": "sho6-m12-1",
@@ -541,7 +645,9 @@ window.AFTER_CLASS = {
      "no": 1,
      "label": "12月 第1回",
      "title": "比例と反比例⑤",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6hirei",
+     "count": 10
     },
     {
      "id": "sho6-m12-2",
@@ -550,7 +656,9 @@ window.AFTER_CLASS = {
      "no": 2,
      "label": "12月 第2回",
      "title": "比例と反比例⑥",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6hirei",
+     "count": 10
     },
     {
      "id": "sho6-m12-3",
@@ -559,7 +667,9 @@ window.AFTER_CLASS = {
      "no": 3,
      "label": "12月 第3回",
      "title": "比例と反比例⑦",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6hirei",
+     "count": 10
     },
     {
      "id": "sho6-m12-4",
@@ -568,7 +678,9 @@ window.AFTER_CLASS = {
      "no": 4,
      "label": "12月 第4回",
      "title": "比例と反比例⑧",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6hanpi",
+     "count": 10
     },
     {
      "id": "sho6-m12-5",
@@ -577,7 +689,9 @@ window.AFTER_CLASS = {
      "no": 5,
      "label": "12月 第5回",
      "title": "比例と反比例⑨",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6hanpi",
+     "count": 10
     },
     {
      "id": "sho6-m12-6",
@@ -586,7 +700,9 @@ window.AFTER_CLASS = {
      "no": 6,
      "label": "12月 第6回",
      "title": "比例と反比例⑩",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6hanpi",
+     "count": 10
     },
     {
      "id": "sho6-m12-7",
@@ -595,7 +711,9 @@ window.AFTER_CLASS = {
      "no": 7,
      "label": "12月 第7回",
      "title": "比例と反比例⑪",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6hanpi",
+     "count": 10
     },
     {
      "id": "sho6-m1-1",
@@ -604,7 +722,9 @@ window.AFTER_CLASS = {
      "no": 1,
      "label": "1月 第1回",
      "title": "比例と反比例⑫",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6hhmatome",
+     "count": 10
     },
     {
      "id": "sho6-m1-2",
@@ -613,7 +733,9 @@ window.AFTER_CLASS = {
      "no": 2,
      "label": "1月 第2回",
      "title": "並べ方と組み合わせ方①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6narabe",
+     "count": 10
     },
     {
      "id": "sho6-m1-3",
@@ -622,7 +744,9 @@ window.AFTER_CLASS = {
      "no": 3,
      "label": "1月 第3回",
      "title": "並べ方と組み合わせ方②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6narabe",
+     "count": 10
     },
     {
      "id": "sho6-m1-4",
@@ -631,7 +755,9 @@ window.AFTER_CLASS = {
      "no": 4,
      "label": "1月 第4回",
      "title": "並べ方と組み合わせ方③",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6narabe",
+     "count": 10
     },
     {
      "id": "sho6-m1-5",
@@ -640,7 +766,9 @@ window.AFTER_CLASS = {
      "no": 5,
      "label": "1月 第5回",
      "title": "並べ方と組み合わせ方④",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6narabe",
+     "count": 10
     },
     {
      "id": "sho6-m1-6",
@@ -649,7 +777,9 @@ window.AFTER_CLASS = {
      "no": 6,
      "label": "1月 第6回",
      "title": "並べ方と組み合わせ方⑤",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6narabe",
+     "count": 10
     },
     {
      "id": "sho6-m1-7",
@@ -658,7 +788,9 @@ window.AFTER_CLASS = {
      "no": 7,
      "label": "1月 第7回",
      "title": "並べ方と組み合わせ方⑥",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6narabe",
+     "count": 10
     },
     {
      "id": "sho6-m2-1",
@@ -667,7 +799,9 @@ window.AFTER_CLASS = {
      "no": 1,
      "label": "2月 第1回",
      "title": "並べ方と組み合わせ方⑦",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6narabe",
+     "count": 10
     },
     {
      "id": "sho6-m2-2",
@@ -676,7 +810,9 @@ window.AFTER_CLASS = {
      "no": 2,
      "label": "2月 第2回",
      "title": "並べ方と組み合わせ方⑧",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6narabe",
+     "count": 10
     },
     {
      "id": "sho6-m2-3",
@@ -685,7 +821,9 @@ window.AFTER_CLASS = {
      "no": 3,
      "label": "2月 第3回",
      "title": "データの調べ方①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6data",
+     "count": 10
     },
     {
      "id": "sho6-m2-4",
@@ -694,7 +832,9 @@ window.AFTER_CLASS = {
      "no": 4,
      "label": "2月 第4回",
      "title": "データの調べ方②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6data",
+     "count": 10
     },
     {
      "id": "sho6-m2-5",
@@ -703,7 +843,9 @@ window.AFTER_CLASS = {
      "no": 5,
      "label": "2月 第5回",
      "title": "データの調べ方③",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6data",
+     "count": 10
     },
     {
      "id": "sho6-m2-6",
@@ -712,7 +854,9 @@ window.AFTER_CLASS = {
      "no": 6,
      "label": "2月 第6回",
      "title": "データの調べ方④",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6data",
+     "count": 10
     },
     {
      "id": "sho6-m2-7",
@@ -721,7 +865,9 @@ window.AFTER_CLASS = {
      "no": 7,
      "label": "2月 第7回",
      "title": "データの調べ方⑤",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6data",
+     "count": 10
     },
     {
      "id": "sho6-m3-1",
@@ -730,7 +876,9 @@ window.AFTER_CLASS = {
      "no": 1,
      "label": "3月 第1回",
      "title": "データの調べ方⑥",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6data",
+     "count": 10
     },
     {
      "id": "sho6-m3-2",
@@ -739,7 +887,9 @@ window.AFTER_CLASS = {
      "no": 2,
      "label": "3月 第2回",
      "title": "データの調べ方⑦",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6data",
+     "count": 10
     },
     {
      "id": "sho6-m3-3",
@@ -748,7 +898,9 @@ window.AFTER_CLASS = {
      "no": 3,
      "label": "3月 第3回",
      "title": "データの調べ方⑧",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6data",
+     "count": 10
     },
     {
      "id": "sho6-m3-4",
@@ -757,7 +909,9 @@ window.AFTER_CLASS = {
      "no": 4,
      "label": "3月 第4回",
      "title": "算数のまとめ①",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6matome",
+     "count": 10
     },
     {
      "id": "sho6-m3-5",
@@ -766,7 +920,9 @@ window.AFTER_CLASS = {
      "no": 5,
      "label": "3月 第5回",
      "title": "算数のまとめ②",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6matome",
+     "count": 10
     },
     {
      "id": "sho6-m3-6",
@@ -775,7 +931,9 @@ window.AFTER_CLASS = {
      "no": 6,
      "label": "3月 第6回",
      "title": "算数のまとめ③",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6matome",
+     "count": 10
     },
     {
      "id": "sho6-m3-7",
@@ -784,7 +942,9 @@ window.AFTER_CLASS = {
      "no": 7,
      "label": "3月 第7回",
      "title": "算数のまとめ④",
-     "status": "公開年間表のみ"
+     "status": "公開年間表のみ",
+     "gen": "s6matome",
+     "count": 10
     }
    ]
   },

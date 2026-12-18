@@ -266,7 +266,7 @@
       const g = gcd(a, b), s = (a / g) + "/" + (b / g);
       return mk("alg", 1, { q: `${a} : ${b} の比の値は?（分数で答える）`, a: a / b, s: b / g === 1 ? String(a / g) : s,
         h: "a : b の比の値は a ÷ b。分数で表して約分する。",
-        e: ex([`比の値 = 前の数 ÷ 後ろの数 = ${a} ÷ ${b}。`, `分数にすると ${a}/${b}。`, g > 1 ? `約分して ${s}。` : `これ以上約分できないので ${s}。`], "比の値が等しい2つの比は「等しい比」。比例式はこの性質を使う。") });
+        e: ex([`比の値 = 前の数 ÷ 後ろの数 = ${a} ÷ ${b}。`, `分数にすると ${a}/${b}。`, g > 1 ? `約分して ${b / g === 1 ? a / g : s}。` : `これ以上約分できないので ${s}。`], "比の値が等しい2つの比は「等しい比」。比例式はこの性質を使う。") });
     }
     // (x + p) : a = x : b
     const cand = [];
@@ -2067,5 +2067,166 @@
   function sanheimatome() { return pick([sanhei, sanheigyaku, sanheizukei, sanheiheimen, sanheimenseki, orikaeshi, taikakusen, rittai, saitan, kirikuchi])() }
   function sannenmatome() { return pick([tenkaimatome, konmatome, nijimatome, nijikmatome, sojimatome, enmatome, sanheimatome])() }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome, okoriyasusa, kakuritsu, iroiro, shibun, kakumatome2, godo, godojoken, nitohen, chokkaku, heikoshihen, naru, tokubetsu, menseki, godomatome, shihenmatome, takoshiki, jouho, kousiki1, kousiki2, shikitenkai, inbun, inbun1, inbun2, iroinbun, kufu, tenkaimatome, heihokon, kondaisho, soinsukon, konjojo, yuurika, kongen, bunpaikon, yuri, kinjichi, konmatome, nijihotei, inbunkai, heihokai, henkei2, kainokoshiki, kazumon, zukeimon, nijimatome, nijibunsho, nijikansu, nijigraph, heniki, nijiwariai, nijiriyo, iroirokansu, nijikmatome, soji, sojijoken, sankakuhi, chuten, heikosenhi, menseki2, sojimatome, sessen, engen, enshukaku, enshuteiri, enshugyaku, enriyo, ensoji, enmatome, sanhei, sanheigyaku, sanheizukei, sanheiheimen, sanheimenseki, orikaeshi, taikakusen, rittai, saitan, kirikuchi, sanheimatome, sannenmatome };
+  /* ---------- 小6（4〜3月）---------- */
+  const fq = (q, n, d, h, steps, pt) => mk("calc", 1, { q: q + "（分数は 3/4 のように答える）", a: n / d, s: frs(n, d), h, e: ex(steps, pt) });
+  const fd = (n, d) => frs(n, d);
+  const P314 = r2 => Math.round(314 * r2) / 100;          // 3.14 × r²（小数の誤差を出さない）
+  function s6senta() { // 4月 線対称
+    const t = R(0, 2);
+    if (t === 0) { const S = [["正方形", 4], ["長方形", 2], ["ひし形", 2], ["正三角形", 3], ["二等辺三角形", 1], ["正五角形", 5], ["正六角形", 6], ["正八角形", 8]], [n, v] = pick(S);
+      return mk("calc", 1, { q: `${n}の対称の軸は何本?`, a: v, h: "折り目で2つに折ると、ぴったり重なる直線を数える。", e: ex([`${n}は ${v} 本の直線で折ると重なる。`], "正多角形の対称の軸は、頂点の数と同じ本数。") }); }
+    if (t === 1) { const x = R(3, 15);
+      return mk("calc", 1, { q: `線対称な図形で、辺 AB に対応する辺が EF。AB = ${x} cm のとき、EF は何 cm?`, a: x, h: "線対称な図形の対応する辺の長さは等しい。", e: ex([`EF = AB = ${x} cm。`], "対応する辺の長さ・角の大きさは等しい。") }); }
+    const x = R(2, 12);
+    return mk("calc", 1, { q: `線対称な図形で、点 A と対応する点 B を結ぶ直線が、対称の軸と点 M で交わっている。AM = ${x} cm のとき、AB は何 cm?`, a: 2 * x,
+      h: "対応する2点を結ぶ直線は、対称の軸と垂直に交わり、交わる点から2点までの長さは等しい。", e: ex([`BM = AM = ${x} cm。`, `AB = ${x} × 2 = ${2 * x} cm。`], "対称の軸は、対応する点を結ぶ線を垂直に2等分する。") });
+  }
+  function s6tenta() { // 4月 点対称
+    const t = R(0, 2);
+    if (t === 0) { const n = pick([3, 4, 5, 6, 8, 10]), on = n % 2 === 0 ? 1 : 2;
+      return mk("calc", 1, { q: `正${n}角形は点対称?　番号で答える。（1：点対称　2：点対称ではない）`, a: on, h: "1つの点のまわりに 180° 回すと重なるかを考える。", e: ex([on === 1 ? `正${n}角形は 180° 回すと重なるので点対称。` : `正${n}角形は 180° 回しても重ならないので点対称ではない。`], "頂点の数が偶数の正多角形は点対称。") }); }
+    if (t === 1) { const x = R(2, 15);
+      return mk("calc", 1, { q: `点対称な図形で、点 A に対応する点が C、対称の中心が O。AO = ${x} cm のとき、AC は何 cm?`, a: 2 * x, h: "対応する2点を結ぶ直線は対称の中心を通り、中心から2点までの長さは等しい。", e: ex([`CO = AO = ${x} cm。`, `AC = ${x} × 2 = ${2 * x} cm。`], "対称の中心は、対応する点を結ぶ線のまん中。") }); }
+    const a = R(40, 140);
+    return mk("calc", 1, { q: `点対称な四角形 ABCD（平行四辺形）で、∠A = ${a}° のとき、∠C は何度?`, a, h: "点対称な図形の対応する角は等しい。∠A と ∠C が対応する。", e: ex([`∠C = ∠A = ${a}°。`], "点対称でも、対応する辺・角は等しい。") });
+  }
+  function s6moji() { // 4〜5月 文字と式
+    const t = R(0, 3);
+    if (t === 0) { const x = R(2, 9) * 10, n = R(2, 6), b = R(1, 9) * 10;
+      return mk("calc", 1, { q: `1個 x 円のパンを ${n} 個と、${b} 円のジュースを買うと、代金は ${x * n + b} 円だった。x は?`, a: x, h: "x × 個数 + ジュース = 代金 の式を作る。", e: ex([`x × ${n} + ${b} = ${x * n + b}。`, `x × ${n} = ${x * n + b} − ${b} = ${x * n}。`, `x = ${x * n} ÷ ${n} = ${x}。`], "文字を使うと、わからない数も式に表せる。") }); }
+    if (t === 1) { const x = R(2, 20), a = R(2, 9);
+      return mk("calc", 1, { q: `x × ${a} = ${x * a} の x は?`, a: x, h: "かけ算の答えをかける数でわる。", e: ex([`x = ${x * a} ÷ ${a} = ${x}。`], "□ を使った式と同じように考える。") }); }
+    if (t === 2) { const x = R(2, 9), y = R(2, 9);
+      return mk("calc", 1, { q: `たて x cm、横 ${y} cm の長方形の面積は x × ${y}（cm²）。x = ${x} のとき、面積は何 cm²?`, a: x * y, h: "x に数をあてはめて計算する。", e: ex([`${x} × ${y} = ${x * y} cm²。`], "式の文字に数をあてはめると、答えが求められる。") }); }
+    const x = R(11, 99) / 10, a = R(2, 5), v = Math.round(x * a * 10) / 10;
+    return mk("calc", 1, { q: `1 m の重さが x kg の棒 ${a} m の重さは、x × ${a}（kg）。x = ${x} のとき、何 kg?`, a: v, h: "x に小数をあてはめて計算する。", e: ex([`${x} × ${a} = ${v} kg。`], "文字には小数や分数もあてはめられる。") });
+  }
+  function s6bunkake() { // 5〜6月 分数のかけ算
+    const t = R(0, 2);
+    if (t === 0) { const b = R(2, 9), a = R(1, b - 1), c = R(2, 9); if (gcd(a, b) !== 1) return s6bunkake();
+      return fq(`${a}/${b} × ${c} = ?`, a * c, b, "分数 × 整数は、分子に整数をかける。", [`${a}/${b} × ${c} = ${a} × ${c}/${b} = ${a * c}/${b}${gcd(a * c, b) > 1 ? " = " + fd(a * c, b) : ""}。`], "とちゅうで約分できるときは約分する。"); }
+    const b = R(2, 9), a = R(1, 8), d = R(2, 9), c = R(1, 8);
+    if (gcd(a, b) !== 1 || gcd(c, d) !== 1) return s6bunkake();
+    return fq(`${a}/${b} × ${c}/${d} = ?`, a * c, b * d, "分母どうし、分子どうしをかける。", [`${a}/${b} × ${c}/${d} = ${a} × ${c}/${b} × ${d}。`, `= ${a * c}/${b * d}${gcd(a * c, b * d) > 1 ? " = " + fd(a * c, b * d) : ""}。`], "約分は計算のとちゅうでしておくと楽。");
+  }
+  function s6bunwari() { // 6〜7月 分数のわり算
+    const t = R(0, 1), b = R(2, 9), a = R(1, 8), d = R(2, 9), c = R(1, 8);
+    if (gcd(a, b) !== 1 || gcd(c, d) !== 1) return s6bunwari();
+    if (t === 0) { const k = R(2, 6);
+      return fq(`${a}/${b} ÷ ${k} の答えは?`, a, b * k, "分数 ÷ 整数は、分母に整数をかける。", [`${a}/${b} ÷ ${k} = ${a}/(${b} × ${k})。`, `= ${a}/${b * k}${gcd(a, b * k) > 1 ? " = " + fd(a, b * k) : ""}。`], "わる数が整数なら、分母にかける。"); }
+    return fq(`${a}/${b} ÷ ${c}/${d} の答えは?`, a * d, b * c, "わる数の逆数をかける。", [`${c}/${d} の逆数は ${c === 1 ? d : d + "/" + c}。`, `${a}/${b} × ${c === 1 ? d : d + "/" + c} = ${a * d}/${b * c}${gcd(a * d, b * c) > 1 ? " = " + fd(a * d, b * c) : ""}。`], "分数のわり算は、わる数をひっくり返してかける。");
+  }
+  function s6konzai() { // 7月 小数・分数・整数の混じった計算
+    const t = R(0, 1), dec = pick([2, 4, 5, 6, 8]), c = R(1, 8), d = R(2, 9);
+    if (gcd(c, d) !== 1) return s6konzai();
+    if (t === 0) return fq(`0.${dec} × ${c}/${d} の答えは?`, dec * c, 10 * d, `小数を分数になおす。0.${dec} = ${dec}/10。`, [`0.${dec} = ${dec}/10。`, `${dec}/10 × ${c}/${d} = ${dec * c}/${10 * d}${gcd(dec * c, 10 * d) > 1 ? " = " + fd(dec * c, 10 * d) : ""}。`], "小数を分数にすると、どんな数でも計算できる。");
+    const k = R(2, 9);
+    return fq(`${k} ÷ 0.${dec} × ${c}/${d} の答えは?`, k * 10 * c, dec * d, "整数は □/1、小数は □/10 の分数にして、わり算は逆数のかけ算にする。", [`${k} ÷ ${dec}/10 × ${c}/${d} = ${k} × 10/${dec} × ${c}/${d}。`, `= ${k * 10 * c}/${dec * d}${gcd(k * 10 * c, dec * d) > 1 ? " = " + fd(k * 10 * c, dec * d) : ""}。`], "かけ算だけの式にしてから、まとめて約分する。");
+  }
+  function s6bai() { // 7月 分数の倍
+    const t = R(0, 1);
+    if (t === 0) { const A = R(2, 12), B = R(2, 12); if (A === B) return s6bai();
+      return fq(`赤いテープは ${A} m、青いテープは ${B} m。青いテープの長さは、赤いテープの何倍?`, B, A, "何倍かは、くらべる量 ÷ もとにする量。", [`もとにする量は赤（${A} m）。`, `${B} ÷ ${A} = ${B}/${A}${gcd(B, A) > 1 ? " = " + fd(B, A) : ""}。`], "倍が分数になることもある。"); }
+    const d = R(2, 9), n = R(1, 8), u = R(1, 6); if (gcd(n, d) !== 1) return s6bai();
+    return mk("calc", 1, { q: `ある数の ${n}/${d} 倍が ${n * u} のとき、ある数は?`, a: d * u, h: "ある数 × 割合 = くらべる量。ある数 = くらべる量 ÷ 割合。", e: ex([`ある数 × ${n}/${d} = ${n * u}。`, `${n * u} ÷ ${n}/${d} = ${n * u} × ${n === 1 ? d : d + "/" + n} = ${d * u}。`], "もとにする量は、わり算で求める。") });
+  }
+  function s6bunmatome() { return pick([s6bunkake, s6bunwari, s6konzai, s6bai])() }
+  function s6hi() { // 8月 比と比の値
+    const t = R(0, 1), m = R(1, 7), n = R(1, 7), u = R(2, 6);
+    if (gcd(m, n) !== 1 || m === n) return s6hi();
+    if (t === 0) return fq(`${m * u} : ${n * u} の比の値は?`, m * u, n * u, "a : b の比の値は a ÷ b。", [`${m * u} ÷ ${n * u} = ${m * u}/${n * u}${gcd(m * u, n * u) > 1 ? " = " + fd(m * u, n * u) : ""}。`], "比の値が等しい比は、等しい比。");
+    return mk("calc", 1, { q: `${m * u} : ${n * u} をいちばん簡単な整数の比にすると ${m} : □。□は?`, a: n, h: "両方を同じ数でわる（最大公約数でわる）。", e: ex([`${m * u} と ${n * u} を ${u} でわる。`, `${m * u} : ${n * u} = ${m} : ${n}。`], "比を簡単にするときは、両方に同じ計算をする。") });
+  }
+  function s6hitoshii() { // 8〜9月 等しい比の性質
+    const t = R(0, 1), m = R(1, 9), n = R(1, 9), u = R(2, 8);
+    if (gcd(m, n) !== 1 || m === n) return s6hitoshii();
+    if (t === 0) return mk("calc", 1, { q: `${m} : ${n} = ${m * u} : □ の□は?`, a: n * u, h: "左の数を何倍すると右の数になるかを見る。", e: ex([`${m} × ${u} = ${m * u}。`, `□ = ${n} × ${u} = ${n * u}。`], "比の両方に同じ数をかけても、等しい比になる。") });
+    const a1 = R(1, 9), b1 = R(1, 9), g = gcd(a1, b1);
+    if (a1 === b1) return s6hitoshii();
+    return mk("calc", 1, { q: `0.${a1} : 0.${b1} をいちばん簡単な整数の比にすると ${a1 / g} : □。□は?`, a: b1 / g, h: "まず 10 倍して整数にしてから、最大公約数でわる。", e: ex([`10 倍すると ${a1} : ${b1}。`].concat(g > 1 ? [`${g} でわって ${a1 / g} : ${b1 / g}。`] : []), "小数の比は 10 倍・100 倍して整数の比にする。") });
+  }
+  function s6hiriyo() { // 9月 比の利用
+    const t = R(0, 1), m = R(1, 7), n = R(1, 7), u = R(2, 12) * 10;
+    if (gcd(m, n) !== 1 || m === n) return s6hiriyo();
+    if (t === 0) return mk("calc", 1, { q: `${(m + n) * u} 円を、姉と妹で ${m} : ${n} に分ける。妹は何円?`, a: n * u, h: `全体を比の和で分ける。妹は全体の ${n}/${m + n}。`, e: ex([`比の和は ${m} + ${n} = ${m + n}。`, `${(m + n) * u} × ${n}/${m + n} = ${n * u} 円。`], "全体を分けるときは、比の和を使う。") });
+    return mk("calc", 1, { q: `たてと横の長さの比が ${m} : ${n} の長方形がある。たてが ${m * u / 10} cm のとき、横は何 cm?`, a: n * u / 10, h: "等しい比を使う。", e: ex([`${m} : ${n} = ${m * u / 10} : x。`, `${m} × ${u / 10} = ${m * u / 10} なので、x = ${n} × ${u / 10} = ${n * u / 10}。`], "わかっている部分が比の何倍かを見る。") });
+  }
+  function s6himatome() { return pick([s6hi, s6hitoshii, s6hiriyo])() }
+  function s6kakudai() { // 9〜10月 拡大図と縮図
+    const t = R(0, 2);
+    if (t === 0) { const k = pick([2, 3, 4]), x = R(2, 9);
+      return mk("calc", 1, { q: `三角形 ABC の ${k} 倍の拡大図が三角形 DEF。BC = ${x} cm のとき、BC に対応する辺 EF は何 cm?`, a: k * x, h: "拡大図の対応する辺の長さは、すべて同じ倍率。", e: ex([`EF = ${x} × ${k} = ${k * x} cm。`], "拡大図・縮図では、対応する角の大きさは同じ。") }); }
+    if (t === 1) { const a = R(30, 120);
+      return mk("calc", 1, { q: `三角形 ABC の 1/2 の縮図が三角形 DEF。∠B = ${a}° のとき、∠B に対応する ∠E は何度?`, a, h: "縮図でも、対応する角の大きさは変わらない。", e: ex([`∠E = ∠B = ${a}°。`], "縮図で変わるのは長さだけ。") }); }
+    const S = pick([1000, 2000, 2500, 5000, 10000, 25000]), cm = R(2, 12), m = S * cm / 100;
+    return mk("calc", 1, { q: `縮尺 1 : ${S} の地図で ${cm} cm の長さは、実際には何 m?`, a: m, h: `実際の長さは、地図の長さの ${S} 倍。cm を m になおす。`, e: ex([`${cm} × ${S} = ${cm * S} cm。`, `${cm * S} cm = ${m} m。`], "1 m = 100 cm、1 km = 1000 m。") });
+  }
+  function s6enmen() { // 10月 円の面積
+    const t = R(0, 3), r = R(2, 10);
+    if (t === 0) return mk("calc", 1, { q: `半径 ${r} cm の円の面積は何 cm²?（円周率は 3.14）`, a: P314(r * r), h: "円の面積 = 半径 × 半径 × 円周率。", e: ex([`${r} × ${r} × 3.14 = ${P314(r * r)} cm²。`], "直径ではなく半径を2回かける。") });
+    if (t === 1) return mk("calc", 1, { q: `直径 ${2 * r} cm の円の面積は何 cm²?（円周率は 3.14）`, a: P314(r * r), h: "まず半径を出す。半径 = 直径 ÷ 2。", e: ex([`半径は ${2 * r} ÷ 2 = ${r} cm。`, `${r} × ${r} × 3.14 = ${P314(r * r)} cm²。`], "直径が出たら、まず半分にする。") });
+    if (t === 2) return mk("calc", 1, { q: `半径 ${r} cm の半円の面積は何 cm²?（円周率は 3.14）`, a: P314(r * r / 2), h: "円の面積を 2 でわる。", e: ex([`${r} × ${r} × 3.14 ÷ 2 = ${P314(r * r / 2)} cm²。`], "おうぎ形は円の何分のいくつかを考える。") });
+    const s = R(1, r - 1);
+    return mk("calc", 1, { q: `半径 ${r} cm の円から、同じ中心で半径 ${s} cm の円を切りぬいた形の面積は何 cm²?（円周率は 3.14）`, a: P314(r * r - s * s), h: "大きい円の面積 − 小さい円の面積。", e: ex([`${r} × ${r} × 3.14 − ${s} × ${s} × 3.14`, `= (${r * r} − ${s * s}) × 3.14 = ${P314(r * r - s * s)} cm²。`], "3.14 をまとめてかけると計算が楽。") });
+  }
+  function s6taiseki() { // 10〜11月 角柱と円柱の体積
+    const t = R(0, 2), h = R(2, 12);
+    if (t === 0) { const a = R(2, 10), b = R(2, 10);
+      return mk("calc", 1, { q: `底面が、底辺 ${a} cm・高さ ${b} cm の三角形で、高さ ${h} cm の三角柱の体積は何 cm³?`, a: a * b * h / 2, h: "角柱の体積 = 底面積 × 高さ。", e: ex([`底面積は ${a} × ${b} ÷ 2 = ${a * b / 2} cm²。`, `${a * b / 2} × ${h} = ${a * b * h / 2} cm³。`], "柱の体積は、底面積 × 高さ。") }); }
+    if (t === 1) { const r = R(1, 6);
+      return mk("calc", 1, { q: `底面の半径が ${r} cm、高さ ${h} cm の円柱の体積は何 cm³?（円周率は 3.14）`, a: P314(r * r * h), h: "円柱の体積 = 底面積（円）× 高さ。", e: ex([`底面積は ${r} × ${r} × 3.14 = ${P314(r * r)} cm²。`, `${P314(r * r)} × ${h} = ${P314(r * r * h)} cm³。`], "円柱も角柱と同じく、底面積 × 高さ。") }); }
+    const a = R(2, 8), b = R(2, 8), c = R(2, 8);
+    return mk("calc", 1, { q: `底面が、上底 ${a} cm・下底 ${a + b} cm・高さ ${c} cm の台形で、高さ ${h} cm の四角柱の体積は何 cm³?`, a: (2 * a + b) * c * h / 2, h: "台形の面積 =（上底 + 下底）× 高さ ÷ 2。", e: ex([`底面積は (${a} + ${a + b}) × ${c} ÷ 2 = ${(2 * a + b) * c / 2} cm²。`, `${(2 * a + b) * c / 2} × ${h} = ${(2 * a + b) * c * h / 2} cm³。`], "底面がどんな形でも、底面積 × 高さ。") });
+  }
+  function s6hirei() { // 11〜12月 比例
+    const t = R(0, 2), a = R(2, 9), x = R(2, 9);
+    if (t === 0) return mk("calc", 1, { q: `y は x に比例し、x = ${x} のとき y = ${a * x}。y = 決まった数 × x の決まった数は?`, a, h: "比例の式 y = 決まった数 × x。決まった数 = y ÷ x。", e: ex([`${a * x} ÷ ${x} = ${a}。`, `式は y = ${a} × x。`], "比例では、y ÷ x がいつも同じ数。") });
+    if (t === 1) { const x2 = R(2, 12); if (x2 === x) return s6hirei();
+      return mk("calc", 1, { q: `y は x に比例し、x = ${x} のとき y = ${a * x}。x = ${x2} のとき y は?`, a: a * x2, h: "まず決まった数（y ÷ x）を求める。", e: ex([`決まった数は ${a * x} ÷ ${x} = ${a}。`, `y = ${a} × ${x2} = ${a * x2}。`], "x が □ 倍になると、y も □ 倍になる。") }); }
+    const p = pick([40, 50, 60, 80]), n = R(2, 9) * 5;
+    return mk("calc", 1, { q: `1 m が ${p} g の針金がある。この針金 ${n} m の重さは何 g?`, a: p * n, h: "重さは長さに比例する。", e: ex([`y = ${p} × x（x は長さ、y は重さ）。`, `${p} × ${n} = ${p * n} g。`], "身のまわりの比例を式にする。") });
+  }
+  function s6hanpi() { // 12〜1月 反比例
+    const t = R(0, 2), x = R(2, 9), y = R(2, 9), k = x * y;
+    if (t === 0) return mk("calc", 1, { q: `y は x に反比例し、x = ${x} のとき y = ${y}。y = 決まった数 ÷ x の決まった数は?`, a: k, h: "反比例の式 y = 決まった数 ÷ x。決まった数 = x × y。", e: ex([`${x} × ${y} = ${k}。`, `式は y = ${k} ÷ x。`], "反比例では、x × y がいつも同じ数。") });
+    if (t === 1) { const ds = []; for (let d = 1; d <= k; d++) if (k % d === 0 && d !== x) ds.push(d); const x2 = pick(ds);
+      return mk("calc", 1, { q: `y は x に反比例し、x = ${x} のとき y = ${y}。x = ${x2} のとき y は?`, a: k / x2, h: "まず決まった数（x × y）を求める。", e: ex([`決まった数は ${x} × ${y} = ${k}。`, `y = ${k} ÷ ${x2} = ${k / x2}。`], "x が □ 倍になると、y は 1/□ 倍になる。") }); }
+    const area = pick([12, 18, 24, 36, 48, 60]), ds = []; for (let d = 2; d < area; d++) if (area % d === 0) ds.push(d); const w = pick(ds);
+    return mk("calc", 1, { q: `面積が ${area} cm² の長方形で、たてが ${w} cm のとき、横は何 cm?`, a: area / w, h: "たて × 横 = 面積 で一定。横はたてに反比例する。", e: ex([`横 = ${area} ÷ ${w} = ${area / w} cm。`], "積が一定なら反比例。") });
+  }
+  function s6hhmatome() {
+    if (R(0, 2) > 0) return pick([s6hirei, s6hanpi])();
+    const a = R(2, 6), x1 = R(1, 4), x2 = x1 * 2, ty = R(0, 1), y1 = ty ? a * x1 : a * 12, y2 = ty ? a * x2 : a * 12 / 2;
+    return mk("calc", 1, { q: `x = ${x1} のとき y = ${y1}、x = ${x2} のとき y = ${y2}。y は x に比例している? 反比例している?　番号で答える。（1：比例　2：反比例）`, a: ty ? 1 : 2,
+      h: "x が 2 倍になったとき、y が 2 倍なら比例、1/2 倍なら反比例。", e: ex([`x は ${x1} → ${x2} で 2 倍。`, `y は ${y1} → ${y2} で ${ty ? "2 倍" : "1/2 倍"}。`, ty ? "だから比例。" : "だから反比例。"], "y ÷ x が一定なら比例、x × y が一定なら反比例。") });
+  }
+  const fact = n => n <= 1 ? 1 : n * fact(n - 1);
+  function s6narabe() { // 1〜2月 並べ方と組み合わせ方
+    const t = R(0, 4);
+    if (t === 0) { const n = R(3, 5);
+      return mk("calc", 1, { q: `${n} 人が1列に並ぶ。並び方は何通り?`, a: fact(n), h: "1番目は何通り、2番目は何通り…と、樹形図で考える。", e: ex([`${Array.from({ length: n }, (_, i) => n - i).join(" × ")} = ${fact(n)} 通り。`], "並べ方は、順番が変わると別のものとして数える。") }); }
+    if (t === 1) { const n = R(4, 7);
+      return mk("calc", 1, { q: `${n} 人の中から、委員長と副委員長を1人ずつ選ぶ。選び方は何通り?`, a: n * (n - 1), h: "委員長を決めてから、副委員長を残りの人から選ぶ。", e: ex([`委員長は ${n} 通り、副委員長は残りの ${n - 1} 通り。`, `${n} × ${n - 1} = ${n * (n - 1)} 通り。`], "役割がちがうときは、並べ方として数える。") }); }
+    if (t === 2) { const n = R(4, 8);
+      return mk("calc", 1, { q: `${n} チームが、どのチームとも1回ずつ試合をする。試合は全部で何試合?`, a: n * (n - 1) / 2, h: "A と B の試合と B と A の試合は同じ。表や図で重ならないように数える。", e: ex([`1チームは ${n - 1} 試合。${n} × ${n - 1} = ${n * (n - 1)}。`, `同じ試合を2回数えているので ${n * (n - 1)} ÷ 2 = ${n * (n - 1) / 2} 試合。`], "組み合わせは、順番を考えない。") }); }
+    if (t === 3) { const n = R(2, 4);
+      return mk("calc", 1, { q: `10 円玉を ${n} 回投げる。表と裏の出方は全部で何通り?`, a: 2 ** n, h: "1回ごとに表・裏の2通り。", e: ex([`${Array(n).fill(2).join(" × ")} = ${2 ** n} 通り。`], "樹形図をかくと、もれなく数えられる。") }); }
+    const z = R(0, 1);
+    return mk("calc", 1, { q: `${z ? "0、1、2、3" : "1、2、3、4"} の4枚のカードから3枚を並べて3けたの整数を作る。整数は何通りできる?`, a: z ? 18 : 24, h: z ? "百の位に 0 は使えない。" : "百の位、十の位、一の位の順に考える。", e: ex(z ? ["百の位は 0 以外の 3 通り。", "十の位は残り 3 通り、一の位は残り 2 通り。", "3 × 3 × 2 = 18 通り。"] : ["百の位は 4 通り、十の位は 3 通り、一の位は 2 通り。", "4 × 3 × 2 = 24 通り。"], "0 のカードがあるときは、百の位に注意。") });
+  }
+  function s6data() { // 2〜3月 データの調べ方
+    const n = pick([5, 6, 7, 8]), v = Array.from({ length: n }, () => R(1, 20)), t = R(0, 3), sv = [...v].sort((a, b) => a - b), sum = v.reduce((a, b) => a + b, 0);
+    const list = v.join("、");
+    if (t === 0) { if (sum % n && (sum * 10) % n) return s6data(); const m = Math.round(sum / n * 10) / 10;
+      return mk("calc", 1, { q: `${list}（点）の平均値は何点?`, a: m, h: "平均値 = 合計 ÷ 個数。", e: ex([`合計は ${sum}。`, `${sum} ÷ ${n} = ${m} 点。`], "平均値は、ならした大きさ。") }); }
+    if (t === 1) { const md = n % 2 ? sv[(n - 1) / 2] : (sv[n / 2 - 1] + sv[n / 2]) / 2;
+      return mk("calc", 1, { q: `${list}（点）の中央値は何点?`, a: md, h: "小さい順に並べて、まん中の値。個数が偶数なら、まん中の2つの平均。", e: ex([`小さい順に ${sv.join("、")}。`, n % 2 ? `まん中（${(n + 1) / 2} 番目）は ${md}。` : `まん中の2つは ${sv[n / 2 - 1]} と ${sv[n / 2]}、平均は ${md}。`], "中央値は、かたよった値に引っぱられにくい。") }); }
+    if (t === 2) { const c = {}; v.forEach(x => c[x] = (c[x] || 0) + 1); const mx = Math.max(...Object.values(c)), mo = Object.keys(c).filter(k => c[k] === mx);
+      if (mx < 2 || mo.length > 1) return s6data();
+      return mk("calc", 1, { q: `${list}（点）の最頻値は何点?`, a: +mo[0], h: "いちばん多く出てくる値。", e: ex([`${mo[0]} が ${mx} 回でいちばん多い。`], "最頻値はモードともいう。") }); }
+    return mk("calc", 1, { q: `${list}（点）の範囲（最大値 − 最小値）は何点?`, a: sv[n - 1] - sv[0], h: "いちばん大きい値からいちばん小さい値をひく。", e: ex([`最大値 ${sv[n - 1]}、最小値 ${sv[0]}。`, `${sv[n - 1]} − ${sv[0]} = ${sv[n - 1] - sv[0]} 点。`], "範囲が大きいほど、ちらばりが大きい。") });
+  }
+  function s6matome() { return pick([s6senta, s6tenta, s6moji, s6bunmatome, s6himatome, s6kakudai, s6enmen, s6taiseki, s6hhmatome, s6narabe, s6data])() }
+
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome, okoriyasusa, kakuritsu, iroiro, shibun, kakumatome2, godo, godojoken, nitohen, chokkaku, heikoshihen, naru, tokubetsu, menseki, godomatome, shihenmatome, takoshiki, jouho, kousiki1, kousiki2, shikitenkai, inbun, inbun1, inbun2, iroinbun, kufu, tenkaimatome, heihokon, kondaisho, soinsukon, konjojo, yuurika, kongen, bunpaikon, yuri, kinjichi, konmatome, nijihotei, inbunkai, heihokai, henkei2, kainokoshiki, kazumon, zukeimon, nijimatome, nijibunsho, nijikansu, nijigraph, heniki, nijiwariai, nijiriyo, iroirokansu, nijikmatome, soji, sojijoken, sankakuhi, chuten, heikosenhi, menseki2, sojimatome, sessen, engen, enshukaku, enshuteiri, enshugyaku, enriyo, ensoji, enmatome, sanhei, sanheigyaku, sanheizukei, sanheiheimen, sanheimenseki, orikaeshi, taikakusen, rittai, saitan, kirikuchi, sanheimatome, sannenmatome, s6senta, s6tenta, s6moji, s6bunkake, s6bunwari, s6konzai, s6bai, s6bunmatome, s6hi, s6hitoshii, s6hiriyo, s6himatome, s6kakudai, s6enmen, s6taiseki, s6hirei, s6hanpi, s6hhmatome, s6narabe, s6data, s6matome };
 })();

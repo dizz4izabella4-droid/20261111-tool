@@ -2033,7 +2033,7 @@ window.AFTER_CLASS = {
      "label": "第12回",
      "title": "加減法",
      "status": "公開年間表のみ",
-     "gen": "kagen",
+     "gen": "renkagen",
      "count": 10
     },
     {
@@ -2132,7 +2132,7 @@ window.AFTER_CLASS = {
      "label": "第21回",
      "title": "一次関数",
      "status": "公開年間表のみ",
-     "gen": "ichiji",
+     "gen": "ichijikansu",
      "count": 10
     },
     {
@@ -2682,7 +2682,7 @@ window.AFTER_CLASS = {
      "label": "第66回",
      "title": "いろいろな確率(1)",
      "status": "公開年間表のみ",
-     "gen": "iroiro",
+     "gen": "iroirokaku",
      "count": 10
     },
     {
@@ -2693,7 +2693,7 @@ window.AFTER_CLASS = {
      "label": "第67回",
      "title": "いろいろな確率(2)",
      "status": "公開年間表のみ",
-     "gen": "iroiro",
+     "gen": "iroirokaku",
      "count": 10
     },
     {
@@ -2704,7 +2704,7 @@ window.AFTER_CLASS = {
      "label": "第68回",
      "title": "いろいろな確率(3)",
      "status": "公開年間表のみ",
-     "gen": "iroiro",
+     "gen": "iroirokaku",
      "count": 10
     },
     {

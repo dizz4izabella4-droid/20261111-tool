@@ -113,7 +113,7 @@ GEN = {
     "chu2-regular-10": "skmatome",  # 式の計算のまとめ
     "chu2-regular-71": "skmatome",  # 1年のまとめ：式の計算
     "chu2-regular-11": "renkai",    # 連立方程式とその解
-    "chu2-regular-12": "kagen",     # 加減法
+    "chu2-regular-12": "renkagen",     # 加減法
     "chu2-regular-13": "dainyu",    # 代入法
     "chu2-regular-14": "renkakko",  # かっこ・小数をふくむ連立方程式
     "chu2-regular-15": "renbunsu",  # 分数をふくむ連立方程式
@@ -129,7 +129,7 @@ GEN = {
     "chu2-summer-3": "nedan",       # 夏期講習 代金・個数の問題
     "chu2-summer-4": "hayasa2",     # 夏期講習 速さの問題
     "chu2-summer-5": "riyomatome",  # 夏期講習 割合の問題
-    "chu2-regular-21": "ichiji",    # 一次関数
+    "chu2-regular-21": "ichijikansu",    # 一次関数
     "chu2-regular-22": "henka",     # 一次関数の値の変化
     "chu2-regular-23": "katamuki",  # グラフの傾きと切片
     "chu2-regular-24": "yomikaki",  # 一次関数のグラフの書き方・読み方
@@ -157,9 +157,9 @@ GEN = {
     "chu2-regular-63": "kakuritsu", # 確率とその求め方
     "chu2-regular-64": "kakuritsu",
     "chu2-regular-65": "kakuritsu",
-    "chu2-regular-66": "iroiro",    # いろいろな確率
-    "chu2-regular-67": "iroiro",
-    "chu2-regular-68": "iroiro",
+    "chu2-regular-66": "iroirokaku",    # いろいろな確率
+    "chu2-regular-67": "iroirokaku",
+    "chu2-regular-68": "iroirokaku",
     "chu2-regular-69": "shibun",    # 四分位範囲
     "chu2-regular-70": "kakumatome2", # 確率のまとめ
     "chu2-regular-80": "kakumatome2", # 1年のまとめ：確率

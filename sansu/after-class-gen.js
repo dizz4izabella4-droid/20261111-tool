@@ -1196,7 +1196,7 @@
       h: "両方の式を同時に成り立たせる x、y の組が解。加減法で1つの文字を消す。",
       e: ex(kagenSteps(s, askX), "求めた解を2つの式に代入して、両方成り立つか確かめよう。") });
   }
-  function kagen() { // 第12回 加減法
+  function renkagen() { // 第12回 加減法
     const s = rsys(6), askX = Math.random() < .5;
     return mk("alg", 1, { q: `連立方程式 ${eqs(s.a1, s.b1, s.c1)}（ア）、${eqs(s.a2, s.b2, s.c2)}（イ）を加減法で解くと、${askX ? "x" : "y"} の値は?`, a: askX ? s.x : s.y,
       h: "消したい文字の係数の絶対値をそろえ、符号が同じならひく、ちがえばたす。",
@@ -1240,7 +1240,7 @@
       h: `分数をふくむ式は、両辺に分母の最小公倍数 ${L} をかけて整数にする。`,
       e: ex([`ア×${L} で ${eqs(A1, B1, C1)}。`, ...kagenSteps(s2, askX)], "分母をはらうとき、右辺にもかけるのを忘れない。") });
   }
-  function renmatome() { return pick([renkai, kagen, dainyu, renkakko, renbunsu])() }
+  function renmatome() { return pick([renkai, renkagen, dainyu, renkakko, renbunsu])() }
 
   /* ---------- 中2 6月 第16〜20回 連立方程式の利用 ---------- */
   // x + y = S、p x + q y = U を「上の式 × p をひく」で解く解き方
@@ -1287,7 +1287,7 @@
   /* ---------- 中2 6〜8月 第21〜30回 一次関数 ---------- */
   const lf = (a, b) => cx(a) + (b ? tm(b) : "");                       // 2x − 3
   const par = n => n < 0 ? "(" + ms(n) + ")" : "" + n;
-  function ichiji() { // 第21回 一次関数
+  function ichijikansu() { // 第21回 一次関数
     if (Math.random() < .5) { const a = nz(-5, 5), b = nz(-9, 9), x = nz(-5, 5);
       return mk("func", 1, { q: `一次関数 y = ${lf(a, b)} で、x = ${ms(x)} のときの y の値は?`, a: a * x + b,
         h: "x に数を代入して計算する。",
@@ -1379,7 +1379,7 @@
       h: `通話時間を x 分、料金を y 円とすると y = ${per}x + ${base}。`,
       e: ex([`y = ${per}x + ${base}。`, `${y} = ${per}x + ${base}、${per}x = ${y - base}、x = ${x}。`], "料金プランの比べ方：2つの一次関数のグラフの交点で、安いほうが入れかわる。") });
   }
-  function kansumatome() { return pick([ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo])() }
+  function kansumatome() { return pick([ichijikansu, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo])() }
 
   /* ---------- 中2 8〜10月 第31〜40回 平行線と角・多角形の角 ---------- */
   function heikosen() { // 第31〜33回 平行線と角
@@ -1464,14 +1464,14 @@
     return pmk(`${n} 枚の硬貨を同時に投げるとき、${ask[0]}になる確率は?`, ask[1], T, "表と裏の出方を、樹形図ですべて書き出す。",
       [`出方は全部で 2 × ${n === 2 ? "2" : "2 × 2"} = ${T} 通り。`, `${ask[0]}になるのは ${ask[1]} 通り。`], "硬貨を区別して（A、B…）考える。表裏と裏表は別の出方。");
   }
-  function iroiro() { // 第66〜68回 いろいろな確率
+  function iroirokaku() { // 第66〜68回 いろいろな確率
     const t = R(0, 5);
     if (t === 4) { const c = pick([["3 枚とも表", 1], ["ちょうど 2 枚が表", 3], ["ちょうど 1 枚が表", 3], ["少なくとも 1 枚は表", 7], ["少なくとも 1 枚は裏", 7]]);
       return pmk(`3 枚の硬貨 A、B、C を同時に投げるとき、${c[0]}になる確率は?`, c[1], 8, "樹形図をかいて、表・裏の出方 8 通りを書き出す。",
         [`出方は 2 × 2 × 2 = 8 通り。`, `${c[0]}になるのは ${c[1]} 通り。`], "「少なくとも」は 1 −（そうならない確率）でも求められる。"); }
     if (t === 5) { const n = R(4, 6), kind = pick(["偶数", "3 の倍数", "奇数"]), test = kind === "偶数" ? v => v % 2 === 0 : kind === "奇数" ? v => v % 2 === 1 : v => v % 3 === 0;
       let all = 0, c = 0; for (let a = 1; a <= n; a++) for (let b = 1; b <= n; b++) if (a !== b) { all++; if (test(10 * a + b)) c++ }
-      if (!c) return iroiro();
+      if (!c) return iroirokaku();
       return pmk(`1 から ${n} までの数字が書かれた ${n} 枚のカードから 2 枚を順に引き、1 枚目を十の位、2 枚目を一の位として 2 けたの数をつくる。${kind}になる確率は?`, c, all, "できる 2 けたの数を、十の位ごとに書き出す。",
         [`2 けたの数は ${n} × ${n - 1} = ${all} 通り。`, `${kind}になるのは ${c} 通り。`], kind === "3 の倍数" ? "3 の倍数は、各位の数の和が 3 の倍数。" : "偶数・奇数は一の位だけで決まる。"); }
     if (t === 0) { const s = R(2, 12), c = 6 - Math.abs(7 - s);
@@ -1496,7 +1496,7 @@
       h: "中央値でデータを前半と後半に分け、それぞれの中央値を求める（個数が奇数のときは中央値を入れない）。",
       e: ex([`中央値（第2四分位数）は ${Q2}。`, `前半 ${lo.join("、")} の中央値が第1四分位数 ${Q1}。`, `後半 ${hi.join("、")} の中央値が第3四分位数 ${Q3}。`, `四分位範囲 = ${Q3} − ${Q1} = ${Q3 - Q1}。（範囲は ${d[n - 1]} − ${d[0]} = ${d[n - 1] - d[0]}）`], "四分位範囲は、データの真ん中の約半分のちらばりぐあい。かけはなれた値の影響を受けにくい。") });
   }
-  function kakumatome2() { return pick([okoriyasusa, kakuritsu, kakuritsu, iroiro, iroiro])() }
+  function kakumatome2() { return pick([okoriyasusa, kakuritsu, kakuritsu, iroirokaku, iroirokaku])() }
 
   /* ---------- 中2 10〜1月 第41〜60回 合同・三角形・四角形 ---------- */
   const JOKEN = "1：3組の辺がそれぞれ等しい　2：2組の辺とその間の角がそれぞれ等しい　3：1組の辺とその両端の角がそれぞれ等しい";
@@ -2273,5 +2273,5 @@
   }
   function s6matome() { return pick([s6senta, s6tenta, s6moji, s6bunmatome, s6himatome, s6kakudai, s6enmen, s6taiseki, s6hhmatome, s6narabe, s6data])() }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, kagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichiji, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome, okoriyasusa, kakuritsu, iroiro, shibun, kakumatome2, godo, godojoken, nitohen, chokkaku, heikoshihen, naru, tokubetsu, menseki, godomatome, shihenmatome, takoshiki, jouho, kousiki1, kousiki2, shikitenkai, inbun, inbun1, inbun2, iroinbun, kufu, tenkaimatome, heihokon, kondaisho, soinsukon, konjojo, yuurika, kongen, bunpaikon, yuri, kinjichi, konmatome, nijihotei, inbunkai, heihokai, henkei2, kainokoshiki, kazumon, zukeimon, nijimatome, nijibunsho, nijikansu, nijigraph, heniki, nijiwariai, nijiriyo, iroirokansu, nijikmatome, soji, sojijoken, sankakuhi, chuten, heikosenhi, menseki2, sojimatome, sessen, engen, enshukaku, enshuteiri, enshugyaku, enriyo, ensoji, enmatome, sanhei, sanheigyaku, sanheizukei, sanheiheimen, sanheimenseki, orikaeshi, taikakusen, rittai, saitan, kirikuchi, sanheimatome, sannenmatome, s6senta, s6tenta, s6moji, s6bunkake, s6bunwari, s6konzai, s6bai, s6bunmatome, s6hi, s6hitoshii, s6hiriyo, s6himatome, s6kakudai, s6enmen, s6taiseki, s6hirei, s6hanpi, s6hhmatome, s6narabe, s6data, s6matome };
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, renkagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichijikansu, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome, okoriyasusa, kakuritsu, iroirokaku, shibun, kakumatome2, godo, godojoken, nitohen, chokkaku, heikoshihen, naru, tokubetsu, menseki, godomatome, shihenmatome, takoshiki, jouho, kousiki1, kousiki2, shikitenkai, inbun, inbun1, inbun2, iroinbun, kufu, tenkaimatome, heihokon, kondaisho, soinsukon, konjojo, yuurika, kongen, bunpaikon, yuri, kinjichi, konmatome, nijihotei, inbunkai, heihokai, henkei2, kainokoshiki, kazumon, zukeimon, nijimatome, nijibunsho, nijikansu, nijigraph, heniki, nijiwariai, nijiriyo, iroirokansu, nijikmatome, soji, sojijoken, sankakuhi, chuten, heikosenhi, menseki2, sojimatome, sessen, engen, enshukaku, enshuteiri, enshugyaku, enriyo, ensoji, enmatome, sanhei, sanheigyaku, sanheizukei, sanheiheimen, sanheimenseki, orikaeshi, taikakusen, rittai, saitan, kirikuchi, sanheimatome, sannenmatome, s6senta, s6tenta, s6moji, s6bunkake, s6bunwari, s6konzai, s6bai, s6bunmatome, s6hi, s6hitoshii, s6hiriyo, s6himatome, s6kakudai, s6enmen, s6taiseki, s6hirei, s6hanpi, s6hhmatome, s6narabe, s6data, s6matome };
 })();

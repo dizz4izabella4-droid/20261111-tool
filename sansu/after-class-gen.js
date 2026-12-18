@@ -1350,7 +1350,7 @@
         h: "相対度数の合計は 1。", e: ex([`${v.map(f).join(" + ")} = ${f(s)}。`, `1 − ${f(s)} = ${f(last)}。`], "相対度数をすべてたすと 1 になる。") }); }
     if (t === 0) return mk("calc", 1, { q: `全体の度数が ${total} で、ある階級の度数が ${c} のとき、その階級の相対度数は?（小数で）`, a: c / total,
       h: "相対度数 = その階級の度数 ÷ 度数の合計。",
-      e: ex([`${c} ÷ ${total} = ${fmtD(c / total)}。`], "相対度数の合計は 1 になる。") });
+      e: ex([`${c} ÷ ${total} = ${Math.round(c / total * 10000) / 10000}。`], "相対度数の合計は 1 になる。") });
     const r = pick([0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4]), v = Math.round(r * total);
     if (Math.abs(v - r * total) > 1e-9) return sotai();
     return mk("calc", 1, { q: `全体の度数が ${total} で、ある階級の相対度数が ${r} のとき、その階級の度数は?`, a: v,

@@ -1672,6 +1672,9 @@
       h: "長方形の対角線は長さが等しい。", e: ex([`BD = AC = ${ac} cm。`], "長方形：対角線の長さが等しい。ひし形：対角線が垂直。正方形：その両方。") });
   }
   function menseki() { // 第59・60回 平行線と面積
+    if (R(0, 2) === 0) { const S = 2 * R(6, 40);
+      return mk("calc", 1, { q: `面積が ${S} cm² の平行四辺形 ABCD の辺 AD 上に点 P をとる。△PBC の面積は何 cm²?`, a: S / 2,
+        h: "AD ∥ BC なので、P がどこにあっても △PBC の高さは平行四辺形の高さと同じ。", e: ex([`△PBC は底辺 BC、高さは平行四辺形と同じ。`, `面積は ${S} ÷ 2 = ${S / 2} cm²。`], "P を A や D に動かしても面積は変わらない（等積変形）。") }); }
     if (Math.random() < .5) { const S = R(6, 40);
       return mk("calc", 1, { q: `AD ∥ BC の台形 ABCD で、△ABC の面積が ${S} cm² のとき、△DBC の面積は何 cm²?`, a: S,
         h: "底辺 BC が共通で、AD ∥ BC なので高さも等しい。", e: ex([`△ABC と △DBC は底辺 BC が共通。`, `A と D は BC に平行な直線上にあるので、高さが等しい。面積も ${S} cm²。`], "底辺が共通で、頂点が底辺に平行な直線上にあれば面積は等しい（等積変形）。") }); }
@@ -1922,7 +1925,10 @@
   /* ---------- 中3 9〜10月 第31〜40回 関数 y = ax² ---------- */
   const ax2 = a => `y = ${cx(a, "x²")}`;
   function nijikansu() { // 第31回 二次関数
-    const a = nz(-5, 5), p = nz(-4, 4), t = R(0, 1);
+    const a = nz(-5, 5), p = nz(-4, 4), t = R(0, 2);
+    if (t === 2) { const r = nz(-5, 5); if (Math.abs(r) === Math.abs(p)) return nijikansu();
+      return mk("func", 1, { q: `y は x の2乗に比例し、x = ${ms(p)} のとき y = ${ms(a * p * p)} である。x = ${ms(r)} のときの y の値は?`, a: a * r * r,
+        h: "先に比例定数を求めて式をつくり、x を代入する。", e: ex([`${ms(a * p * p)} = a × ${p * p}、a = ${ms(a)}。式は ${ax2(a)}。`, `y = ${ms(a)} × ${r * r} = ${ms(a * r * r)}。`], "y = ax² は「a を求める → 代入する」の2段階。") }); }
     if (t === 0) return mk("func", 1, { q: `y は x の2乗に比例し、x = ${ms(p)} のとき y = ${ms(a * p * p)} である。比例定数は?`, a,
       h: "y = ax² に x、y の値を代入して a を求める。", e: ex([`${ms(a * p * p)} = a × ${par(p)}² = ${p * p}a。`, `a = ${ms(a)}。`], "y = ax² の a を比例定数という。") });
     const q = nz(-5, 5);
@@ -2118,6 +2124,8 @@
     for (let d = 2; d * d < N; d++) if (N % d === 0 && d !== pc) ds.push(d);
     if (!ds.length) return ensoji();
     const pa = pick(ds), pb = N / pa;
+    if (R(0, 2) === 0) return mk("calc", 1, { q: `円の2つの弦 AB、CD が点 P で交わっている。PC = ${pc} cm、PD = ${pd} cm、PB = ${pb} cm のとき、PA は何 cm?`, a: pa,
+      h: "△PAC ∽ △PDB なので PA × PB = PC × PD。", e: ex([`PA × ${pb} = ${pc} × ${pd} = ${N}。`, `PA = ${N} ÷ ${pb} = ${pa}。`], "交わる2つの弦では、それぞれの2つの部分の積が等しい。") });
     if (t === 0) return mk("calc", 1, { q: `円の2つの弦 AB、CD が点 P で交わっている。PA = ${pa} cm、PB = ${pb} cm、PC = ${pc} cm のとき、PD は何 cm?`, a: pd,
       h: "△PAC ∽ △PDB（2組の角がそれぞれ等しい）なので PA : PD = PC : PB。", e: ex([`△PAC ∽ △PDB より PA × PB = PC × PD。`, `${pa} × ${pb} = ${pc} × PD、PD = ${N} ÷ ${pc} = ${pd}。`], "円の中の相似は、円周角で角が等しい組を見つける。") });
     return mk("calc", 1, { q: `円の外の点 P から2本の直線をひき、一方は円と A、B で（PA < PB）、もう一方は C、D で（PC < PD）交わる。PA = ${pa} cm、PB = ${pb} cm、PC = ${pc} cm のとき、PD は何 cm?`, a: pd,
@@ -2319,8 +2327,10 @@
     return fq(`${a}/${b} ÷ ${c}/${d} の答えは?`, a * d, b * c, "わる数の逆数をかける。", [`${c}/${d} の逆数は ${c === 1 ? d : d + "/" + c}。`, `${a}/${b} × ${c === 1 ? d : d + "/" + c} = ${a * d}/${b * c}${gcd(a * d, b * c) > 1 ? " = " + fd(a * d, b * c) : ""}。`], "分数のわり算は、わる数をひっくり返してかける。");
   }
   function s6konzai() { // 7月 小数・分数・整数の混じった計算
-    const t = R(0, 1), dec = pick([2, 4, 5, 6, 8]), c = R(1, 8), d = R(2, 9);
+    const t = R(0, 2), dec = pick([2, 4, 5, 6, 8]), c = R(1, 8), d = R(2, 9);
     if (gcd(c, d) !== 1) return s6konzai();
+    if (t === 2) { const A = R(11, 39); if (A % 10 === 0) return s6konzai(); const ad = A % 10 === 5 ? `${A / 10}` : `${A / 10}`;
+      return fq(`${ad} ÷ ${c}/${d} の答えは?`, A * d, 10 * c, `小数を分数になおす。${ad} = ${A}/10。`, [`${ad} = ${A}/10。`, `${A}/10 ÷ ${c}/${d} = ${A}/10 × ${c === 1 ? d : d + "/" + c} = ${A * d}/${10 * c}${gcd(A * d, 10 * c) > 1 ? " = " + fd(A * d, 10 * c) : ""}。`], "1 より大きい小数も、分数にすれば同じように計算できる。"); }
     if (t === 0) return fq(`0.${dec} × ${c}/${d} の答えは?`, dec * c, 10 * d, `小数を分数になおす。0.${dec} = ${dec}/10。`, [`0.${dec} = ${dec}/10。`, `${dec}/10 × ${c}/${d} = ${dec * c}/${10 * d}${gcd(dec * c, 10 * d) > 1 ? " = " + fd(dec * c, 10 * d) : ""}。`], "小数を分数にすると、どんな数でも計算できる。");
     const k = R(2, 9);
     return fq(`${k} ÷ 0.${dec} × ${c}/${d} の答えは?`, k * 10 * c, dec * d, "整数は □/1、小数は □/10 の分数にして、わり算は逆数のかけ算にする。", [`${k} ÷ ${dec}/10 × ${c}/${d} = ${k} × 10/${dec} × ${c}/${d}。`, `= ${k * 10 * c}/${dec * d}${gcd(k * 10 * c, dec * d) > 1 ? " = " + fd(k * 10 * c, dec * d) : ""}。`], "かけ算だけの式にしてから、まとめて約分する。");

@@ -515,6 +515,14 @@
 
   /* ---------- 中1 5月 第10回 正負の数の利用 ---------- */
   function riyo() {
+    if (Math.random() < .25) { // 平均から最後の1人の点（2026-12-18）
+      const n = R(4, 5), base = R(6, 8) * 10, mean = nz(-4, 4), ds = []; for (let i = 0; i < n - 1; i++) ds.push(nz(-9, 9));
+      const last = mean * n - ds.reduce((p, q) => p + q, 0); if (Math.abs(last) > 15 || !last || !ds.reduce((p, q) => p + q, 0)) return riyo();
+      const show = ds.map(d => d > 0 ? "+" + d : ms(d)).join("、");
+      return mk("calc", 1, { q: `${n}人のテストの点を ${base} 点を基準にして表すと、${n - 1}人は ${show} だった。${n}人の平均点が ${base + mean} 点のとき、残りの1人の点は何点?`, a: base + last,
+        h: "平均点から、基準との差の合計を出す。",
+        e: ex([`平均点は基準より ${ms(mean)} 点なので、差の合計は ${ms(mean)} × ${n} = ${ms(mean * n)}。`, `${n - 1}人の差の合計は ${ms(ds.reduce((p, q) => p + q, 0))}。残りの1人の差は ${ms(mean * n)} − ${par(ds.reduce((p, q) => p + q, 0))} = ${ms(last)}。`, `点は ${base}${tm(last)} = ${base + last} 点。`], "基準との差を使うと、大きな数の計算をしなくてすむ。") });
+    }
     const n = R(4, 6), base = R(6, 9) * 10, mean = nz(-4, 4);
     let ds; do { ds = []; for (let i = 0; i < n - 1; i++) ds.push(nz(-9, 9)); ds.push(mean * n - ds.reduce((p, q) => p + q, 0)) } while (Math.abs(ds[n - 1]) > 9 || ds[n - 1] === 0);
     const show = ds.map(d => d > 0 ? "+" + d : d === 0 ? "0" : ms(d)).join("、"), sum = ds.reduce((p, q) => p + q, 0);
@@ -2058,6 +2066,12 @@
       h: "(x + a)(x + b) = x² + (a + b)x + ab。", e: ex([`a + b = ${ms(a)}${tm(b)} = ${ms(a + b)}、ab = ${ms(a)} × ${par(b)} = ${ms(a * b)}。`, `${quad(1, a + b, a * b)}。`], "x の係数は「和」、数の項は「積」。") });
   }
   function kousiki2() { // 第4回 乗法公式(2)
+    if (Math.random() < .25) { // 2文字の平方：(x ± ay)² の xy の係数・y² の係数（2026-12-18）
+      const a = R(2, 6), sg = pick([1, -1]), askXY = Math.random() < .5, v = askXY ? 2 * a * sg : a * a;
+      return mk("alg", 1, { q: `(x ${sg > 0 ? "+" : "−"} ${a}y)² を展開したとき、${askXY ? "xy の係数" : "y² の係数"}は?`, a: v,
+        h: sg > 0 ? "(a + b)² = a² + 2ab + b² で、b に " + a + "y を入れる。" : "(a − b)² = a² − 2ab + b² で、b に " + a + "y を入れる。",
+        e: ex([`x² ${sg > 0 ? "+" : "−"} 2 × x × ${a}y + (${a}y)²`, `= x² ${sg > 0 ? "+" : "−"} ${2 * a}xy + ${a * a}y²。`, `${askXY ? "xy の係数" : "y² の係数"}は ${ms(v)}。`], "(" + a + "y)² は " + a * a + "y²。数字も2乗するのを忘れない。") });
+    }
     const a = R(1, 9), k = R(1, 3), t = R(0, 2), askB = t !== 2 && Math.random() < .5;
     if (t === 2) return mk("alg", 1, { q: `(${cx(k)} + ${a})(${cx(k)} − ${a}) を展開したとき、数の項は?`, a: -a * a,
       h: "(a + b)(a − b) = a² − b²。", e: ex([`(${cx(k)})² − ${a}² = ${quad(k * k, 0, -a * a)}。`], "和と差の積は、2乗の差になる。x の項は消える。") });

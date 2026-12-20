@@ -61,6 +61,14 @@
 
   /* ---------- 夏期4回 かっこ・小数をふくむ一次方程式 ---------- */
   function kakko(T) {
+    if (T === undefined && Math.random() < .2) { // 小数とかっこ：0.a(x + b) = 0.cx + d（2026-12-20）
+      const a = R(1, 9), b = nz(-5, 5), c = R(1, 9), x = nz(-6, 6); if (a === c) return kakko();
+      const d10 = a * (x + b) - c * x, D = n => (n < 0 ? "−" : "") + String(Math.abs(n) / 10);
+      if (!d10) return kakko();
+      return mk("alg", 1, { q: `0.${a}(x${tm(b)}) = 0.${c}x ${d10 < 0 ? "−" : "+"} ${D(Math.abs(d10))}`, a: x,
+        h: "両辺を 10 倍して小数をなくしてから、かっこを外す。",
+        e: ex([`両辺を 10 倍して ${a === 1 ? "" : a}(x${tm(b)}) = ${cx(c)}${tm(d10)}。`, `かっこを外して ${cx(a)}${tm(a * b)} = ${cx(c)}${tm(d10)}。`, a - c === 1 ? `x = ${ms(x)}。` : `${cx(a - c)} = ${ms(d10 - a * b)}、x = ${ms(x)}。`], `10 倍するとき、かっこの前の 0.${a} だけを 10 倍し、かっこの中はそのまま。`) });
+    }
     const t = T ?? R(0, 2);
     if (t === 0) { // m(x + b) = cx + d
       const m = pick([-4, -3, -2, 2, 3, 4, 5]), b = nz(-6, 6), x = nz(-6, 7);

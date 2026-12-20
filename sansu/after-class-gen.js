@@ -1875,6 +1875,16 @@
       e: ex([`${a} ÷ 2 = ${b}。`], "接線の作図では、接点を通る垂線の上に円の中心がある。") });
   }
   function kaiten() { // 第47回 平行移動・回転移動
+    if (Math.random() < .15) { // 移動の性質（2026-12-20）
+      if (Math.random() < .5) { const d = R(3, 12), askB = pick(["BB'", "CC'"]);
+        return mk("calc", 1, { q: `△ABC を平行移動して △A'B'C' にした。AA' = ${d} cm のとき、${askB} は何 cm?`, a: d,
+          h: "平行移動では、すべての点が同じ方向に同じ長さだけ動く。",
+          e: ex([`平行移動では、対応する点を結ぶ線分は平行で、長さが等しい。`, `${askB} = AA' = ${d} cm。`], "平行移動：AA' ∥ BB' ∥ CC'、AA' = BB' = CC'。") }); }
+      const ang = pick([40, 60, 75, 90, 120, 150]), r = R(3, 10), askAng = Math.random() < .5;
+      return mk("calc", 1, { q: `△ABC を点 O を中心に回転移動して △A'B'C' にした。∠AOA' = ${ang}°、OB = ${r} cm のとき、${askAng ? "∠BOB' は何度?" : "OB' は何 cm?"}`, a: askAng ? ang : r,
+        h: "回転移動では、すべての点が回転の中心のまわりに同じ角度だけ回る。",
+        e: ex([askAng ? `回転移動では、対応する点と中心を結んでできる角はすべて等しい。` : `回転移動では、対応する点は中心から等しい距離にある。`, askAng ? `∠BOB' = ∠AOA' = ${ang}°。` : `OB' = OB = ${r} cm。`], "回転移動：OA = OA'、∠AOA' = ∠BOB' = ∠COC'（回転の角）。") });
+    }
     if (Math.random() < .3) { // 同じ平行移動を別の点に（2026-12-18）
       const x = nz(-5, 5), y = nz(-5, 5), dx = nz(-5, 5), dy = nz(-5, 5), bx = nz(-5, 5), by = nz(-5, 5), askX = Math.random() < .5, v = askX ? bx + dx : by + dy;
       if (bx === x && by === y) return kaiten();
@@ -2250,6 +2260,14 @@
       e: ex(kagenSteps(s, askX), "係数をそろえるために、式全体（右辺も）に同じ数をかける。") });
   }
   function dainyu() { // 第13回 代入法
+    if (Math.random() < .12) { // 1つの文字について解いてから代入（2026-12-20）
+      let x, y, a, b, k, c1, c2;
+      do { x = nz(-6, 6); y = nz(-6, 6); a = nz(-5, 5); b = nz(-5, 5); k = nz(-4, 4); c1 = x + k * y; c2 = a * x + b * y; } while (Math.abs(a) < 2 || Math.abs(b - a * k) < 2 || c1 === 0 || a * c1 === 0);
+      const askX = Math.random() < .5;
+      return mk("alg", 1, { q: `連立方程式 ${eqs(1, k, c1)}（ア）、${eqs(a, b, c2)}（イ）を、アを x = … の形にして代入法で解くと、${askX ? "x" : "y"} の値は?`, a: askX ? x : y,
+        h: "ア の x 以外の項を移項して x = … にし、イ の x に代入する。",
+        e: ex([`アより x = ${ms(c1)}${tcx(-k, "y")}。`, `イに代入：${ms(a)}(${ms(c1)}${tcx(-k, "y")})${tcx(b, "y")} = ${ms(c2)} → ${ms(a * c1)}${tcx(-a * k + b, "y")} = ${ms(c2)}。`, `${cx(b - a * k, "y")} = ${ms(c2 - a * c1)}、y = ${ms(y)}。x = ${ms(c1)}${tm(-k * y)} = ${ms(x)}。`], "係数が 1 の文字があれば、その文字について解くと代入法が使いやすい。") });
+    }
     if (Math.random() < .2) { // y = … どうしの連立（2026-12-20）
       const x = nz(-5, 5), m1 = nz(-4, 4), m2 = nz(-4, 4), y = nz(-6, 6); if (m1 === m2) return dainyu();
       const b1 = y - m1 * x, b2 = y - m2 * x, askX = Math.random() < .5, L1 = m1 ? lf(m1, b1) : String(b1), L2 = m2 ? lf(m2, b2) : String(b2);

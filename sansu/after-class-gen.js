@@ -4093,6 +4093,12 @@
   /* ---------- 中3 9〜10月 第31〜40回 関数 y = ax² ---------- */
   const ax2 = a => `y = ${cx(a, "x²")}`;
   function nijikansu() { // 第31回 二次関数
+    if (Math.random() < .08) { // y が x の2乗に比例するものを選ぶ（2026-12-20）
+      const opts = [["半径 x cm の円の面積 y cm²", 1, "y = πx² なので、x の2乗に比例する"], ["1辺 x cm の正方形のまわりの長さ y cm", 0, "y = 4x なので、x に比例する"], ["面積が 12 cm² の長方形のたて x cm と横 y cm", 0, "y = 12/x なので、x に反比例する"]].sort(() => Math.random() - .5), k = opts.findIndex(o => o[1]) + 1;
+      return mk("func", 1, { q: `次のうち、y が x の2乗に比例するものはどれ?　番号で答える。（${opts.map((o, i) => `${i + 1}：${o[0]}`).join("　")}）`, a: k,
+        h: "y を x の式で表して、y = ax² の形になるものをさがす。",
+        e: ex([...opts.map((o, i) => `${i + 1}：${o[2]}。`), `答えは ${k}。`], "y = ax² の形なら、y は x の2乗に比例する。") });
+    }
     if (Math.random() < .2) { // x が k 倍になると y は何倍（2026-12-18）
       const k = R(2, 5), inv = Math.random() < .3;
       return mk("func", 1, { q: inv ? `y = ax² で、y の値が ${k * k} 倍になるのは、x の値が何倍になったとき?（x は正の数）` : `y = ax² で、x の値が ${k} 倍になると、y の値は何倍になる?`, a: inv ? k : k * k,

@@ -1830,6 +1830,12 @@
       e: ex([`係数：${ms(a)} ÷ ${k < 0 ? "(" + ms(k) + ")" : k} = ${ms(c)}。`, `文字：x${SUP[p]}y ÷ x = x${SUP[p - 1]}y。`, `係数は ${ms(c)}。`], "わる式の係数の符号にも注意する。") });
   }
   function shikiatai() { // 第6回 式の値
+    if (Math.random() < .15) { // 分数を代入する前に式を簡単にする（2026-12-20）
+      const d = pick([2, 3, 4]), k = pick([2, 3]) * d, y = nz(-4, 4), c = k / d * y;
+      return mk("alg", 1, { q: `x = 1/${d}、y = ${ms(y)} のとき、${2 * k}x²y ÷ 2x の値は?`, a: c,
+        h: "先に式を簡単にしてから、分数を代入する。",
+        e: ex([`${2 * k}x²y ÷ 2x = ${k}xy。`, `${k} × 1/${d} × ${y < 0 ? "(" + ms(y) + ")" : y} = ${ms(c)}。`], "分数を代入するときこそ、先に式を簡単にすると計算が楽になる。") });
+    }
     if (Math.random() < .4) { // 単項式の除法を簡単にしてから代入（2026-12-18）
       const k = pick([2, 3, 4, 5, 6]), b = pick([2, 3, 4]), sg = pick([1, -1]), a = sg * k * b, x = nz(-4, 4), y = nz(-4, 4), v = sg * k * x * y;
       return mk("alg", 1, { q: `x = ${ms(x)}、y = ${ms(y)} のとき、${ms(a)}x²y ÷ ${b}x の値は?`, a: v,
@@ -1987,6 +1993,13 @@
       e: ex(kagenSteps(s, askX), "係数をそろえるために、式全体（右辺も）に同じ数をかける。") });
   }
   function dainyu() { // 第13回 代入法
+    if (Math.random() < .2) { // y = … どうしの連立（2026-12-20）
+      const x = nz(-5, 5), m1 = nz(-4, 4), m2 = nz(-4, 4), y = nz(-6, 6); if (m1 === m2) return dainyu();
+      const b1 = y - m1 * x, b2 = y - m2 * x, askX = Math.random() < .5, L1 = m1 ? lf(m1, b1) : String(b1), L2 = m2 ? lf(m2, b2) : String(b2);
+      return mk("alg", 1, { q: `連立方程式 y = ${L1}、y = ${L2} を解くと、${askX ? "x" : "y"} の値は?`, a: askX ? x : y,
+        h: "どちらも y = … の形なので、右辺どうしを = で結ぶ。",
+        e: ex([`${L1} = ${L2}。`, `${cx(m1 - m2)} = ${ms(b2 - b1)}、x = ${ms(x)}。`, (m1 ? `y = ${ms(m1)} × ${x < 0 ? "(" + ms(x) + ")" : x}${b1 ? tm(b1) : ""} = ${ms(y)}。` : `y = ${ms(y)}。`)], "y を消すために、y = の式どうしを等しいとおく（代入法の一つ）。") });
+    }
     if (Math.random() < .4) { // x = … の形を代入（2026-12-18）
       const x = nz(-6, 6), y = nz(-6, 6), m = nz(-4, 4), n = x - m * y, a = nz(-5, 5), b = nz(-5, 5);
       if (a * m + b === 0) return dainyu();

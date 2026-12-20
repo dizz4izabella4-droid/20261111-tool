@@ -998,6 +998,13 @@
 
   /* ---------- 中1 9月 第32回 変域 ---------- */
   function hen() {
+    if (Math.random() < .15) { // 変域の中の最大・最小の整数（2026-12-20）
+      const a = R(-6, 2), b = a + R(3, 8), lo = Math.random() < .5, hi = Math.random() < .5, askMax = Math.random() < .5;
+      const mn = lo ? a : a + 1, mx = hi ? b : b - 1;
+      return mk("calc", 1, { q: `x の変域が ${ms(a)} ${lo ? "≦" : "<"} x ${hi ? "≦" : "<"} ${ms(b)} のとき、x がとる整数のうち、いちばん${askMax ? "大きい" : "小さい"}数は?`, a: askMax ? mx : mn,
+        h: "≦ はその数をふくむ、< はふくまない。",
+        e: ex([askMax ? `右はしは ${ms(b)} で、${hi ? "≦ なので ふくむ" : "< なので ふくまない"}。` : `左はしは ${ms(a)} で、${lo ? "≦ なので ふくむ" : "< なので ふくまない"}。`, `いちばん${askMax ? "大きい" : "小さい"}整数は ${ms(askMax ? mx : mn)}。`], "数直線では、ふくむ端は ●、ふくまない端は ○ で表す。") });
+    }
     if (Math.random() < .2) { // 変域のいちばん小さい整数・大きい整数（2026-12-18）
       const a = R(-8, 2), b = R(a + 2, 9), lo = Math.random() < .5, hi = Math.random() < .5, askMin = Math.random() < .5, v = askMin ? (lo ? a : a + 1) : (hi ? b : b - 1);
       return mk("func", 1, { q: `x の変域が ${ms(a)} ${lo ? "≦" : "<"} x ${hi ? "≦" : "<"} ${ms(b)} のとき、x がとる整数のうち、いちばん${askMin ? "小さい" : "大きい"}ものは?`, a: v,

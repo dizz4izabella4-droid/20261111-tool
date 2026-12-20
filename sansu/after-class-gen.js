@@ -1596,7 +1596,7 @@
   /* ---------- 中1 1月 第58回 立体の表面積 ---------- */
   function hyomen() {
     if (Math.random() < .07) { // 表面積の求め方で正しいもの（2026-12-20）
-      const opts = [["円錐の表面積 = 側面積（おうぎ形）+ 底面積", 1, "正しい"], ["立方体の表面積 = 1辺 × 1辺 × 4", 0, "立方体の面は 6 つなので × 6"], ["円柱の表面積 = 底面積 × 高さ", 0, "底面積 × 高さは体積。表面積は 側面積 + 底面積 × 2"]].sort(() => Math.random() - .5), k = opts.findIndex(o => o[1]) + 1;
+      const opts = [["円錐の表面積 = 側面積（おうぎ形）+ 底面積", 1, "正しい"], ["立方体の表面積 = 1辺 × 1辺 × 4", 0, "立方体の面は 6 つなので × 6"], ["円柱の表面積 = 底面積 × 高さ", 0, "側面の面積が入っていない。表面積は 側面積 + 底面積 × 2"]].sort(() => Math.random() - .5), k = opts.findIndex(o => o[1]) + 1;
       return mk("calc", 1, { q: `次のうち、正しいものはどれ?　番号で答える。（${opts.map((o, i) => `${i + 1}：${o[0]}`).join("　")}）`, a: k,
         h: "表面積は、展開図にしたときのすべての面の面積の和。",
         e: ex([...opts.map((o, i) => `${i + 1}：${o[1] ? "正しい" : "まちがい。" + o[2]}。`), `答えは ${k}。`], "柱は底面が2つ、錐は底面が1つ。") });
@@ -4474,24 +4474,31 @@
     return mk("calc", 1, { q: `3本の平行な直線 ℓ、m、n に2本の直線が交わっている。一方の直線で区切られた長さが ${m * 2} cm と ${n * 2} cm、もう一方の直線で前と対応する長さが ${m * u} cm のとき、残りの長さは何 cm?`, a: n * u,
       h: "平行線で区切られた線分の比は等しい。", e: ex([`${m * 2} : ${n * 2} = ${m * u} : x。`, `x = ${m * u} × ${n * 2} ÷ ${m * 2} = ${n * u}。`], "平行線と比の定理。2本の直線は交わっていなくてもよい。") });
   }
-  function menseki2() { // 第49・50回 面積比・体積比
-    if (Math.random() < .1) { // 相似比・面積比・体積比の正誤（2026-12-20）
-      const m = R(1, 4), n = m + R(1, 3); if (gcd(m, n) !== 1) return menseki2();
+  function menseki2(all) { // 第49回 三角形の面積比（all なし：平面図形だけ）。第50回 相似な立体とまとめ回は rittaihi() = menseki2(1)（2026-12-20）
+    if (!all && Math.random() < .3) { // DE ∥ BC の三角形の面積比（2026-12-20）
+      const m = R(1, 4), n = R(1, 4), u = R(1, 5), whole = Math.random() < .5; if (gcd(m, n) !== 1) return menseki2(all);
+      const S = m * m * u, T = (m + n) ** 2 * u;
+      return mk("calc", 1, { q: `△ABC の辺 AB、AC 上に点 D、E があり、DE ∥ BC、AD : DB = ${m} : ${n} である。△ADE の面積が ${S} cm² のとき、${whole ? "△ABC" : "四角形 DBCE"} の面積は何 cm²?`, a: whole ? T : T - S,
+        h: "△ADE ∽ △ABC で、相似比は AD : AB。面積比は相似比の2乗。",
+        e: ex([`相似比は AD : AB = ${m} : ${m + n}。`, `面積比は ${m * m} : ${(m + n) ** 2}、△ABC = ${S} × ${(m + n) ** 2} ÷ ${m * m} = ${T} cm²。`, ...(whole ? [] : [`四角形 DBCE = ${T} − ${S} = ${T - S} cm²。`])], "相似比は AD : DB ではなく AD : AB を使う。") });
+    }
+    if (all && Math.random() < .1) { // 相似比・面積比・体積比の正誤（2026-12-20）
+      const m = R(1, 4), n = m + R(1, 3); if (gcd(m, n) !== 1) return menseki2(all);
       const opts = [[`相似比が ${m} : ${n} の立体の体積比は ${m ** 3} : ${n ** 3}`, 1, `体積比は相似比の3乗`], [`相似比が ${m} : ${n} の図形の面積比は ${m} : ${n}`, 0, `面積比は相似比の2乗で ${m * m} : ${n * n}`], [`相似比が ${m} : ${n} の立体の表面積の比は ${m ** 3} : ${n ** 3}`, 0, `表面積は面積なので、相似比の2乗で ${m * m} : ${n * n}`]].sort(() => Math.random() - .5), k = opts.findIndex(o => o[1]) + 1;
       return mk("calc", 1, { q: `次のうち、正しいものはどれ?　番号で答える。（${opts.map((o, i) => `${i + 1}：${o[0]}`).join("　")}）`, a: k,
         h: "長さは相似比、面積（表面積もふくむ）は2乗、体積は3乗。",
         e: ex([...opts.map((o, i) => `${i + 1}：${o[1] ? "正しい。" : "まちがい。"}${o[2]}。`), `答えは ${k}。`], "立体でも、表面積は「面積」なので2乗の比になる。") });
     }
-    if (Math.random() < .2) { // 円錐を底面に平行に切った残りの体積（2026-12-18）
+    if (all && Math.random() < .2) { // 円錐を底面に平行に切った残りの体積（2026-12-18）
       const p = R(1, 3), q = R(p + 1, 4), u = R(1, 5), V = p ** 3 * u;
-      if (gcd(p, q) !== 1) return menseki2();
+      if (gcd(p, q) !== 1) return menseki2(all);
       return mk("calc", 1, { q: `円錐を、高さを頂点から ${p} : ${q - p} に分ける点を通り、底面に平行な平面で切った。上の小さい円錐の体積が ${V} cm³ のとき、下の部分の体積は何 cm³?`, a: (q ** 3 - p ** 3) * u,
         h: "上の小さい円錐ともとの円錐は相似。相似比は高さの比。",
         e: ex([`小さい円錐ともとの円錐の相似比は ${p} : ${q}。`, `体積比は ${p ** 3} : ${q ** 3}、もとの円錐は ${V} × ${q ** 3} ÷ ${p ** 3} = ${q ** 3 * u} cm³。`, `下の部分は ${q ** 3 * u} − ${V} = ${(q ** 3 - p ** 3) * u} cm³。`], "下の部分は相似な立体ではないので、全体から小さい円錐をひく。") });
     }
-    const m = R(1, 4), n = R(m + 1, 6), u = R(1, 4), t = R(0, 3);
-    if (gcd(m, n) !== 1) return menseki2();
-    if (t === 2) { const vol = R(0, 1);
+    const m = R(1, 4), n = R(m + 1, 6), u = R(1, 4), t = all ? R(0, 3) : pick([0, 2]);
+    if (gcd(m, n) !== 1) return menseki2(all);
+    if (t === 2) { const vol = all ? R(0, 1) : 0;
       return mk("calc", 1, { q: `相似な2つの${vol ? "立体の体積比" : "図形の面積比"}が ${vol ? m ** 3 : m * m} : ${vol ? n ** 3 : n * n} のとき、相似比を ${m} : □ で表すと、□は?`, a: n,
         h: vol ? "体積比は相似比の3乗。3乗して体積比になる数をさがす。" : "面積比は相似比の2乗。2乗して面積比になる数をさがす。", e: ex([vol ? `${m ** 3} = ${m}³、${n ** 3} = ${n}³。` : `${m * m} = ${m}²、${n * n} = ${n}²。`, `相似比は ${m} : ${n}。`], "面積比・体積比から、もとの相似比にもどす。") }); }
     if (t === 3) return mk("calc", 1, { q: `相似比が ${m} : ${n} の2つの相似な立体がある。小さいほうの表面積が ${m * m * u} cm² のとき、大きいほうの表面積は何 cm²?`, a: n * n * u,
@@ -4501,7 +4508,8 @@
     return mk("calc", 1, { q: `相似比が ${m} : ${n} の2つの相似な立体がある。小さいほうの体積が ${m ** 3 * u} cm³ のとき、大きいほうの体積は何 cm³?`, a: n ** 3 * u,
       h: "体積比は相似比の3乗。", e: ex([`体積比は ${m}³ : ${n}³ = ${m ** 3} : ${n ** 3}。`, `${m ** 3 * u} × ${n ** 3} ÷ ${m ** 3} = ${n ** 3 * u}。`], "表面積比は2乗、体積比は3乗。") });
   }
-  function sojimatome() { return pick([soji, sojijoken, sankakuhi, chuten, heikosenhi, menseki2])() }
+  function rittaihi() { return menseki2(1) } // 第50回 相似な立体（2026-12-20）
+  function sojimatome() { return pick([soji, sojijoken, sankakuhi, chuten, heikosenhi, rittaihi])() }
 
   /* ---------- 中3 11〜1月 第51〜60回 円 ---------- */
   function sessen() { // 第51回 接線
@@ -5689,5 +5697,5 @@
   }
   function s6matome() { return pick([s6senta, s6tenta, s6moji, s6bunmatome, s6himatome, s6kakudai, s6enmen, s6taiseki, s6hhmatome, s6narabe, s6data])() }
 
-  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, renkagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichijikansu, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome, okoriyasusa, kakuritsu, iroirokaku, shibun, kakumatome2, godo, godojoken, nitohen, chokkaku, heikoshihen, naru, tokubetsu, menseki, godomatome, shihenmatome, takoshiki, jouho, kousiki1, kousiki2, shikitenkai, inbun, inbun1, inbun2, iroinbun, kufu, tenkaimatome, heihokon, kondaisho, soinsukon, konjojo, yuurika, kongen, bunpaikon, yuri, kinjichi, konmatome, nijihotei, inbunkai, heihokai, henkei2, kainokoshiki, kazumon, zukeimon, nijimatome, nijibunsho, nijikansu, nijigraph, heniki, nijiwariai, nijiriyo, iroirokansu, nijikmatome, soji, sojijoken, sankakuhi, chuten, heikosenhi, menseki2, sojimatome, sessen, engen, enshukaku, enshuteiri, enshugyaku, enriyo, ensoji, enmatome, sanhei, sanheigyaku, sanheizukei, sanheiheimen, sanheimenseki, orikaeshi, taikakusen, rittai, saitan, kirikuchi, sanheimatome, sannenmatome, s6senta, s6tenta, s6moji, s6bunkake, s6bunwari, s6konzai, s6bai, s6bunseisu, s6bunmatome, s6hi, s6hitoshii, s6hiriyo, s6himatome, s6kakudai, s6enmen, s6taiseki, s6hirei, s6hanpi, s6hhmatome, s6narabe, s6data, s6matome };
+  window.AFTER_GEN = { moji, kakko, bunsu, iroiro, matome, tomonau, kihon, shobun, daikin, kabusoku, nenrei, hayasa, hirei, seifu, fugo, daisho, kaho, genpo, kagen, joho, ruijo, waru, riyo, tani, wariai, atai, ichiji, kisoku, zahyo, hireiq, hanpi, ougi, toshiki, hen, hgraph, riyo2, hngraph, hmatome, sakuzu, zmatome, hyoki, kankei, fmatome, mmatome, eqmatome1, eqmatome2, tamen, kaitentai, tenkai, hyomen, taiseki, kmatome, dosu, ruiseki, sotai, daihyo, kinji, yuko, hyohon, smatome, taisho, ensessen, sakuzu2, kaiten, taishoido, ichi, toei, shikika, bunpai, bunshiki, tanko, shikiatai, henkei, shomei, zukeiri, skmatome, renkai, renkagen, dainyu, renkakko, renbunsu, renmatome, nedan, hayasa2, zogen, wariai2, shokuen, riyomatome, ichijikansu, henka, katamuki, yomikaki, katazahyo, nitento, hoteigraph, kouten, kansuriyo, kansumatome, heikosen, sankakukaku, takakkei, kakudo, kakumatome, okoriyasusa, kakuritsu, iroirokaku, shibun, kakumatome2, godo, godojoken, nitohen, chokkaku, heikoshihen, naru, tokubetsu, menseki, godomatome, shihenmatome, takoshiki, jouho, kousiki1, kousiki2, shikitenkai, inbun, inbun1, inbun2, iroinbun, kufu, tenkaimatome, heihokon, kondaisho, soinsukon, konjojo, yuurika, kongen, bunpaikon, yuri, kinjichi, konmatome, nijihotei, inbunkai, heihokai, henkei2, kainokoshiki, kazumon, zukeimon, nijimatome, nijibunsho, nijikansu, nijigraph, heniki, nijiwariai, nijiriyo, iroirokansu, nijikmatome, soji, sojijoken, sankakuhi, chuten, heikosenhi, menseki2, rittaihi, sojimatome, sessen, engen, enshukaku, enshuteiri, enshugyaku, enriyo, ensoji, enmatome, sanhei, sanheigyaku, sanheizukei, sanheiheimen, sanheimenseki, orikaeshi, taikakusen, rittai, saitan, kirikuchi, sanheimatome, sannenmatome, s6senta, s6tenta, s6moji, s6bunkake, s6bunwari, s6konzai, s6bai, s6bunseisu, s6bunmatome, s6hi, s6hitoshii, s6hiriyo, s6himatome, s6kakudai, s6enmen, s6taiseki, s6hirei, s6hanpi, s6hhmatome, s6narabe, s6data, s6matome };
 })();

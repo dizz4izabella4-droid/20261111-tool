@@ -240,7 +240,7 @@ GEN = {
     "chu3-regular-47": "chuten",
     "chu3-regular-48": "heikosenhi",
     "chu3-regular-49": "menseki2",
-    "chu3-regular-50": "menseki2",
+    "chu3-regular-50": "rittaihi",  # 相似な立体（2026-12-20。第49回は平面図形だけの menseki2）
     "chu3-regular-51": "sessen",
     "chu3-regular-52": "engen",
     "chu3-regular-53": "enshukaku",

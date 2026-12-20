@@ -3450,7 +3450,7 @@ window.AFTER_CLASS = {
      "label": "第50回",
      "title": "相似な立体",
      "status": "公開年間表のみ",
-     "gen": "menseki2",
+     "gen": "rittaihi",
      "count": 10
     },
     {

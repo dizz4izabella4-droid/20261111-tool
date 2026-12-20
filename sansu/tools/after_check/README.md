@@ -9,7 +9,7 @@
 
 1. 追加分のファイル（例 `/tmp/b346.py`）に `ins('関数名', r'''    if (Math.random() < .08) { // 説明（日付）\n ... return mk(...);\n    }\n''')` を書く。
 2. `sansu/` で `python3 tools/after_check/add_branch.py /tmp/b346.py`（関数の先頭に差しこむ。引数つきの関数にも使える）。
-3. `bash tools/after_check/check_all.sh` が「合格」なら、`cd data && python3 build_after_data.py`、HANDOFF.md の「N回目」の行を足して commit・push。
+3. `bash tools/after_check/check_all.sh` が「合格」なら、`cd data && python3 build_after_data.py`、commit・push。何を足したかはコミットメッセージに書く（2026-12-20 から HANDOFF.md には書き足さない。手順や落とし穴が変わったときだけ HANDOFF.md を直す）。
 足す前に、同じ関数・前後の回・その関数が呼ぶ関数（iroiro(n) など）に同じ型がないかを grep で確かめる。
 
 ## recalc.cjs（答えの検算、2026-12-20）

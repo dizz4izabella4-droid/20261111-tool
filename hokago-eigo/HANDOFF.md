@@ -2,6 +2,8 @@
 
 中学英語に苦手意識がある子向けの、会話を聞いて学ぶWebアプリ（試作）。設計の全体は `DESIGN.md`。
 
+**公開前の点検は1行で**（2026-12-20）：`bash hokago-eigo/tools/check_all.sh`（教材・授業のあとに・声の検査とテスト7本、約4分。1項目1行で、最後が「合格」なら公開してよい）。教材の JSON だけ直した途中の確認は `--quick`（数秒）。スマホ画面の崩れの見回りは、リポジトリ直下で `python3 devcheck/phone_check.py hokago-eigo`。
+
 ## 動かし方
 
 リポジトリ直下で `python3 -m http.server 8000` → http://localhost:8000/hokago-eigo/

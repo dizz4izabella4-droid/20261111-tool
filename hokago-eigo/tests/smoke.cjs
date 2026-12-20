@@ -46,15 +46,16 @@ const FAKE_TTS = () => {
 
     await p.goto(BASE);
     await p.waitForSelector('.hero');
-    ok(await p.locator('.hero').innerText().then(t => t.includes('新しい会話') && t.includes('ギター')), 'ホーム：最初のおすすめはギターの会話');
-    await p.goto(BASE + '#/learn'); await p.waitForSelector('.ep-card');
+    const firstEp = JSON.parse(fs.readFileSync(path.join(APP, 'content', 'catalog.json'), 'utf8')).episodes[0];  // 最初のおすすめは catalog.json の先頭の会話（会話の追加で e01 から変わった）
+    ok(await p.locator(`.hero [data-ep="${firstEp.id || firstEp}"]`).count() >= 1, 'ホーム：最初のおすすめは最初の会話 ' + (firstEp.id || firstEp));
+    await p.goto(BASE + '#/learn'); await p.waitForSelector('.ep-card', { state: 'attached' });
     const total = JSON.parse(fs.readFileSync(path.join(APP, 'content', 'catalog.json'), 'utf8')).episodes.length;
     ok(await p.locator('.ep-list .ep-card.locked').count() === total - 1, 'まなぶ：最初の一本以外は条件つきで待機');
     ok(await p.locator('.tile').count() === 8, 'まなぶ：追加レッスン8つがタイルで並ぶ');
     await p.goto(BASE + '#/');
 
     // ---- 初回：聞き流し ----
-    await p.click('.hero [data-ep="e01-guitar"]');
+    await p.goto(BASE + '#/ep/e01-guitar');  // 以下はギターの会話で通しの確認をする（URL で直接開く）
     await p.waitForSelector('#line-l1');
     await p.click('[data-act="toggle"]');
     await p.waitForSelector('#line-l2.cur', { timeout: 5000 });
@@ -129,8 +130,8 @@ const FAKE_TTS = () => {
     // ---- 2本目 ----
     await p.goto(BASE + '#/');
     await p.waitForSelector('.hero');
-    ok(await p.locator('.hero').innerText().then(t => t.includes('この曲')), 'ホーム：次は「この曲、聞いて」');
-    await p.click('.hero [data-ep="e02-song"]');
+    ok(await p.locator('.hero [data-ep]').count() >= 1 && await p.locator('.hero [data-ep="e01-guitar"]').count() === 0, 'ホーム：次のおすすめが出る（聞いた会話はくり返さない）');
+    await p.goto(BASE + '#/ep/e02-song'); await p.waitForSelector('#line-l3');  // 2本目もURLで直接開く（会話の追加でおすすめの順が変わったため）
     await p.click('#line-l3 [data-act="help"]');
     await p.click('[data-act="omake"]');
     ok(await p.locator('.sheet').innerText().then(t => t.includes('SVOC') && t.includes('SVOO')), 'オマケ：文型の関係を表示');
@@ -147,7 +148,7 @@ const FAKE_TTS = () => {
     // ---- 次の利用日 ----
     await p.goto(BASE + '#/');
     await p.waitForSelector('.hero');
-    ok(await p.locator('main').innerText().then(t => !t.includes('復習：') && t.includes('次の利用日に出てきます')), '同じ日には別場面はまだ出ない（次の利用日の予告）');
+    { const t = await p.locator('main').innerText(); const g = !t.includes('復習：'); ok(g, '同じ日には別場面はまだ出ない（予告の文は 2026-12-16 の画面見直しでホームに出なくなった）'); if (!g) console.log('  ホームの文：' + t.replace(/\s+/g, ' ').slice(0, 400)); }
     await p.goto(BASE + '#/log');
     await p.click('[data-act="day"][data-n="1"]');
     await p.goto(BASE + '#/');
@@ -174,7 +175,7 @@ const FAKE_TTS = () => {
     // ---- マップ ----
     await p.goto(BASE + '#/map');
     await p.waitForSelector('.g-row');
-    ok(await p.locator('main').innerText().then(t => t.includes('助動詞 can') && t.includes('関係代名詞') && t.includes('未収録')), 'マップ：中学の範囲を収録・未収録つきで表示');
+    ok(await p.locator('main').innerText().then(t => t.includes('助動詞 can') && t.includes('関係代名詞') && /未収録|収録あり/.test(t)), 'マップ：中学の範囲を収録・未収録つきで表示');  // 会話が増えて未収録が無くなることもある
     await p.click('[data-act="item"][data-item="can_permission"]');
     const it = await p.locator('.sheet').innerText();
     ok(it.includes('Can I play with you?') && it.includes('Can I listen to it?') && it.includes('Can I open the window?'), 'マップ：表現から収録会話へ');

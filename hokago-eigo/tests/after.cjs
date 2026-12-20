@@ -51,7 +51,7 @@ const setDay = (pg, n) => pg.evaluate(n => { const r = JSON.parse(localStorage.g
       const ctx = await b.newContext({ viewport });
       const pg = await ctx.newPage();
       const errs = []; pg.on('pageerror', e => errs.push(String(e)));
-      await pg.goto(BASE);
+      await pg.goto(BASE + '#/learn');  // 2026-12-16 の画面見直しで、追加レッスンへの入口は「まなぶ」に移った
       await pg.click('a[href="addons/after-class.html"]');
       await pg.waitForSelector('[data-grade]');
       const before = await pg.evaluate(() => localStorage.getItem('hokagoEigo.state'));
@@ -84,7 +84,7 @@ const setDay = (pg, n) => pg.evaluate(n => { const r = JSON.parse(localStorage.g
       ok(!/練習 \d/.test(await pg.textContent(`[data-s="${sess(1, 'regular', 2)}"]`)), `${name}: 別の回の記録と混ざらない`);
       ok(await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name}: 横にはみ出さない`);
       ok(await pg.evaluate(() => localStorage.getItem('hokagoEigo.state')) === before, `${name}: 本体の記録は変わらない`);
-      await pg.click('text=今日の会話へもどる'); await pg.waitForSelector('#addon-title');
+      await pg.click('text=今日の会話へもどる'); await pg.waitForSelector('.hero'); await pg.goto(BASE + '#/learn');  // 本体のホーム（2026-12-16 の画面見直し後）
       // POS題名の4回：回IDはそのまま、題名と問題が題材に合い、以前の記録も残る
       await pg.click('a[href="addons/after-class.html"]'); await pg.waitForSelector('[data-grade]');
       await pg.evaluate(() => { const r = JSON.parse(localStorage.getItem('hokagoEigo.afterClass')); r.records['1-regular-29'] = { tries: 3, last: 2, best: 4, total: 4, date: '2026/12/14' }; localStorage.setItem('hokagoEigo.afterClass', JSON.stringify(r)); });
@@ -101,7 +101,7 @@ const setDay = (pg, n) => pg.evaluate(n => { const r = JSON.parse(localStorage.g
       await pg.reload(); await pg.waitForSelector('[data-s]');
       const keys = await pg.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('hokagoEigo.afterClass')).records));
       ok(['1-regular-1', '1-regular-27', '1-regular-29', '1-regular-30', '1-regular-31'].every(k => keys.includes(k)), `${name}: 再読込後も回ごとの記録が残る`);
-      await pg.click('text=今日の会話へもどる'); await pg.waitForSelector('#addon-title');
+      await pg.click('text=今日の会話へもどる'); await pg.waitForSelector('.hero');
       ok(errs.length === 0, `${name}: 本体に戻れる・エラーなし ${errs.join('|')}`);
       await ctx.close();
     }

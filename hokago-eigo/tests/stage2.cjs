@@ -41,7 +41,7 @@ async function playPlan(pg, wrongOnce) {
       const ctx = await b.newContext({ viewport });
       const pg = await ctx.newPage(); await pg.addInitScript(mute);
       const errs = []; pg.on('pageerror', e => errs.push(String(e)));
-      await pg.goto(BASE); await pg.click('a[href="addons/plan-talk.html"]'); await pg.waitForSelector('[data-sc]');
+      await pg.goto(BASE + '#/learn'); await pg.click('a[href="addons/plan-talk.html"]'); await pg.waitForSelector('[data-sc]');
       const n = await pg.locator('[data-sc]').count();
       ok(n === 5, `${name} 予定：場面が5つ`);
       for (let i = 0; i < n; i++) {

@@ -2082,6 +2082,15 @@
       e: ex([...wSteps(S, p, q, U, x, y, items[0] + "の数", items[1] + "の数"), `${askX ? items[0] : items[1]}は ${askX ? x : y}${askX ? unit[0] : unit[1]}。`], "「合わせた数」と「合わせた代金」で式が2本できる。") });
   }
   function hayasa2() { // 第17回 速さ
+    if (Math.random() < .15) { // 川の上りと下り（2026-12-20）
+      let x, y, D; const askX = Math.random() < .5;
+      for (let t = 0; t < 500; t++) { x = R(8, 20); y = R(1, 5); D = pick([12, 24, 30, 36, 48, 60, 72, 84, 90]); if (D % (x - y) === 0 && D % (x + y) === 0) break; x = 0; }
+      if (!x) return hayasa2();
+      const t1 = D / (x - y), t2 = D / (x + y);
+      return mk("alg", 1, { q: `川にそって ${D} km はなれた2地点を船で往復したら、上りに ${t1} 時間、下りに ${t2} 時間かかった。${askX ? "静水での船の速さ" : "川の流れの速さ"}は時速何 km?`, a: askX ? x : y,
+        h: "静水での速さを x km/時、川の流れを y km/時とすると、上りは x − y、下りは x + y。",
+        e: ex([`上りの速さ ${D} ÷ ${t1} = ${x - y}、下りの速さ ${D} ÷ ${t2} = ${x + y}。`, `x − y = ${x - y}、x + y = ${x + y}。`, `たすと 2x = ${2 * x}、x = ${x}。y = ${y}。`], "上りは流れにさからうので遅く、下りは流れにのるので速い。") });
+    }
     if (Math.random() < .2) { // 池のまわりを反対向き・同じ向き（2026-12-18）
       const b = R(5, 8) * 10, a = b + pick([10, 20, 30]), t1 = R(4, 12), L = (a + b) * t1; if (L % (a - b)) return hayasa2(); const t2 = L / (a - b), askA = Math.random() < .5;
       return mk("alg", 1, { q: `1 周 ${L} m の池のまわりを、A さんと B さんが同じ地点から同時に歩き出す。反対向きに歩くと ${t1} 分後に出会い、同じ向きに歩くと ${t2} 分後に A さんが B さんにちょうど 1 周差で追いつく。${askA ? "A" : "B"} さんの分速は何 m?`, a: askA ? a : b,

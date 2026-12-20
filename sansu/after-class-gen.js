@@ -4251,6 +4251,13 @@
   }
   function s6himatome() { return pick([s6hi, s6hitoshii, s6hiriyo])() }
   function s6kakudai() { // 9〜10月 拡大図と縮図
+    if (Math.random() < .15) { // 縮尺を求める（2026-12-20）
+      const [real, unit, toCm] = pick([[1, "km", 100000], [500, "m", 100], [2, "km", 100000], [200, "m", 100], [3, "km", 100000]]), cm = pick([2, 4, 5, 10]), S = real * toCm / cm;
+      if (!Number.isInteger(S)) return s6kakudai();
+      return mk("calc", 1, { q: `実際の ${real} ${unit} を、地図上で ${cm} cm に表した。この地図の縮尺を 1 : □ と表すとき、□は?`, a: S,
+        h: "単位を cm にそろえてから、実際の長さ ÷ 地図上の長さ。",
+        e: ex([`${real} ${unit} = ${real * toCm} cm。`, `${real * toCm} ÷ ${cm} = ${S}。縮尺は 1 : ${S}。`], "縮尺は、地図上の長さ : 実際の長さ を、同じ単位で表した比。") });
+    }
     if (Math.random() < .2) { // 地図上の長方形の実際の面積（2026-12-20）
       const S = pick([1000, 2000, 5000]), a = R(2, 8), b = R(2, 8), A = a * S / 100, B = b * S / 100;
       return mk("calc", 1, { q: `縮尺 1 : ${S} の地図で、たて ${a} cm、横 ${b} cm の長方形の土地がある。実際の面積は何 m²?`, a: A * B,

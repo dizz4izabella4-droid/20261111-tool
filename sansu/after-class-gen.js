@@ -736,6 +736,17 @@
 
   /* ---------- 中1 6月 第16〜18回 1次式の計算 ---------- */
   function ichiji() {
+    if (Math.random() < .2) { // 分数の形の1次式（2026-12-20）
+      if (Math.random() < .5) { const d = pick([2, 3, 4, 5]), k = R(2, 4), a = nz(-5, 5), b = nz(-6, 6), askX = Math.random() < .5;
+        if (gcd(Math.abs(a), d) !== 1 && gcd(Math.abs(b), d) !== 1) return ichiji();
+        return mk("alg", 1, { q: `(${cx(a)}${tm(b)})/${d} × ${d * k} を計算したとき、${askX ? "x の係数" : "数の項"}は?`, a: askX ? a * k : b * k,
+          h: "分母と、かける数を先に約分する。",
+          e: ex([`${d * k} ÷ ${d} = ${k} なので、${k}(${cx(a)}${tm(b)}) になる。`, `${cx(a * k)}${tm(b * k)}。${askX ? "x の係数" : "数の項"}は ${ms(askX ? a * k : b * k)}。`], "分数の式に整数をかけるときは、約分してから分配法則。") }); }
+      const p = pick([2, 3, 4]), q = pick([3, 4, 5, 6].filter(v => v !== p)), sub = p < q && Math.random() < .5, D = lcm(p, q), N = sub ? D / p - D / q : D / p + D / q;
+      if (N === 0) return ichiji();
+      return fq(`x/${p} ${sub ? "−" : "+"} x/${q} を計算すると □x。□は?`, N, D, "通分して、x の係数どうしを計算する。",
+        [`x/${p} = ${D / p === 1 ? "" : D / p}x/${D}、x/${q} = ${D / q === 1 ? "" : D / q}x/${D}。`, `${D / p === 1 ? "" : D / p}x/${D} ${sub ? "−" : "+"} ${D / q === 1 ? "" : D / q}x/${D} = ${N === 1 ? "" : N}x/${D}${gcd(Math.abs(N), D) > 1 ? " = (" + frs(N, D) + ")x" : ""}。`], "x/2 は (1/2)x と同じ。係数が分数の同類項も、通分してまとめる。");
+    }
     if (Math.random() < .2) { // (1次式) − (1次式)（2026-12-18）
       const a = nz(-6, 6), b = nz(-9, 9), c = nz(-6, 6), d = nz(-9, 9), A = a - c, B = b - d, askX = Math.random() < .5; if (!A || !B) return ichiji();
       return mk("alg", 1, { q: `(${cx(a)}${tm(b)}) − (${cx(c)}${tm(d)}) を計算したとき、${askX ? "x の係数" : "数の項"}は?`, a: askX ? A : B,

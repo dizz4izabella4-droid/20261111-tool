@@ -2648,6 +2648,12 @@
   const lf = (a, b) => cx(a) + (b ? tm(b) : "");                       // 2x − 3
   const par = n => n < 0 ? "(" + ms(n) + ")" : "" + n;
   function ichijikansu() { // 第21回 一次関数
+    if (Math.random() < .06) { // 一次関数について正しいもの（2026-12-20）
+      const opts = [["比例 y = ax は、一次関数 y = ax + b で b = 0 の場合", 1, "正しい。比例は一次関数の特別な場合"], ["一次関数のグラフは、いつも原点を通る", 0, "原点を通るのは b = 0 のときだけ"], ["y = 3/x は一次関数である", 0, "反比例で、一次関数ではない"]].sort(() => Math.random() - .5), k = opts.findIndex(o => o[1]) + 1;
+      return mk("func", 1, { q: `次のうち、正しいものはどれ?　番号で答える。（${opts.map((o, i) => `${i + 1}：${o[0]}`).join("　")}）`, a: k,
+        h: "一次関数は y = ax + b（a は 0 でない）の形。x が分母にある式はちがう。",
+        e: ex([...opts.map((o, i) => `${i + 1}：${o[2]}。`), `答えは ${k}。`], "y = ax + b の b が 0 なら比例。") });
+    }
     if (Math.random() < .2) { // 一次関数であるものの個数（2026-12-18）
       const pool = [["y = 3x", 1], ["y = 2x + 1", 1], ["y = 5/x", 0], ["y = x²", 0], ["y = −x + 4", 1], ["y = 7 − 2x", 1], ["y = 12/x", 0], ["y = 0.5x − 3", 1], ["xy = 6", 0], ["y = 3x² + 1", 0]];
       const sel = pool.slice().sort(() => Math.random() - .5).slice(0, 5), n = sel.filter(v => v[1]).length;

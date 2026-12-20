@@ -1806,6 +1806,12 @@
       e: ex([`通分する。分子は ${L / p}(${cxy(a, b)}) ${sub ? "−" : "+"} ${L / q}(${cxy(c, d)})。`, `= ${cxy(a * L / p, b * L / p)}${tcx((sub ? -1 : 1) * c * L / q)}${tcx((sub ? -1 : 1) * d * L / q, "y")} = ${cxy(A, B)}。`, `答えは (${cxy(A, B)})/${L}。${askX ? "x" : "y"} の係数は ${ms(askX ? A : B)}。`], "ひき算のときは、うしろの分子の全部の項の符号を変える。") });
   }
   function tanko() { // 第5回 単項式の乗法と除法
+    if (Math.random() < .15) { // 3乗をふくむ単項式の計算（2026-12-20）
+      const k = pick([-3, -2, 2, 3]), m = Math.abs(k) === 2 ? pick([2, 4, 8]) : pick([3, 9]), c = k ** 3, coef = c / m;
+      return mk("alg", 1, { q: `(${cx(k)})³ ÷ ${m}x を計算したとき、係数は?`, a: coef,
+        h: "3乗は、かっこの中を3回かける。符号にも注意する。",
+        e: ex([`(${cx(k)})³ = ${k < 0 ? "(" + ms(k) + ")" : k}³ × x³ = ${cx(c, "x³")}。`, `${cx(c, "x³")} ÷ ${m}x = ${cx(coef, "x²")}。係数は ${ms(coef)}。`], "負の数の3乗は負になる。") });
+    }
     if (Math.random() < .2) { // 乗法と除法の混じった計算（2026-12-18）
       const a = nz(-6, 6), b = nz(-6, 6), c = pick([2, 3, 4, 6, -2, -3]); if ((a * b) % c !== 0 || Math.abs(a) === 1 && Math.abs(b) === 1) return tanko(); const v = a * b / c;
       const X = (k, t) => (k === 1 ? "" : k === -1 ? "−" : ms(k)) + t, P = (k, t) => k < 0 ? "(" + X(k, t) + ")" : X(k, t);

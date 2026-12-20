@@ -4181,6 +4181,20 @@
     return mk("calc", 1, { q: `${z ? "0、1、2、3" : "1、2、3、4"} の4枚のカードから3枚を並べて3けたの整数を作る。整数は何通りできる?`, a: z ? 18 : 24, h: z ? "百の位に 0 は使えない。" : "百の位、十の位、一の位の順に考える。", e: ex(z ? ["百の位は 0 以外の 3 通り。", "十の位は残り 3 通り、一の位は残り 2 通り。", "3 × 3 × 2 = 18 通り。"] : ["百の位は 4 通り、十の位は 3 通り、一の位は 2 通り。", "4 × 3 × 2 = 24 通り。"], "0 のカードがあるときは、百の位に注意。") });
   }
   function s6data() { // 2〜3月 データの調べ方
+    if (Math.random() < .15) { // 代表値のくらべ（2026-12-20）
+      let v, sv, sum, mx, mo, mean, med, vals;
+      for (let t = 0; t < 500; t++) {
+        v = Array.from({ length: 7 }, () => R(1, 10)); sv = [...v].sort((a, b) => a - b); sum = v.reduce((a, b) => a + b, 0);
+        const cnt = {}; v.forEach(x => cnt[x] = (cnt[x] || 0) + 1); mx = Math.max(...Object.values(cnt)); mo = Object.keys(cnt).filter(k => cnt[k] === mx).map(Number);
+        mean = sum / 7; med = sv[3]; vals = [mean, med, mo[0]];
+        if (mx >= 2 && mo.length === 1 && sum % 7 === 0 && new Set(vals).size === 3) break; vals = null;
+      }
+      if (!vals) return s6data();
+      const k = vals.indexOf(Math.max(...vals)) + 1, show = x => Number.isInteger(x) ? x : x.toFixed(1);
+      return mk("calc", 1, { q: `${v.join("、")}（点）の平均値・中央値・最頻値のうち、いちばん大きいのはどれ?　番号で答える。（1：平均値　2：中央値　3：最頻値）`, a: k,
+        h: "3つの代表値をそれぞれ求めてくらべる。",
+        e: ex([`平均値は ${sum} ÷ 7 = ${show(mean)} 点。`, `小さい順に ${sv.join("、")} で、中央値は ${med} 点。`, `最頻値は ${mo[0]} 点（${mx} 回）。`, `いちばん大きいのは ${k}。`], "代表値は、データの特ちょうによって大きさがちがう。") });
+    }
     if (Math.random() < .15) { // 度数分布表から割合（2026-12-18）
       const N = pick([20, 25, 40, 50]), f = [R(1, 6), R(2, 9), R(2, 9)]; f.push(N - f[0] - f[1] - f[2]);
       if (f[3] < 1) return s6data();

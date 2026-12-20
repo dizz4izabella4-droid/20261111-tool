@@ -967,6 +967,12 @@
 
   /* ---------- 中1 9月 第33回 座標 ---------- */
   function zahyo() {
+    if (Math.random() < .1) { // 軸の上にある点（2026-12-20）
+      const n = R(2, 9), m = R(2, 9), onX = Math.random() < .5, P = [[`(${n}, 0)`, onX], [`(0, ${m})`, !onX], [`(${n}, ${m})`, false]].sort(() => Math.random() - .5), k = P.findIndex(v => v[1]) + 1;
+      return mk("calc", 1, { q: `次の点のうち、${onX ? "x" : "y"} 軸上にあるのはどれ?　番号で答える。（${P.map((v, i) => `${i + 1}：${v[0]}`).join("　")}）`, a: k,
+        h: `${onX ? "x 軸上の点は、y 座標が 0" : "y 軸上の点は、x 座標が 0"}。`,
+        e: ex([`${onX ? "x 軸上の点は y 座標が 0 なので" : "y 軸上の点は x 座標が 0 なので"}、${P[k - 1][0]}。`, `答えは ${k}。`], "原点 (0, 0) は、x 軸上にも y 軸上にもある。") });
+    }
     if (Math.random() < .2) { // 座標軸に平行な2点の距離（2026-12-18）
       const hz = Math.random() < .5, f = nz(-6, 6), a = nz(-8, 8), b = nz(-8, 8); if (a === b) return zahyo();
       const A = hz ? `(${ms(a)}, ${ms(f)})` : `(${ms(f)}, ${ms(a)})`, B = hz ? `(${ms(b)}, ${ms(f)})` : `(${ms(f)}, ${ms(b)})`, w = hz ? "x" : "y", lo = Math.min(a, b), hi = Math.max(a, b);

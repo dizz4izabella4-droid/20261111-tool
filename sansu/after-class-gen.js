@@ -3718,6 +3718,16 @@
       h: "数の項を右辺に移し、両辺に (x の係数の半分)² をたす。", e: ex([`x²${tcx(2 * p)} = ${ms(-c)}。`, `両辺に (${ms(2 * p)} ÷ 2)² = ${p * p} をたす。x²${tcx(2 * p)} + ${p * p} = ${ms(-c)} + ${p * p}。`, `(x${tm(p)})² = ${K}。`], "左辺を (x + p)² の形にする変形を、平方完成という。") });
   }
   function kainokoshiki() { // 第25回 解の公式
+    if (Math.random() < .15) { // (p ± √q)/r の形で答える（2026-12-20）
+      let a, b, c, D, tries = 0;
+      do { a = R(2, 5); b = nz(-7, 7); c = nz(-5, 5); D = b * b - 4 * a * c; tries++; }
+      while (tries < 300 && (D <= 0 || Math.sqrt(D) === Math.floor(Math.sqrt(D)) || b % 2 === 0 || [4, 9, 16, 25, 36, 49].some(s => D % s === 0)));
+      if (tries >= 300) return kainokoshiki();
+      const askQ = Math.random() < .5;
+      return mk("alg", 1, { q: `二次方程式 ${qeq(a, b, c)} の解を x = (p ± √q)/r の形で表したとき、${askQ ? "q" : "r"} の値は?`, a: askQ ? D : 2 * a,
+        h: "解の公式 x = (−b ± √(b² − 4ac))/2a に、a、b、c の値を代入する。",
+        e: ex([`a = ${a}、b = ${ms(b)}、c = ${ms(c)}。`, `b² − 4ac = ${b * b} − 4 × ${a} × ${par(c)} = ${D}。`, `x = (${ms(-b)} ± √${D})/${2 * a}。${askQ ? "q" : "r"} の値は ${askQ ? D : 2 * a}。`], "分母は 2a。a を2倍するのを忘れない。") });
+    }
     if (Math.random() < .2) { // x の係数が偶数（p ± √q）（2026-12-18）
       const m = nz(-5, 5), c = nz(-9, 9), q = m * m - c; if (q <= 1 || Number.isInteger(Math.sqrt(q))) return kainokoshiki();
       return mk("alg", 1, { q: `二次方程式 ${qeq(1, 2 * m, c)} の解を x = p ± √q の形で表したとき、q の値は?`, a: q,

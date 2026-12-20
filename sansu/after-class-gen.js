@@ -2556,6 +2556,12 @@
       e: ex([`y = ${ms(a)} × ${par(x)}${tm(b)} = ${ms(a * x + b)}。`], "グラフをかくときは、切片の点と、そこから傾きの分だけ進んだ点を結ぶ。") });
   }
   function katazahyo() { // 第25回 傾きと1点がわかるとき
+    if (Math.random() < .12) { // 増え方と1点から式（2026-12-20）
+      const a = nz(-4, 4), p = R(2, 4), m = nz(-4, 4), b = nz(-6, 6), n = a * m + b, askA = Math.random() < .5, dy = a * p;
+      return mk("func", 1, { q: `一次関数で、x が ${p} 増えると y は ${Math.abs(dy)} ${dy > 0 ? "増える" : "減る"}。また、x = ${ms(m)} のとき y = ${ms(n)}。この式を y = ax + b とするとき、${askA ? "a" : "b"} の値は?`, a: askA ? a : b,
+        h: "変化の割合（傾き）= y の増加量 ÷ x の増加量。それから1点の座標を代入して b を求める。",
+        e: ex([`傾き a = ${ms(dy)} ÷ ${p} = ${ms(a)}。`, `y = ${lf(a, 0)} + b に x = ${ms(m)}、y = ${ms(n)} を代入。${ms(n)} = ${ms(a * m)} + b。`, `b = ${ms(b)}。${askA ? "a" : "b"} の値は ${ms(askA ? a : b)}。`], "「y が減る」ときは、y の増加量が負になる。") });
+    }
     if (Math.random() < .25) { // 切片と1点から傾き（2026-12-18）
       const a = nz(-5, 5), b = nz(-9, 9), p = nz(-4, 4), q = a * p + b;
       return mk("func", 1, { q: `切片が ${ms(b)} で、点 (${ms(p)}, ${ms(q)}) を通る直線の式を y = ax + b とするとき、a の値は?`, a,
@@ -2572,6 +2578,13 @@
       e: ex([`y = ${cx(a)} + b に x = ${ms(p)}、y = ${ms(q)} を代入。`, `${ms(q)} = ${ms(a * p)} + b、b = ${ms(b)}。`, `式は y = ${lf(a, b)}。`], "平行な直線は傾きが同じ。「〜に平行」と言われたら傾きがわかる。") });
   }
   function nitento() { // 第26回 2点の座標がわかるとき
+    if (Math.random() < .12) { // x 軸・y 軸との交点から式（2026-12-20）
+      let s, t; do { s = nz(-6, 6); t = nz(-6, 6); } while (t % s !== 0);
+      const a = -t / s, askA = Math.random() < .5;
+      return mk("func", 1, { q: `x 軸と点 (${ms(s)}, 0)、y 軸と点 (0, ${ms(t)}) で交わる直線の式を y = ax + b とするとき、${askA ? "a" : "b"} の値は?`, a: askA ? a : t,
+        h: "y 軸との交点の y 座標が切片 b。傾きは2点から求める。",
+        e: ex([`y 軸との交点が (0, ${ms(t)}) なので b = ${ms(t)}。`, `(${ms(s)}, 0) から (0, ${ms(t)}) まで、x の増加量は ${ms(-s)}、y の増加量は ${ms(t)}。傾き a = ${ms(t)} ÷ ${par(-s)} = ${ms(a)}。`, `y = ${lf(a, t)}。${askA ? "a" : "b"} の値は ${ms(askA ? a : t)}。`], "2点のうち1つが y 軸上にあれば、切片はすぐわかる。") });
+    }
     if (Math.random() < .25) { // 2点を通る直線と x 軸の交点（2026-12-18）
       const a = nz(-4, 4), x0 = nz(-6, 6), b = -a * x0, p1 = nz(-4, 4), p2 = p1 + R(1, 4), q1 = a * p1 + b, q2 = a * p2 + b;
       if (!b || p1 === x0 || p2 === x0) return nitento();

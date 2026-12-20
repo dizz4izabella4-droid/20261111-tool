@@ -3940,12 +3940,6 @@
   /* ---------- 中3 9〜10月 第31〜40回 関数 y = ax² ---------- */
   const ax2 = a => `y = ${cx(a, "x²")}`;
   function nijikansu() { // 第31回 二次関数
-    if (Math.random() < .15) { // x を k 倍すると y は何倍（2026-12-20）
-      const k = R(2, 5);
-      return mk("func", 1, { q: `y が x の2乗に比例するとき、x の値を ${k} 倍にすると、y の値は何倍になる?`, a: k * k,
-        h: "y = ax² の x に kx を代入してみる。",
-        e: ex([`y = a(${k}x)² = ${k * k}ax²。`, `y の値は ${k * k} 倍。`], "2乗に比例する関数では、x が k 倍になると y は k² 倍になる。") });
-    }
     if (Math.random() < .2) { // x が k 倍になると y は何倍（2026-12-18）
       const k = R(2, 5), inv = Math.random() < .3;
       return mk("func", 1, { q: inv ? `y = ax² で、y の値が ${k * k} 倍になるのは、x の値が何倍になったとき?（x は正の数）` : `y = ax² で、x の値が ${k} 倍になると、y の値は何倍になる?`, a: inv ? k : k * k,

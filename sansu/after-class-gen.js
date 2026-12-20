@@ -4179,6 +4179,12 @@
   }
   function nijimatome() { return pick([nijihotei, inbunkai, heihokai, henkei2, kainokoshiki])() }
   function nijibunsho() { return pick([kazumon, zukeimon])() }
+    if (Math.random() < .05) { // 文章題の式の立て方で正しいもの（2026-12-20）
+      const opts = [["連続する2つの整数を x、x + 1 として、積が 56 になる式は x(x + 1) = 56", 1, "正しい"], ["連続する2つの整数を x、x + 1 として、積が 56 になる式は x + (x + 1) = 56", 0, "これは和が 56 になる式"], ["連続する2つの整数を x、x + 1 として、積が 56 になる式は x² + 1 = 56", 0, "x(x + 1) を展開すると x² + x"]].sort(() => Math.random() - .5), k = opts.findIndex(o => o[1]) + 1;
+      return mk("alg", 1, { q: `次のうち、正しいものはどれ?　番号で答える。（${opts.map((o, i) => `${i + 1}：${o[0]}`).join("　")}）`, a: k,
+        h: "「積」はかけ算、「和」はたし算。",
+        e: ex([...opts.map((o, i) => `${i + 1}：${o[1] ? "正しい" : "まちがい。" + o[2]}。`), `答えは ${k}。`], "x(x + 1) = 56 を解くと x = 7、−8。2組の答えがある。") });
+    }
 
   /* ---------- 中3 9〜10月 第31〜40回 関数 y = ax² ---------- */
   const ax2 = a => `y = ${cx(a, "x²")}`;

@@ -3168,6 +3168,13 @@
   const simp = n => { let a = 1, b = n; for (let k = 2; k * k <= b; k++) while (b % (k * k) === 0) { b /= k * k; a *= k } return [a, b] };
   const SQF = [2, 3, 5, 6, 7, 10, 11, 13, 14, 15];
   function heihokon() { // 第11回 平方根
+    if (Math.random() < .12) { // 平方根の正しい表し方を選ぶ（2026-12-20）
+      const n = pick([2, 3, 4, 5, 6, 7]), N = n * n;
+      const opts = [[`${N} の平方根は ±${n}`, 1], [`√${N} = ±${n}`, 0], [`√(−${n})² = −${n}`, 0]].sort(() => Math.random() - .5), k = opts.findIndex(o => o[1]) + 1;
+      return mk("calc", 1, { q: `次のうち、正しいものはどれ?　番号で答える。（${opts.map((o, i) => `${i + 1}：${o[0]}`).join("　")}）`, a: k,
+        h: "「平方根」は正と負の2つ。√ の記号がつくと正のほうだけを表す。",
+        e: ex([`${N} の平方根は ${n} と −${n} の2つ（±${n}）。`, `√${N} は正のほうだけで ${n}。√(−${n})² = √${N} = ${n}。`, `正しいのは ${k}。`], "√a はいつも 0 以上の数を表す。") });
+    }
     if (Math.random() < .2) { // 小数・分数の平方根（2026-12-20）
       if (Math.random() < .5) { const m = R(1, 9), v = m * m / 100, sv = m / 10;
         return mk("calc", 1, { q: `${v} の平方根のうち、正のほうは?`, a: sv,

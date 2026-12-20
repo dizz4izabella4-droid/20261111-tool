@@ -89,6 +89,16 @@
 
   /* ---------- 夏期5回 分数をふくむ一次方程式 ---------- */
   function bunsu(T) {
+    if (T === undefined && Math.random() < .2) { // x − (x + b)/a = c（分子にかっこをつける）（2026-12-20）
+      for (let t = 0; t < 300; t++) {
+        const a = pick([2, 3, 4, 5]), b = nz(-6, 6), x = nz(-8, 12);
+        if ((x + b) % a) continue;
+        const c = x - (x + b) / a;
+        return mk("alg", 1, { q: `x − (x${tm(b)})/${a} = ${ms(c)}`, a: x,
+          h: `両辺に ${a} をかける。分子の x${tm(b)} にはかっこをつけたまま計算する。`,
+          e: ex([`両辺に ${a} をかけて ${a}x − (x${tm(b)}) = ${ms(a * c)}。`, `かっこを外すと ${a}x − x${tm(-b)} = ${ms(a * c)}、${cx(a - 1)} = ${ms(a * c + b)}。`, `x = ${ms(x)}。`], "分母をはらうとき、分子が式なら必ずかっこをつける。符号のミスが多いところ。") });
+      }
+    }
     const t = T ?? R(0, 2);
     if (t === 0) { // x/a − x/b = c  or  x/a + x/b = c
       let a = pick([2, 3, 4, 5, 6]), b = pick([2, 3, 4, 5, 6]); while (a === b) b = pick([2, 3, 4, 5, 6]);

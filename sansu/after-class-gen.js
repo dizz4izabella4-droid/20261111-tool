@@ -2050,6 +2050,14 @@
       e: ex(kagenSteps(s, askX), "求めた解を2つの式に代入して、両方成り立つか確かめよう。") });
   }
   function renkagen() { // 第12回 加減法
+    if (Math.random() < .15) { // 係数をそろえるために何倍するか（2026-12-20）
+      const pairs = [[2, 3], [3, 2], [3, 4], [4, 3], [2, 5], [5, 2], [3, 5], [5, 3]], [p, q] = pick(pairs), a1 = nz(-5, 5), a2 = nz(-5, 5);
+      if (a1 * q === a2 * p || Math.abs(a1) === Math.abs(a2)) return renkagen();
+      const X = nz(-5, 5), Y = nz(-5, 5), c1 = a1 * X + p * Y, c2 = a2 * X - q * Y;
+      return mk("alg", 1, { q: `連立方程式 ${cxy(a1, p)} = ${ms(c1)}（ア）、${cxy(a2, -q)} = ${ms(c2)}（イ）で、y を消すために、y の係数の絶対値を ${p * q} にそろえる。（ア）は何倍すればよい?`, a: q,
+        h: "y の係数 " + p + " と " + q + " の最小公倍数にそろえる。",
+        e: ex([`（ア）の y の係数は ${p}、（イ）は ${ms(-q)}。`, `${p} × ${q} = ${p * q}、${q} × ${p} = ${p * q} なので、（ア）を ${q} 倍、（イ）を ${p} 倍する。`, `符号がちがうので、2つの式をたすと y が消える。`], "式全体（右辺も）に同じ数をかけることを忘れない。") });
+    }
     if (Math.random() < .35) { // 解を使った式の値（2026-12-18）
       const s = rsys(6), add = Math.random() < .5, v = add ? s.x + s.y : s.x - s.y, st = kagenSteps(s, true);
       st[st.length - 1] = `解は x = ${ms(s.x)}、y = ${ms(s.y)}。x ${add ? "+" : "−"} y = ${ms(s.x)} ${add ? "+" : "−"} ${s.y < 0 ? "(" + ms(s.y) + ")" : s.y} = ${ms(v)}。`;

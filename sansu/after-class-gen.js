@@ -3380,6 +3380,15 @@
       h: "前のかっこの各項を、うしろのかっこの各項にかける（4回のかけ算）。", e: ex([`${cx(A, "x²")}${tcx(a * d)}${tcx(b * c)}${tm(C)}。`, `同類項をまとめて ${quad(A, B, C)}。`, `${nm}は ${ms(v)}。`], "(a + b)(c + d) = ac + ad + bc + bd。") });
   }
   function kousiki1() { // 第3回 乗法公式(1)
+    if (Math.random() < .08) { // (x + a)(x + b) の正しい展開を選ぶ（2026-12-20）
+      let a, b; do { a = nz(-6, 7); b = nz(-6, 7); } while (a === b || a + b === 0 || a * b === a + b || Math.abs(a + b) === 1);
+      const right = quad(1, a + b, a * b), w1 = quad(1, a * b, a + b), w2 = quad(1, a + b, a + b);
+      if (new Set([right, w1, w2]).size < 3) return kousiki1();
+      const opts = [[right, 1, `x の係数は ${ms(a)} + ${par(b)} = ${ms(a + b)}、数の項は ${ms(a)} × ${par(b)} = ${ms(a * b)}`], [w1, 0, "和と積を入れかえている"], [w2, 0, `数の項は和ではなく積で ${ms(a * b)}`]].sort(() => Math.random() - .5), k = opts.findIndex(o => o[1]) + 1;
+      return mk("alg", 1, { q: `(x${tm(a)})(x${tm(b)}) を展開した式として正しいものはどれ?　番号で答える。（${opts.map((o, i) => `${i + 1}：${o[0]}`).join("　")}）`, a: k,
+        h: "(x + a)(x + b) = x² + (a + b)x + ab。x の係数は和、数の項は積。",
+        e: ex([...opts.map((o, i) => `${i + 1}：${o[1] ? "正しい。" : "まちがい。"}${o[2]}。`), `答えは ${k}。`], "x の係数は「たした数」、数の項は「かけた数」。") });
+    }
     if (Math.random() < .2) { // 展開してから同類項をまとめる（2026-12-18）
       const a = nz(-7, 7), b = nz(-7, 7), c = nz(-9, 9), B = a + b + c; if (!B || a + b === 0) return kousiki1();
       return mk("alg", 1, { q: `(x${tm(a)})(x${tm(b)})${tcx(c)} を計算したとき、x の係数は?`, a: B,

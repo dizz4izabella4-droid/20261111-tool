@@ -3710,6 +3710,12 @@
   }
   const PYR = []; for (let m = 1; m <= 6; m++) for (let h = 1; h <= 12; h++) { const e = Math.sqrt(h * h + 2 * m * m); if (Number.isInteger(e)) PYR.push([2 * m, e, h]) }
   function rittai() { // 第68回 立体の体積や表面積
+    if (Math.random() < .2) { // 高さから母線を求めて側面積（2026-12-20）
+      const [a, b, c] = tri(20);
+      return mk("calc", 1, { q: `底面の半径が ${a} cm、高さが ${b} cm の円すいの側面積を □π cm² と表すとき、□は?`, a: a * c,
+        h: "三平方の定理で母線の長さを求めてから、側面積 = π × 母線 × 半径 を使う。",
+        e: ex([`母線² = ${a}² + ${b}² = ${c * c}、母線 = ${c} cm。`, `側面積 = π × ${c} × ${a} = ${a * c}π cm²。`], "円すいの側面のおうぎ形は、半径が母線、弧の長さが底面の円周。") });
+    }
     if (Math.random() < .2) { // 正四角すいの高さから側面の辺（2026-12-18）
       const [s2, e, h] = pick(PYR), m = s2 / 2;
       return mk("calc", 1, { q: `底面が1辺 ${s2} cm の正方形で、高さが ${h} cm の正四角すいの、側面の辺（頂点と底面の頂点を結ぶ辺）の長さは何 cm?`, a: e,

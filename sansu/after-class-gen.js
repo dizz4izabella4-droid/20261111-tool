@@ -2266,10 +2266,23 @@
       h: "かっこを外して同類項をまとめ、ax + by = c の形にしてから解く。",
       e: ex([`アのかっこを外してまとめると ${eqs(s.a1, s.b1, s.c1)}。`, ...kagenSteps(s, askX)], "まず式を整理してから、加減法か代入法を使う。") });
   }
-  function renbunsu() { // 第15回 分数をふくむ連立方程式
+  function renbunsu(retry) { // 第15回 分数をふくむ連立方程式
+    if (!retry && Math.random() < .12) { // 2つの式がどちらも分数（2026-12-20）
+      const fr = (k, d, v, first) => (k < 0 ? (first ? "−" : " − ") : (first ? "" : " + ")) + (Math.abs(k) === 1 ? "" : Math.abs(k)) + v + "/" + d;
+      let p, q, r, u, L1, L2, sa, sb, ta, tb, x, y, A1, B1, A2, B2, C1, C2, tries = 0;
+      do { [p, q] = pick([[2, 3], [3, 2], [2, 5], [4, 3], [3, 4]]); [r, u] = pick([[2, 3], [3, 2], [5, 2], [3, 5], [4, 2]]); L1 = lcm(p, q); L2 = lcm(r, u);
+        sa = nz(-3, 3); sb = nz(-3, 3); ta = nz(-3, 3); tb = nz(-3, 3); x = nz(-6, 6); y = nz(-6, 6);
+        A1 = sa * L1 / p; B1 = sb * L1 / q; A2 = ta * L2 / r; B2 = tb * L2 / u; C1 = A1 * x + B1 * y; C2 = A2 * x + B2 * y; tries++;
+      } while (tries < 300 && (gcd(Math.abs(sa), p) !== 1 || gcd(Math.abs(sb), q) !== 1 || gcd(Math.abs(ta), r) !== 1 || gcd(Math.abs(tb), u) !== 1 || C1 % L1 || C2 % L2 || A1 * B2 - A2 * B1 === 0));
+      if (tries >= 300) return renbunsu(1);
+      const askX = Math.random() < .5, s2 = { x, y, a1: A1, b1: B1, c1: C1, a2: A2, b2: B2, c2: C2 };
+      return mk("alg", 1, { q: `連立方程式 ${fr(sa, p, "x", true)}${fr(sb, q, "y")} = ${ms(C1 / L1)}（ア）、${fr(ta, r, "x", true)}${fr(tb, u, "y")} = ${ms(C2 / L2)}（イ）の解で、${askX ? "x" : "y"} の値は?`, a: askX ? x : y,
+        h: "2つの式それぞれに、分母の最小公倍数をかけて整数の式にする。かける数は式ごとにちがってよい。",
+        e: ex([`ア×${L1} で ${eqs(A1, B1, C1)}。イ×${L2} で ${eqs(A2, B2, C2)}。`, ...kagenSteps(s2, askX)], "両方の式を整数の式にしてから、加減法で解く。") });
+    }
     if (Math.random() < .3) { // 分母をはらうためにかける数（2026-12-18）
       const p = pick([2, 3, 4, 5, 6]), q = pick([2, 3, 4, 6, 8, 9, 10].filter(v => v !== p)), L = lcm(p, q), a = R(1, 5), b = nz(-5, 5), c = nz(-6, 6);
-      if (gcd(a, p) !== 1 || gcd(Math.abs(b), q) !== 1) return renbunsu();
+      if (gcd(a, p) !== 1 || gcd(Math.abs(b), q) !== 1) return renbunsu(1);
       return mk("alg", 1, { q: `${a === 1 ? "" : a}x/${p} ${b < 0 ? "−" : "+"} ${Math.abs(b) === 1 ? "" : Math.abs(b)}y/${q} = ${ms(c)} の分母をはらうとき、両辺にかけるいちばん小さい自然数は?`, a: L,
         h: "分母の最小公倍数をかけると、すべての項が整数になる。",
         e: ex([`分母は ${p} と ${q}。`, `${p} と ${q} の最小公倍数は ${L}。`, `両辺に ${L} をかけて ${eqs(a * L / p, b * L / q, c * L)}。`], "右辺にもかけるのを忘れない。") });
@@ -2278,9 +2291,9 @@
     const s = rsys(6), askX = Math.random() < .5;
     // ① sa·x/p + sb·y/q = c/… → 整数にするため L 倍した形 (sa L/p) x + (sb L/q) y = C を ① とする
     const A1 = sa * L / p, B1 = sb * L / q;
-    if (gcd(Math.abs(sa), p) !== 1 || gcd(Math.abs(sb), q) !== 1 || A1 * s.b2 - s.a2 * B1 === 0) return renbunsu();
+    if (gcd(Math.abs(sa), p) !== 1 || gcd(Math.abs(sb), q) !== 1 || A1 * s.b2 - s.a2 * B1 === 0) return renbunsu(1);
     const C1 = A1 * s.x + B1 * s.y;
-    if (C1 % L !== 0) return renbunsu();
+    if (C1 % L !== 0) return renbunsu(1);
     const fr = (k, d, v, first) => (k < 0 ? (first ? "−" : " − ") : (first ? "" : " + ")) + (Math.abs(k) === 1 ? "" : Math.abs(k)) + v + "/" + d;
     const s2 = { ...s, a1: A1, b1: B1, c1: C1 };
     return mk("alg", 1, { q: `連立方程式 ${fr(sa, p, "x", true)}${fr(sb, q, "y")} = ${ms(C1 / L)}（ア）、${eqs(s.a2, s.b2, s.c2)}（イ）の解で、${askX ? "x" : "y"} の値は?`, a: askX ? s.x : s.y,

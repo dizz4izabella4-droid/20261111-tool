@@ -3264,6 +3264,14 @@
       h: s > 0 ? "(a + b)² = a² + 2ab + b²。" : "(a − b)² = a² − 2ab + b²。", e: ex([`(${cx(k)})² ${s > 0 ? "+" : "−"} 2 × ${cx(k)} × ${a} + ${a}²`, `= ${quad(k * k, 2 * k * a * s, a * a)}。`], "2ab の「2」を忘れやすいので注意。") });
   }
   function shikitenkai() { // 第5回 いろいろな式の展開
+    if (Math.random() < .12) { // (x + a)² − (x − a)²（2026-12-20）
+      const a = R(1, 7), b = R(1, 7), plus = Math.random() < .5, X = plus ? 0 : 2 * a + 2 * b, C = plus ? a * a + b * b : a * a - b * b;
+      if (!plus && a === b) return shikitenkai();
+      const ask = plus ? "数の項" : "x の係数", v = plus ? C : X;
+      return mk("alg", 1, { q: `(x + ${a})² ${plus ? "+" : "−"} (x − ${b})² を計算したとき、${plus ? "x² の係数は 2 になる。" : "x² の項は消える。"}${ask}は?`, a: v,
+        h: "それぞれ乗法公式で展開してから、同類項をまとめる。ひくときは、かっこをつけたまま展開する。",
+        e: ex([`(x + ${a})² = x² + ${2 * a}x + ${a * a}。`, `(x − ${b})² = x² − ${2 * b}x + ${b * b}。`, plus ? `たして 2x²${a === b ? "" : tcx(2 * a - 2 * b)} + ${C}。数の項は ${C}。` : `ひいて x² + ${2 * a}x + ${a * a} − x² + ${2 * b}x − ${b * b} = ${cx(X)}${tm(C)}。x の係数は ${X}。`], plus ? "(x − b)² の x の項は −2bx、数の項は +b²。" : "ひき算では、うしろの式の符号がすべて変わる。") });
+    }
     if (Math.random() < .2) { // (x + y + a)(x + y − a)（2026-12-18）
       const a = R(1, 9), askC = Math.random() < .5;
       return mk("alg", 1, { q: `(x + y + ${a})(x + y − ${a}) を展開したとき、${askC ? "数の項" : "xy の係数"}は?`, a: askC ? -a * a : 2,

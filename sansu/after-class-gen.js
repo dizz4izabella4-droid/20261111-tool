@@ -227,6 +227,15 @@
 
   /* ---------- 中1 7月・夏期：方程式の解き方（基本の形） ---------- */
   function kihon() {
+    if (Math.random() < .15) { // 解を選ぶ（代入して確かめる）（2026-12-20）
+      const x = nz(-5, 6), a = nz(-4, 5), c = nz(-4, 5); if (a === c) return kihon();
+      const b = nz(-9, 9), d = (a - c) * x + b; if (!d) return kihon();
+      const opts = [x, x + 1, -x === x ? x - 2 : -x].filter((v, i, A) => A.indexOf(v) === i); if (opts.length < 3) return kihon();
+      const sh = opts.slice().sort(() => Math.random() - .5), k = sh.indexOf(x) + 1;
+      return mk("calc", 1, { q: `${sh.map(ms).join("、")} のうち、方程式 ${cx(a)}${tm(b)} = ${cx(c)}${tm(d)} の解はどれ?　左から何番目かを番号で答える。`, a: k,
+        h: "それぞれ代入して、左辺と右辺が等しくなるかを確かめる。",
+        e: ex([`x = ${ms(x)} を代入すると、左辺 ${ms(a * x + b)}、右辺 ${ms(c * x + d)} で等しい。`, `ほかの数では等しくならない。答えは ${k} 番目。`], "方程式を成り立たせる x の値が、その方程式の解。") });
+    }
     if (Math.random() < .2) { // 解から係数 a（2026-12-18）
       const a = nz(-6, 7), x = nz(-6, 6), b = nz(-12, 12), c = a * x + b;
       return mk("alg", 1, { q: `x についての方程式 ax${tm(b)} = ${ms(c)} の解が x = ${ms(x)} のとき、a の値は?`, a,

@@ -1,6 +1,6 @@
 // 「授業のあとに」問題づくり（after-class-gen.js）の点検。2026-12-18 追加。
 // 使い方：sansu/ で  node tools/after_check/after_check.cjs  [回数（既定 3000）]
-// 1. 表記：各技能を回数ぶん作り、問題文・解き方・ヒントに「+ −」「− 0」「1x」「/1」「1√」「半角の -数字」などが出ないか。
+// 1. 表記：各技能を回数ぶん作り、問題文・解き方・ヒントに「+ −」「− 0」「1x」「/1」「1√」「1π」「半角の -数字」などが出ないか。
 // 2. 重なり：技能ごとに問題文の型（数字を # にした先頭 40 字）を集め、2つ以上の技能で同じ型が出たら表示する。
 //    まとめ回（〜matome）と、もともと共有している組（夏期と通常回など）は表示されるが、問題とは限らない。
 //    新しく足した型が、別の回（とくに後の回）の型と同じになっていないかを見るのに使う。
@@ -10,7 +10,7 @@ global.window = global; require(path.join(root, "after-class-gen.js")); const G 
 const N = +process.argv[2] || 3000;
 const py = fs.readFileSync(path.join(root, "data/build_after_data.py"), "utf8");
 const gens = [...new Set([...py.matchAll(/":\s*"([a-z0-9]+)"/g)].map(m => m[1]))].filter(k => typeof G[k] === "function");
-const bad = /NaN|undefined|Infinity|\+ −|− −|\+ \+| 1x|\(1x|−1x|= 1x|\+ 0(?![.\d])|− 0(?![.\d])|x\/1\b|\/1 |\/1。|\/1$|-\d|(^|[^\d.])1√|(^|[^\d.])1y|\.\d*(0000|9999)\d/m;
+const bad = /NaN|undefined|Infinity|\+ −|− −|\+ \+| 1x|\(1x|−1x|= 1x|\+ 0(?![.\d])|− 0(?![.\d])|x\/1\b|\/1 |\/1。|\/1$|-\d|(^|[^\d.])1√|(^|[^\d.])1y|(^|[^\d./])1π|\.\d*(0000|9999)\d/m;
 let fmt = 0, dup = 0, same = 0; const map = {};
 for (const k of gens) {
   const S = new Set();

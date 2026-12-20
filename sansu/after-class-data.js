@@ -117,7 +117,7 @@ window.AFTER_CLASS = {
      "label": "5月 第2回",
      "title": "分数のかけ算とわり算①",
      "status": "公開年間表のみ",
-     "gen": "s6bunkake",
+     "gen": "s6bunseisu",
      "count": 10
     },
     {
@@ -128,7 +128,7 @@ window.AFTER_CLASS = {
      "label": "5月 第3回",
      "title": "分数のかけ算とわり算②",
      "status": "公開年間表のみ",
-     "gen": "s6bunwari",
+     "gen": "s6bunseisu",
      "count": 10
     },
     {

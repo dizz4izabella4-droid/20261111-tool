@@ -279,8 +279,8 @@ GEN = {
     "sho6-m4-6": "s6moji",
     "sho6-m4-7": "s6moji",
     "sho6-m5-1": "s6moji",
-    "sho6-m5-2": "s6bunkake",
-    "sho6-m5-3": "s6bunwari",
+    "sho6-m5-2": "s6bunseisu",  # 分数 × 整数・分数 ÷ 整数（2026-12-20。分数 × 分数は第4回から）
+    "sho6-m5-3": "s6bunseisu",  # 同上（分数 ÷ 分数は6月から）
     "sho6-m5-4": "s6bunkake",
     "sho6-m5-5": "s6bunkake",
     "sho6-m5-6": "s6bunkake",

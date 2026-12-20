@@ -10,6 +10,8 @@
   const NAME = { "⌫": "1文字消す", "/": "分数の線", "−": "マイナス", ".": "小数点", "決定": "答える" };
   const st = document.createElement("style");
   st.textContent = `.anspad{width:100%;flex-basis:100%;margin-top:8px}.anspad[hidden]{display:none}.anspad .kpad{margin-top:4px}.anspad .kpad button{margin:0;padding:10px 0;min-height:48px;line-height:1.2}.anspad .knote{margin:0;flex:1}.anspad .ahead{display:flex;gap:8px;align-items:center}.anspad .amemo{font-size:13px;padding:6px 10px;flex:none;touch-action:manipulation}body.anspad-on .sxfab{display:none!important}`;
+  // ヒント・パス・やめるを1行に（iPhone SE の幅で文字が2行に折れていた。2026-12-20）
+  st.textContent += `body.anspad-on #drill .row button{white-space:nowrap;padding-left:12px;padding-right:12px}`;
   document.head.append(st);
 
   const pads = new Map();
@@ -44,6 +46,14 @@
     pad.append(head, grid);
     (inp.closest(".row,.learning-actions") || inp.closest("ol") || inp).after(pad);
     pads.set(inp, pad);
+    if (inp.id === "dIn") requestAnimationFrame(() => fit(inp, pad));
+  }
+  // ドリルで新しい問題が出たら、「決定」キーがちょうど画面の下に入るところまでスクロールする（2026-12-20）。
+  // 動かす量は最小にするので、問題文の先頭が見えていればそのまま。両方は入らない長い問題では、決定キーと問題文の終わり（番号選びの選択肢）が見える
+  function fit(inp, pad) {
+    const ok = pad.querySelector(".kok"); if (!ok || !pad.offsetParent) return;
+    const d = ok.getBoundingClientRect().bottom - innerHeight + 8;
+    if (d > 0) scrollBy(0, d);
   }
   function sync() {
     for (const [inp, pad] of pads) if (!inp.isConnected) { pad.remove(); pads.delete(inp) }

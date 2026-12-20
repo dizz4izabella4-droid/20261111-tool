@@ -7,7 +7,7 @@
 - 画面ごと（iPhone SE・iPhone 13・iPad）に、ドリルを1回（10問）、答えキーを指で押すのと同じ操作で解く。
   10問は after-class-gen.js から「番号で答える問題・分数の答え・負の答え・長い問題文」を混ぜて選び直す（アプリのファイルは変えない）。
   最後の1問はわざとまちがえ、結果の画面に「答え」と「考え方」が出ることを見る。
-- 「注意」は合否に入れない（直すかどうかは利用者が決める）。いまは、問題が出た直後に「決定」キーが画面の外にある・番号選びで選択肢と「決定」キーが1つの画面に入らない・ヒント／パス／やめるの文字が2行に折れる、を数える。
+- 「注意」は合否に入れない（直すかどうかは利用者が決める）。いまは、問題が出た直後に「決定」キーが画面の外にある・番号選びで問題が出た直後に選択肢（問題文の終わり）と「決定」キーが同じ画面に見えない・ヒント／パス／やめるの文字が2行に折れる、を数える。
 - 画像（--out）：画面ごとに、番号選びの問題・分数の問題（問題文の先頭から写す）と結果の画面。
 - 見ること：答えキーが1組だけ出る・端末のキーボードを出さない（inputmode=none）・キーの高さが 40px 以上・
   問題文と選択肢が画面の横からはみ出さない・「決定」キーを出したとき答えの欄も同じ画面に見える・正解が正解になる・結果と「済み」の記録が残る・エラーが出ない。
@@ -91,8 +91,9 @@ def main():
                 first = p.evaluate("""() => { const k = [...document.querySelectorAll('.anspad')].find(x => x.offsetParent), b = k.querySelectorAll('.kpad button'), last = b[b.length - 1].getBoundingClientRect();
                   return last.bottom <= innerHeight + 1 }""")
                 if not first: note(dev, "問題が出た直後は「決定」キーが画面の下にかくれている（スクロールが要る）")
-                if choice and p.evaluate("""() => { const q = document.querySelector('#drill .q').getBoundingClientRect(), k = [...document.querySelectorAll('.anspad')].find(x => x.offsetParent).querySelectorAll('.kpad button'), b = k[k.length - 1].getBoundingClientRect();
-                  return b.bottom - q.top > innerHeight }"""): note(dev, "番号選びで、選択肢と「決定」キーが1つの画面に入らない（選択肢を見ながら押せない）")
+                if choice and p.evaluate("""() => { const q = document.querySelector('#drill .q').getBoundingClientRect(), nav = document.getElementById('nav'), top = nav && getComputedStyle(nav).position === 'sticky' ? nav.getBoundingClientRect().bottom : 0,
+                  k = [...document.querySelectorAll('.anspad')].find(x => x.offsetParent).querySelectorAll('.kpad button'), b = k[k.length - 1].getBoundingClientRect();
+                  return !(q.bottom > top + 20 && q.bottom <= innerHeight && b.bottom <= innerHeight + 1) }"""): note(dev, "番号選びで、問題が出た直後に選択肢（問題文の終わり）と「決定」キーが同じ画面に見えない")
                 wrap = p.evaluate("""() => [...document.querySelectorAll('#drill .row button')].filter(b => b.offsetParent).filter(b => { const r = document.createRange(); r.selectNodeContents(b); return new Set([...r.getClientRects()].map(x => Math.round(x.top))).size > 1 }).map(b => b.textContent.trim())""")
                 if wrap: note(dev, "ボタンの文字が2行に折れる：" + "・".join(wrap))
                 # 「決定」キーを画面に出したとき、答えの欄も同じ画面に見えている（入れた答えを見ながら押せる）

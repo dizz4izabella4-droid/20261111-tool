@@ -2640,6 +2640,12 @@
   const pmk = (q, n, d, h, steps, pt) => mk("calc", 1, { q: q + "（分数で答える）", a: n / d, s: frs(n, d), h,
     e: ex([...steps, `確率は ${n}/${d}${gcd(n, d) > 1 ? " = " + frs(n, d) : ""}。`], pt) });
   function okoriyasusa() { // 第61・62回 ことがらの起こりやすさ
+    if (Math.random() < .15) { // 相対度数と起こった回数から投げた回数（2026-12-20）
+      const N = pick([200, 400, 500, 800, 1000]), r = pick([0.15, 0.2, 0.25, 0.35, 0.4, 0.45, 0.6]), k = Math.round(N * r);
+      return mk("calc", 1, { q: `ペットボトルのキャップを何回か投げたら、表向きになった回数は ${k} 回で、その相対度数は ${r} だった。キャップを投げた回数は何回?`, a: N,
+        h: "相対度数 = 起こった回数 ÷ 投げた回数。",
+        e: ex([`投げた回数を x 回とすると、${k} ÷ x = ${r}。`, `x = ${k} ÷ ${r} = ${N} 回。`], "相対度数から、全体の回数を逆算できる。") });
+    }
     if (Math.random() < .25) { // 2つの実験の起こりやすさをくらべる（2026-12-18）
       const N1 = pick([200, 400, 500, 1000]), N2 = pick([200, 400, 500, 1000].filter(v => v !== N1)), k1 = R(Math.round(N1 * .3), Math.round(N1 * .7)), k2 = R(Math.round(N2 * .3), Math.round(N2 * .7)), r1 = k1 / N1, r2 = k2 / N2;
       if (Math.abs(r1 - r2) < 0.01 || String(r1).length > 6 || String(r2).length > 6 || (k1 > k2) === (r1 > r2)) return okoriyasusa();

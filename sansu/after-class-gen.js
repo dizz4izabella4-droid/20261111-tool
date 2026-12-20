@@ -2684,6 +2684,13 @@
       e: ex([...(form ? [`y = ${lf(a, b)} と並べかえる。`] : []), `傾き（x の係数）は ${ms(a)}、切片（数の項）は ${ms(b)}。`], "切片はグラフが y 軸と交わる点の y 座標。傾きは x が 1 増えたときの y の増え方。") });
   }
   function yomikaki() { // 第24回 グラフの書き方・読み方
+    if (Math.random() < .07) { // グラフが通る点を選ぶ（2026-12-20）
+      let a, b; do { a = nz(-4, 4); b = nz(-6, 6); } while (a === b || Math.abs(a) === 1 || b === 0);
+      const opts = [[`(0, ${ms(b)})`, 1, `x = 0 のとき y = ${ms(b)}（切片）`], [`(0, ${ms(a)})`, 0, `x = 0 のとき y = ${ms(b)} なので通らない（${ms(a)} は傾き）`], [`(${ms(b)}, 0)`, 0, `x = ${ms(b)} のとき y = ${ms(a * b + b)} なので通らない`]].sort(() => Math.random() - .5), k = opts.findIndex(o => o[1]) + 1;
+      return mk("func", 1, { q: `一次関数 y = ${lf(a, b)} のグラフが通る点はどれ?　番号で答える。（${opts.map((o, i) => `${i + 1}：${o[0]}`).join("　")}）`, a: k,
+        h: "点の x 座標を式に代入して、y 座標と同じになるかを確かめる。",
+        e: ex([...opts.map((o, i) => `${i + 1}：${o[2]}。`), `答えは ${k}。`], "グラフは、y 軸と点 (0, 切片) で交わる。") });
+    }
     if (Math.random() < .2) { // x の変域から y の最大値・最小値（2026-12-20）
       const a = nz(-4, 4), b = nz(-6, 6), p = R(-4, 1), q = p + R(2, 5), askMax = Math.random() < .5, ya = a * p + b, yb = a * q + b, v = askMax ? Math.max(ya, yb) : Math.min(ya, yb);
       return mk("func", 1, { q: `一次関数 y = ${lf(a, b)} で、x の変域が ${ms(p)} ≦ x ≦ ${ms(q)} のとき、y の${askMax ? "最大値" : "最小値"}は?`, a: v,

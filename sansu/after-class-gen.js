@@ -4216,6 +4216,12 @@
       h: "等しいのが「辺の比」か「角」か、角は2辺の間かを見る。", e: ex([`等しいのは ${it}。`, t === 1 ? "3組の辺の比なので 1。" : t === 2 ? `2組の辺の比と、その間の角 ∠${P[i]} なので 2。` : "2組の角なので 3。"], "相似の証明では「2組の角」がいちばんよく使われる。") });
   }
   function sankakuhi() { // 第45・46回 三角形と比
+    if (Math.random() < .08) { // DE ∥ BC のときの比で正しいもの（2026-12-20）
+      const opts = [["AD : AB = DE : BC", 1, "△ADE ∽ △ABC なので、対応する辺の比が等しい"], ["AD : DB = DE : BC", 0, "DE : BC は AD : AB に等しい（DB ではない）"], ["AD : DB = AE : AB", 0, "AD : DB に等しいのは AE : EC"]].sort(() => Math.random() - .5), k = opts.findIndex(o => o[1]) + 1;
+      return mk("calc", 1, { q: `△ABC の辺 AB、AC 上に点 D、E があり、DE ∥ BC である。いつでも成り立つ比はどれ?　番号で答える。（${opts.map((o, i) => `${i + 1}：${o[0]}`).join("　")}）`, a: k,
+        h: "△ADE と △ABC は相似。DE と BC の比は、AD と AB（全体）の比になる。",
+        e: ex([...opts.map((o, i) => `${i + 1}：${o[2]}。`), `答えは ${k}。`], "DE : BC を求めるときは AD : DB ではなく AD : AB を使う。") });
+    }
     if (Math.random() < .15) { // 角の二等分線と比（2026-12-18）
       const p = R(2, 7), q = R(2, 7), sc = R(2, 4), k = R(1, sc - 1); if (p === q || gcd(p, q) !== 1) return sankakuhi();
       const AB = p * sc, AC = q * sc, BC = (p + q) * k; if (BC <= Math.abs(AB - AC)) return sankakuhi();
@@ -4245,6 +4251,12 @@
       h: "DE ∥ BC なら AD : AB = DE : BC。AB は AD と DB の和。", e: ex([`AD : AB = ${m} : ${m + n}。`, `DE = ${bc} × ${m}/${m + n} = ${bc * m / (m + n)}。`], "DE : BC は AD : DB ではなく AD : AB。") });
   }
   function chuten() { // 第47回 中点連結定理
+    if (Math.random() < .08) { // 中点連結定理の内容で正しいもの（2026-12-20）
+      const opts = [["MN ∥ BC、MN = BC/2", 1, "正しい"], ["MN ∥ BC、MN = BC", 0, "MN は BC の半分"], ["MN ⊥ BC、MN = BC/2", 0, "MN と BC は平行"]].sort(() => Math.random() - .5), k = opts.findIndex(o => o[1]) + 1;
+      return mk("calc", 1, { q: `△ABC の辺 AB、AC の中点をそれぞれ M、N とする。いつでも成り立つものはどれ?　番号で答える。（${opts.map((o, i) => `${i + 1}：${o[0]}`).join("　")}）`, a: k,
+        h: "AM : AB = AN : AC = 1 : 2 なので、△AMN ∽ △ABC で相似比は 1 : 2。",
+        e: ex([...opts.map((o, i) => `${i + 1}：${o[1] ? "正しい" : "まちがい。" + o[2]}。`), `答えは ${k}。`], "中点連結定理：2辺の中点を結ぶ線分は、残りの辺に平行で長さはその半分。") });
+    }
     if (Math.random() < .2) { // MN から BC（2026-12-18）
       const mn = R(3, 15);
       return mk("calc", 1, { q: `△ABC の辺 AB、AC の中点をそれぞれ M、N とする。MN = ${mn} cm のとき、BC は何 cm?`, a: 2 * mn, h: "中点連結定理：MN ∥ BC、MN = BC の半分。",

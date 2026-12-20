@@ -4188,6 +4188,16 @@
   }
   const fact = n => n <= 1 ? 1 : n * fact(n - 1);
   function s6narabe() { // 1〜2月 並べ方と組み合わせ方
+    if (Math.random() < .2) { // 表がちょうど k 回・2けたの偶数（2026-12-20）
+      if (Math.random() < .5) { const n = R(3, 4), k = R(1, n - 1), C = (a, b) => b === 0 ? 1 : C(a - 1, b - 1) * a / b, v = C(n, k);
+        return mk("calc", 1, { q: `10 円玉を ${n} 回投げるとき、表がちょうど ${k} 回出る出方は何通り?`, a: v,
+          h: "表が出る回を何回目にするかを、もれなく書き出す。",
+          e: ex([`${n} 回のうち、表が出る ${k} 回の選び方を考える。`, `書き出すと ${Array.from({ length: 2 ** n }, (_, b) => Array.from({ length: n }, (_, j) => (b >> (n - 1 - j)) & 1 ? "表" : "裏").join("")).filter(t => t.split("表").length - 1 === k).join("、")} の ${v} 通り。`], "樹形図をかくと、もれや重なりを防げる。") }); }
+      const N = R(4, 5), even = Math.random() < .5, ds = Array.from({ length: N }, (_, i) => i + 1), ends = ds.filter(d => (d % 2 === 0) === even).length, v = ends * (N - 1);
+      return mk("calc", 1, { q: `${ds.join("、")} の ${N} 枚のカードから2枚を並べて2けたの整数を作る。${even ? "偶数" : "奇数"}は何通りできる?`, a: v,
+        h: "一の位から先に決める。",
+        e: ex([`一の位は ${ds.filter(d => (d % 2 === 0) === even).join("、")} の ${ends} 通り。`, `十の位は残りの ${N - 1} 通り。`, `${ends} × ${N - 1} = ${v} 通り。`], "条件のある位から先に決めると数えやすい。") });
+    }
     if (Math.random() < .2) { // リレーの走る順・となり合う並び方（2026-12-20）
       if (Math.random() < .5) { const n = R(4, 6);
         return mk("calc", 1, { q: `${n} 人の中から、リレーの第1走者・第2走者・第3走者を1人ずつ選ぶ。選び方は何通り?`, a: n * (n - 1) * (n - 2),

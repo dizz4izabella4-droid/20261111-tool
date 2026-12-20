@@ -309,6 +309,18 @@
       e: ex([`ノート1冊を x 円とおく。代金は ${n}x 円。`, `代金 + おつり = 出したお金 なので ${n}x + ${c} = ${T}。`, `移項する。${n}x = ${T - c}。`, `x = ${x}（円）。`], "「出したお金 − 代金 = おつり」も、移項すれば同じ式になる。") });
   }
   function kabusoku() {
+    if (Math.random() < .15) { // どちらも余る・どちらもたりない（2026-12-20）
+      const both = R(0, 1), n = R(5, 15), a = R(2, 5), c = a + R(1, 3), askN = Math.random() < .5;
+      let b, d;
+      if (both === 0) { d = R(1, 8); b = d + (c - a) * n; } else { b = R(1, 8); d = b + (c - a) * n; }
+      const total = both === 0 ? a * n + b : a * n - b;
+      if (total <= 0 || b > 40 || d > 40) return kabusoku();
+      const w1 = both === 0 ? `${b}個余り` : `${b}個たりず`, w2 = both === 0 ? `${d}個余る` : `${d}個たりない`;
+      const L1 = both === 0 ? `${a}x + ${b}` : `${a}x − ${b}`, L2 = both === 0 ? `${c}x + ${d}` : `${c}x − ${d}`, rhs = both === 0 ? b - d : d - b;
+      return mk("alg", 1, { q: `何人かの子どもにあめを配る。1人に${a}個ずつ配ると${w1}、${c}個ずつ配ると${w2}。${askN ? "子どもは何人?" : "あめは何個?"}`, a: askN ? n : total, s: askN ? n + "人" : total + "個",
+        h: "子どもを x 人とおいて、あめの個数を2通りの式で表す。",
+        e: ex([`子どもを x 人とおくと、あめは ${L1} とも ${L2} とも表せる。`, `${L1} = ${L2}、${c - a === 1 ? "" : c - a + "x = " + rhs + "、"}x = ${n}。`, askN ? `子どもは ${n} 人。` : `あめは ${a} × ${n} ${both === 0 ? "+" : "−"} ${b} = ${total} 個。`], "どちらも余る（どちらもたりない）ときも、同じ量を2通りに表せば方程式ができる。") });
+    }
     if (Math.random() < .5) return iroiro(1);
     if (Math.random() < .3) { // 配るものの数を問う（2026-12-18）
       const n = R(5, 20), a = R(2, 5), c = a + R(1, 3), b = R(1, 15), d = (c - a) * n - b; if (d <= 0 || d > 20) return kabusoku();

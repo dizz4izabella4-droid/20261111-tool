@@ -525,6 +525,16 @@
 
   /* ---------- 中1 4月 第5回 加法と減法の混じった計算 ---------- */
   function kagen() {
+    if (Math.random() < .2) { // 分数の加法と減法（2026-12-20）
+      const b = pick([2, 3, 4, 6]), d = pick([2, 3, 4, 5, 6].filter(v => v !== b)), a = R(1, b - 1), c = R(1, d - 1);
+      if (gcd(a, b) !== 1 || gcd(c, d) !== 1) return kagen();
+      const L = lcm(b, d), A = a * L / b, C = c * L / d, form = R(0, 1);
+      // form 0: −a/b + c/d（正になるとき）、form 1: a/b − (−c/d)
+      const N = form ? A + C : C - A; if (N <= 0) return kagen();
+      const q = form ? `${a}/${b} − (−${c}/${d})` : `−${a}/${b} + (+${c}/${d})`;
+      return fq(`${q} = ?`, N, L, "通分してから、符号に気をつけて計算する。",
+        [form ? `ひき算をたし算に直す。${a}/${b} + ${c}/${d}。` : `かっこを外す。−${a}/${b} + ${c}/${d}。`, `通分して ${form ? "" : "−"}${A}/${L} + ${C}/${L} = ${N}/${L}${gcd(N, L) > 1 ? " = " + frs(N, L) : ""}。`], "分数でも、正負の数の加減のきまりは同じ。");
+    }
     if (Math.random() < .3) { // 小数の加法と減法（2026-12-18）
       const Pd = n => (n < 0 ? "(−" : "(+") + (Math.abs(n) / 10).toFixed(1) + ")", D = n => (n < 0 ? "−" : "") + (Math.abs(n) / 10).toString(), Dt = n => (n < 0 ? " − " : " + ") + (Math.abs(n) / 10).toString();
       const xs = [nz(-60, 60), nz(-60, 60), nz(-60, 60)], os = ["", pick(["+", "−"]), pick(["+", "−"])];

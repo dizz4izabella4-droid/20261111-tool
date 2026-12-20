@@ -3731,6 +3731,13 @@
       h: "解を方程式に代入すると、等式が成り立つ。", e: ex([`x = ${ms(r)} を代入。${r * r}${tcx(r, "a")}${tm(C)} = 0。`, `${cx(r, "a")} = ${ms(-r * r - C)}、a = ${ms(B)}。`, `（方程式は ${qeq(1, B, C)} で、もう1つの解は ${ms(s)}）`], "二次方程式の解は、ふつう2つある。") });
   }
   function inbunkai() { // 第22回 因数分解を利用した解き方
+    if (Math.random() < .12) { // 2つの解から方程式の係数（2026-12-20）
+      let r, s; do { r = nz(-7, 7); s = nz(-7, 7); } while (r === s || r + s === 0);
+      const askA = Math.random() < .5, A = -(r + s), B = r * s;
+      return mk("alg", 1, { q: `二次方程式 x² + ax + b = 0 の解が x = ${ms(Math.min(r, s))} と x = ${ms(Math.max(r, s))} のとき、${askA ? "a" : "b"} の値は?`, a: askA ? A : B,
+        h: "解が p と q の二次方程式は (x − p)(x − q) = 0。これを展開して係数をくらべる。",
+        e: ex([`(x${tm(-Math.min(r, s))})(x${tm(-Math.max(r, s))}) = 0。`, `展開すると ${qeq(1, A, B)}。`, `a = ${ms(A)}、b = ${ms(B)}。${askA ? "a" : "b"} の値は ${ms(askA ? A : B)}。`], "因数分解で解いたときの手順を、逆にたどればよい。") });
+    }
     if (Math.random() < .2) { // x² = kx の形（右辺に x がある）（2026-12-18）
       const k = nz(-9, 9);
       return mk("alg", 1, { q: `二次方程式 x² = ${cx(k)} の解のうち、0 でないほうは?`, a: k,

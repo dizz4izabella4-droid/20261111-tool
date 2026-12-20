@@ -2089,6 +2089,13 @@
       e: ex([`係数：${ms(a)} ÷ ${k < 0 ? "(" + ms(k) + ")" : k} = ${ms(c)}。`, `文字：x${SUP[p]}y ÷ x = x${SUP[p - 1]}y。`, `係数は ${ms(c)}。`], "わる式の係数の符号にも注意する。") });
   }
   function shikiatai() { // 第6回 式の値
+    if (Math.random() < .12) { // 式のまとまりに代入（2026-12-20）
+      const p = R(2, 4), q = nz(-3, 3), k = nz(-6, 6), m = R(2, 4), c = nz(-9, 9), A = m * p, B = m * q, v = m * k + c;
+      if (gcd(p, Math.abs(q)) !== 1) return shikiatai();
+      return mk("alg", 1, { q: `${cxy(p, q)} = ${ms(k)} のとき、${cxy(A, B)}${tm(c)} の値は?`, a: v,
+        h: `${cxy(A, B)} が ${cxy(p, q)} の何倍になっているかを見る。`,
+        e: ex([`${cxy(A, B)} = ${m}(${cxy(p, q)})。`, `${m} × ${par(k)}${tm(c)} = ${ms(m * k)}${tm(c)} = ${ms(v)}。`], "x、y の値がわからなくても、式のまとまりごと代入できることがある。") });
+    }
     if (Math.random() < .15) { // 分数を代入する前に式を簡単にする（2026-12-20）
       const d = pick([2, 3, 4]), k = pick([2, 3]) * d, y = nz(-4, 4), c = k / d * y;
       return mk("alg", 1, { q: `x = 1/${d}、y = ${ms(y)} のとき、${2 * k}x²y ÷ 2x の値は?`, a: c,
@@ -3655,6 +3662,12 @@
   const qeq = (A, B, C) => `${quad(A, B, C)} = 0`;
   const rr = () => { let r, s; do { r = R(-9, 9); s = R(-9, 9) } while (r === s || !r || !s || r + s === 0); return [r, s] };
   function nijihotei() { // 第21回 二次方程式
+    if (Math.random() < .12) { // 二次方程式であるもの（2026-12-20）
+      const a = R(2, 6), b = R(1, 9), c = R(2, 7), opts = [[`x² + ${a}x = x² − ${b}`, 0, `移項すると x² が消えて ${a}x + ${b} = 0 になるので、一次方程式`], [`x(x − ${c}) = 0`, 1, `展開すると x² − ${c}x = 0 なので、二次方程式`], [`${a}x − ${b} = ${c}`, 0, "x² の項がないので、一次方程式"]].sort(() => Math.random() - .5), k = opts.findIndex(o => o[1]) + 1;
+      return mk("alg", 1, { q: `次のうち、二次方程式であるものはどれ?　番号で答える。（${opts.map((o, i) => `${i + 1}：${o[0]}`).join("　")}）`, a: k,
+        h: "すべての項を左辺に移項して整理し、(二次式) = 0 の形になるかを見る。",
+        e: ex([...opts.map((o, i) => `${i + 1}：${o[2]}。`), `答えは ${k}。`], "見た目に x² があっても、整理して消えれば二次方程式ではない。") });
+    }
     if (Math.random() < .3) { // 解をえらぶ（2026-12-18）
       const r = nz(-6, 6), s2 = nz(-6, 6); if (r === s2) return nijihotei();
       const B = -(r + s2), C = r * s2, pool = []; for (let v = -6; v <= 6; v++) if (v !== r && v !== s2 && v * v + B * v + C !== 0) pool.push(v);

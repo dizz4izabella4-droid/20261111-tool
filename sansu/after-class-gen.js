@@ -2853,6 +2853,12 @@
       h: "二等辺三角形の頂角の二等分線は、底辺を垂直に2等分する。", e: ex([`D は BC の中点。`, `BD = ${bc} ÷ 2 = ${bc / 2} cm。`], "このとき ∠ADB = 90° にもなる。") });
   }
   function chokkaku() { // 第49・50回 直角三角形
+    if (Math.random() < .15) { // 斜辺と1つの鋭角で合同（2026-12-20）
+      const c = R(6, 15), x = R(25, 65), a = R(3, c - 2), askAng = Math.random() < .5;
+      return mk("calc", 1, { q: askAng ? `∠C = ∠F = 90° の直角三角形 ABC と DEF で、斜辺 AB = DE = ${c} cm、∠A = ∠D = ${x}° である。∠E は何度?` : `∠C = ∠F = 90° の直角三角形 ABC と DEF で、斜辺 AB = DE = ${c} cm、∠A = ∠D = ${x}° である。BC = ${a} cm のとき、EF は何 cm?`, a: askAng ? 90 - x : a,
+        h: "斜辺と1つの鋭角がそれぞれ等しいので、2つの直角三角形は合同。",
+        e: ex([`斜辺と1つの鋭角がそれぞれ等しいので △ABC ≡ △DEF。`, askAng ? `∠E = ∠B = 90° − ${x}° = ${90 - x}°。` : `対応する辺は等しいので EF = BC = ${a} cm。`], "直角三角形の合同条件は「斜辺と1つの鋭角」「斜辺と他の1辺」。") });
+    }
     if (Math.random() < .2) { // 合同を使って辺を求める（2026-12-18）
       const [a, b, c] = tri(30);
       return mk("calc", 1, { q: `∠C = ∠F = 90° の直角三角形 ABC と DEF で、斜辺 AB = DE = ${c} cm、AC = DF = ${b} cm である。BC = ${a} cm のとき、EF は何 cm?`, a,

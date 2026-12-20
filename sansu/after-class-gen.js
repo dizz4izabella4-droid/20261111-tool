@@ -1439,6 +1439,17 @@
       e: ex([`${r} × ${total} = ${v}。`], "相対度数を使うと、合計がちがう集団どうしをくらべられる。") });
   }
   function daihyo() { // 第64回 モードとメジアン（代表値・範囲）
+    if (Math.random() < .15) { // 度数分布表から平均値（2026-12-20）
+      for (let t = 0; t < 300; t++) {
+        const w = 10, lo = pick([0, 10, 20, 40, 50]), f = [R(1, 5), R(2, 8), R(2, 8), R(1, 5)], N = f.reduce((a, b) => a + b, 0);
+        const mids = f.map((_, i) => lo + w * i + w / 2), sum = f.reduce((s, x, i) => s + x * mids[i], 0);
+        if (sum % N) continue;
+        const rows = f.map((x, i) => `${lo + w * i} 以上 ${lo + w * (i + 1)} 未満：${x} 人`).join("、");
+        return mk("calc", 1, { q: `次の度数分布表から、平均値を求めると何点?（階級値を使う）　${rows}`, a: sum / N,
+          h: "（階級値 × 度数）の合計を、度数の合計でわる。",
+          e: ex([`階級値は ${mids.join("、")}。`, `（階級値 × 度数）の合計は ${f.map((x, i) => `${mids[i]} × ${x}`).join(" + ")} = ${sum}。`, `${sum} ÷ ${N} = ${sum / N} 点。`], "度数分布表では、その階級の人はみな階級値をとったとみなして平均を求める。") });
+      }
+    }
     if (Math.random() < .2) { // 度数分布表の最頻値（2026-12-18）
       const w = pick([5, 10]), lo = pick([0, 10, 20, 30, 140, 150]), f = [R(1, 6), R(2, 8), R(2, 8), R(2, 8), R(1, 6)], mx = Math.max(...f), k = f.indexOf(mx);
       if (f.filter(v => v === mx).length !== 1) return daihyo();

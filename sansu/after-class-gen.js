@@ -1655,6 +1655,19 @@
   /* ---------- 中2 4〜5月 第1〜10回 式の計算 ---------- */
   const cxy = (a, b) => (a ? cx(a) : "") + (b ? (a ? tcx(b, "y") : cx(b, "y")) : "");    // 3x − 2y
   function shikika() { // 第1・2回 式の加減
+    if (Math.random() < .2) { // 単項式・多項式の次数（2026-12-20）
+      const SUP = ["", "", "²", "³"], term = (c, p, q) => `${c === 1 ? "" : c === -1 ? "−" : ms(c)}${p ? "x" + SUP[p] : ""}${q ? "y" + SUP[q] : ""}`;
+      if (Math.random() < .5) { const c = nz(-7, 7), p = R(1, 3), q = R(0, 3);
+        return mk("calc", 1, { q: `単項式 ${term(c, p, q)} の次数は?`, a: p + q,
+          h: "単項式の次数は、かけ合わされている文字の個数。",
+          e: ex([`${term(c, p, q)} は ${ms(c)}${"×x".repeat(p)}${"×y".repeat(q)}。`, `文字は ${p + q} 個なので、次数は ${p + q}。`], "数（係数）は次数に数えない。") }); }
+      const T = [[nz(-6, 6), R(1, 3), R(0, 2)], [nz(-6, 6), R(0, 2), R(1, 2)], [nz(-9, 9), 0, 0]], deg = Math.max(...T.map(t => t[1] + t[2]));
+      if (T[0][1] === T[1][1] && T[0][2] === T[1][2]) return shikika();
+      const poly = T.map((t, i) => { const s = t[1] || t[2] ? term(t[0], t[1], t[2]) : ms(t[0]); return i === 0 ? s : s.startsWith("−") ? " − " + s.slice(1) : " + " + s; }).join("");
+      return mk("calc", 1, { q: `多項式 ${poly} は何次式?　数で答える。`, a: deg,
+        h: "各項の次数を調べ、いちばん大きいものが多項式の次数。",
+        e: ex([`各項の次数は ${T.map(t => t[1] + t[2]).join("、")}。`, `いちばん大きいのは ${deg} なので、${deg} 次式。`], "多項式の次数は、項の次数のうちでもっとも大きいもの。") });
+    }
     if (Math.random() < .35) { // 3項の式の加減で数の項を問う（2026-12-18）
       const a = nz(-6, 6), b = nz(-6, 6), c = nz(-9, 9), d = nz(-6, 6), e = nz(-6, 6), f = nz(-9, 9), sub = Math.random() < .5, C = sub ? c - f : c + f;
       if (!C || (sub ? a - d : a + d) === 0 || (sub ? b - e : b + e) === 0) return shikika();

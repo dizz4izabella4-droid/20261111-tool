@@ -2306,6 +2306,14 @@
     return st;
   }
   function renkai() { // 第11回 連立方程式とその解
+    if (Math.random() < .1) { // 連立方程式の解を選ぶ（2026-12-20）
+      let a, b; do { a = nz(-4, 4); b = nz(-4, 4); } while (a * b === 1 || Math.abs(a) === 1 && Math.abs(b) === 1);
+      const x = nz(-5, 5), y = nz(-5, 5), c1 = a * x + y, c2 = x + b * y, E1 = `${cx(a)} + y = ${ms(c1)}`, E2 = `x${tcx(b, "y")} = ${ms(c2)}`, P = (p, q) => `(${ms(p)}, ${ms(q)})`;
+      const opts = [[P(x, y), 1, "ア、イの両方が成り立つ"], [P(x + 1, y - a), 0, "アは成り立つが、イは成り立たない"], [P(x - b, y + 1), 0, "イは成り立つが、アは成り立たない"]].sort(() => Math.random() - .5), k = opts.findIndex(o => o[1]) + 1;
+      return mk("alg", 1, { q: `連立方程式 ${E1}（ア）、${E2}（イ）の解 (x, y) はどれ?　番号で答える。（${opts.map((o, i) => `${i + 1}：${o[0]}`).join("　")}）`, a: k,
+        h: "それぞれの組を、ア と イ の両方に代入して確かめる。",
+        e: ex([...opts.map((o, i) => `${i + 1}：${o[0]} は${o[2]}。`), `答えは ${k}。`], "連立方程式の解は、どの式も同時に成り立たせる x、y の組。") });
+    }
     if (Math.random() < .2) { // 2元1次方程式の自然数の解の個数（2026-12-18）
       const a = R(1, 4), b = R(1, 4), c = R(8, 24), L = [];
       for (let x = 1; a * x < c; x++) if ((c - a * x) % b === 0) L.push([x, (c - a * x) / b]);

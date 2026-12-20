@@ -2714,6 +2714,16 @@
       e: ex([...(B === 1 ? [] : [`${cx(B, "y")} = ${lf(-A, C)}。`]), `y = ${lf(m, b)}。`, `傾きは ${ms(m)}、切片は ${ms(b)}。`], "2元1次方程式 ax + by = c のグラフは直線になる。") });
   }
   function kouten() { // 第28回 連立方程式とグラフ
+    if (Math.random() < .1) { // x 軸とで囲まれた三角形（2026-12-20）
+      let p, q, d1, d2, tries = 0;
+      do { p = nz(-4, 4); q = nz(-8, 8); const D = []; for (let d = -Math.abs(q); d <= Math.abs(q); d++) if (d && q % d === 0) D.push(d); d1 = pick(D); d2 = pick(D); tries++; }
+      while (tries < 200 && (d1 === d2 || d1 * d2 > 0));
+      if (tries >= 200) return kouten();
+      const x1 = p - d1, x2 = p - d2, m1 = q / d1, m2 = q / d2, b1 = -m1 * x1, b2 = -m2 * x2, S = Math.abs(x1 - x2) * Math.abs(q) / 2;
+      return mk("func", 1, { q: `2直線 y = ${lf(m1, b1)}、y = ${lf(m2, b2)} と x 軸で囲まれた三角形の面積は?（1目もりを 1 とする）`, a: S,
+        h: "x 軸との交点（y = 0 のときの x）を2つ求めて底辺にし、2直線の交点の y 座標の絶対値を高さにする。",
+        e: ex([`x 軸との交点は、y = 0 として x = ${ms(x1)} と x = ${ms(x2)}。底辺は ${Math.abs(x1 - x2)}。`, `2直線の交点は (${ms(p)}, ${ms(q)}) なので、高さは ${Math.abs(q)}。`, `面積は ${Math.abs(x1 - x2)} × ${Math.abs(q)} ÷ 2 = ${S}。`], "y 軸と囲む三角形は切片が底辺、x 軸と囲む三角形は x 軸との交点が底辺になる。") });
+    }
     if (Math.random() < .25) { // y 軸とで囲まれた三角形・3直線が1点で交わる（2026-12-18）
       const x0 = nz(-4, 4), y0 = nz(-6, 6), m1 = nz(-3, 3), m2 = nz(-3, 3); if (m1 === m2) return kouten();
       const b1 = y0 - m1 * x0, b2 = y0 - m2 * x0, L1 = `y = ${m1 ? lf(m1, b1) : b1}`, L2 = `y = ${m2 ? lf(m2, b2) : b2}`;

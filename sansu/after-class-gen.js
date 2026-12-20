@@ -1955,6 +1955,13 @@
       e: ex([sub ? `${cxy(a, b)}${tcx(-c)}${tcx(-d, "y")}。` : `${cxy(a, b)}${tcx(c)}${tcx(d, "y")}。`, `x の項：${cx(A)}、y の項：${cx(B, "y")}。`, `${cxy(A, B)}。${askX ? "x" : "y"} の係数は ${ms(askX ? A : B)}。`], "文字が同じでも、次数がちがう項（x と x²）はまとめられない。") });
   }
   function bunpai() { // 第3回 分配法則の利用
+    if (Math.random() < .2) { // 多項式 × 分数（2026-12-20）
+      const d = pick([2, 3, 4, 5]), n = R(1, d + 2), a = nz(-4, 4), b = nz(-4, 4), askX = Math.random() < .5; if (gcd(n, d) !== 1 || n === d) return bunpai();
+      const v = askX ? a * n : b * n;
+      return mk("alg", 1, { q: `(${cxy(d * a, d * b)}) × ${n}/${d} を計算したとき、${askX ? "x" : "y"} の係数は?`, a: v,
+        h: `かっこの中の各項に ${n}/${d} をかける。先に ${d} でわってから ${n} をかけると計算が楽。`,
+        e: ex([`${cx(d * a)} × ${n}/${d} = ${cx(a * n)}。`, `${cx(d * b, "y")} × ${n}/${d} = ${cx(b * n, "y")}。`, `答えは ${cxy(a * n, b * n)}。${askX ? "x" : "y"} の係数は ${ms(v)}。`], "分数をかけるときは、約分してからかけるとまちがいが減る。") });
+    }
     if (Math.random() < .3) { // かっこと「÷ 数」の組み合わせ（2026-12-18）
       const m = pick([2, 3, 4, -2, -3]), k = pick([2, 3, 4, 5]), a = nz(-5, 5), b = nz(-5, 5), c = nz(-5, 5), d = nz(-5, 5), A = m * a + c, B = m * b + d, askX = Math.random() < .5;
       if (!A || !B) return bunpai();
@@ -1971,6 +1978,14 @@
       e: ex([`${pre(m)}(${cxy(a, b)}) = ${cxy(m * a, m * b)}。`, `${n < 0 ? "+" : "−"}${Math.abs(n)}(${cxy(c, d)}) = ${cxy(-n * c, -n * d)}。`, `まとめて ${cxy(A, B)}。${askX ? "x" : "y"} の係数は ${ms(askX ? A : B)}。`], "かっこの前の数は、符号もいっしょにかける。") });
   }
   function bunshiki() { // 第4回 分数をふくむ式の計算
+    if (Math.random() < .2) { // 分数の式の値（2026-12-20）
+      let p, q, L, x, y, a, b, c, d, V;
+      do { p = pick([2, 3, 4]); q = pick([2, 3, 5, 6].filter(v => v !== p)); L = lcm(p, q); x = nz(-4, 4); y = nz(-4, 4); a = nz(-3, 3); b = nz(-3, 3); c = nz(-3, 3); d = nz(-3, 3);
+        V = (a * x + b * y) * L / p - (c * x + d * y) * L / q; } while (V % L !== 0 || L === p || L === q || a * L / p - c * L / q === 0 || b * L / p - d * L / q === 0);
+      return mk("alg", 1, { q: `x = ${ms(x)}、y = ${ms(y)} のとき、(${cxy(a, b)})/${p} − (${cxy(c, d)})/${q} の値は?`, a: V / L,
+        h: "式のまま数を代入してもよいが、先に通分して式をまとめると計算が楽になる。",
+        e: ex([`通分すると (${L / p}(${cxy(a, b)}) − ${L / q}(${cxy(c, d)}))/${L} = (${cxy(a * L / p - c * L / q, b * L / p - d * L / q)})/${L}。`, `代入して分子は ${ms(V)}。`, `${ms(V)} ÷ ${L} = ${ms(V / L)}。`], "式を簡単にしてから代入すると、計算の量が少なくなる。") });
+    }
     if (Math.random() < .35) { // 整式 − 分数の式（2026-12-18）
       const q = pick([2, 3, 4, 5]), a = nz(-4, 4), b = nz(-4, 4), c = nz(-4, 5), d = nz(-4, 5), A = q * a - c, B = q * b - d, askX = Math.random() < .5;
       if (!A || !B || gcd(gcd(Math.abs(A), Math.abs(B)), q) !== 1) return bunshiki();

@@ -159,3 +159,30 @@ q('cyc',[(x,x+20) for x in range(0,180) if (x+20)+(2*x+10)==180],[(50,70)])
 q('bis',[(3*k,2*k) for k in range(1,20) if 3*k-2*k==5],[(15,10)])
 q('tri',min(x for x in range(1,10) if x+(x+1)>x+2),2)
 for r in chk13: print(r)
+# --- 14回目 練習3（2026-12-21：残り17レッスン）
+chk14=[]
+def u(name,val,exp): chk14.append((name,val==exp,val,exp))
+u('count3',len([(a,b,c) for a in range(3) for b in range(5) for c in range(21) if 100*a+50*b+10*c==200]),9)
+u('sumprod3',(3*4+2)*(3*4+2-1),182)
+u('circ3',f(5-1)*2,48)
+u('sample3',F(comb(3,2),comb(5,2)),F(3,10))
+u('freq3',(F(315,500),2000*F(315,500)),(F(63,100),1260))
+u('event3',F(len([n for n in range(1,51) if n%3==0 or n%5==0]),50),F(23,50))
+u('indep3',F(2,3)*F(1,4)+F(1,3)*F(3,4),F(5,12))
+u('ratio3',(2+F(10*3,5),F(-2*2+3*12,3-2)),(8,32))
+u('circum3',(2*50,(180-100)//2),(100,40))
+u('incenter3',180-(180-70)//2,125)
+u('ortho3',360-90-90-60,120)
+u('ceva3',1/(F(2,3)*4),F(3,8))
+# メネラウス：A(0,0) B(3,0) C(0,2)、D(2,0)、E(0,1)。直線DEと直線BCの交点F
+def inter(p1,p2,p3,p4):
+    (x1,y1),(x2,y2),(x3,y3),(x4,y4)=p1,p2,p3,p4
+    d=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4)
+    px=F((x1*y2-y1*x2)*(x3-x4)-(x1-x2)*(x3*y4-y3*x4),d); py=F((x1*y2-y1*x2)*(y3-y4)-(y1-y2)*(x3*y4-y3*x4),d); return px,py
+Fp=inter((2,0),(0,1),(3,0),(0,2)); dist=lambda a,b:((a[0]-b[0])**2+(a[1]-b[1])**2)
+u('menelaus3',(dist(Fp,(3,0))*4==dist(Fp,(0,2)), dist(Fp,(3,0))==dist((3,0),(0,2))),(True,True))
+u('inscribed3',(65,2*65),(65,130))
+u('construct3',60/2/2,15)
+u('map3',(250*250*6, 250*250*6/1e6),(375000,0.375))
+u('paving3',360-2*(8-2)*180//8,90)
+for r in chk14: print(r)

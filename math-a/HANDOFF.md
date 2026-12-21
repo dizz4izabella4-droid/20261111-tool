@@ -14,11 +14,10 @@
 - 全39レッスンに1問ずつ追加済み（1回目27、2回目12）。
 - `practiceMore`：少し手順が増える「練習２」。全39レッスン分。読み込み時に practiceExtras の後ろへ足す。各レッスン2問。
 - `practiceBasic`：「練習０：基本の確認」。計算が苦手な子向けのいちばんやさしい問題。全39レッスン分。練習・練習２より前に並べる（やさしい順）。全部で117問（各レッスン3問：練習０・練習・練習２）。
-- `practiceAdvanced`：「練習３」入試の基本レベル（場合分け・全体から引く）。（permutation, combination, repeat, expected, divisor, diophantine, complement, conditional, sets, gcd-lcm, remainder, similarity, power, base, euclid, centroid, space, coordinates, nim, cyclic, bisector, triangle-sides）22レッスン。いちばん後ろに並ぶ。全部で139問。
-- 練習３が無いレッスン：count, sum-product, special-permutation, sample, frequency, event, independent, ratio, circumcenter, incenter, orthocenter, ceva, menelaus, inscribed, construction, map, paving
+- `practiceAdvanced`：「練習３」入試の基本レベル（場合分け・全体から引く）。2026-12-21 に残りの17レッスンにも足し、全39レッスン・各1問。いちばん後ろに並ぶ。全部で156問。
 - 追加するときは `tools/verify_practice.py` に同じ数値の検算を足して `python3 math-a/tools/verify_practice.py` が全部 True になることを確かめる。
 - 既存チェック：`node study-hub/tests/hub.test.cjs`（math-a.html の読み込みも見ている）。
 - ブラウザでの実機確認はまだしていない。
 
 ## 次にやれること
-- 練習３を他のレッスンへ広げる。答えを入力して正誤判定する形への発展。
+- 答えを入力して正誤判定する形への発展。練習３の2問目（各レッスン）。

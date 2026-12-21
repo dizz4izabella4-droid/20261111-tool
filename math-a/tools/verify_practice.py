@@ -206,3 +206,24 @@ w('repeat3b',comb(5,2)*F(1,6)**2*F(5,6)**3,F(625,3888))
 w('cond3b',F(3,10)*F(2,9)+F(7,10)*F(3,9),F(3,10))
 w('expect3b',sum(100*a+10*b+10*c for a,b,c in product((0,1),repeat=3))/F(8),60)
 for r in chk15: print(r)
+# --- 16回目 練習3の2問目（第2章・第3章 25レッスン、2026-12-21）
+chk16=[]
+def z(name,val,exp): chk16.append((name,val==exp,val,exp))
+def inter2(p1,p2,p3,p4):
+    (x1,y1),(x2,y2),(x3,y3),(x4,y4)=p1,p2,p3,p4
+    d=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4)
+    return F((x1*y2-y1*x2)*(x3-x4)-(x1-x2)*(x3*y4-y3*x4),d),F((x1*y2-y1*x2)*(y3-y4)-(y1-y2)*(x3*y4-y3*x4),d)
+z('simil3b',12*F(9,4),27); z('tside3b',len([x for x in range(1,20) if 3<x<13]),9)
+z('ratio3b',F(-3*(-3)+1*5,1-3),-7); z('bisect3b',F(10*9,15),6)
+z('centroid3b',(F(1+5+3,3),F(2+0+7,3)),(3,3)); z('circum3b',F(5,2),F(5,2)); z('incenter3b',F(2*6,3+4+5),1)
+z('ceva3b',1/(F(1)*2),F(1,2))
+Fq=inter2((2,0),(0,6),(6,0),(0,8)); dd=lambda a,b:(a[0]-b[0])**2+(a[1]-b[1])**2
+z('menel3b',dd(Fq,(6,0))==36*dd(Fq,(0,8)),True)
+z('inscr3b',F(360*4,9)/2,80); z('cyclic3b',180-(180-100),100); z('power3b',F(36,4),9); z('space3b',6-12+8,2)
+z('divisor3b',len([k for k in range(1,361) if 360%k==0]),24)
+z('gcdlcm3b',[(a,b) for a in range(1,73) for b in range(a,73) if gcd(a,b)==6 and a*b//gcd(a,b)==72],[(6,72),(18,24)])
+z('rem3b',{(n*n)%5 for n in range(3,100,5)},{4}); z('euclid3b',gcd(391,299),23)
+z('dioph3b',all(5*(3*k+2)+3*(-5*k-3)==1 for k in range(-5,6)),True)
+z('base3b',(1*27+2*9+0*3+0),45); z('coord3b',(1,2,-3),(1,2,-3))
+z('map3b',3.6*50000/100000/4*60,27.0); z('nim3b',21%4,1); z('paving3b',60+2*(180*10//12),360)
+for r in chk16: print(r)

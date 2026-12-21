@@ -4191,13 +4191,15 @@
       h: "道を端に寄せて考えると、残りは (縦 − x)(横 − x) の長方形。", e: ex([`(${W} − x)(${L} − x) = ${S}。`, `x² − ${W + L}x + ${W * L - S} = 0。`, `(x − ${w})(x − ${W + L - w}) = 0。x < ${Math.min(W, L)} なので x = ${w}。`], "道を移動しても残りの面積は変わらない。") });
   }
   function nijimatome() { return pick([nijihotei, inbunkai, heihokai, henkei2, kainokoshiki])() }
-  function nijibunsho() { return pick([kazumon, zukeimon])() }
+  function nijibunsho() {
     if (Math.random() < .05) { // 文章題の式の立て方で正しいもの（2026-12-20）
       const opts = [["連続する2つの整数を x、x + 1 として、積が 56 になる式は x(x + 1) = 56", 1, "正しい"], ["連続する2つの整数を x、x + 1 として、積が 56 になる式は x + (x + 1) = 56", 0, "これは和が 56 になる式"], ["連続する2つの整数を x、x + 1 として、積が 56 になる式は x² + 1 = 56", 0, "x(x + 1) を展開すると x² + x"]].sort(() => Math.random() - .5), k = opts.findIndex(o => o[1]) + 1;
       return mk("alg", 1, { q: `次のうち、正しいものはどれ?　番号で答える。（${opts.map((o, i) => `${i + 1}：${o[0]}`).join("　")}）`, a: k,
         h: "「積」はかけ算、「和」はたし算。",
         e: ex([...opts.map((o, i) => `${i + 1}：${o[1] ? "正しい" : "まちがい。" + o[2]}。`), `答えは ${k}。`], "x(x + 1) = 56 を解くと x = 7、−8。2組の答えがある。") });
     }
+    return pick([kazumon, zukeimon])();
+  }
 
   /* ---------- 中3 9〜10月 第31〜40回 関数 y = ax² ---------- */
   const ax2 = a => `y = ${cx(a, "x²")}`;

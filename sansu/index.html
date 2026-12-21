@@ -23,6 +23,7 @@ h1{font-size:22px;margin:4px 0 2px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
 .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
 .q{font-size:22px;font-weight:600;margin:14px 0;min-height:2.6em}
+.qopts{display:block;margin-top:10px;font-size:.8em;font-weight:500}.qopt{display:block;padding:6px 10px;margin:5px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}.q .qopt{cursor:pointer}.qopt.sel{border-color:var(--acc);background:var(--accbg)}.dw .qopts{font-size:1em}.dw .qopt{padding:3px 8px;margin:3px 0}
 .row{display:flex;gap:8px}
 input{flex:1;min-width:0;font:inherit;font-size:20px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 button.p,button.s{font:inherit;border-radius:12px;padding:10px 16px;cursor:pointer;border:1px solid var(--acc)}
@@ -138,6 +139,7 @@ button.kcell{background:none;border:1px solid transparent;border-radius:8px;font
 <p class="lead" id="imMsg" style="font-size:12px;margin-top:6px">記録はこの端末のブラウザにだけ保存されます。端末を変えるときは「書き出す」でできたファイルを、新しい端末で「読み込む」してください。</p>
 </footer>
 </main>
+<script src="choice.js"></script>
 <script src="learning-data.js"></script>
 <script src="gen.js"></script>
 <script src="lesson.js"></script>
@@ -168,13 +170,13 @@ function stat(){wkBadge();const s=S[cur];const um=MODS.find(m=>m[0]===cur);$("us
 let REV=[],RM=false;try{REV=JSON.parse(localStorage.getItem("sansu_rev3")||"[]")}catch(e){}
 function saveRev(){try{localStorage.setItem("sansu_rev3",JSON.stringify(REV))}catch(e){}}
 function addRev(){if(!REV.some(r=>r.q===P.q))REV.push({...P,k:cur,L:LPLevel});REV=REV.slice(-10)}
-let LQ='';function next(){if(RM&&!REV.length)RM=false;if(RM){P=REV[0];if(P.k!==cur){cur=P.k;TIER=MODS.find(m=>m[0]===cur)[4];drawMods();loadLesson()}}else{P=G[cur](S[cur].L);for(let t=0;t<6&&P.q===LQ;t++)P=G[cur](S[cur].L);LQ=P.q}done=false;HU=false;LLessonSeen=false;LPLevel=P.L||S[cur].L;LAnswerStatus="unanswered";$("q").textContent=P.q;$("in").value="";$("in").disabled=false;$("fb").className="fb";$("qt").style.display="none";$("hint").style.display="none";$("nx").style.display="none";$("go").style.display="";$("dk").style.display="";resetLes();$("lk").style.display=P.p&&BLD[P.p.t]?"":"none";stat();learningSingle();if(matchMedia("(pointer:fine)").matches)$("in").focus()}
+let LQ='';function next(){if(RM&&!REV.length)RM=false;if(RM){P=REV[0];if(P.k!==cur){cur=P.k;TIER=MODS.find(m=>m[0]===cur)[4];drawMods();loadLesson()}}else{P=G[cur](S[cur].L);for(let t=0;t<6&&P.q===LQ;t++)P=G[cur](S[cur].L);LQ=P.q}done=false;HU=false;LLessonSeen=false;LPLevel=P.L||S[cur].L;LAnswerStatus="unanswered";$("q").innerHTML=ChoiceQ.html(P.q);$("in").value="";$("in").disabled=false;$("fb").className="fb";$("qt").style.display="none";$("hint").style.display="none";$("nx").style.display="none";$("go").style.display="";$("dk").style.display="";resetLes();$("lk").style.display=P.p&&BLD[P.p.t]?"":"none";stat();learningSingle();if(matchMedia("(pointer:fine)").matches)$("in").focus()}
 function check(){if(done)return;const v=$("in").value.trim().replace(/[０-９．／－−]/g,c=>({"．":".","／":"/","－":"-","−":"-"})[c]||String.fromCharCode(c.charCodeAt(0)-65248));if(v==="")return;
  const pv=s=>{const m=s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);if(m)return m[1]/m[2];return/^-?(\d+\.?\d*|\.\d+)$/.test(s)?Number(s):NaN};
 if(isNaN(pv(v))){$("fb").className="fb ng";$("fb").textContent="数字(分数は 3/4 の形)で入力してね。";return}const s=S[cur],ok=Math.abs(pv(v)-P.a)<1e-6;done=true;LAnswerStatus="answered";rec(P,cur,s.L,ok,HU);if(!HU&&!RM)recordAnswer(skId(cur,s.L),ok,null,typeKeyOf(skId(cur,s.L),P.q));s.t=(s.t||0)+1;if(ok){if(RM)REV.shift()}else{if(RM)REV.push(REV.shift());else addRev()}saveRev();touchDay();
  if(ok){s.n++;s.st++;let msg="正解! 🎉\n考え方: "+P.e+"\n\n"+cm(1)+encl("ok");const sid=skId(cur,s.L);if(s.st>=3&&s.L<3&&starOf(sid)>=2){s.L++;s.st=0;msg+="\n\nレベルアップ! レベル"+s.L+"に進むよ。"}else if(s.st>=3&&s.L<3){s.st=0;msg+="\n\n3問連続正解! このレベルの★が2つになると、次のレベルに進めます(いま"+starStr(starOf(sid))+"・"+kNeed(sid)+")。"}else if(s.st>=3){s.st=0;msg+="\n\n最高レベルを3問連続クリア。すごい!"}
   $("fb").className="fb ok";$("fb").textContent=msg;window.SansuChara&&SansuChara.correct();{const lu=msg.includes("レベルアップ");sfx(lu?"level":"ok");fx(lu?44:14,$("fb"));pulse($("fb"));if(lu)toast("🎉 レベルアップ!")}if(s.n%4===0||msg.includes("レベルアップ"))showQuote()}
- else{s.st=0;sfx("soft");useProb();$("fb").className="fb ng";$("fb").textContent=`おしい。答えは ${P.s||P.a}。\n考え方: ${P.e}\n\nどこで考えがずれたか、見くらべてみよう。下の「先生のミニ授業」で、しくみを動きで確認できますよ。\n\n${cm(0)}${encl("ng")}`}
+ else{s.st=0;sfx("soft");useProb();$("fb").className="fb ng";$("fb").textContent=`おしい。答えは ${ChoiceQ.ans(P)}。\n考え方: ${P.e}\n\nどこで考えがずれたか、見くらべてみよう。下の「先生のミニ授業」で、しくみを動きで確認できますよ。\n\n${cm(0)}${encl("ng")}`}
  save();stat();drawMods();$("in").disabled=true;$("go").style.display="none";$("nx").style.display="";learningSingle(true)}
 $("go").onclick=check;$("nx").onclick=next;
 function dstr(o){return new Date(Date.now()-o*864e5).toLocaleDateString("sv-SE")}
@@ -203,7 +205,7 @@ function setTier(t){TIER=t;RM=false;cur=MODS.find(m=>m[4]===t)[0];try{localStora
 $("tS").onclick=()=>setTier("小");$("tM").onclick=()=>setTier("中");
 $("rv").onclick=()=>{if(REV.length){if(DM)setMode("L");RM=true;next()}};
 document.onkeydown=e=>{if(DM||e.target.closest("dialog"))return;if(e.key==="Enter"&&e.target.tagName!=="BUTTON"){done?next():check()}};
-$("dk").onclick=()=>{if(done)return;done=true;LAnswerStatus="passed";rec(P,cur,S[cur].L,false,false);if(!RM)recordAnswer(skId(cur,S[cur].L),false,null,typeKeyOf(skId(cur,S[cur].L),P.q));sfx("soft");if(RM)REV.push(REV.shift());else addRev();saveRev();touchDay();useProb();$("fb").className="fb ok";$("fb").textContent=`答えは ${P.s||P.a}。\n考え方: ${P.e}\n\nわからなくても大丈夫。しくみが見えたら、つぎで試そう。${encl("ng")}`;$("in").disabled=true;$("go").style.display="none";$("dk").style.display="none";$("nx").style.display="";learningSingle(true)};
+$("dk").onclick=()=>{if(done)return;done=true;LAnswerStatus="passed";rec(P,cur,S[cur].L,false,false);if(!RM)recordAnswer(skId(cur,S[cur].L),false,null,typeKeyOf(skId(cur,S[cur].L),P.q));sfx("soft");if(RM)REV.push(REV.shift());else addRev();saveRev();touchDay();useProb();$("fb").className="fb ok";$("fb").textContent=`答えは ${ChoiceQ.ans(P)}。\n考え方: ${P.e}\n\nわからなくても大丈夫。しくみが見えたら、つぎで試そう。${encl("ng")}`;$("in").disabled=true;$("go").style.display="none";$("dk").style.display="none";$("nx").style.display="";learningSingle(true)};
 $("hb").onclick=()=>{HU=true;$("hint").textContent="ヒント: "+P.h;$("hint").style.display="block";learningSingle(true)};
 const DEF={...LES};
 function cm(g){const T=TC[cur],a=g?['その調子ですよ。','よく考えましたね。','筋道が通っています。','いい考え方です。']:['大丈夫、まちがいは発見の入口です。','惜しい。しくみを一緒に見てみましょう。','考えの道筋を、もう一度たどってみましょう。'];return T.n+'先生: 「'+a[Math.floor(Math.random()*a.length)]+'」'}
@@ -255,7 +257,7 @@ function drillStart(){dStop();const mods=DSC==="one"?[cur]:MODS.filter(m=>m[4]==
  DR={list,i:0,ok:0,res:[],t0:Date.now(),timer:null,short:list.length<DCNT};drawQ();DR.timer=setInterval(()=>{const e=$("dT");if(e)e.textContent="⏱ "+fmt(Math.round((Date.now()-DR.t0)/1000))},1000)}
 function drawQ(){document.body.classList.add("learning-timed");const p=DR.list[DR.i],n=DR.list.length,um=MODS.find(m=>m[0]===p.k);
  $("drill").innerHTML=`<div class="meta"><span>${esc(um[1])}</span><span><span id="dT">⏱ ${fmt(Math.round((Date.now()-DR.t0)/1000))}</span> ・ ${DR.i+1} / ${n}</span></div><div class="bar"><i style="width:${DR.i/n*100}%"></i></div>
-<div class="q">${esc(p.q)}</div><div class="row"><input id="dIn" type="text" autocomplete="off" placeholder="答え(分数は 3/4 の形)"><button class="p" id="dAns">答える</button></div>
+<div class="q">${ChoiceQ.html(p.q)}</div><div class="row"><input id="dIn" type="text" autocomplete="off" placeholder="答え(分数は 3/4 の形)"><button class="p" id="dAns">答える</button></div>
 <div class="row" style="margin-top:8px">${DR.weak?'<button class="s" id="dHb">ヒント</button>':""}<button class="s" id="dPass">パス</button><button class="s" id="dQuit" style="margin-left:auto">やめる</button></div><div class="hint" id="dHint"></div><div class="fb ng" id="dFb" aria-live="polite"></div>`;
  if($("dHb"))$("dHb").onclick=()=>{p.hu=true;$("dHint").textContent="ヒント: "+p.h;$("dHint").style.display="block"};
  $("dAns").onclick=()=>dAnswer(false);$("dPass").onclick=()=>dAnswer(true);$("dQuit").onclick=()=>{if(confirm("ドリルをやめますか?(ここまでの結果は採点されません)"))drillSetup()};
@@ -272,7 +274,7 @@ function drillEnd(){dStop();const n=DR.list.length,sec=Math.round((Date.now()-DR
  const wr=DR.res.filter(r=>!r.ok);wr.forEach(r=>{const p=r.p;if(!REV.some(x=>x.q===p.q))REV.push({...p})});REV=REV.slice(-10);saveRev();stat();drawMods();
  const pct=Math.round(DR.ok/n*100),msg=encR(pct);
  $("drill").innerHTML=`<div class="meta"><span>結果</span><span>${n}問</span></div><div class="dres"><div class="big">${DR.ok} / ${n}</div>正答率 ${pct}% ・ タイム ${fmt(sec)}${isBest?" ・ 🏆 自己ベスト更新":""}<br>${msg}${DR.short?`<br><small style="color:var(--sub)">※この設定は出題の種類が少ないため、${n}問でした。</small>`:""}</div>
-${wr.length?`<div class="lt">まちがえた問題(${wr.length})</div>`+wr.map(r=>`<div class="dw"><b>${esc(r.p.q)}</b>\nあなたの答え: ${r.pass?"パス":esc(r.v)} ／ 答え: ${esc(r.p.s||r.p.a)}\n考え方: ${esc(r.p.e)}</div>`).join(""):""}
+${wr.length?`<div class="lt">まちがえた問題(${wr.length})</div>`+wr.map(r=>`<div class="dw"><b>${ChoiceQ.html(r.p.q)}</b>\nあなたの答え: ${r.pass?"パス":esc(r.v)} ／ 答え: ${esc(ChoiceQ.ans(r.p))}\n考え方: ${esc(r.p.e)}</div>`).join(""):""}
 ${DR.weak?wkSummary():""}
 <div class="row" style="margin-top:14px"><button class="p" id="dAg" style="flex:1">${DR.weak?"もう一度(苦手を再抽出)":"もう一度"}</button><button class="s" id="dBk" style="flex:1">設定にもどる</button></div>
 ${wr.length?`<div class="row" style="margin-top:8px"><button class="s" id="dRv" style="flex:1">学習モードで復習する</button></div>`:""}`;
@@ -357,8 +359,8 @@ function renderHab(){const t=dstr(0),n=(V4.days[t]||{}).sets||0,g=V4.opt.goal,da
 <p style="font-size:12px;color:var(--sub);margin:4px 0 0">${DY.last&&!live?"おかえりなさい!今日からまた始めましょう。":"7日続けるとお休み券がもらえます。連続が1日とぎれても、券で守れます。"}</p></div></div>`;
  $("gl").onchange=e=>{V4.opt.goal=+e.target.value;v4save();renderHab();if(DK&&typeof kHome==="function")kHome()};$("dyBtn").onclick=()=>{setMode("D");drawDaily()}}
 function drawDaily(pre){dStop();const p=dailyProb(),um=MODS.find(m=>m[0]===p.k),dn=HB.daily[dstr(0)];
- $("drill").innerHTML=`<div class="meta"><span>📅 今日の一問</span><span>${esc(um[1])} ・ Lv${p.L}</span></div><div class="q">${esc(p.q)}</div>`+
- (dn&&dn.done?`<div class="fb ok" style="display:block">${pre?esc(pre)+"\n\n":""}今日の一問はクリア済み ⭐\n答え: ${esc(p.s||p.a)}\n考え方: ${esc(p.e)}\n\n明日もあたらしい一問がとどきます。</div>`
+ $("drill").innerHTML=`<div class="meta"><span>📅 今日の一問</span><span>${esc(um[1])} ・ Lv${p.L}</span></div><div class="q">${ChoiceQ.html(p.q)}</div>`+
+ (dn&&dn.done?`<div class="fb ok" style="display:block">${pre?esc(pre)+"\n\n":""}今日の一問はクリア済み ⭐\n答え: ${esc(ChoiceQ.ans(p))}\n考え方: ${esc(p.e)}\n\n明日もあたらしい一問がとどきます。</div>`
  :`<div class="row"><input id="dyIn" type="text" autocomplete="off" placeholder="答え(分数は 3/4 の形)"><button class="p" id="dyGo">答える</button></div><div class="row" style="margin-top:8px"><button class="s" id="dyHb">ヒント</button><button class="s" id="dyDk">わからない</button></div><div class="hint" id="dyHint"></div><div class="fb ng" id="dyFb"></div>`)+
  `<div class="row" style="margin-top:12px"><button class="s" id="dyBk">もどる</button></div>`;
  const dailyContext=()=>({p,k:p.k,L:p.L,answer:dn?.answer??$("dyIn")?.value??"",status:dn?.passed?"passed":dn?.done?"answered":"unanswered",revealed:!!dn?.done,hints:p.hu?[p.h]:[]});

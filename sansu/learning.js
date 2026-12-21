@@ -86,7 +86,7 @@ const LearningUI = (() => {
   function focus() {body.querySelector('input,select,textarea,button')?.focus()}
   function logSkip() {const a=session?.attempt;if(a&&!a.recorded){a.recorded=true;LearningStore.record(session.ctx,{kind:a.kind,outcome:'skipped',hintUsed:a.hint,solutionSeen:a.solution,checkedConceptId:a.item?.conceptId||null})}}
   function close() {logSkip();aiBack=null;session=null;if(dialog?.open)dialog.close();if(origin?.isConnected)origin.focus();else document.querySelector('#learningRecommendations summary')?.focus()}
-  function contextQuestion(c) {body.append(el('p',title(c),'meta'),el('p',c.p.q,'learning-question'))}
+  function contextQuestion(c) {const qe=el('p',null,'learning-question');if(window.ChoiceQ)qe.innerHTML=ChoiceQ.html(c.p.q);else qe.textContent=c.p.q;body.append(el('p',title(c),'meta'),qe)}
   function observe(c) {if(supported(c))LearningStore.record(c,{kind:'explanation',outcome:'needs_check',hintUsed:!!c.hints?.length,solutionSeen:!!c.revealed})}
   function mount(target,get,options={}) {
     const root=typeof target==='string'?document.getElementById(target):target;if(!root)return;
@@ -103,20 +103,20 @@ const LearningUI = (() => {
     const root=typeof target==='string'?document.getElementById(target):target;
     const details=el('details',null,'learning-results');details.append(el('summary','各問題を確認・AIに質問'));
     contexts.forEach(c=>{const card=el('details',null,'wk');card.append(el('summary',c.p.q+' ／ あなたの回答: '+answer(c)));
-      card.append(el('p','答え: '+(c.p.s??c.p.a)),el('p',c.p.e||'','learning-text'));
+      card.append(el('p','答え: '+(window.ChoiceQ?ChoiceQ.ans(c.p):(c.p.s??c.p.a))),el('p',c.p.e||'','learning-text'));
       details.append(card);mount(card,()=>c);let noted=false;card.addEventListener('toggle',()=>{if(card.open&&!noted){noted=true;observe(c)}})});root.append(details);
   }
   function answer(c) {return c.status==='passed'?('パス'+(c.answer?'（入力: '+c.answer+'）':'')):c.status==='unanswered'?(String(c.answer||'').trim()||'未回答'):(String(c.answer||'').trim()||'未回答')}
   function overview(c) {
     start(c);page('この問題を確かめる');contextQuestion(c);
-    if(c.revealed)body.append(el('p','答え: '+(c.p.s??c.p.a)),el('p',c.p.e||'','learning-text'));
+    if(c.revealed)body.append(el('p','答え: '+(window.ChoiceQ?ChoiceQ.ans(c.p):(c.p.s??c.p.a))),el('p',c.p.e||'','learning-text'));
     else body.append(el('p','まだ答えは表示していません。元の画面のヒント・解説を使えます。'));
     body.append(el('p','この型の個別の基礎教材は準備中です。元の画面の解説・ミニ授業も利用できます。'),button('この問題をAIに質問',()=>ai(c)),button('元の解説・授業に戻る',close));focus();
   }
   function prompt(c,question,quote,tried) {
     const hints=(c.hints||[]).filter(Boolean).join('\n');
     return '算数・数学の学び直しをしています。\n【単元・レベル】'+title(c)+'\n【問題】'+c.p.q+'\n【私の回答】'+answer(c)+
-      (c.revealed?'\n【アプリの答え】'+(c.p.s??c.p.a):'')+
+      (c.revealed?'\n【アプリの答え】'+(window.ChoiceQ?ChoiceQ.ans(c.p):(c.p.s??c.p.a)):'')+
       (hints||c.revealed?'\n【アプリのヒント・解説】'+[hints,c.revealed?c.p.e:''].filter(Boolean).join('\n'):'')+
       '\n【質問したい箇所】'+question+(quote?'\n'+quote:'')+(tried?'\n【試したこと】'+tried:'')+
       '\n\n選んだ箇所から、やさしい言葉で一段階ずつ説明してください。\nまだ解答を見ていない場合は、最初は答えを出さず小さなヒントをください。\n私の途中式がない場合、間違えた原因を断定せず確認してください。';
@@ -178,13 +178,13 @@ const LearningUI = (() => {
       if(typeof expected==='number'&&!Number.isFinite(LearningMath.value(a.input))){feedback.textContent='数字で入力してください（分数は 3/4）。';return}
       a.tries++;const ok=LearningMath.correct(a.input,expected),independent=ok&&a.tries===1&&!a.hint&&!a.solution;
       LearningStore.record(session.ctx,{kind:a.kind,outcome:ok?(independent?'independent_correct':'assisted_correct'):'incorrect',firstTryCorrect:ok&&a.tries===1,hintUsed:a.hint,solutionSeen:a.solution,checkedConceptId:a.item?.conceptId||null});a.recorded=true;
-      if(!ok){a.failed=true;a.solution=true;feedback.textContent='まだ合っていません。解説を見て、もう一度ためせます。\n答え: '+(a.p?.s??a.p?.a??a.item.answer)+'\n'+(a.p?.e||a.item.solution);return}
+      if(!ok){a.failed=true;a.solution=true;feedback.textContent='まだ合っていません。解説を見て、もう一度ためせます。\n答え: '+(a.p&&window.ChoiceQ?ChoiceQ.ans(a.p):(a.p?.s??a.p?.a??a.item.answer))+'\n'+(a.p?.e||a.item.solution);return}
       a.done=true;feedback.textContent=(a.kind==='confirm'?(independent?'その場で自力で解けた（初回・助けなし）。長期の定着は後日の確認で確かめましょう。':'助け・再回答を使って解けた。初回自力の成功とは分けて記録しました。'):'この確認は通りました。')+'\n'+(a.p?.e||a.item.solution);complete();
     }
     if(a.item?.choices) {a.item.choices.forEach(t=>controls.append(button(t,()=>submit(t))))}
     else {controls.append(input,button('答える',()=>submit(),'p'));input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submit()}};input.oninput=()=>a.input=input.value}
     const hint=button('ヒント',()=>{a.hint=true;feedback.textContent=a.p?.h||a.item.explain});
-    const solution=button('答え・解説を見る',()=>{a.solution=true;feedback.textContent='答え: '+(a.p?.s??a.p?.a??a.item.answer)+'\n'+(a.p?.e||a.item.solution)});
+    const solution=button('答え・解説を見る',()=>{a.solution=true;feedback.textContent='答え: '+(a.p&&window.ChoiceQ?ChoiceQ.ans(a.p):(a.p?.s??a.p?.a??a.item.answer))+'\n'+(a.p?.e||a.item.solution)});
     controls.append(hint,solution);body.append(controls,feedback);
     const nav=el('div',null,'learning-actions');body.append(nav);
     function advance() {
@@ -200,7 +200,7 @@ const LearningUI = (() => {
     nav.append(button('今回は飛ばす',()=>{logSkip();if(a.kind==='confirm'){a.done=true;page('確認は保留しました');body.append(el('p','必要なときにまた確かめられます。'),button('元の問題に戻る',close),button('今日は終える',close))}else {a.failed=true;advance()}}));
     if(a.kind==='confirm')nav.append(button('どこで止まった？',()=>{a.hint=true;logSkip();session.confirmAttempt=a;diagnose(session.ctx,true)}));
     nav.append(button('この問題をAIに質問',()=>ai(attemptContext(a))),button('元の問題に戻る',close),button('今日は終える',close));
-    if(a.solution&&!a.done)feedback.textContent='答え: '+(a.p?.s??a.p?.a??a.item.answer)+'\n'+(a.p?.e||a.item.solution);
+    if(a.solution&&!a.done)feedback.textContent='答え: '+(a.p&&window.ChoiceQ?ChoiceQ.ans(a.p):(a.p?.s??a.p?.a??a.item.answer))+'\n'+(a.p?.e||a.item.solution);
     else if(a.hint&&!a.done)feedback.textContent=a.p?.h||a.item.explain;
     if(a.done){feedback.textContent='この確認は回答済みです。\n'+(a.p?.e||a.item.solution);complete()}focus();
   }

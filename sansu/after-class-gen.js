@@ -4489,6 +4489,12 @@
       h: "DE ∥ BC なら AD : AB = DE : BC。AB は AD と DB の和。", e: ex([`AD : AB = ${m} : ${m + n}。`, `DE = ${bc} × ${m}/${m + n} = ${bc * m / (m + n)}。`], "DE : BC は AD : DB ではなく AD : AB。") });
   }
   function chuten() { // 第47回 中点連結定理
+    if (Math.random() < .15) { // 中点を通って平行な直線（2026-12-21）
+      const an = R(3, 14), bc = 2 * R(3, 14), askAC = Math.random() < .5;
+      return mk("calc", 1, { q: `△ABC の辺 AB の中点 M を通り、辺 BC に平行な直線が辺 AC と交わる点を N とする。AN = ${an} cm、BC = ${bc} cm のとき、${askAC ? "AC" : "MN"} は何 cm?`, a: askAC ? 2 * an : bc / 2,
+        h: "MN ∥ BC なので AN : NC = AM : MB = 1 : 1。N も AC の中点になる。",
+        e: ex([`MN ∥ BC なので AN : NC = AM : MB = 1 : 1。N は AC の中点。`, askAC ? `AC = ${an} × 2 = ${2 * an} cm。` : `M、N が2辺の中点なので、中点連結定理より MN = ${bc} ÷ 2 = ${bc / 2} cm。`], "中点を通って1辺に平行な直線は、もう1つの辺の中点を通る。") });
+    }
     if (Math.random() < .08) { // 中点連結定理の内容で正しいもの（2026-12-20）
       const opts = [["MN ∥ BC、MN = BC/2", 1, "正しい"], ["MN ∥ BC、MN = BC", 0, "MN は BC の半分"], ["MN ⊥ BC、MN = BC/2", 0, "MN と BC は平行"]].sort(() => Math.random() - .5), k = opts.findIndex(o => o[1]) + 1;
       return mk("calc", 1, { q: `△ABC の辺 AB、AC の中点をそれぞれ M、N とする。いつでも成り立つものはどれ?　番号で答える。（${opts.map((o, i) => `${i + 1}：${o[0]}`).join("　")}）`, a: k,

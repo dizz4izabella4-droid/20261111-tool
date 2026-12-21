@@ -244,7 +244,10 @@
     const list = [], seen = new Set(), n = l.count || 10;
     if (l.problems && l.problems.length) l.problems.forEach(p => list.push({ ...p, L: p.L || 1 }));
     else if (l.gen && window.AFTER_GEN && AFTER_GEN[l.gen]) {
-      for (let g = 0; list.length < n && g < n * 40; g++) { const p = AFTER_GEN[l.gen](); if (seen.has(p.q)) continue; seen.add(p.q); list.push(p) }
+      // 同じ型が続かないように、1回目は1つの型を3問までにする（数字をのぞいた問題文の頭と終わりで型を見る。2026-12-21）
+      const tk = q => { const s = String(q).replace(/[0-9]+(\.[0-9]+)?/g, "#").replace(/[−√]/g, ""); return s.slice(0, 12) + "|" + s.slice(-16) }, cnt = {};
+      for (let pass = 0; pass < 2 && list.length < n; pass++)
+        for (let g = 0; list.length < n && g < n * 40; g++) { const p = AFTER_GEN[l.gen](), k = tk(p.q); if (seen.has(p.q) || (pass === 0 && (cnt[k] || 0) >= 3)) continue; seen.add(p.q); cnt[k] = (cnt[k] || 0) + 1; list.push(p) }
     } else {
       const src = (l.drill || []).filter(x => typeof G[x.k] === "function");
       for (let g = 0; src.length && list.length < n && g < n * 30; g++) {

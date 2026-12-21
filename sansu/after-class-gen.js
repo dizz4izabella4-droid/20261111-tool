@@ -4269,6 +4269,14 @@
       h: "y = ax² のグラフは y 軸について対称。", e: ex([`どちらも y = ${ms(a)} × ${p * p} = ${ms(a * p * p)}。`, `和は ${ms(2 * a * p * p)}。`], "x と −x で y の値は同じ（y 軸について対称）。") });
   }
   function heniki() { // 第34回 二次関数の値の変化（変域）
+    if (Math.random() < .15) { // 一次関数と y の変域が同じになる a（2026-12-21）
+      let p, q, a, b; for (let t = 0; t < 300; t++) { p = R(1, 4); q = R(p + 1, 6); a = R(1, 6); if ((a * q * q) % (p + q) === 0) { b = -a * q * q / (p + q); break } b = 0 }
+      if (!b) return heniki();
+      const M = a * q * q, flip = Math.random() < .5, B = flip ? -b : b, C = -b * q, lo = flip ? -q : -p, hi = flip ? p : q; // flip：x の変域を左右反対にして、一次関数を増加にする
+      return mk("func", 1, { q: `関数 y = ax² と y = ${lf(B, C)} は、x の変域が ${ms(lo)} ≦ x ≦ ${hi} のとき、y の変域が同じになる。a の値は?`, a,
+        h: "先に一次関数の y の変域を求める。y = ax² は x = 0 をふくむので、最小値が 0 になる。",
+        e: ex([`y = ${lf(B, C)} は、x = ${ms(lo)} のとき y = ${flip ? 0 : M}、x = ${hi} のとき y = ${flip ? M : 0}。y の変域は 0 ≦ y ≦ ${M}。`, `y = ax² の最小値が 0 なので a > 0。最大値は |x| がいちばん大きい x = ${flip ? ms(-q) : q} のときで、a × ${q * q} = ${M}。`, `a = ${a}。`], "一次関数は両はしの x で、y = ax² は x = 0 もふくめて考える。") });
+    }
     if (Math.random() < .06) { // y = ax² の変域で正しいもの（2026-12-20）
       const p = R(1, 4), q = p + R(1, 3), opts = [[`y = x² で x の変域が −${p} ≦ x ≦ ${q} のとき、y の最小値は 0`, 1, "x = 0 をふくむので、最小値は x = 0 のときの 0"], [`y = x² で x の変域が −${p} ≦ x ≦ ${q} のとき、y の最小値は ${p * p}`, 0, `x = 0 が変域に入るので、最小値は 0（${p * p} は x = −${p} のときの値）`], [`y = x² で x の変域が −${p} ≦ x ≦ ${q} のとき、y の最大値は ${p * p}`, 0, `|x| がいちばん大きい x = ${q} で最大になり、${q * q}`]].sort(() => Math.random() - .5), k = opts.findIndex(o => o[1]) + 1;
       return mk("func", 1, { q: `次のうち、正しいものはどれ?　番号で答える。（${opts.map((o, i) => `${i + 1}：${o[0]}`).join("　")}）`, a: k,

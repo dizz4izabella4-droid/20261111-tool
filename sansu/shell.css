@@ -67,7 +67,7 @@ body[data-view="learn"] #side{position:sticky;top:20px}
 .acourse .vsub{font-size:18px;margin-top:4px}
 .alist{display:flex;flex-direction:column;margin-top:8px}
 .arow{display:grid;grid-template-columns:76px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 6px;border-top:1px solid var(--line)}
-.arow .ano{font-weight:700;color:var(--acc);font-size:14px}
+.arow .ano{font-weight:700;color:var(--acc);font-size:14px;word-break:keep-all} /* 「5月 第1回」が「回」だけ次の行に落ちないように（2026-12-21） */
 .arow .att b{display:block;font-size:15px}.arow .att small{display:block;font-size:12px;color:var(--sub)}
 .arow .ast{font-size:13px;color:var(--sub);white-space:nowrap}
 .arow.done .ast{color:var(--ok)}

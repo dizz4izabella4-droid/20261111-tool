@@ -142,4 +142,15 @@ eq(6,10,'中央値 4、最頻値 4');
 {const s=[];for(let x=-5;x<=5;x+=.5)if(Math.abs(Math.abs(x-2)-(2*x-1))<1e-9)s.push(x);if(s.join()!=='1')ng('7-10');eq(7,10,'x＝1')}
 if(!solve(a=>4*a*a-4*(a+6)>0,a=>a<-2||a>3))ng('8-10');eq(8,10,'a＜−2, 3＜a');
 if(Math.abs(.5*2*2*Math.sin(2*Math.PI/3)-Math.sqrt(3))>1e-9)ng('9-10');eq(9,10,'√3');
+// 2026-12-21 追加の文章題（k=11）
+if(!poly(x=>(x+3)*(x-3)-(x*x-9)))ng('0-11');eq(0,11,'x²−9');
+if(Math.abs(Math.sqrt(50)-5*Math.SQRT2)>1e-12)ng('1-11');eq(1,11,'5√2 cm');
+{let m=0;for(let x=0;x<=10;x++)if(80*(10-x)+120*x<=1000)m=x;eq(2,11,m+'本')}
+eq(3,11,(40-(12+9-4))+'人');
+{let mx=0;for(let x=0;x<=10;x+=.01)mx=Math.max(mx,x*(10-x));eq(4,11,Math.round(mx)+' cm²')}
+eq(5,11,Math.sqrt(100*100-96*96)+' m');
+{const d=[60,70,80,90,100],v=d.reduce((s,x)=>s+(x-80)**2,0)/5;if(Math.abs(Math.sqrt(v)-10*Math.SQRT2)>1e-9)ng('6-11');eq(6,11,'10√2 点')}
+for(let x=45;x<=55;x+=.25)if((Math.abs(x-50)<=1.5)!==(48.5<=x&&x<=51.5))ng('7-11 '+x);eq(7,11,'48.5≦x≦51.5');
+if(!solve(t=>t>=0&&25*t-5*t*t>=20,t=>1<=t&&t<=4))ng('8-11');eq(8,11,'1秒以上4秒以下');
+if(Math.abs(.5*6*8*Math.sin(3*Math.PI/4)-12*Math.SQRT2)>1e-9)ng('9-11');eq(9,11,'12√2 m²');
 console.log(bad?`練習問題 NG ${bad}件`:`練習問題 OK（${PX.flat().length}問）`);process.exit(bad?1:0);

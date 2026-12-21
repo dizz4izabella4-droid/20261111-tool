@@ -113,4 +113,22 @@ if(!poly(x=>(x+4)*(x-2)-(x*x+2*x-8)))ng('z0');ex3(0,'(x＋4)(x−2)');if(Math.ab
 if(!solve(x=>4*x+2>10,x=>x>2))ng('z2');ex3(2,'x＞2');ex3(3,'{'+[1,2,3,4].filter(x=>![1,4].includes(x)).join(',')+'}');
 if(!poly(x=>(x+1)**2+2-(x*x+2*x+3)))ng('z4');ex3(4,'(−1, 2)');if(Math.abs(Math.tan(Math.PI/3)-Math.sqrt(3))>1e-12)ng('z5');ex3(5,'√3');
 ex3(6,'9');ex3(7,'x＝0');if(!solve(x=>x*x-2*x-3>0,x=>x<-1||x>3))ng('z8');ex3(8,'x＜−1, 3＜x');ex3(9,String(.5*10*10));
+// 2026-12-21 追加の挑戦2問（おさらいを除いた番号で k=8・9）
+if(![-3,-1,0,1,2,5].every(a=>[0,2,-3].every(b=>Math.abs(a*a-b*b-2*b-1-(a+b+1)*(a-b-1))<1e-9)))ng('0-8');eq(0,8,'(a＋b＋1)(a−b−1)');
+if(!poly(x=>x**4-5*x*x+4-(x+1)*(x-1)*(x+2)*(x-2)))ng('0-9');eq(0,9,'(x＋1)(x−1)(x＋2)(x−2)');
+if(Math.abs(1/(Math.sqrt(3)-Math.SQRT2)-(Math.sqrt(3)+Math.SQRT2))>1e-9)ng('1-8');eq(1,8,'√3＋√2');
+{const x=Math.sqrt(5)+1;eq(1,9,String(Math.round(x*x-2*x)))}
+if(!solve(x=>2*x-1>3&&x+4<=10,x=>2<x&&x<=6))ng('2-8');eq(2,8,'2＜x≦6');
+{const ok=a=>[1,2,3,4].filter(x=>3*x-a<0).length===2;if(!(ok(9)&&ok(6.5)&&!ok(6)&&!ok(9.5)))ng('2-9');eq(2,9,'6＜a≦9')}
+eq(3,8,[...Array(20)].map((_,i)=>i+1).filter(x=>x%2===0||x%3===0).length+'個');
+if(!solve(x=>!(x>2)||x*x>4,()=>true)||(9>4&&!(-3>2))!==true)ng('3-9');eq(3,9,'十分条件');
+{let mx=-1e9;for(let x=0;x<=5;x+=.01)mx=Math.max(mx,x*x-4*x+1);eq(4,8,String(Math.round(mx)))}
+{const a=(10-2)/4;if(a!==2)ng('4-9');eq(4,9,'y＝2(x−1)²＋2')}
+eq(5,8,'3/4');if(Math.abs(Math.cos(2*Math.PI/3)+.5)>1e-12)ng('5-9');eq(5,9,'120°');
+{const d=[3,5,7,9,11],m=7;eq(6,8,String(d.reduce((s,x)=>s+(x-m)**2,0)/5))}eq(6,9,'平均は3増え、分散は変わらない');
+if(![3,-2].every(x=>Math.abs(2*x-1)===5))ng('7-8');eq(7,8,'x＝3, −2');
+{let mn=1e9;for(let x=-5;x<=8;x+=.01)mn=Math.min(mn,Math.abs(x-1)+Math.abs(x-3));eq(7,9,String(Math.round(mn)))}
+if(!solve(x=>x*x-2*x-8<=0,x=>-2<=x&&x<=4))ng('8-8');eq(8,8,'−2≦x≦4');
+if(![-3.9,0,3.9].every(a=>a*a-16<0)||[4,-4.5].some(a=>a*a-16<0))ng('8-9');eq(8,9,'−4＜a＜4');
+eq(9,8,String(6*Math.sqrt(25-9)/2));if(Math.abs(4*6*Math.sin(Math.PI/3)-12*Math.sqrt(3))>1e-9)ng('9-9');eq(9,9,'12√3');
 console.log(bad?`練習問題 NG ${bad}件`:`練習問題 OK（${PX.flat().length}問）`);process.exit(bad?1:0);

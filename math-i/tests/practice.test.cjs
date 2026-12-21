@@ -131,4 +131,15 @@ if(![3,-2].every(x=>Math.abs(2*x-1)===5))ng('7-8');eq(7,8,'x＝3, −2');
 if(!solve(x=>x*x-2*x-8<=0,x=>-2<=x&&x<=4))ng('8-8');eq(8,8,'−2≦x≦4');
 if(![-3.9,0,3.9].every(a=>a*a-16<0)||[4,-4.5].some(a=>a*a-16<0))ng('8-9');eq(8,9,'−4＜a＜4');
 eq(9,8,String(6*Math.sqrt(25-9)/2));if(Math.abs(4*6*Math.sin(Math.PI/3)-12*Math.sqrt(3))>1e-9)ng('9-9');eq(9,9,'12√3');
+// 2026-12-21 追加の挑戦3問目（k=10）
+if(![-3,-1,0,1,2,5].every(x=>[0,1,-2].every(y=>{const A=x+y;return Math.abs(A*A-3*A-10-(A-5)*(A+2))<1e-9})))ng('0-10');eq(0,10,'(x＋y−5)(x＋y＋2)');
+if(Math.abs(Math.sqrt(7-2*Math.sqrt(10))-(Math.sqrt(5)-Math.SQRT2))>1e-12)ng('1-10');eq(1,10,'√5−√2');
+if(!solve(x=>3*x-5>2*x&&3*x-5<=4*x,x=>x>5))ng('2-10');eq(2,10,'x＞5');
+eq(3,10,'偽（反例 x＝−1）');
+{const vx=-1,vy=2;eq(4,10,`(${vx+2}, ${vy-1})`)}
+{const s=[];for(let d=0;d<=180;d++)if(Math.abs(Math.sin(d*Math.PI/180)-.5)<1e-9)s.push(d);if(s.join()!=='30,150')ng('5-10');eq(5,10,'30° と 150°')}
+eq(6,10,'中央値 4、最頻値 4');
+{const s=[];for(let x=-5;x<=5;x+=.5)if(Math.abs(Math.abs(x-2)-(2*x-1))<1e-9)s.push(x);if(s.join()!=='1')ng('7-10');eq(7,10,'x＝1')}
+if(!solve(a=>4*a*a-4*(a+6)>0,a=>a<-2||a>3))ng('8-10');eq(8,10,'a＜−2, 3＜a');
+if(Math.abs(.5*2*2*Math.sin(2*Math.PI/3)-Math.sqrt(3))>1e-9)ng('9-10');eq(9,10,'√3');
 console.log(bad?`練習問題 NG ${bad}件`:`練習問題 OK（${PX.flat().length}問）`);process.exit(bad?1:0);

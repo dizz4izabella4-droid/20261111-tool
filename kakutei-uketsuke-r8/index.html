@@ -777,7 +777,7 @@ function drillQ(){
   const inp=$("#da"),db=$("#db");
   inp.focus();
   inp.addEventListener("input",()=>{db.disabled=!inp.value.trim();});
-  inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing&&inp.value.trim()&&!db.disabled){e.preventDefault();db.click();}});
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing&&e.keyCode!==229&&inp.value.trim()&&!db.disabled){e.preventDefault();db.click();}});
   const judge=(skip)=>{
     clearInterval(timerId);
     const v=skip?"":inp.value; inp.readOnly=true; db.disabled=true; $("#dk").disabled=true;

@@ -1,3 +1,4 @@
+/* 自作部分のみ：無許可の情報取得・抽出・分析・再現・再利用・改変・公開等は許諾しません。例外・正規制作AIの許諾範囲はRIGHTS参照。 Original portions only: unauthorized information acquisition, extraction, analysis, reproduction, reuse, modification or publication is not permitted where authorization is required. Ordinary play, existing permissions, third-party licenses, legal/GitHub rights and authorized production agents are unaffected. RIGHTS: https://github.com/dizz4izabella4-droid/20261111-tool/blob/main/RIGHTS.md */
 // 数学I 練習問題（2026-12-17 追加）。各単元のまとめで、確認問題のあとに出る。
 // 1単元16問（2026-12-21 に各単元の最後へ「挑戦」3問と文章題1問を足した）。もとは12問。x:1 は基本の追加分（文章題の前）。7問目は身近な場面の文章題、8問目は「よくあるまちがい」、9問目は「挑戦」（教科書の章末レベル）。やさしい順。b:1 は「🔰中学のおさらい」（各単元の最初）、t は問題の前に出す札（文章題・まちがい注意・挑戦）、その次が基本、5・6問目は少し応用。a は正解の番号（0始まり）。
 // 記録は localStorage の mathI.drill（{"単元番号-問番号":1}）。mathI.quiz（学習ハブが読む）とは別。

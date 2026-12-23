@@ -1,3 +1,4 @@
+/* 自作部分のみ：無許可の情報取得・抽出・分析・再現・再利用・改変・公開等は許諾しません。例外・正規制作AIの許諾範囲はRIGHTS参照。 Original portions only: unauthorized information acquisition, extraction, analysis, reproduction, reuse, modification or publication is not permitted where authorization is required. Ordinary play, existing permissions, third-party licenses, legal/GitHub rights and authorized production agents are unaffected. RIGHTS: https://github.com/dizz4izabella4-droid/20261111-tool/blob/main/RIGHTS.md */
 // さんすう：画面の骨組み（PC前提の左メニュー＋画面の切りかえ）2026-12-14 再編成
 // 既存の処理（setMode・稽古・ドリル・道具）はそのまま使い、並べ方と入口だけをここで決める。
 // 記録・★・ごほうびの計算にはさわらない。新しく保存するのは「授業のあとに」の記録（sansu.after）だけ。

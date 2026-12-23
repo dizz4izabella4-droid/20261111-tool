@@ -1,3 +1,4 @@
+/* 自作部分のみ：無許可の情報取得・抽出・分析・再現・再利用・改変・公開等は許諾しません。例外・正規制作AIの許諾範囲はRIGHTS参照。 Original portions only: unauthorized information acquisition, extraction, analysis, reproduction, reuse, modification or publication is not permitted where authorization is required. Ordinary play, existing permissions, third-party licenses, legal/GitHub rights and authorized production agents are unaffected. RIGHTS: https://github.com/dizz4izabella4-droid/20261111-tool/blob/main/RIGHTS.md */
 // さんすう：稽古の記録・★・段位・出題えらび（設計書「第1回：中核ループ」）
 // gen.js（G, MODS）のあと、index.html の本体より前に読み込む。
 // 記録は localStorage の "sansu.v4" 1つ。初回だけ古いキー（sansu3）からレベルを★に移す。古いキーは消さない。

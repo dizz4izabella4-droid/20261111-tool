@@ -91,7 +91,7 @@ body.rm *{transition:none!important;animation:none!important}
 </head>
 <body>
 <header>
-<h1>三級地・令和8年度 均等割の非課税基準額【教材】</h1>
+<h1>三級地・令和8年度 均等割非課税【教材】</h1>
 <span id="pg">1/8</span>
 </header>
 <main>
@@ -333,6 +333,7 @@ function sc(id,max,i,l,lab){
   const p=v=>Math.min(100,Math.max(0,v/max*100))+'%';
   e.querySelector('.ln').style.left=p(l);
   e.querySelector('.ln span').textContent=lab+' '+f(l);
+  e.querySelector('.ln span').style.transform=l/max>.8?'translateX(-100%)':l/max<.2?'none':'translateX(-50%)';
   const m=e.querySelector('.mk');
   if(i===null){m.hidden=true}else{m.hidden=false;m.style.left=p(i)}
 }
